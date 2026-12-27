@@ -1,0 +1,337 @@
+% !TEX root = ../nc-cubic.tex
+\subsection{対称行列式の因子化による全次数一三様体の圏論的平滑化}
+\label{dsm:sec:smoothing}
+
+ここでいう平滑化は、滑らかな曲線上の相対 smooth proper dg 圏であって、
+指定点で次数一三様体の成分、穿孔開上の各幾何点で滑らかな三次五様体の成分を持つものをいう。
+比較はすべて dg Morita 同値とする。特殊圏自身も smooth である。
+次の構成では三次式の退化の全空間に半安定還元を施す必要がない。
+
+\begin{theorem}[次数一から三次五様体への平滑化]\label{dsm:thm:smoothing}
+任意の滑らかな複素次数一 del Pezzo 三様体
+$Z_H=(s^2+H(v,w)=0)\subset\PP(1,1,1,2,3)$ に対し、
+$G(D,w)=w^3+wA(D)+C(D)$ を
+\[
+ G(vv^t,w)=H(v,w),\qquad G=\sum_{\alpha=1}^4 U_\alpha a_\alpha,\quad
+ U=(d_{11},d_{22},d_{33},w)
+\]
+となるように選べる。ここで $D$ は三次対称行列、$a_\alpha$ は二次式である。
+このような任意の選択に対し $q(0)\ne0$ なる多項式 $q$ と
+$R=\C[t,1/q(t)]$ 上の smooth proper dg 圏 $\mathcal A$ が存在し、
+\[
+ \Perf(\mathcal A_0)\simeq\Ku(Z_H),\qquad
+ \Perf(\mathcal A_t)\simeq\Ku(X_t),
+\qquad(t\ne0),
+\]
+\[
+ X_t=\{W_t=t^{-2}\det D+G(D,w)=0\}\subset\PP^6
+\]
+となる。第二式は $\Spec R[1/t]$ の全幾何点で成立し、$X_t$ は滑らかである。
+相対内部シフト $(1)$ はこの順に重みシフト $(2),(1)$ に、
+$D,w$ の乗法は $vv^t,w$ および $D,w$ の乗法に対応する。
+底の $t\mapsto-t$ は圏族に持ち上がり、特殊点で被覆対合 $s\mapsto-s$ になる。
+\end{theorem}
+
+次数一の超曲面表示は \cite[Theorem~1.2(i)]{DsmKP} による。
+二つの特異座標点を避けるので $s^2,w^3$ の係数は非零であり、
+平方完成と $w$ の平行移動で得る六次式の標準形については定理\ref{nft:thm:triple-kernel}を参照する。
+$v$ の六次単項式はある $v_i^2$ を因子に持つ。これを取り出してから残りを対に分け、
+四次式はそのまま対に分ければ所要の持上げを得る。
+$t=e^3$ として $e^6W_t(D,e^{-2}w)$ を取ると
+命題\ref{vcd:prop:cubic-arc}の方程式になる。従って非零の不良値は有限個であり、
+それらを除く偶多項式 $q$ を選べる。以下ではこの底を固定する。
+
+\paragraph{行列式だけを取り出す}
+$S=\C[D,w,T^{\pm1}]$ とし、次数を（コホモロジー次数、内部次数）の順に
+$|D|=|w|=(0,1),\ |T|=(2,-3)$ と書く。符号は第一次数にのみよる。
+$L$ の上段と下段をそれぞれ基底次数 $(0,0),(-1,1)$ の自由加群三本とし、
+\[
+ d_L=\begin{pmatrix}0&D\\T D^\#&0\end{pmatrix},\qquad
+ D^\#=\operatorname{adj}D,\quad f=\det D,\quad
+ E=\End_S L,\quad \delta=[d_L,-]
+\]
+とする。$d_L^2=Tf$ なので $\delta^2=0$ である。
+
+\begin{lemma}\label{dsm:lem:cohom}
+$H(E,\delta)$ は $S$ 上、通常の積で可換な三元 $\eta_i$、
+$|\eta_i|=(1,-1)$ による表示
+\[
+               \eta_i\eta_j=-T d_{ij}
+\]
+を持つ。特に偶部分は $D=vv^t$ の座標環に $w,T^{\pm1}$ を添加したものである。
+\end{lemma}
+\begin{proof}
+係数 $w,T^{\pm1}$ を適宜省略し $B=\C[D]$ と書く。
+$f=0$ は階数二の合同軌道の閉包で、その上で稠密な階数二の点は滑らか、
+階数一以下の部分はこの超曲面内で余次元二なので $B/(f)$ は正規整域である。
+$M=\operatorname{coker}D$ は長さ一の自由分解により極大 Cohen--Macaulay、
+階数一である。従って $\End_{B/(f)}M=B/(f)$
+（余次元一でスカラー、正規性で延長）。
+偶閉射 $P D=D Q$ は $M$ に作用するので、スカラーを引くと
+$P=DY,\ Q=YD$ となる。これは下段左に $Y$ を置いた奇射の境界である。
+スカラー境界は $D$ の各成分について $d_L^2=Tf$ を微分することにより
+$D^\#$ の成分をすべて含む。逆に $D$ を階数一以下に特殊化すれば
+境界の上段左は階数一以下であり、スカラー境界はそこで零である。
+二次小行列式による商では $d_{ij}d_{kl}=d_{ik}d_{jl}$ により
+任意に添字を組み替えられ、$d_{ij}\mapsto v_iv_j$ が偶多項式環への同型を与える。
+よってこの小行列式イデアルがちょうどスカラー境界である。
+
+奇閉射は上段右 $A$ によって決まり、下段左は $-TD^\# A D^\#/f$ である。
+これが多項式になる条件は $\operatorname{tr}(A D^\#)\in(f)$ である。
+実際 $f=0$ 上で階数一以下の $D^\#$ を使い、被約性を用いればよい。
+奇境界の上段右は $D\operatorname{Mat}_3(B)+\operatorname{Mat}_3(B)D$ を動く。
+この空間は転置で閉じている。
+
+対称な $A$ から $D$ の倍を引いてトレースを零とすると、その全体は
+$\sym(XD)$、$\operatorname{tr}X=0$ で尽くされ、従って境界になる。
+ここで $\sym$ は転置との平均である。この主張を確かめるため
+\[
+ B(-4)\otimes\mathfrak{so}_3
+ \xrightarrow{Y\mapsto DY} B(-3)\otimes\mathfrak{sl}_3
+ \xrightarrow{X\mapsto\sym(XD)} B(-2)\otimes\Sym^2\C^3
+ \xrightarrow{A\mapsto\operatorname{tr}(AD^\#)} B
+\]
+を見る。第一射は単射。$XD$ が交代なら $D^\# X$ も交代で
+（分数体で $D^{-1}(XD)D^{-1}$ を取る）、$f=0$ 上では階数一以下ゆえ零。
+従って $X=DY$ で $Y$ は多項式の交代行列になる。最後の余核の Hilbert 級数は
+$(1+3z)/(1-z)^3=(1-6z^2+8z^3-3z^4)/(1-z)^6$
+なので、残る一箇所も完全である。
+
+交代部分の商は $De_i\wedge e_j$ を零にする $\bigwedge^2_B M$ である。
+巡回順の $e_j\wedge e_k$ を $b_i$ とすると関係は
+$d_{ab}b_c=d_{ac}b_b$ で生成される。偶部分の小行列式関係もこの商に作用すると零で、
+対にならない添字を含めて任意に組み替えられる。従って $b_i\mapsto v_i$ で
+奇多項式全体を得る（基底の同時符号は自由である）。
+
+$[a]_\times x=a\times x$ とし、次の奇閉射を使う。
+\[
+ J_a=\begin{pmatrix}0&[a]_\times\\-T[Da]_\times&0\end{pmatrix},
+ \qquad
+ J_aJ_b=T(a^tDb)I+\delta\begin{pmatrix}0&0\\-Tb a^t&0\end{pmatrix}.
+\]
+前者は $D^\#[a]_\times D^\#=f[Da]_\times$、後者は外積の三重積公式である。
+ゆえに $\eta_i=\sqrt{-1}[J_{e_i}]$ が指定した積を与える。
+表示環でも $T$ を可逆にして $d_{ij}$ を消去すれば三変数の多項式環になり、
+上記偶奇の計算から関係の不足はない。
+\end{proof}
+
+\paragraph{分母を持つ微分の格子}
+$S_R=S\otimes_\C R,\ Z=\ker\delta$ とし、$E_R=E\otimes_\C R$ の中に
+\[
+  \mathcal L=Z\otimes_\C R+tE_R,\qquad d_{\mathcal L}=\delta/t
+\]
+を取る。これは積と微分で閉じている。$S_R$ 上有限で各二重次数片は有限自由
+$R$ 加群である。特殊化は
+\[
+  \mathcal L/t\mathcal L=Z\oplus t(E/Z)
+       \longrightarrow H(E),\qquad (z,t\bar b)\longmapsto[z].
+\]
+第二項は平方零で、微分は第二項を $\operatorname{im}\delta$ に同型に写す。
+従ってこの射は dg 代数の擬同型で、核は $S$ 線型に可縮である。
+ここで $tE_R$ の像を最初から捨てると正しい特殊化は得られない。
+
+$K=K(U;a)$ を外積基底の次数 $(-1,1)$、
+微分 $\sum_\alpha(U_\alpha\iota_\alpha+T a_\alpha\epsilon_\alpha)$
+の Koszul 因子化とする。$\iota,\epsilon$ は収縮と外積を表し、$d_K^2=TG$ である。
+$\End K$ の微分は交換子で定める。次で三対象の $R$ 線型 dg 圏を定める。
+\[
+ \mathcal B=\mathcal L\otimes_{S_R}\End_{S_R}K,\qquad
+ \mathcal A(i,j)=\mathcal B_{j-i}\quad (i,j=0,1,2).
+\]
+添字は内部次数であり合成は積である。すべての整数を対象に加えても
+$T$ により $i+3$ は $i[2]$ と同型なので完全包は変わらない。
+対象を一つ進める操作を $(1)$ とする。
+
+\begin{lemma}\label{dsm:lem:proper}
+$\mathcal A$ は $R$ 上 proper で、通常の底変更が導来底変更を計算する。
+\end{lemma}
+\begin{proof}
+$H(\mathcal B)$ は Noether 環 $S_R$ 上有限である。
+$U_\alpha$ の作用は $\epsilon_\alpha$ で零ホモトピックである。
+また $D^\#$ の各成分 $b$ は $\delta h=bI$ と書け、
+$\mathcal L$ 内で $d_{\mathcal L}(th)=bI$ となる。
+従って各非対角成分の平方もコホモロジーを消す。
+ゆえに $H(\mathcal B)$ は $R[T^{\pm1}]$ 上有限で、内部次数を固定すると
+有界かつ $R$ 上有限、従って完全である。各射複体の各項は $R$ 上自由である。
+$R$ は単項イデアル整域なので非有界でも $K$ 平坦である
+（サイクルとその商で平坦な零微分複体二つの拡大にする）。
+\end{proof}
+
+\paragraph{生成のための準備}
+共通の周期元 $T$ を持つ二重次数付き多項式環
+$B'=B_0[y_1,\ldots,y_n,T^{\pm1}]$ を使う。$B_0$ は体またはその上一変数の
+多項式環の局所化、$y_i$ の内部次数は正、$|T|=(2,-d)$ とする。
+次数 $d$ の斉次式 $F$ に対し、有限生成二重次数付き加群と
+二乗が $TF$ である次数 $(1,0)$ の作用素を考える。
+そのホモトピー圏で短完全列の全複体の厚包を零にした商を、ここで絶対導来圏と呼ぶ。
+射、ホモトピー、cone は通常の因子化と同様である。
+有限自由因子化のホモトピー圏からこの商への関手は完全忠実である。
+実際、有限自由な始域からの射複体は短完全列を項別完全列に移し、
+その全複体上で非輪状になる。従って始域は商で消す厚部分圏の左直交に属する。
+
+\begin{lemma}\label{dsm:lem:gen}
+$F$ の全相対偏微分の共通零点が各幾何ファイバーで原点のみとする。
+自由階数が正で微分が $\mathfrak m=(y_1,\ldots,y_n)$ を法として零となる
+有限自由因子化 $P$ の全内部シフトは、絶対導来圏内で
+全有限自由因子化を厚生成する。
+\end{lemma}
+\begin{proof}
+$P$ に $y_i$ を順次掛ける射の cone を取る。各段階で残りの変数は正則なので
+短完全列によりその商と同型である。得られる $P/\mathfrak mP$ は微分零で、
+$B'/\mathfrak m$ のシフトの非空な直和である。従ってその全シフトが厚包に入る。
+一方、共通零点の仮定により各 $y_i$ の一定冪 $y_i^N$ は相対 Jacobian
+イデアルに入る。任意の有限自由因子化 $Q$ で
+$d_Q^2=TF$ を微分し $T$ で割ると、これらの冪の作用は零ホモトピックになる。
+従って $Q$ はこれらの冪に関する Koszul 複体を掛けたものの直和因子である。
+後者は同じ正則列の議論で $Q/(y_i^N)_i Q$ に同型である。
+$\mathfrak m$ の冪による有限濾過の各商は、原点上の有限曲率零加群である。
+内部次数を $d$ 剰余に分けて $T$ で代表次数に戻すと
+有限個の有界有限生成 $B_0$ 複体となる。$B_0$ が正則なのでこれらは
+$B_0$ の厚包に入る（有界完全列は短完全列に分解できる）。これで主張を得る。
+\end{proof}
+
+\paragraph{二つのファイバー}
+$t$ を可逆にすると $\mathcal L=\End(L,t^{-1}d_L)$ となるから
+$\mathcal B=\End P$、$P=(L,t^{-1}d_L)\otimes K$ である。
+曲率は $TW_t$、微分は全変数の原点で零である。
+補題\ref{dsm:lem:gen}により三つの内部シフトで生成する。
+ここで相対偏微分の零点の条件は Euler 式と $X_t$ の滑らかさから従う。
+
+特殊化では、前述の可縮核に $\End K$ を掛けても可縮なので
+$\mathcal B_0\to H(E)\otimes_S\End K_0$ は擬同型となる。
+内部次数を二倍し、$T$ の次数を $(2,-6)$ に直す。
+$D=vv^t$ で引き戻した $K$ を $\widetilde K$ とし、
+\[
+  P_0'= K(s;s)\otimes\widetilde K,\qquad
+  \theta=\iota_s-Ts\epsilon_s,\qquad |\theta|=(1,-3),\quad \theta^2=-T
+\]
+を取る。$K(s;s)$ の外積基底の次数は $(-1,3)$ である。
+$\End K(s;s)$ の中で $1,\theta$ の張る
+$\C[T^{\pm1}]$ 部分代数の包含は擬同型である。実際
+$1,\theta,\epsilon_s,\epsilon_s\theta$ は $s$ も許した係数で基底となり、
+$d\epsilon_s=s$ なので二本の Koszul 複体に分かれる。
+この収縮は $v,w,T^{\pm1}$ 線型であり、$\End\widetilde K$ を掛けた後も有効である。
+その内部偶数部分を取ると係数部分はちょうど
+\[
+ H(E)\ \xrightarrow{\ \sim\ }\
+  \bigl(\C[v,w,T^{\pm1}]\oplus\C[v,w,T^{\pm1}]\theta\bigr)_{\rm even},
+ \qquad d_{ij}\mapsto v_iv_j,\quad\eta_i\mapsto v_i\theta
+\]
+になる。実際 $\End\widetilde K$ の行列単位の内部次数はすべて偶数であり、
+補題\ref{dsm:lem:cohom}が積を含めて適用できる。
+従って三対象の射複体とその合成は $P_0'$ のシフト $0,2,4$ のものと
+擬同型で結ばれる。この因子化の曲率は $T(s^2+H)$、微分は原点で零である。
+$\theta$ は可逆な閉射なので三つ違うシフトもコホモロジーシフトを除き同型であり、
+補題\ref{dsm:lem:gen}によってこれで全体を生成する。
+
+以上の比較は $D,w$ の作用、内部次数と両立する。
+次数付き Orlov 比較 \cite[Theorems~2.5, 3.10, Proposition~2.17]{NFMOrlovSingularities}
+を定理\ref{nft:thm:sign-sextic-kernel}と同じ dg window で用いると
+両側で所要の残余圏を得る。Gorenstein parameter は順に四と二であり、
+重み付き側では重み二、三の座標点を避ける。
+特に特殊圏は滑らかな射影多様体の許容部分圏なので smooth proper である。
+$t\mapsto-t$ と $L$ 上の $\operatorname{diag}(I,-I)$ による共役を組み合わせると
+$\delta/t$ と可換になる。特殊化で $\eta_i$ は符号を変え、
+これは $s\mapsto-s$ と $\epsilon_s\mapsto-\epsilon_s$ を合わせた
+$K(s;s)$ の同型で $\theta$ が符号を変えることに一致する。
+window もこの座標作用と可換である。
+
+\paragraph{相対対角の完全性}
+ファイバーでの生成だけから相対 smooth 性を推論することは避ける。
+左右の周期元を一つに保って曲率加群を扱い、最後に通常の $R$ 線型双加群を得る。
+
+\begin{proposition}\label{dsm:prop:smooth}
+$\Delta_{\mathcal A}$ は $\mathcal A^e=\mathcal A\otimes_R\mathcal A^{\rm op}$
+上完全である。
+\end{proposition}
+\begin{proof}
+$B_T=R[T^{\pm1}]$、$S_2=S_{R,l}\otimes_{B_T}S_{R,r}$ とし、
+$l,r$ はそれぞれ独立な七変数 $y=(D,w)$ の左、右の組を表す。
+$S_2$ 上有限な二重次数付き $\mathcal L_l$--$\mathcal L_r$ 双加群 $N$ で、
+作用に関して Leibniz 則を満たす次数 $(1,0)$ の作用素 $\nabla$ が
+$\nabla^2=T(G_r-G_l)$ となるものを考える。左右の $T$ の作用は等しい。
+そのホモトピー圏から通常の双加群の導来圏への関手を
+\[
+ \Phi(N)(i,j)=
+ \left(K_l\otimes_{S_{R,l}} N\otimes_{S_{R,r}} K_r^\vee\right)_{j-i}
+ \quad\text{（左の対象 $j$、右の対象 $i$）}
+\]
+と定める。双対は曲率の符号を反転し、テンソル微分の二乗は零である。
+$\mathcal L$ は中央の因子に、$\End K$ は両端に作用する。
+両端が自由なので短完全列の全複体は零に移る。
+$N=\mathcal L$ を左右の座標が等しい対角に置くと像は $\Delta_{\mathcal A}$ である。
+
+まず $tN=0$ とする。$\Phi(N)$ の内部次数制限前のコホモロジーは
+$S_2/(t)$ 上有限であり、補題\ref{dsm:lem:proper}のホモトピーが
+左右それぞれに作用する。よって $\C[T^{\pm1}]$ 上有限である。
+従って $\Phi(N)$ は各対象対で $\C$ 上完全、かつ $\mathcal A_0^e$ の加群である。
+特殊圏の smooth 性によりこの加群は $\mathcal A_0^e$ 上完全である。
+実際 $\mathcal A_0^e$ 自身も smooth なので、その対角を外積で厚生成して
+当該加群に作用させればよい。さらに $\mathcal A_0^e$ の表現可能加群は
+$\mathcal A^e$ 上の表現可能加群に $t$ を掛ける射の cone であり、
+制限後も完全である。$t^m N=0$ の場合は $t$ の冪による濾過で同じ結論を得る。
+
+従って $t$ を反転した環上の有限曲率双加群の絶対導来圏から
+\[
+              D(\mathcal A^e)/\Perf(\mathcal A^e)
+\]
+への三角関手 $\overline\Phi$ が、安定格子を選んで $\Phi$ を施すことで定まる。
+以下にこの点を詳しく述べる。有限個の斉次生成元とその $\nabla$ 像で
+$\mathcal L_l\otimes_{B_T}\mathcal L_r^{\rm op}$ 上生成する部分を取れば、
+$\nabla^2$ の式により安定で、$S_2$ 上有限な格子を得る。
+二つの格子は和に含まれ、商は $t$ の冪で消えるため標的で標準的に同型となる。
+格子上の $t$ 倍も単射でその商は $t$ で消えるから、標的で可逆である。
+閉射は有限個の生成元の分母を $t^m$ で払い、像で $t^m$ を戻せばよい。
+ホモトピーにも同じ操作ができる。共通の格子と分母を用いれば選択独立性と
+合成則が従う。射が格子を保つように選んで cone を取れば三角を保ち、
+短完全列では中項の格子とその交わり、像を使えば全複体は零に移る。
+これで商への因子化が従う。この議論は導来 Hom の局所化を仮定しない。
+
+次に、$B_T$ 上の外積を $\boxtimes$ で表し
+\[
+ N_*=(\mathcal L_l\otimes_{S_{R,l}} K_l^\vee)
+          \boxtimes(K_r\otimes_{S_{R,r}}\mathcal L_r)
+\]
+を取る。$\Phi$ を施すと内部次数制限前には正則加群の外積
+$\mathcal B_l\otimes_{B_T}\mathcal B_r$ となる。
+内部シフト $h$ を含めて $(i,j)$ 成分は
+\[
+ \left(\mathcal B_l\otimes_{B_T}\mathcal B_r\right)_{j-i+h}
+ \simeq \bigoplus_{a=0}^2
+      (\mathcal B_l)_{j-a}\otimes_R(\mathcal B_r)_{a+h-i}.
+\]
+左の内部次数が $j-a$ になるよう $T$ の冪を右に移すと一意にこの形になる。
+$T$ は偶数次なので符号は変わらず、左右の作用とも両立する。
+右辺は通常の $R$ 上の表現可能加群の外積の有限和である。
+添字が範囲外なら周期で戻せる。従って $\overline\Phi$ は $N_*[1/t]$
+の全内部シフトを消す。
+
+最後に穿孔開上で $\mathcal L=\End(L,t^{-1}d_L)$ は行列代数である。
+$L_t=(L,t^{-1}d_L)$ と略記する。通常の次数付き行列 Morita 対応
+\[
+          N=L_{t,l}\otimes N'\otimes L_{t,r}^\vee
+\]
+により、$N'$ は $S_2[1/t]$ 上有限、曲率 $T(W_{t,r}-W_{t,l})$ の加群になる。
+実際 $L_{t,l},L_{t,r}^\vee$ の作用素を差し引くと両行列作用と超可換になり、
+曲率から $T(f_l-f_r)/t^2$ が引かれる。この対応は非自由な加群にも有効で、
+ホモトピーと短完全列を保つ。$N_*[1/t]$ は
+$P_l^\vee\boxtimes P_r$ に、正則対角は通常の座標対角
+$S_2[1/t]/(y_r-y_l)$、作用素零に対応する。
+
+座標対角はこの絶対導来圏で有限自由因子化に同型である。
+実際 $W_{t,r}-W_{t,l}=\sum_\nu(y_{r,\nu}-y_{l,\nu})b_\nu$
+と差分商で書き、対応する Koszul 因子化から対角へ射影する。
+一対 $K(a;b)$ について外積次数零から $a$ を法として射影すると、
+核の収縮項は自由な一本から $(a)$ への同型になり、その逆が可縮ホモトピーとなる。
+これは残りの自由因子を掛けても成り立ち、座標差は順次非零因子なので反復できる。
+曲率差の相対臨界点は両側の原点のみであり、$P_l^\vee\boxtimes P_r$ の微分は
+そこにおいて零である。補題\ref{dsm:lem:gen}を十四変数で適用すれば
+座標対角はこの外積の全内部シフトの厚包に入る。
+従って $\overline\Phi$ は正則対角も消す。格子として元の $\mathcal L$ を取れば
+$\Delta_{\mathcal A}$ が完全と分かる。
+\end{proof}
+
+以上で定理\ref{dsm:thm:smoothing}の証明を終える。
+これは $\det D+t^2 G=0$ の特異な特殊超曲面の通常の残余圏を
+$\Ku(Z_H)$ と同定する主張を含まない。
+また半安定モデル上の指定された幾何学的な核の貼合せは別に検討を要する。
