@@ -9,7 +9,8 @@
 
 \begin{theorem}[次数一から三次五様体への平滑化]\label{dsm:thm:smoothing}
 任意の滑らかな複素次数一 del Pezzo 三様体
-$Z_H=(s^2+H(v,w)=0)\subset\PP(1,1,1,2,3)$ に対し、
+$Z_H=(s^2+H(v,w)=0)\subset\PP(1,1,1,2,3)$ を
+$H=w^3+wB_4(v)+B_6(v)$ と規格化する。このとき
 $G(D,w)=w^3+wA(D)+C(D)$ を
 \[
  G(vv^t,w)=H(v,w),\qquad G=\sum_{\alpha=1}^4 U_\alpha a_\alpha,\quad
@@ -20,7 +21,7 @@ $G(D,w)=w^3+wA(D)+C(D)$ を
 $R=\C[t,1/q(t)]$ 上の smooth proper dg 圏 $\mathcal A$ が存在し、
 \[
  \Perf(\mathcal A_0)\simeq\Ku(Z_H),\qquad
- \Perf(\mathcal A_t)\simeq\Ku(X_t),
+ \Perf(\mathcal A_t)\simeq\Ku(X_t)
 \qquad(t\ne0),
 \]
 \[
@@ -159,7 +160,7 @@ $R$ は単項イデアル整域なので非有界でも $K$ 平坦である
 
 \paragraph{生成のための準備}
 共通の周期元 $T$ を持つ二重次数付き多項式環
-$B'=B_0[y_1,\ldots,y_n,T^{\pm1}]$ を使う。$B_0$ は体またはその上一変数の
+$B'=B_0[y_1,\ldots,y_n,T^{\pm1}]$ を使う。$B_0$ は体または体上の有限変数
 多項式環の局所化、$y_i$ の内部次数は正、$|T|=(2,-d)$ とする。
 次数 $d$ の斉次式 $F$ に対し、有限生成二重次数付き加群と
 二乗が $TF$ である次数 $(1,0)$ の作用素を考える。
@@ -203,9 +204,10 @@ $\mathcal B_0\to H(E)\otimes_S\End K_0$ は擬同型となる。
 $D=vv^t$ で引き戻した $K$ を $\widetilde K$ とし、
 \[
   P_0'= K(s;s)\otimes\widetilde K,\qquad
-  \theta=\iota_s-Ts\epsilon_s,\qquad |\theta|=(1,-3),\quad \theta^2=-T
+  \theta=\iota_s-T\epsilon_s,\qquad |\theta|=(1,-3),\quad \theta^2=-T
 \]
-を取る。$K(s;s)$ の外積基底の次数は $(-1,3)$ である。
+を取る。$K(s;s)$ の外積基底の次数は $(-1,3)$ で、
+微分 $s(\iota_s+T\epsilon_s)$ は $\theta$ と反可換である。
 $\End K(s;s)$ の中で $1,\theta$ の張る
 $\C[T^{\pm1}]$ 部分代数の包含は擬同型である。実際
 $1,\theta,\epsilon_s,\epsilon_s\theta$ は $s$ も許した係数で基底となり、

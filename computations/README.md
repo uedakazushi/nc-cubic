@@ -1,6 +1,10 @@
 # 計算の再現
 
-2026-11-25 / v95。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-28 / v96。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+
+## 行列式族
+
+[verify_determinant_smoothing.py](verify_determinant_smoothing.py) は SymPy のみを使い、対称行列式の行列因子化、六つの偏微分、奇閉射の全九積、対称小行列式の関係、四次・六次の全単項式の持上げを検算する。対角例と偶符号像外の例で det M と w det M の非消滅を有理係数 Gröbner 基底で検査する。偶符号像外の例で三次式空間への接写像が t=1 で全階数になることを標数101への還元で確認する。相対対角や形式変形の証明は [主稿と監査ノート](../notes/fivefold-audit.md) による。
 
 ## 環境と優先する検算
 
@@ -8,6 +12,7 @@ Python 3、requirements.txt（NumPy、SymPy）、必要に応じ C++17 コンパ
 
 ```sh
 python3 -m pip install -r requirements.txt
+python3 computations/verify_determinant_smoothing.py
 python3 computations/verify_cubic_orbit_generator.py
 python3 computations/verify_veronese_boundary_mutation.py
 python3 computations/verify_quantum_fermat_obstruction.py

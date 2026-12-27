@@ -2,15 +2,17 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-11-25 / v95。正本は本リポジトリの main。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。
+2026-12-28 / v96。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 ## 現在の問題と到達点
+
+**主稿 §§27.9–27.11**　任意の滑らかな複素次数一 del Pezzo 三様体について、その Ku を特殊ファイバーとし、穿孔開の全幾何点で滑らかな三次五様体の Ku となる smooth proper dg 圏族を構成した。三重積の余核は O/(t)。幾何的な34係数も動かすと、完備化が標識付きの通常 Artin 変形の同型類を記述する。穿孔側は座標変換を含めて三次式空間へエタールで、稠密開を覆う。原稿証明の段階で、形式証明・外部査読は未実施。[研究方針](00_research_plan.md) · [構成と相対対角](papers/sections/determinant_smoothing.tex) · [横断性・形式変形・三次側](papers/sections/determinant_transversality.tex) · [独立検証の範囲](notes/fivefold-audit.md)
 
 任意の滑らかな非可換三次超曲面が同次元の可換三次超曲面の Ku と同値になるという旧全称予想は、三次元の量子 Fermat 型反例と、smooth proper な圏族で変形連結な五次元の反例によって否定された。現在の目標は **可換実現可能なクラスの内在的特徴付けと実現領域の決定** である。
 
 複素数体上、次元 $n\ge2$ の滑らかな可換三次の Ku を、抽象的な smooth proper dg 圏の中で認識する条件を得た。一つの対象とその二つの回転が厚生成し、整合的な三乗周期の下で軌道自己射の積が外積代数となり、自己三重 Massey 積が滑らかな三次式を与えることが必要十分である。この式が比較先を定め、生成対象の双加群が実同値を与える。五次元では回転も Serre 関手で指定できる。[認識定理と比較核](papers/sections/cubic_orbit_generator.tex)
 
-任意の滑らかな次数一 del Pezzo 三様体からの三次五様体の退化に対し、比較核を一つの線束で左 mutation すると、元の行列式障害が消え、半安定特殊ファイバーの二成分の和への完全忠実な関手を得る。指定した埋込みを保つと、残る成分では階数零の対象の行列式に次数の不一致が生じる。[二成分上の実核と延長障害](papers/sections/veronese_boundary_mutation.tex)
+別に、半安定モデル上の指定核を調べると、比較核を一つの線束で左 mutation すると、元の行列式障害が消え、半安定特殊ファイバーの二成分の和への完全忠実な関手を得る。指定した埋込みを保つと、残る成分では階数零の対象の行列式に次数の不一致が生じる。[二成分上の実核と延長障害](papers/sections/veronese_boundary_mutation.tex)
 
 可換三次五様体、次数一 del Pezzo 三様体、偶符号五様体の滑らかな残余圏を合わせると、Serre 自然変換の三重積の核から同値類と比較先の方程式を復元できる。三重積の階数が 35 なら三次五様体、34 なら次数一三様体である。偶符号族でこの階数が落ちる因子は重複度一で、次数一三様体の被覆対合を持ち上げる形式変形に横断する。[判定・復元・形式変形](papers/sections/fivefold_triple_kernel.tex)
 
