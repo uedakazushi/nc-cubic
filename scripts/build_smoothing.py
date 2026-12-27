@@ -1,4 +1,4 @@
-"""Typeset the self-contained smoothing text from its unique sources (v98)."""
+"""Typeset the self-contained smoothing text from its unique sources (v99)."""
 from pathlib import Path
 import re
 import subprocess
@@ -6,7 +6,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build'
 NAME = 'veronese-smoothing'
-SECTIONS = ('base', 'smoothing', 'transversality', 'moduli')
+SECTIONS = ('base', 'smoothing', 'transversality', 'moduli', 'deformations')
 
 
 def prepare():
@@ -29,9 +29,9 @@ def prepare():
     assert set(selected) == keys, keys - set(selected)
     assert all('NCCubic' not in k for k in keys)
     title = r"""\input{papers/common/preamble.tex}
-\title{次数一 del Pezzo 三様体の Kuznetsov 成分から\\三次五様体の成分への同時平滑化}
+\title{次数一 del Pezzo 三様体の Kuznetsov 成分から\\三次五様体の成分への同時平滑化と接触次数}
 \author{}
-\date{2026年12月28日・研究稿 v98}
+\date{2026年12月28日・研究稿 v99}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,7 +40,10 @@ def prepare():
 零切断上では普遍三様体の Kuznetsov 成分を得る。
 その外では三次五様体のモジュライへのエタール射を通じて三次五様体族の成分を得る。
 Serre 関手に付随する三重積がこの二種類の成分を区別し、零切断を重複度一で検出する。
-さらに普遍特殊圏を保つ直積上の同時平滑化は存在しない。
+標識付き dg Morita 変形の同型類を通常の局所 Artin 環上で記述し、
+三重積の退化の重複度を接触次数と定める。行列式直線束を $\lambda$ とすると、
+普遍特殊圏を保つ接触次数 $m$ の平滑化が直線束 $N$ 上に存在する条件は
+$N^{\otimes m}\simeq\lambda$ である。可能な次数は $300$ と互いに素な正整数に尽きる。
 構成の要点は対称行列式の因子化の自己射代数に微分で閉じた格子を取り、
 相対対角の完全性を格子の厚生成と周期の剰余分解で証明することである。
 \end{abstract}

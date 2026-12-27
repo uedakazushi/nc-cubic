@@ -2,15 +2,15 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-28 / v98。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-28 / v99。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の三稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
 ## 現在の問題と到達点
 
-**第一論文の通読稿（主稿 §§27.9–27.12）**　任意の滑らかな複素次数一 del Pezzo 三様体の Ku を滑らかな三次五様体の Ku へ平滑化する。全モジュライスタックの行列式直線束 λ の零切断の近傍で構成し、零切断上では普遍三様体の相対成分、穿孔側では三次五様体のモジュライへの表現可能なエタール射を得る。Serre 三重積の余核は零切断上の λ⁴ であり、普遍特殊圏を保つ直積上の同時平滑化は存在しない。[相対対角](papers/sections/determinant_smoothing.tex)・[相対比較](papers/sections/determinant_window.tex)・[同時平滑化](papers/sections/determinant_moduli.tex)・[独立検証](notes/fivefold-audit.md)。
+**第一論文の通読稿（主稿 §§27.9–27.15）**　任意の滑らかな複素次数一 del Pezzo 三様体の Ku を滑らかな三次五様体の Ku へ平滑化する。全モジュライスタックの行列式直線束 λ の零切断の近傍で構成し、零切断上では普遍三様体の相対成分、穿孔側では三次五様体のモジュライへの表現可能なエタール射を得る。Serre 三重積の余核は零切断上の λ⁴ であり、普遍特殊圏を保つ直積上の同時平滑化は存在しない。[相対対角](papers/sections/determinant_smoothing.tex)・[相対比較](papers/sections/determinant_window.tex)・[同時平滑化](papers/sections/determinant_moduli.tex)・[独立検証](notes/fivefold-audit.md)。
 
-**主稿 §§27.13–27.14**　[通常 Artin 変形と接触次数](papers/sections/determinant_deformations.tex)。35変数の族の標識付き完備化の記述、Picard 群の位数300、重複度 m の同時平滑化の底となる直線束 N の判定 Nᵐ ≃ λ。必要性が使う形式変形論を通読稿から独立に点検する。以上は原稿に証明があり、外部査読・形式証明は未実施。
+**接触次数の分類（通読稿 §§5–7）**　[小拡大に沿う同値の持上げ](papers/sections/determinant_lifting.tex)と[標識付き Artin 変形・接触次数](papers/sections/determinant_deformations.tex)を収録。35変数の完備化が標識付き dg Morita 変形の同型類を表す。滑らかな因子に沿う法線束の公式から、直線束 N 上で接触次数 m の同時平滑化が存在する条件は Nᵐ ≃ λ と分かる。Pic は λ で生成され位数 300。可能な m は 300 と互いに素な正整数で、底は同型を除き一意。圏族の一意性は含まない。[三次式を復元する別証明](notes/contact-cubic.md)では方程式の法線次数 2m も扱う。原稿の証明と独立読解による検証であり、外部査読・形式証明は未実施。
 
 任意の滑らかな非可換三次超曲面が同次元の可換三次超曲面の Ku と同値になるという旧全称予想は、三次元の量子 Fermat 型反例と、smooth proper な圏族で変形連結な五次元の反例によって否定された。現在の目標は **可換実現可能なクラスの内在的特徴付けと実現領域の決定** である。
 

@@ -29,6 +29,39 @@ $\lambda$ の全空間の零切断を含む開上に相対 smooth proper 圏を�
 同じ特殊圏を自己同型の作用ごと持つ同時平滑化は存在しない
 （定理\ref{dsm:thm:global}、系\ref{dsm:cor:product}）。
 
+三重積の余核の第零 Fitting イデアルが零切断のイデアルの $m$ 乗になるとき、
+$m$ を接触次数という。以下の分類では、相対 smooth proper dg 圏族を考え、
+零切断への制限に普遍三様体の成分との同定を指定する。
+零切断の外では各幾何点で滑らかな三次五様体の成分と同値であることだけを要求する。
+
+\begin{theorem}[主定理]\label{dsm:thm:main}
+$\Pic(\mathfrak M)$ は $\lambda$ が生成する位数 $300$ の巡回群である。
+$\mathfrak M$ 上の任意の直線束 $N$ の零切断近傍で、上記の二種類の成分を結ぶ
+同時平滑化は必ず有限の正の接触次数を持つ。可能な組は正確に
+\[
+ \bigl\{(N,m)\mid m\ge1,\quad N^{\otimes m}\simeq\lambda\bigr\}
+\]
+である。特に横断的な平滑化の底は $\lambda$ に限られる。
+\end{theorem}
+
+証明の局所的な鍵は、モジュライの各点で係数の $34$ 方向と構成した法方向を合わせた族が、
+通常の局所 Artin 環上の標識付き dg Morita 変形の同型類を尽くすことである
+（定理\ref{dsm:thm:versal}）。三重積の先頭係数を使えば、この局所的な情報から
+一般の滑らかな因子に沿う法線束の公式が従う（命題\ref{dsm:prop:normal}）。
+判別式の指標を計算し、命題\ref{dsm:prop:pic}と定理\ref{dsm:thm:contact}で分類を得る。
+
+Morita 変形について、Keller--Lowen \cite[Proposition~3.7]{DsmKL} は
+コホモロジーが上に有界な場合に一次変形から $HH^2$ への単射を示した。
+Lowen--Van den Bergh \cite[Theorem~1.1, Corollary~1.2]{LowenVdBCurvature} は
+一変数の形式的な torsion Morita 変形と曲率の問題を扱い、
+Blanc--Katzarkov--Pandit \cite[Sections~3.3, 4.3]{NFBKP} は
+コンパクト生成圏の変形と形式化を比較した。
+本稿では二つの動く圏の間で同値そのものを小拡大ごとに比較する。
+固定した dg 代数の Maurer--Cartan 元と射の障害計算
+\cite[Proposition~7.1]{DsmELO} と同様に微分の二乗を用い、
+その変化を環のファイバー積で計算する。具体的な族の接方向を Serre 積で検出するため、
+任意の Hochschild 類の有効化を仮定せずに全 Artin 次数を扱える。
+
 \begin{lemma}\label{dsm:lem:stack}
 $V=\C^3$ とし、$B$ を
 $\Sym^4 V^\vee\oplus\Sym^6 V^\vee$ のうち

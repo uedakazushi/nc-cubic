@@ -1,4 +1,4 @@
-"""Finite exact checks for the determinant construction, 2026-12-28 v98."""
+"""Finite exact checks for the determinant construction, 2026-12-28 v99."""
 from itertools import combinations_with_replacement as multisets
 from math import comb, gcd
 from functools import lru_cache
@@ -249,6 +249,52 @@ def check_tangent():
     print("Non-sign example at t=1: 49 orbit, 34 coefficient, 1 normal columns, rank 84 mod 101.")
 
 
+def check_marked_tangent():
+    # Linearize principal minors and the cubic relation simultaneously.
+    # Allow all 49 changes of degree-one generators.
+    v = s.symbols("v1 v2 v3")
+    y = [u1, u2, u3, b, c, z, w]
+    variables = (*v, w)
+    sub = {D[i, j]: v[i]*v[j] for i in range(3) for j in range(i, 3)}
+    def monoms(d):
+        return [w**j*s.prod(a) for j in range(1+d//2)
+                for a in multisets(v, d-2*j)]
+    m2, m4, m6 = map(monoms, (2, 4, 6))
+    def vec(p, mons):
+        co = s.Poly(p, *variables, domain=s.QQ)
+        return [co.coeff_monomial(m) for m in mons]
+    minors = [D[i, i]*D[j, j]-D[i, j]**2
+              for i, j in ((0, 1), (1, 2), (0, 2))]
+    for a in (0, 5):
+        g = w**3+a*w*u1*b+u1**3+u2**3+u3**3
+        H = g.subs(sub)
+        # Allow one multiple of H_w per minor, and the 16 relations of weight 6.
+        columns = []
+        for j in range(3):
+            columns.append([0]*(22*j)+vec(H.diff(w), m4)+[0]*(22*(2-j)+50))
+        j6 = [H.diff(w)*m for m in m2]+[H.diff(i)*j for i in v for j in v]
+        columns += [[0]*66+vec(p, m6) for p in j6]
+        for d in y:
+            deriv = [r.diff(d).subs(sub) for r in minors+[g]]
+            for m in m2:
+                columns.append(sum((vec(q*m, m4) for q in deriv[:3]), [])
+                               +vec(deriv[3]*m, m6))
+        A = s.Matrix(columns).T
+        assert A.shape == (116, 68) and A.rank() == 52
+        assert A[:66, :].rank() == 36
+        B = s.Matrix([[0]*66+vec(p, m6) for p in m6
+                      if p.as_powers_dict()[w] < 2]).T
+        assert B.cols == 43 and A.row_join(B).rank() == 86
+        print(f"Marked tangent over Q (quartic coefficient {a}): "
+              "quadratic block rank 36, ranks 52 -> 86, gain 34.")
+    for m in range(1, 301):
+        roots = [a for a in range(300) if a*m % 300 == 1]
+        assert len(roots) == int(gcd(m, 300) == 1)
+        assert (1 in roots) == (m == 1)
+    assert 43*7 % 300 == 1
+    print("All 300 contact residues and their possible determinant powers.")
+
+
 if __name__ == "__main__":
     check_end()
     check_syzygies()
@@ -257,4 +303,5 @@ if __name__ == "__main__":
     check_periods_and_weights()
     check_inertia()
     check_tangent()
+    check_marked_tangent()
     print("Finite algebra checks only. No assertion of categorical smoothness by computation.")

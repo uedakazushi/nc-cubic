@@ -1,8 +1,8 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-28 / v98。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-28 / v99。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
 
-**第一論文に集中する。** 主稿 §§27.9–27.12 を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。単独の通読用 PDF は `python3 scripts/build_smoothing.py` で同じ本文から生成する。続く [形式変形と接触次数](papers/sections/determinant_deformations.tex) は依存を分けて扱う。[証明監査](notes/fivefold-audit.md)を参照。
+**第一論文に集中する。** 主稿 §§27.9–27.15 を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。単独の通読用 PDF は `python3 scripts/build_smoothing.py` で同じ本文から生成する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)まで同じ通読稿で読める。[証明監査](notes/fivefold-audit.md)を参照。
 
 [研究と公表の計画案](notes/publication-plan.md)に、候補ごとの中心定理・判定条件・周辺研究との分担・着手順を置く。現行三稿の本文と証明の所在を保ち、公表単位と著者・公開・投稿は両者で決める。
 
@@ -19,7 +19,7 @@
 | 項目 | 現行原稿に記載した結果・限界 |
 |---|---|
 | 次数一三様体からの平滑化 | 定理 `dsm:thm:global`、系 `dsm:cor:product`。全滑らかな次数一三様体のモジュライスタックで λ＝標準形から降下した O(1) の切断束の双対の行列式。λ の零切断の開近傍で相対 smooth proper な同時平滑化。穿孔側から三次五様体のスタックへ表現可能エタール。Serre 三重積の余核は零切断上の λ⁴、普遍特殊圏を保つ直積は不可能。 |
-| 接触次数 | 命題 `dsm:prop:pic`、定理 `dsm:thm:contact`。Pic は λ で生成され位数300。直線束 N 上で重複度 m の同時平滑化が存在する条件は N の m 乗が λ。必要性は特殊同定付き通常 Artin 変形に関する `dsm:thm:versal` に依存する。 |
+| 接触次数 | 通読稿の補題5.1・命題5.2で小拡大の比較を証明。定理6.1の35変数は標識付き通常 Artin 同型類を与える。滑らかな連結因子の法線束の m 乗は λ の引戻し（命題7.2）。全モジュライでの必要十分条件は Nᵐ ≃ λ、Pic は λ で生成され位数300（命題7.1・定理7.3）。[別証明](notes/contact-cubic.md)では原始三次式の行列式軌道への接触は 2m。 |
 | 三次元量子 Fermat 型 | `qfo:thm:obstruction`、`qfo:cor:central-family`。残余圏の HH₁, HH₀ の次元は (1,10)、滑らかな可換三次三様体では (5,2)。固定環の射影生成と例外対を確認。全滑らかな中心三次商で、通常の固定点公式を二つの群に適用しても同じ残余次元を得る。 |
 | 五次元反例 | `nfc:thm:counterexample`。変形連結な smooth proper 族で可換実現点と非実現点が共存する。Serre 関手に由来する自然変換環の積を利用。 |
 | 内在的必要条件・非閉性 | `nft:prop:triple`、`nft:prop:jacobian-necessary`、`nft:cor:nonclosed-cubic-locus`。七変数の三次式族で滑らかなパラメータ領域から原点を除いた実現 locus。三重積の階数が可換実現点35、原点34。必要条件を一般の十分条件とはしない。 |
@@ -34,7 +34,7 @@
 
 各公表候補について P0 の証明監査を最優先する。独立に閉じた部分は P3 の原稿整備に進め、P1・P2 の全解決を待たない。全体の問いは、可換実現性が変形でどこまで保たれ、その境界を何が検出するかである。誤りがあれば依存する主張も訂正する。
 
-1. 全次数一モジュライ上の同時平滑化と直積の障害を第一論文の核にする。相対対角・同変化・相対 Orlov 比較は独立に点検し通読稿に統合した。次は接触次数の必要性が使う標識付き Artin 比較と補題の原典を照合し、通読稿へ入れる範囲を決める。中間 Jacobian の極限比較は別の未証明課題。
+1. 第一論文の中心を全モジュライ上の同時平滑化と接触次数の分類に置く。相対対角・同変化・相対 Orlov 比較に続き、形式変形の直接証明と先頭係数の自然性を独立に検証した。次は共同研究者との通読用に、相対 Orlov 比較の窓の選択・自己同型を含む降下と文献の適用範囲を重点確認する。一般の滑らかな因子での必要条件と、線束上での存在判定を区別する。中間 Jacobian の極限比較は別課題。
 2. 対角量子三次三様体の HH₁ 判定を並行して自立させる。次の主力は rotation と二十変数 Clifford 族による三次四様体の幾何的変形の認識とする。
 3. 固定境界 Sklyanin 族の全 smooth 係数での実比較、中心同変核の最小定義次数を順に精査する。抽象圏からの軌道生成対象の回収を長期課題とする。
 

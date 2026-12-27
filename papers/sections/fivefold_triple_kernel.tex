@@ -152,68 +152,53 @@ $v=0$ の $Z_H$ 上では $s,w$ がともに非零で滑らかである。
 $\tau$ を $s\mapsto-s$ による自己同値とする。
 特殊ファイバーを固定し、通常の局所 Artin $\C$ 代数上で
 定理\ref{thm:nf-residual-formal}の compactly generated な圏の変形を取る。
-その形式 hull の同型類関手は $35$ 次元の形式円板であり、
+実変形とその形式 hull の同型類関手はともに $35$ 次元の形式円板であり、
 $\tau$ の固定点部分は滑らかな $34$ 次元の形式円板である。
 実際の圏の変形が $\tau$ の持上げを持つことは、方程式 $s^2+H_A$ の相対
 残余圏で実現されることと同値である。持上げは存在のみを要求する。
 \end{theorem}
 \begin{proof}
-$\mathcal J=S_0/J$ と置く。まず内部 twist 零で
-\cite[Theorem~5.39 の証明]{NFBFKKernels}を適用する。
-射の次数を $j$、移動空間の余次元を $c$、その重みの和を $b$ とすると、
-$j-c$ が偶数のとき固定多項式の Jacobian 環の重み $b+3(j-c)$ を取る。
-恒等元では偶数 $j$ に $\mathcal J_{3j}$ を得る。位数六では $(c,b)=(5,8)$ で
-固定座標がなく、$8+3(j-5)=0$ の整数解はない。
-位数三では $(c,b)=(4,5)$ で固定式は $s^2$、やはり重み零にならない。
-位数二では $(c,b)=(4,6)$、固定式は $w^3$ である。
-重み $3j-6$ が $0,2$ のいずれかになる偶数 $j$ は $j=2$ だけである。
-$\tau$ は恒等 sector の $\mathcal J$ に恒等に作用する。位数二の sector では
-法方向 $v_1,v_2,v_3,s$ の行列式双対から符号 $-1$ が付く。従って
+ここでは後に与える定理\ref{dsm:thm:versal}の族を利用する。
+同定理の証明は本定理を使わず、双加群と Serre 積だけで標識付き比較を行う。
+その一次変形の検出を使って、より一般の形式化との比較も確かめておく。
+
+$\mathcal D=\operatorname{Ind}\mathcal C$ とし、
+$G=\operatorname{CatDef}^c_{\mathcal D}$、$F=\operatorname{CatDef}^{\wedge}_{\mathcal D}$
+を通常の局所 Artin 環に制限する。compact 対象の射複体が perfect なので
+$\mathcal D$ は tamely compactly generated である。
+\cite[Theorem~5.1.9, Propositions~5.3.17, 5.3.21]{NFDAGX} と
+\cite[Section~3.3, pp.~19--20]{NFBKP} より、$\pi_0G\to\pi_0F$ は各環で単射であり、
+$F$ は形式 moduli problem で接スペクトルは Hochschild 複体の $[2]$ である。
+$k=\C$、$E=k\oplus k\varepsilon$、$\varepsilon^2=0$ とすると、
+$\pi_0 F(E)=HH^2(\mathcal C)$、$\pi_1 F(E)=HH^1(\mathcal C)$ である。
+従って前者は次元 $35$、後者は零である。
+
+定理\ref{dsm:thm:versal}の族の Ind 完備化から
+$S=\widehat{\mathbb A}^{35}\to\pi_0G\to\pi_0F$ を得る。
+その接写像は単射である。実際、$F$ で零ならば $G$ で標識付きに自明であり、
+相対 Serre 関手の三重積を含む同定が存在する。
+この点は、三対象の直和を生成元にすれば、余極限を保つ線型関手が
+双加群によるテンソル積で表されることからも分かる
+\cite[Remark~4.8.4.9]{DsmHA}。
+従って同定理の二次・三次関係による検出が適用できる。
+接写像は平方零拡大の直和とスカラー倍に自然なので線型であり、次元から同型である。
+
+核が $k$ の小拡大 $A'\to A$ を考える。
+環の同型 $A'\times_A A'\simeq A'\times_k E$ は
+対を第一成分と差に送るもので、両側とも導来引戻しを計算する。
+従って第一射影上に同値
 \[
-  HH^1(\mathcal C)=HH^3(\mathcal C)=0,\qquad
-  HH^2(\mathcal C)^+=\mathcal J_6,\qquad
-  HH^2(\mathcal C)^-=\C .
+             F(A')\times^h_{F(A)}F(A')\simeq F(A')\times F(E)
 \]
-実際すべての奇数次数が消える。$C^\bullet(\mathcal C)[1]$ の極小
-$L_\infty$ 模型は奇数次数のみなので、各高次括弧の次数 $2-j$ により
-$j$ 項括弧は全て零である。従って通常の Artin 基底上の形式 hull は主張の
-形式円板である。対合で平均した形式座標を使えば、固定点部分は反不変座標を
-零とした形式因子である（定理\ref{ifk:thm:rotation-formal}の固定点部分の議論）。
-
-次に $(S_0)_6$ 内に $J_6$ の線型補空間を取り、その基底 $G_a$ で
-$s^2+H+\sum t_aG_a$ を動かす。この滑らかな基点の形式近傍で、相対例外対と
-その射影は係数変更と両立し、各点に $s\mapsto-s$ が作用する。従ってこの
-$34$ 次元の形式族から hull への自然な射は固定点部分を通る。
-この射の微分の単射性を周期から確かめる。重み付き留数表示
-\cite[Lemmas~5.4--5.5]{SignLRZVeronese}において、
-$G\in \mathcal J_6$ に沿う Kodaira--Spencer 作用は
-$H^{2,1}\to H^{1,2}$ 上で、非零定数倍を除き
-$\mathcal J_4\xrightarrow{G}\mathcal J_{10}$ である。
-$\mathcal J_4 \mathcal J_4$ は $\mathcal J_8$ を張る。これは重み一、二の変数の重み八の単項式が
-重み四ずつに分けられるためである。$\mathcal J_6$ と $\mathcal J_8$ の socle 対は完全なので、
-この作用が零なら $G=0$ である。
-
-この作用は残余圏への制限後も検出される。実際、包含による
-$HH_{\pm1}(\mathcal C)\to HH_{\pm1}(Z_H)$ は例外対の加法性で同型であり、
-HKR で右辺はそれぞれ $H^{2,1},H^{1,2}$ である。幾何的変形の
-Hochschild 類を充満部分圏に制限すると、相対残余操作の接類になる
-（定理\ref{thm:nf-residual-formal}の接写像の議論）。
-この制限と包含による鎖の写像は cap 積と両立する。
-充満部分圏内の対象列では制限した cochain の挿入が元の挿入と同じだからである。
-幾何的接類の cap 積は HKR の上記 Hodge 成分で Kodaira--Spencer 縮約を誘導する。
-ここでは $H^{1,0},H^{3,2}$ とそれらの共役が零で、
-同じ次数差の他の成分による補正はない。
-従って圏の接類の消滅から上記の乗法の消滅が従う。
-固定点部分の接次元も $34$ なので形式逆写像定理で射は同型となる。
-
-最後に $\operatorname{Ind}\mathcal C$ は proper な compact 部分圏で生成される。
-定理\ref{thm:nf-residual-formal}の証明の tameness による hull 比較
-\cite[Theorems~5.1.9, 5.3.16, Proposition~5.3.21]{NFDAGX}は
-実際の変形の同型類上単射である。$\tau$ を持ち上げられる変形の hull 点は
-固定されるので、上の形式族の一つの点と一致し、実際の $A$ 線型圏として同値になる。
-逆向きには相対方程式の被覆対合を移送すればよい。これは特殊ファイバーを
-指定した Artin 変形についての結論で、反不変方向の一般ファイバーの代数化や
-可換三次五様体による実現は含まない。
+がある。持上げを一つ選ぶと、その像での $F(A')\to F(A)$ のホモトピーファイバーは
+$F(E)$ に同値である。$F(k)$ は可縮なので、長完全列と帰納法から全ての基点で
+$\pi_1F(A)=0$ となる。従って $\pi_0$ での各非空な持上げ集合は、
+一つの持上げからの差によって $\pi_0 F(E)$ と全単射である。
+$S$ には常に持上げがあり、同じ環の同型による差の計算が自然変換と両立する。
+従って接同型から小拡大に沿って $S\to\pi_0F$ が全単射と分かる。
+中間の $\pi_0G$ に対しても同様である。
+最後に、標識への $\tau$ の作用は族の同変性から $(z,t)\mapsto(z,-t)$ である。
+固定されることは持上げの存在であり、$t=0$ の族が所要の相対残余圏を与える。
 \end{proof}
 
 \begin{corollary}[偶符号族の三重積の退化因子]\label{nft:cor:reduced-product-divisor}
