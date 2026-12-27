@@ -1,13 +1,13 @@
 # 現行研究ノート — 入口
 
-2026-12-28 / v97。[研究方針](../00_research_plan.md) を最初に読む。
+2026-12-28 / v98。[研究方針](../00_research_plan.md) を最初に読む。
 
 旧全称予想は否定されている。現在の中心課題は可換実現可能なクラスの特徴付け、実現 locus、実比較核の構成である。原稿の主張と、実行した検算・独立読解の範囲は [検証範囲](validation.md) を参照する。
 
 | ノート | 内容 |
 |---|---|
-| [publication-plan.md](publication-plan.md) | 第一論文の論理依存、公表前の判定、全七変数での同変化と極限周期の試案、関連研究との分担 |
-| [fivefold-audit.md](fivefold-audit.md) | 全次数一三様体の平滑化、三重積、35変数の形式変形、先行結果の独立検証と依存範囲 |
+| [publication-plan.md](publication-plan.md) | 第一論文の論理依存、公表前の判定、同時平滑化と極限周期の試案、関連研究との分担 |
+| [fivefold-audit.md](fivefold-audit.md) | 相対対角・全次数一モジュライの同時平滑化、直積の障害、接触次数の依存と独立検証 |
 | [ku-realization.md](ku-realization.md) | 三次元・五次元反例、周期付き生成対象と実比較、二成分への延長、対角量子三様体、分離比較、回復・point/Poisson 障害 |
 | [mixed-sklyanin.md](mixed-sklyanin.md) | 因子別 PBW・中心変数、多中心比較、relative smoothness、Eckardt/root・零係数境界 |
 | [clifford-deformations.md](clifford-deformations.md) | 一方向・双方向変形、判別・尺度、Shamash 模型、固定 Hesse 切片の十二係数 |

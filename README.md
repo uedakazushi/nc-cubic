@@ -2,13 +2,15 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-28 / v97。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-28 / v98。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の三稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
 ## 現在の問題と到達点
 
-**主稿 §§27.9–27.11**　任意の滑らかな複素次数一 del Pezzo 三様体について、その Ku を特殊ファイバーとし、穿孔開の全幾何点で滑らかな三次五様体の Ku となる smooth proper dg 圏族を構成した。三重積の余核は O/(t)。幾何的な34係数も動かすと、完備化が標識付きの通常 Artin 変形の同型類を記述する。穿孔側は座標変換を含めて三次式空間へエタールで、稠密開を覆う。原稿証明の段階で、形式証明・外部査読は未実施。[研究方針](00_research_plan.md) · [構成と相対対角](papers/sections/determinant_smoothing.tex) · [横断性・形式変形・三次側](papers/sections/determinant_transversality.tex) · [独立検証の範囲](notes/fivefold-audit.md)
+**第一論文の通読稿（主稿 §§27.9–27.12）**　任意の滑らかな複素次数一 del Pezzo 三様体の Ku を滑らかな三次五様体の Ku へ平滑化する。全モジュライスタックの行列式直線束 λ の零切断の近傍で構成し、零切断上では普遍三様体の相対成分、穿孔側では三次五様体のモジュライへの表現可能なエタール射を得る。Serre 三重積の余核は零切断上の λ⁴ であり、普遍特殊圏を保つ直積上の同時平滑化は存在しない。[相対対角](papers/sections/determinant_smoothing.tex)・[相対比較](papers/sections/determinant_window.tex)・[同時平滑化](papers/sections/determinant_moduli.tex)・[独立検証](notes/fivefold-audit.md)。
+
+**主稿 §§27.13–27.14**　[通常 Artin 変形と接触次数](papers/sections/determinant_deformations.tex)。35変数の族の標識付き完備化の記述、Picard 群の位数300、重複度 m の同時平滑化の底となる直線束 N の判定 Nᵐ ≃ λ。必要性が使う形式変形論を通読稿から独立に点検する。以上は原稿に証明があり、外部査読・形式証明は未実施。
 
 任意の滑らかな非可換三次超曲面が同次元の可換三次超曲面の Ku と同値になるという旧全称予想は、三次元の量子 Fermat 型反例と、smooth proper な圏族で変形連結な五次元の反例によって否定された。現在の目標は **可換実現可能なクラスの内在的特徴付けと実現領域の決定** である。
 
@@ -67,7 +69,10 @@
 ```sh
 python3 -m pip install -r requirements.txt
 python3 scripts/check_sources.py
+python3 scripts/build_smoothing.py
 python3 scripts/build_papers.py
 ```
+
+`build_smoothing.py` は平滑化部分だけを他稿の aux なしで `build/veronese-smoothing.pdf` に組版する。主稿と同じ一組の本文を使い、引用した文献だけを収める。
 
 三稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む三稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。

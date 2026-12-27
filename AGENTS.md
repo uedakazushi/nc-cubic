@@ -1,11 +1,11 @@
 # Research instructions — nc-cubic
 
-2026-12-28 / v97。
+2026-12-28 / v98。
 
 ## 再開と研究の現在地
 
 - 大川新之介・植田一石の共同研究。README 冒頭の共同研究表示を維持し、共同研究者による確認、著者決定、公開・投稿の合意を推測しない。共同研究の範囲・アクセス権を維持する。開始時と保存直前に main を確認する。
-- 次数一三様体の平滑化は主稿の `dsm:thm:smoothing` から `dsm:cor:cubic-etale`、監査は `notes/fivefold-audit.md` を参照。平滑化と半安定モデルでの指定核の延長を区別する。
+- 第一論文では相対対角 `dsm:prop:smooth`、同時平滑化 `dsm:thm:global`、直積の障害 `dsm:cor:product` を優先する。監査は `notes/fivefold-audit.md`、通読稿は `python3 scripts/build_smoothing.py`。主稿の本文を一度だけ保持する。接触次数の必要性は形式変形の比較に依存し、半安定モデルでの指定核の延長も別課題である。
 
 - 各公表候補で P0 の証明監査を最優先し、独立に閉じた部分の推敲（P3）を内在的特徴付け（P1）・実現領域と降下（P2）と並行する。平滑化と対角三様体の判定を先に扱う。`00_research_plan.md` と `notes/publication-plan.md` を参照。公表単位は検討案であり、分割・公開の合意を推測しない。
 - [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) の nc-cubic 項目、`00_research_plan.md`、本書、`notes/research_notes.md` を読む。中心課題は可換実現可能なクラスの内在的特徴付け。旧全称予想は三次元・五次元の反例により否定された。

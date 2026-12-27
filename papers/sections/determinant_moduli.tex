@@ -1,0 +1,146 @@
+% !TEX root = ../nc-cubic.tex
+\subsection{行列式直線束上の同時平滑化}
+\label{dsm:sec:global}
+
+$\mathfrak C_5$ を滑らかな七変数三次式の射影空間の開を $\PGL_7$ で割った
+スタックとする。以下でスタック上の圏族は、アトラス上の完全加群の圏と
+その降下データで与える。相対 smooth proper 性はアトラス上で検査する。
+特に商スタック上で全切断を取った一個の圏の絶対的性質を指してはいない。
+
+\begin{theorem}[同時平滑化]\label{dsm:thm:global}
+補題\ref{dsm:lem:stack}の $\mathfrak M$ 上で $\lambda=\det\mathcal V$ とする。
+$\operatorname{Tot}(\lambda)$ の零切断 $i:\mathfrak M\hookrightarrow\mathfrak U$
+を含む開 $\mathfrak U$ とその上の相対 smooth proper dg 圏族 $\mathcal C$ があり、
+次を満たす。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $i^*\mathcal C$ は普遍三様体の相対 Kuznetsov 成分と同値である。
+\item $\mathfrak U^\times=\mathfrak U\setminus i(\mathfrak M)$ から
+$\mathfrak C_5$ への表現可能なエタール射があり、
+$\mathcal C|_{\mathfrak U^\times}$ は対応する三次五様体族の相対成分と同値である。
+像は稠密開である。
+\item $\rho=S_{\mathcal C}^{-1}[3]$ による三重積の余核は
+$i_*(\lambda^{\otimes4})$ と同型である。特にその第零 Fitting イデアルは
+零切断のイデアルに等しい。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{方程式の選択。}
+$B_{2m}$ を対応する対称 $2m$ 重線型形式に戻し、添字を二つずつ
+$D\in\Sym^2 V$ と縮約する。これは $D=vv^t$ 上で $B_{2m}(v)$ に戻る。
+$m=2,3$ に施して $A,C$ を得る。$G=w^3+wA+C$ とし、
+$y=(D,w)\in W=\Sym^2 V\oplus\C$ と書く。
+$K$ には $a=d_yG/3\in W^\vee$ を用いる。Euler 式により曲率は $TG$ である。
+$g\in\GL(V)$、$\chi=\det g$、$r=\Sym^2 g\oplus1$ とおいて
+\[
+ (B_4,B_6,t;y)\longmapsto
+ (B_4\circ g^{-1},B_6\circ g^{-1},\chi t; r y)
+\]
+と作用させる。$G$ は不変で、$\det(gDg^t)=\chi^2\det D$ だから
+$W_t$ も穿孔開上で不変である。定理\ref{dsm:thm:smoothing}の
+特異点を除く閉条件はこの作用で保たれる。
+
+\emph{格子と特殊化の降下。}
+$T$ を固定し $K$ の外積部分 $\bigwedge W^\vee$ には $\bigwedge r^{-t}$、
+$L$ には $C_g=\operatorname{diag}(g,\chi g^{-t})$ を作用させる。
+内積と外積の自然性および随伴行列の変換則から
+\[
+ C_g d_L(D) C_g^{-1}=\chi^{-1}d_L(gDg^t),\qquad
+ C_gJ_a(D)C_g^{-1}=J_{g^{-t}a}(gDg^t).
+\]
+後式の $a$ は交代行列を記述する共変ベクトルである。
+上段には $g[a]_\times g^t=\chi[g^{-t}a]_\times$、
+下段には $\chi g^{-t}[Da]_\times g^{-1}=[gDa]_\times$ を使った。
+よって $\ker\delta+tE_R$ と $\delta/t$ は保たれる。
+特殊化の射は $\eta_a\mapsto(a^tv)\theta$ であり、
+$\theta$ は固定されるのでこれも同変である。
+いずれの行列も群の積を厳密に保つ。従って三対象の射複体と合成は
+構造層加群として降下し、アフィン開ごとの完全包に降下データを与える。
+これらは多変数での補題\ref{dsm:lem:proper}と命題\ref{dsm:prop:smooth}により
+相対 smooth proper である。補題\ref{dsm:lem:window}の比較も同変であり、
+両端で相対的な同値を得る。穿孔側の射影束は $W$ の表現から来ており、
+その上で $\OO(1)$ を持つ。
+
+\emph{退化因子と余核。}
+まず内部シフト $J$ に対する積を使う。アトラスは被約であり、
+定理\ref{dsm:thm:transversality}の次元一定と底変更の証明はこの上でも成り立つ。
+$p=\operatorname{tr}(DM)/3$ は不変切断で、零切断全体で消える。
+従って $p=tP$ はアトラス上で正則に割れる。
+各零点で独立な三重積の $34$ 列と $P$ はその近傍で基底をなし、
+全ての列の最後の成分は $t$ の倍数である。一方 $tP$ は像に属する。
+よって余核は零切断上で $P$ を基底とする線束の押出しである。
+点 $x$ から $gx$ への輸送で $P_x$ は $\chi P_{gx}$ となる。
+従ってこの余核は $i_*\lambda$ である。
+
+$\mathcal N=H^0\RHom(J,\rho)$ と置く。アフィン局所での評価同型
+$J\otimes\mathcal N\simeq\rho$ から、$\rho$ による積の余核を得るには
+さらに $\mathcal N^{\otimes3}$ を掛ける。実際、局所生成元を変えると
+次数 $j$ の作用は単元の $j$ 乗倍で変わるため、射の次数零のコホモロジー層上で
+この記述が貼り合わさる。零切断上では重み付き射影空間の
+Euler 列と不変な方程式による随伴公式から
+\[
+  \omega_{Z/\mathfrak M}=\OO_Z(-2)\otimes\lambda^{-1}.
+\]
+実際、座標空間の行列式が $\lambda$、重み和が八である。
+定理\ref{dsm:thm:transversality}の Serre 関手の計算を相対的に使うと
+$i^*\rho\simeq i^*J\otimes\lambda$ であり、$i^*\mathcal N=\lambda$。
+これで (iii) を得る。穿孔側でも $\det W$ の指標は $\chi^4$ であり、
+そこで $t$ は $\lambda$ を自明化する。
+
+\emph{穿孔側のエタール性。}
+$B$ の各点で係数微分から $\mathcal J_6$ への写像は全射で、
+核は $\GL(V)$ の軌道方向である。実際 $H_w=3w^2+B_4$ で $w^2$ 以上を消去できる。
+また $H_w(cw+q_2(v))+\nabla_vH\cdot Av$ が係数微分の形なら
+$w^3,w^2$ の係数から $c=q_2=0$。
+偏微分は正則列で重み六には Koszul 関係がないので $A$ は一意である。
+従って $43-9=34$ 次元の横断アフィン切片を取れる。
+切片と $t$ の積に $\GL(V)$ を作用させる写像は単位元と零点の近傍でエタールであり、
+この積は商のエタール局所座標となる。
+
+この切片の微分を $h_1,\ldots,h_{34}$、$G$ への持上げを $\widetilde h_a$ とする。
+$\widetilde h_a$ は零点で三重積の像の基底なので、$P$ と合わせて
+零点の開近傍で $\Hom(\Delta,J^3)$ の基底をなす。穿孔側の Jacobian 環で
+\[
+  \partial_t W_t=-2t^{-3}\det D=2p/t=2P .
+\]
+三次式の軌道方向は偏微分と一次式の積を張り、Euler 式により方程式もその中にある。
+従ってこの切片と $t\ne0$ に $\PGL_7$ を掛けた空間から三次式の射影空間への
+写像は微分が全射で、両辺とも滑らかな次元 $48+35=83$ の空間なのでエタールである。
+各零点で得た近傍の群移動の和に縮めればよい。さらに
+$\GL(V)\to\PGL(W)$ の核は $\{\pm I\}$ であり、
+$-I$ は $t\ne0$ では点を固定しない。従って安定化群への写像は単射であり、
+商への射は表現可能である。エタール性から像は開、標的の既約性から稠密である。
+\end{proof}
+
+\begin{corollary}[直積上の障害]\label{dsm:cor:product}
+$\mathfrak M\times\mathbb A^1$ の零切断の近傍には、零切断への制限が
+普遍三様体の相対成分と同値で、穿孔側の各幾何ファイバーが滑らかな三次五様体の
+成分となる相対 smooth proper 圏族は存在しない。
+より一般に、底を直線束の全空間に取るなら、各点で被覆対合はその直線に
+符号で作用しなければならない。
+\end{corollary}
+\begin{proof}
+ある点で被覆対合が直線に自明に作用したとする。その点の
+$B\mu_2$ に沿って制限し、直線の原点で完備化すれば、
+$\C[[u]]$ を固定する対合が圏族に作用する。
+$\mathcal V_j=\Hom(\Delta,\rho^j)$、$j=1,3$ は特殊点と幾何学的一般点で
+次元が等しいから自由で底変更と可換である。
+特殊点で $J$ の次数一の座標 $v_i v_j,w$ は全て不変で、
+$\rho$ には $\lambda$ が掛かる。従って $\mathcal V_1$ 全体に対合は $-1$ で作用する。
+一方 $\mathcal V_3$ の三重積の余核には $\lambda^{\otimes4}$ により
+$+1$ で作用する。これは普遍特殊圏の内在的な作用なので、仮定した族にも当てはまる。
+二つの固有直和因子の階数は一定であり、一般点でも三重積は全射になれない。
+\end{proof}
+
+\paragraph{二乗根スタック}
+$\overline G=\GL(V)/\mu_2$ とし、$\det^2$ が誘導する指標を $\ell$ と書く。
+$\GL(V)\to\overline G\times_{\ell,\mathbb G_m,(-)^2}\mathbb G_m$、
+$g\mapsto(\bar g,\det g)$ は同型である。実際、二つの持上げの行列式は逆符号である。
+従って行列式直線束の全空間は、$[B/\overline G]$ 上の $\ell$ の直線束の
+零因子に沿う二乗根スタックである。対象の言葉では、$\ell$ に伴う線束の
+平方根と、その二乗が指定された切断になる切断を取る。局所式は $u=t^2$ である。
+この圏族は $u$ の底に形式的にも降りない。実際、有限自由な底変更
+$\C[[u]]\to\C[[t]]$ では対角、Serre 関手、射のコホモロジーと
+三重積の余核の Fitting イデアルは底変更と可換である。
+降りるイデアルの付値は偶数だが、ここでの付値は一である。
+これは被覆対合の作用を保持することの幾何的な理由でもある。

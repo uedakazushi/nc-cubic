@@ -1,6 +1,7 @@
-"""Finite exact checks for the determinant construction, 2026-12-28 v96."""
+"""Finite exact checks for the determinant construction, 2026-12-28 v98."""
 from itertools import combinations_with_replacement as multisets
-from math import comb
+from math import comb, gcd
+from functools import lru_cache
 import sympy as s
 from sympy.polys.matrices import DomainMatrix
 
@@ -107,6 +108,96 @@ def check_pullback():
     print("Linear lifts of all 15 quartic and 28 sextic monomials.")
 
 
+@lru_cache(None)
+def polar(ids):
+    """The symmetric average over pairings with multiplicities."""
+    if not ids:
+        return s.S.One
+    return sum(D[ids[0], ids[j]]*polar(ids[1:j]+ids[j+1:])
+               for j in range(1, len(ids)))/(len(ids)-1)
+
+
+def check_equivariance():
+    # Infinitesimal GL3 checks on all nine matrix units.  The center -I
+    # and coordinate permutation provide additional finite transport tests.
+    y = [u1, u2, u3, b, c, z, w]
+    mon = [tuple(m) for k in (4, 6) for m in multisets(range(3), k)]
+    lifted = [polar(m) for m in mon]
+    v = s.Matrix(s.symbols("v1 v2 v3"))
+    subst = {D[i, j]: v[i]*v[j] for i in range(3) for j in range(i, 3)}
+    for m, h in zip(mon, lifted):
+        assert s.expand(h.subs(subst) - s.prod(v[i] for i in m)) == 0
+        G = h*w if len(m) == 4 else h
+        assert s.expand(sum(d*G.diff(d) for d in y)-3*G) == 0
+    adj = D.adjugate()
+    d = block(O, D, T*adj, O)
+    J = lambda a: block(O, cross(a), -T*cross(D*a), O)
+    for i in range(3):
+        for j in range(3):
+            A = basis[i]*basis[j].T
+            delta = A*D+D*A.T
+            vec = [delta[0, 0], delta[1, 1], delta[2, 2],
+                   delta[0, 1], delta[0, 2], delta[1, 2]]
+            def act(p):
+                return sum(p.diff(x)*dx for x, dx in zip(y, vec) if dx)
+            C = block(A, O, O, A.trace()*I-A.T)
+            assert_zero(C*d-d*C-d.applyfunc(act)+A.trace()*d)
+            for a in basis:
+                assert_zero(C*J(a)-J(a)*C-J(a).applyfunc(act)+J(A.T*a))
+            for m, h in zip(mon, lifted):
+                target = sum(polar(tuple(sorted(m[:k]+(j,)+m[k+1:])))
+                             for k, e in enumerate(m) if e == i)
+                assert s.expand(act(h)-target) == 0
+    for g in [-I, I[:, [1, 0, 2]], s.Matrix([[2, 1, 0], [0, 1, 2], [0, 0, 3]])]:
+        chi = g.det()
+        C = block(g, O, O, chi*g.inv().T)
+        x = g*D*g.T
+        sigma = {D[i, j]: x[i, j] for i in range(3) for j in range(i, 3)}
+        assert_zero(chi*C*d*C.inv()-d.xreplace(sigma))
+        for a in basis:
+            assert_zero(C*J(a)*C.inv()-J(g.inv().T*a).xreplace(sigma))
+    print("GL3: 9 generators on 43 polarizations, d, J; 3 finite changes.")
+
+
+def check_periods_and_weights():
+    for d in [3, 6]:
+        for m in range(-31, 32):
+            for h in range(-10, 11):
+                for j in range(d):
+                    a = (j-m) % d
+                    k = (m-j+a)//d
+                    q, b0 = divmod(a+h, d)
+                    assert m-k*d == j-a
+                    for i in range(d):
+                        n = j-i+h-m
+                        assert n+k*d-q*d == b0-i
+    # Two degree computations for the character: total degree and
+    # restriction to B4=0 (two branches counted with multiplicity).
+    multideg = [5*5*4]*3+[5**3]
+    weight = (5*5*5*4+multideg[0])//2
+    assert weight == 300 and 3*weight == 6*2*3*(6-1)**2
+    assert sum(gcd(m, weight) == 1 for m in range(weight)) == 80
+    print("Periods 3,6: indices in finite range. Discriminant weight 300, 80 unit classes.")
+
+
+def check_inertia():
+    # Alternative necessary conditions at two stack points.  Smoothness
+    # is tested on the affine charts of the weighted cone outside zero.
+    v1, v2, v3 = s.symbols("v1 v2 v3")
+    variables = (v1, v2, v3, w)
+    for order, F in [(6, v1**6+v2**6+v3**6+w**3),
+                     (5, v1**5*v2+v2**6+v3**6+w**3)]:
+        assert all(e[0] % order == 0 for e in s.Poly(F, *variables).monoms())
+        partials = [F.diff(x) for x in variables]
+        for x in variables:
+            J = s.groebner(partials+[x-1], *variables, domain=s.QQ)
+            assert J.contains(s.S.One)
+    for m in range(300):
+        assert (gcd(m, 300) == 1) == all(
+            any(m*n % r == 1 for n in range(r)) for r in (5, 6))
+    print("Smooth inertia examples: orders 5,6 and determinant-root congruences.")
+
+
 def check_tangent():
     # A single exact specialization outside the sign locus. A nonzero minor
     # modulo a prime is a certificate of the same lower bound over Q.
@@ -121,9 +212,11 @@ def check_tangent():
                 yield w**j * s.prod(v[i] for i in indices)
 
     lifts = []
+    polarized = []
     for j in (0, 1):
         for indices in multisets(range(3), 6-2*j):
             ids = list(indices)
+            polarized.append(w**j*polar(tuple(indices)))
             i = next(a for a in indices if indices.count(a) >= 2)
             ids.remove(i)
             ids.remove(i)
@@ -148,6 +241,11 @@ def check_tangent():
     assert rows.shape == (84, 84)
     rank = DomainMatrix.from_Matrix(rows).convert_to(s.GF(101)).rank()
     assert rank == 84
+    more = [polarized[i-16] for i in pivots[16:]]
+    polar_rows = matrix(tangent[:49]+more+[-2*f], y, c3)
+    # 15 pairings for sextics and 3 for quartics. Both are units mod 101.
+    assert DomainMatrix.from_Matrix(15*polar_rows).convert_to(s.GF(101)).rank() == 84
+    print("Same full-rank test with complete polarization.")
     print("Non-sign example at t=1: 49 orbit, 34 coefficient, 1 normal columns, rank 84 mod 101.")
 
 
@@ -155,5 +253,8 @@ if __name__ == "__main__":
     check_end()
     check_syzygies()
     check_pullback()
+    check_equivariance()
+    check_periods_and_weights()
+    check_inertia()
     check_tangent()
     print("Finite algebra checks only. No assertion of categorical smoothness by computation.")
