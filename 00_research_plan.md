@@ -1,6 +1,6 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-28 / v101。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-28 / v102。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
 
 **第一論文に集中する。** 独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)まで同じ原稿で読める。[証明監査](notes/fivefold-audit.md)を参照。
 
@@ -84,7 +84,7 @@
 - 主原稿は [papers/nc-cubic.tex](papers/nc-cubic.tex)。別論文 [cubic-moduli-descent.tex](papers/cubic-moduli-descent.tex) は標識・降下・モジュライ、[mixed-sklyanin-cubics.tex](papers/mixed-sklyanin-cubics.tex) は具体的 PBW・混合族・判別・比較核。役割を維持し、証明本文を複製しない。
 - 外部研究： [poisson-cubic](https://github.com/uedakazushi/poisson-cubic)、[cubic-quantization](https://github.com/uedakazushi/cubic-quantization)、[nc-cubic-threefold](https://github.com/uedakazushi/nc-cubic-threefold)、[nc-cubic2](https://github.com/uedakazushi/nc-cubic2)。特に `poisson-cubic` の `thm:pg-normal` は commit `9f91efa3465f18219c36c31750f1e66220faeaa7` の `papers/support/papers/sections/poisson_geometry.tex` に固定した未公表入力。適用条件を確認し、公開済み定理と混同しない。本稿では B=ambient、A=中心商、量子化稿では逆。外部 repo は通常読取り専用。詳細は [文献・外部入力](notes/literature.md) と [未解決外部入力](notes/unresolved_external_sources.md)。
 - general な稠密開、very general、全固定幾何点、一般点・形式完備化・有限 Artin jet、Brauer–Severi ambient と split ambient、実 O(1) と偏極類を区別する。
-- [計算再現](computations/README.md)、[検証範囲](notes/validation.md)。`python3 scripts/check_sources.py`、`python3 scripts/build_papers.py`。LuaLaTeX / latexmk、VS Code の LaTeX Workshop、PDF と SyncTeX の build 出力を保つ。実施不能な検証・認証・環境制約は明記する。
+- [計算再現](computations/README.md)、[検証範囲](notes/validation.md)。`python3 scripts/check_sources.py`、`python3 scripts/build_papers.py`。証明環境内の小見出しは節見出しコマンドでなく通常の太字とし、ソース検査で保証する。LuaLaTeX / latexmk、VS Code の LaTeX Workshop、PDF と SyncTeX の build 出力を保つ。実施不能な検証・認証・環境制約は明記する。
 
 ## 5. 共通原則と保存許可（研究固有の計画とは別）
 

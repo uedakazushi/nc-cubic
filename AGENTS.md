@@ -1,6 +1,6 @@
 # Research instructions — nc-cubic
 
-2026-12-28 / v101。
+2026-12-28 / v102。
 
 ## 再開と研究の現在地
 
@@ -16,7 +16,7 @@
 
 - 正本は main。本文を持つ主原稿は `papers/nc-cubic.tex`、独立稿は `papers/veronese-smoothing.tex`（第一論文）、`papers/cubic-moduli-descent.tex` と `papers/mixed-sklyanin-cubics.tex`。日本語 LuaLaTeX・著者欄空欄。役割を保ち、証明を重複しない。
 - 方針は目標・優先順位、README は入口・再生成、`notes/research_notes.md` は主題別ノートの入口、`notes/validation.md` は実施した検証範囲、`computations/README.md` は実行手順。詳細な数学は論文と主題別ノートに保持する。旧稿、旧版 ZIP、会話、作業ログ、重複記述、バックアップ、中間生成物を現行一式に入れない。必要な証明・反例・計算入力・証明書は削らない。
-- `python3 scripts/check_sources.py`、必要な検算、`python3 scripts/build_papers.py` を repo ルートで実行する。四稿の相互参照を検査し、既存 latexmk / VS Code 設定を維持し PDF・SyncTeX を `build/` に出す。新規原稿・組版環境は research-hub-okawa のテンプレート・設定を参照。改名・移動時は input・root 指定・文献・相互参照・README・方針・ビルド設定を整合させる。
+- `python3 scripts/check_sources.py`、必要な検算、`python3 scripts/build_papers.py` を repo ルートで実行する。証明環境内では節見出しコマンドを使わず `\textbf{...}\enspace` 等の通常の文字組版を用いる（ソース検査で確認）。四稿の相互参照を検査し、既存 latexmk / VS Code 設定を維持し PDF・SyncTeX を `build/` に出す。新規原稿・組版環境は research-hub-okawa のテンプレート・設定を参照。改名・移動時は input・root 指定・文献・相互参照・README・方針・ビルド設定を整合させる。
 - 参照切れ、必要な計算・組版を確認する。実施不能な確認は理由を記す。資料整理を数学的証明の再検証とは扱わない。
 
 ## 保存と hub 更新（許可済み）

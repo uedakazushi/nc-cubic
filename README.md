@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-28 / v101。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-28 / v102。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の四稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -78,4 +78,4 @@ python3 scripts/build_papers.py
 
 第一論文は `latexmk papers/veronese-smoothing.tex` または `python3 scripts/build_smoothing.py` で直接組版する。他稿の aux を必要とせず、`build/veronese-smoothing.pdf` と SyncTeX を出力する。本文は `papers/sections/determinant_*.tex`、文献は `papers/common/veronese-smoothing-references.tex` に置く。主稿からは V の略号で参照する。VS Code で第一論文だけを組版する場合は `papers/veronese-smoothing.tex` を開き、レシピ「LuaLaTeX (latexmk)」を選ぶ。
 
-四稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む四稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。
+四稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む四稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は四稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。

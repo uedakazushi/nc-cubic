@@ -25,6 +25,25 @@ def without_comments(text):
                      for line in text.splitlines())
 
 
+def check_proof_headings(path, text):
+    # amsthm proofs are list environments. Sectioning commands inside them
+    # can leave LaTeX's item/heading state inconsistent on some TeX versions.
+    # Use ordinary inline formatting (e.g. bold headings) within the proof.
+    depth = 0
+    for match in re.finditer(
+            r"\\begin\s*\{proof\}|\\end\s*\{proof\}|"
+            r"\\(?:sub)*section\*?(?![a-zA-Z])|\\(?:sub)?paragraph\*?(?![a-zA-Z])",
+            text):
+        token = match.group()
+        if token.startswith(r"\begin"):
+            depth += 1
+        elif token.startswith(r"\end"):
+            depth -= 1
+        else:
+            line = text.count("\n", 0, match.start()) + 1
+            assert depth == 0, f"{path}:{line}: sectioning command inside proof; use inline formatting"
+
+
 def source_graph(name):
     seen, contents = set(), {}
 
@@ -35,6 +54,7 @@ def source_graph(name):
         assert path.is_relative_to(ROOT), f"{name}: external source: {path}"
         seen.add(path)
         text = without_comments(path.read_text(encoding="utf-8"))
+        check_proof_headings(path, text)
         contents[path] = text
         for target in re.findall(r"\\(?:input|include)\{([^}]+)\}", text):
             child = ROOT / target
