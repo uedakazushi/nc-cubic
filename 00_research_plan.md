@@ -1,8 +1,8 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-28 / v99。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-28 / v100。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
 
-**第一論文に集中する。** 主稿 §§27.9–27.15 を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。単独の通読用 PDF は `python3 scripts/build_smoothing.py` で同じ本文から生成する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)まで同じ通読稿で読める。[証明監査](notes/fivefold-audit.md)を参照。
+**第一論文に集中する。** 主稿 §§27.9–27.15 を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。単独の通読用 PDF は `python3 scripts/build_smoothing.py` で同じ本文から生成する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)まで同じ通読稿で読める。[証明監査](notes/fivefold-audit.md)を参照。
 
 [研究と公表の計画案](notes/publication-plan.md)に、候補ごとの中心定理・判定条件・周辺研究との分担・着手順を置く。現行三稿の本文と証明の所在を保ち、公表単位と著者・公開・投稿は両者で決める。
 
@@ -34,7 +34,7 @@
 
 各公表候補について P0 の証明監査を最優先する。独立に閉じた部分は P3 の原稿整備に進め、P1・P2 の全解決を待たない。全体の問いは、可換実現性が変形でどこまで保たれ、その境界を何が検出するかである。誤りがあれば依存する主張も訂正する。
 
-1. 第一論文の中心を全モジュライ上の同時平滑化と接触次数の分類に置く。相対対角・同変化・相対 Orlov 比較に続き、形式変形の直接証明と先頭係数の自然性を独立に検証した。次は共同研究者との通読用に、相対 Orlov 比較の窓の選択・自己同型を含む降下と文献の適用範囲を重点確認する。一般の滑らかな因子での必要条件と、線束上での存在判定を区別する。中間 Jacobian の極限比較は別課題。
+1. 第一論文は全モジュライ上の同時平滑化と接触次数の分類を中心に置く。単独稿 §§1–7 の証明を独立に点検し、相対 Orlov 比較・重み付き対角・作用亜群上の降下を詳述した。調べた公開資料では同じ構成・分類を確認していない。次は両著者の通読で補題2.7・3.1、定理4.1、命題5.2・7.2を重点に照合し、未索引の関連研究の有無と公表範囲を確認する。一般の滑らかな因子での必要条件と、線束上での存在判定を区別する。中間 Jacobian の極限比較は別課題。
 2. 対角量子三次三様体の HH₁ 判定を並行して自立させる。次の主力は rotation と二十変数 Clifford 族による三次四様体の幾何的変形の認識とする。
 3. 固定境界 Sklyanin 族の全 smooth 係数での実比較、中心同変核の最小定義次数を順に精査する。抽象圏からの軌道生成対象の回収を長期課題とする。
 

@@ -1,4 +1,4 @@
-"""Typeset the self-contained smoothing text from its unique sources (v99)."""
+"""Typeset the self-contained smoothing text from its unique sources (v100)."""
 from pathlib import Path
 import re
 import subprocess
@@ -7,6 +7,37 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build'
 NAME = 'veronese-smoothing'
 SECTIONS = ('base', 'smoothing', 'transversality', 'moduli', 'deformations')
+
+
+def paper_entry(key, entry):
+    """Keep the shared bibliographic data, omitting locators for other papers."""
+    # The actual theorem numbers are attached to the citations in the text.
+    cuts = {
+        'CMOHiranoKnorrer': ', Theorem~',
+        'NFLZSerre': '\nの Theorem~',
+        'NFBFKKernels': ',\nDefinition~',
+        'NFMKellerDg': '\nTheorems~',
+        'NFMPeizeLiuFivefold': '\nTheorems~',
+        'SignLRZVeronese': ',\nTheorem~',
+        'NFMOrlovSingularities': '\nTheorem~',
+        'NFMBurkeStevenson': '\nDefinition~',
+        'MBRPToenMorita': '、\nTheorems~',
+    }
+    if key in cuts:
+        entry, sep, _ = entry.partition(cuts[key])
+        if not sep:
+            raise ValueError('Check source bibliography: ' + key)
+        entry = entry.removesuffix('.').replace('定理番号は ', '参照版は ')
+        entry = entry.replace('Proposition~2.3, Corollary~7.6 は ', '参照版は ')
+        return entry + '.'
+    if key in {'LowenVdBCurvature', 'MBRPBDFIK'}:
+        # The shared bibliography has notes both before and after the link.
+        data, sep, rest = entry.partition('(2014),' if key == 'MBRPBDFIK' else '(2015),')
+        assert sep and r'\url{' in rest
+        return data + sep[:-1] + '.\n' + next(
+            line for line in rest.splitlines() if line.startswith(r'\url{'))
+    return entry
+
 
 
 def prepare():
@@ -24,14 +55,14 @@ def prepare():
     keys = set(re.findall(r'\\cite(?:\[[^\]]*\])?\{([^}]+)\}', body))
     bibliography = (paper / 'references.tex').read_text()
     entries = re.split(r'(?=\\bibitem\{)', bibliography.split(r'\end{thebibliography}')[0])
-    selected = {m[1]:item.strip() for item in entries
+    selected = {m[1]:paper_entry(m[1], item.strip()) for item in entries
                 if (m := re.match(r'\\bibitem\{([^}]+)\}', item)) and m[1] in keys}
     assert set(selected) == keys, keys - set(selected)
     assert all('NCCubic' not in k for k in keys)
     title = r"""\input{papers/common/preamble.tex}
 \title{次数一 del Pezzo 三様体の Kuznetsov 成分から\\三次五様体の成分への同時平滑化と接触次数}
 \author{}
-\date{2026年12月28日・研究稿 v99}
+\date{2026年12月28日・研究稿 v100}
 \begin{document}
 \maketitle
 \begin{abstract}

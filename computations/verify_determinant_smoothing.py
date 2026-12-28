@@ -1,4 +1,4 @@
-"""Finite exact checks for the determinant construction, 2026-12-28 v99."""
+"""Finite exact checks for the determinant construction, 2026-12-28 v100."""
 from itertools import combinations_with_replacement as multisets
 from math import comb, gcd
 from functools import lru_cache
@@ -295,7 +295,49 @@ def check_marked_tangent():
     print("All 300 contact residues and their possible determinant powers.")
 
 
+def check_sectors():
+    # Independent Fermat monomial count, including each non-identity graph.
+    for d, weights, shift in ((3, (1,)*7, 1), (6, (1, 1, 1, 2, 3), 2)):
+        def sector(h, k, q):
+            fixed = [w for w in weights if w*h % d == 0]
+            c = len(weights)-len(fixed)
+            b = sum(weights)-sum(fixed)
+            if (q-c) % 2:
+                return 0
+            polynomial = {0: 1}
+            for w in fixed:
+                new = {}
+                for degree, count in polynomial.items():
+                    for power in range(d//w-1):
+                        n = degree+w*power
+                        new[n] = new.get(n, 0)+count
+                polynomial = new
+            return polynomial.get(k+b+d*((q-c)//2), 0)
+
+        graded = [[sector(h, j*shift, 0) for h in range(d)] for j in range(8)]
+        assert [sum(row) for row in graded] == [comb(7, j) for j in range(8)]
+        assert [(j, h, row[h]) for j, row in enumerate(graded)
+                for h in range(1, d) if row[h]] == (
+                    [] if d == 3 else [(3, 3, 1), (4, 3, 1)])
+        assert graded[3][0] == (35 if d == 3 else 34)
+        hh = [[sector(h, 0, q) for h in range(d)] for q in range(3)]
+        assert [sum(row) for row in hh] == [1, 0, 35]
+        assert hh[2] == ([35, 0, 0] if d == 3 else [34, 0, 0, 1, 0, 0])
+        print(f"Fermat degree {d}: graded dimensions, HH^0,1,2, identity and extra graphs.")
+
+    def sign(p):
+        return (-1)**(p*(p+1)//2)
+    for p in range(8):
+        if p < 7:
+            assert -(-1)**p*sign(p)*sign(p+1) == 1
+        if p:
+            assert -(-1)**p*sign(p)*sign(p-1) == -1
+    print("Koszul dual differential signs through exterior degree seven.")
+
+
+
 if __name__ == "__main__":
+    check_sectors()
     check_end()
     check_syzygies()
     check_pullback()

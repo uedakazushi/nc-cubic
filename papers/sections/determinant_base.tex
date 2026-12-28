@@ -1,54 +1,109 @@
 % !TEX root = ../nc-cubic.tex
-\subsection{次数一三様体のモジュライと平滑化の底}
+\subsection{二つの Kuznetsov 成分と接触次数}
 \label{dsm:sec:base}
 
-二種類の Fano 多様体の Kuznetsov 成分が同値でなくても、一方が他方の族の
-滑らかな特殊ファイバーになることはあり得る。本節以下ではこの現象を、
-任意の滑らかな次数一 del Pezzo 三様体と三次五様体について示す。
-体は $\C$、圏は冪等完備な完全 dg 圏を Morita 同値まで考える。
-滑らかな射影族の指数を $a$ として、$\Ku$ は
-$\OO,\ldots,\OO(a-1)$ の相対右直交を表す。
+滑らかな次数一 del Pezzo 三様体 $Z$ を一つ取る。
+その Kuznetsov 成分 $\Ku(Z)$ は、どの滑らかな三次五様体 $X$ の
+$\Ku(X)$ とも dg Morita 同値にならない。それでも $\Ku(Z)$ を特殊ファイバーとし、
+残りの全幾何ファイバーが滑らかな三次五様体の成分であるような
+smooth proper dg 圏の族が存在する。本稿ではこの族を全ての $Z$ について
+同時に構成し、どの直線束を底に取れるかを、退化の重複度とともに決定する。
 
-Liu \cite[Section~2]{DsmLiuReport} が三角同値の可能性を問うたこの組に対し、
-以下の非同値性は dg Morita 同値を対象とする。
-Kuznetsov--Shinder \cite[Theorem~1.4]{DsmKS} が次数一で用いた
-一節点三様体の圏論的解消と種数四の Fano 三様体の比較とは両端が異なる。
-重み付き超曲面の Jacobian 環の復元と Torelli については
-Lin--Rennemo--Zhang \cite[Theorems~4.3, 4.12]{SignLRZVeronese} がある。
-ここでは二種類の成分を一つの族に入れ、三重積の退化の重複度と
-その余核のモジュライ上の捩れを求める。
-
-\paragraph{主結果の形}
-$\mathfrak M$ を滑らかな次数一 del Pezzo 三様体のモジュライスタックとする。
-$\mathfrak M$ 上の自然な階数三の束 $\mathcal V$ を下で定め、
-$\lambda=\det\mathcal V$ と置く。
-$\lambda$ の全空間の零切断を含む開上に相対 smooth proper 圏を構成する。
-零切断上でこれは普遍三様体の成分、外では滑らかな三次五様体族の成分である。
-三次五様体のモジュライへの射は開を縮めて表現可能かつエタールになる。
-さらに零切断を固定した通常の直積 $\mathfrak M\times\mathbb A^1$ には、
-同じ特殊圏を自己同型の作用ごと持つ同時平滑化は存在しない
-（定理\ref{dsm:thm:global}、系\ref{dsm:cor:product}）。
-
-三重積の余核の第零 Fitting イデアルが零切断のイデアルの $m$ 乗になるとき、
-$m$ を接触次数という。以下の分類では、相対 smooth proper dg 圏族を考え、
-零切断への制限に普遍三様体の成分との同定を指定する。
-零切断の外では各幾何点で滑らかな三次五様体の成分と同値であることだけを要求する。
-
-\begin{theorem}[主定理]\label{dsm:thm:main}
-$\Pic(\mathfrak M)$ は $\lambda$ が生成する位数 $300$ の巡回群である。
-$\mathfrak M$ 上の任意の直線束 $N$ の零切断近傍で、上記の二種類の成分を結ぶ
-同時平滑化は必ず有限の正の接触次数を持つ。可能な組は正確に
+体は $\C$ とする。圏は冪等完備な前三角 dg 圏を Morita 同値まで考える。
+指数 $a$ の超曲面族では $\Ku$ は
+$\OO,\ldots,\OO(a-1)$ が底上生成する部分の右直交である。
+ここでいう平滑化では特殊圏も既に smooth である。
+特殊点を見分けるのは、Serre 関手 $S$ から得られる $\rho=S^{-1}[3]$ に対する積
 \[
- \bigl\{(N,m)\mid m\ge1,\quad N^{\otimes m}\simeq\lambda\bigr\}
+ \mu_3:\Sym^3\mathcal V_1\longrightarrow\mathcal V_3,\qquad
+ \mathcal V_j=H^0\RHom(\Delta,\rho^j)
 \]
-である。特に横断的な平滑化の底は $\lambda$ に限られる。
+である。右辺は対角双加群から関手のグラフへの射を表し、
+積は自然変換の合成による。二種類の圏で $\mathcal V_1,\mathcal V_3$ の次元は
+ともに $7,35$ だが、$\mu_3$ の階数は $Z$ では $34$、$X$ では $35$ となる。
+
+\paragraph{主結果}
+$\mathfrak M$ を滑らかな次数一 del Pezzo 三様体のモジュライスタックとする。
+$f:Z\to\mathfrak M$ を普遍族、$L_{\rm can}$ を後述の標準形から定まる分極とし、
+$\mathcal V=(f_*L_{\rm can})^\vee$、$\lambda=\det\mathcal V$ と置く。
+直線束 $N$ の全空間の零切断近傍で、相対 smooth proper dg 圏族を考える。
+零切断への制限には普遍三様体の成分との同定を指定し、外では各幾何点で
+滑らかな三次五様体の成分と同値であることを要求する。
+このような同時平滑化で、$\operatorname{coker}\mu_3$ の第零 Fitting イデアルが
+零切断のイデアルの $m$ 乗であるとき、$m$ を接触次数という。
+
+\begin{theorem}[同時平滑化とその底]\label{dsm:thm:main}
+行列式直線束 $\lambda$ 上に接触次数一の同時平滑化が存在する。
+この族では零切断を除いた底から三次五様体のモジュライスタックへの
+表現可能なエタール射があり、三重積の余核は零切断上の $\lambda^{\otimes4}$ である。
+
+任意の同時平滑化は有限の正の接触次数を持つ。可能な組は正確に
+\[
+          \bigl\{(N,m)\mid m\ge1,\quad N^{\otimes m}\simeq\lambda\bigr\}
+\]
+である。さらに $\Pic(\mathfrak M)$ は $\lambda$ が生成する位数 $300$ の巡回群である。
+従って可能な次数は $300$ と互いに素な正整数に尽きる。
 \end{theorem}
 
-証明の局所的な鍵は、モジュライの各点で係数の $34$ 方向と構成した法方向を合わせた族が、
-通常の局所 Artin 環上の標識付き dg Morita 変形の同型類を尽くすことである
-（定理\ref{dsm:thm:versal}）。三重積の先頭係数を使えば、この局所的な情報から
-一般の滑らかな因子に沿う法線束の公式が従う（命題\ref{dsm:prop:normal}）。
-判別式の指標を計算し、命題\ref{dsm:prop:pic}と定理\ref{dsm:thm:contact}で分類を得る。
+\paragraph{構成と証明の道筋}
+$Z$ を $s^2+H(v,w)=0$ と書く。$v$ は重み一の三変数、$w,s$ の重みは二、三である。
+$H(v,w)=G(vv^{\mathsf t},w)$ と三次式へ持ち上げ、三行三列の対称行列 $D$ を用いて
+\[
+                     \det D+t^2G(D,w)=0
+\]
+を考える。特殊超曲面は Veronese 曲面の割線三次四様体の射影錐である。
+$t^{-1}$ を含む行列因子化の自己射代数に、微分で閉じた格子を取る。
+この格子の特殊化に現れる奇閉射が重み三の平方変数を回収する。
+肝心なのは、特殊化の計算に加えて、相対対角の完全性を格子の比較で示すことである
+（命題\ref{dsm:prop:smooth}、定理\ref{dsm:thm:smoothing}）。
+
+方程式では $t^2$ が現れるのに、三重積の退化イデアルは $(t)$ になる
+（定理\ref{dsm:thm:transversality}）。
+この一階の差を群作用とともに追うと、行列式直線束上の構成と直積上の障害を得る
+（定理\ref{dsm:thm:global}、系\ref{dsm:cor:product}）。
+任意の族を扱うため、同値のグラフを小拡大ごとに持ち上げ、
+係数の $34$ 方向と法方向を合わせた族が標識付き通常 Artin 変形の
+同型類を表すことを示す（命題\ref{dsm:prop:coordinates}、定理\ref{dsm:thm:versal}）。
+三重積の先頭係数から一般の滑らかな因子に沿う法線束の公式が従う
+（命題\ref{dsm:prop:normal}）。これと判別式の指標の計算で分類を得る
+（命題\ref{dsm:prop:pic}、定理\ref{dsm:thm:contact}）。
+
+\paragraph{先行研究との関係}
+Liu \cite[Section~2 と 2.0]{DsmLiuReport} はこの二種類の成分の三角同値を予想として掲げ、
+節点を持つ両側の圏論的解消を経由して変形同値となる可能性も指摘した。
+Kuznetsov--Shinder \cite[Theorem~1.4]{DsmKS} の次数一の場合には、
+一節点三様体の成分の圏論的解消と種数四の Fano 三様体の成分が現れる。
+本稿の族では任意の滑らかな $Z$ 自身の成分と滑らかな三次五様体の成分を結び、
+その間の退化を測る。一方、非同値性の結論は dg Morita 同値に関するもので、
+任意の三角同値の持上げを仮定しない。
+三次五様体の成分上の安定性条件については Liu
+\cite[Theorem~1.1]{NFMPeizeLiuFivefold} を参照されたい。
+
+行列式の零点である割線三次四様体への退化とその高次元での類似について、
+Lyu--Zheng \cite[Introduction, Theorem~1.1]{DsmLyuZheng} は極限 Hodge 構造を調べている。
+ここでは割線三次四様体にさらに頂点を加えた五次元の錐を用いる。
+Serre 関手への自然変換と Jacobian 環の関係には
+Ballard--Favero--Katzarkov \cite[Theorem~5.39]{NFBFKKernels}、
+Lin--Zhang \cite[Sections~3--4]{NFLZSerre} がある。
+Lin--Rennemo--Zhang \cite[Lemma~4.2, Theorems~4.3, 4.12]{SignLRZVeronese}
+は次数一の標準形を使い、Jacobian 環の偶数部分を復元して Torelli 定理を得た。
+これらの計算から両側の階数差は短く導ける。
+本稿で必要になるのは、階数の落ち方と余核への自己同型の作用である。
+
+Orlov \cite[Theorems~2.5, 3.10]{NFMOrlovSingularities} の比較の相対化には
+Burke--Stevenson \cite[Definition~3.9, Theorem~6.4]{NFMBurkeStevenson} の
+次数零部分が有限大域次元の場合の分解、
+Ballard--Deliu--Favero--Isik--Katzarkov \cite[Corollary~3.4]{MBRPBDFIK}
+の超曲面束の分解があり、Hirano \cite[Remark~5.4(3)]{CMOHiranoKnorrer}
+は重み付きの場合も論じている。
+本稿では両端の比較を同じ生成次数の商で与え、重みシフト・底変更・群作用を
+双加群の段階で保つ。商スタックと判別式を使う Picard 群の計算については、
+射影空間の巡回被覆を扱う Arsie--Vistoli \cite[Theorems~4.1, 5.1]{DsmAV}、
+一節点の場合の重み付き商表示については
+\cite[Lemma~5.2 の証明]{DsmKS} も参照されたい。
+ここでは滑らかな三様体の自己同型を保つ商を使うため、
+被覆対合が法線に及ぼす作用が残る。
+
 
 Morita 変形について、Keller--Lowen \cite[Proposition~3.7]{DsmKL} は
 コホモロジーが上に有界な場合に一次変形から $HH^2$ への単射を示した。
@@ -56,12 +111,14 @@ Lowen--Van den Bergh \cite[Theorem~1.1, Corollary~1.2]{LowenVdBCurvature} は
 一変数の形式的な torsion Morita 変形と曲率の問題を扱い、
 Blanc--Katzarkov--Pandit \cite[Sections~3.3, 4.3]{NFBKP} は
 コンパクト生成圏の変形と形式化を比較した。
+曲率を許した一次変形の分類は Lehmann \cite[Section~1]{DsmLehmann} による。
 本稿では二つの動く圏の間で同値そのものを小拡大ごとに比較する。
 固定した dg 代数の Maurer--Cartan 元と射の障害計算
 \cite[Proposition~7.1]{DsmELO} と同様に微分の二乗を用い、
 その変化を環のファイバー積で計算する。具体的な族の接方向を Serre 積で検出するため、
 任意の Hochschild 類の有効化を仮定せずに全 Artin 次数を扱える。
 
+\paragraph{モジュライスタックの表示}
 \begin{lemma}\label{dsm:lem:stack}
 $V=\C^3$ とし、$B$ を
 $\Sym^4 V^\vee\oplus\Sym^6 V^\vee$ のうち
@@ -115,3 +172,19 @@ $v'=Av,\ w'=aw+q_2(v),\ s'=bs+r_3(v,w)$ と書ける。
 特に標準形の $\OO(1)$ はこの作用で降下し、直像の双対が $\mathcal V$ である。
 $-I$ は重み付きスカラー $-1$ を除けば $s\mapsto-s$ である。
 \end{proof}
+
+\begin{remark}[普遍分極と平方根]\label{dsm:rem:polarization}
+普遍族 $f:Z\to\mathfrak M$ の降下した分極を $L_{\rm can}$ と書くと、
+\[
+   (f_*L_{\rm can})^\vee=\mathcal V,\qquad
+   \omega_{Z/\mathfrak M}^{-1}
+       \simeq L_{\rm can}^{\otimes2}\otimes f^*\lambda .
+\]
+実際、重み付き Euler 列の中項は
+$(f^*\mathcal V\otimes L_{\rm can})\oplus L_{\rm can}^2\oplus L_{\rm can}^3$
+であり、方程式は不変なので随伴公式を適用すればよい。
+従って証明の冒頭で局所的に取った平方根は普遍族上では取れない。
+もし取れれば、$L_{\rm can}$ との比はファイバーで自明だから
+底の線束の引戻しで、その線束の二乗が $\lambda$ となる。
+ところが被覆対合は線束の二乗には自明に、$\lambda$ には符号で作用する。
+\end{remark}

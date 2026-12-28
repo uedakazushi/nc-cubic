@@ -1,0 +1,96 @@
+% !TEX root = ../nc-cubic.tex
+\paragraph{重み付き対角の計算}
+以下では対角への多項式の作用も必要になる。
+Ballard--Favero--Katzarkov \cite[Theorem~5.39 とその証明]{NFBFKKernels}
+の計算を、補題\ref{dsm:lem:period}の双加群で直接確かめる。
+同定理では一般式に孤立性を適用する。公刊版83頁の特殊化した表示には
+奇数の場合にも項が残っているが、一般式の奇数 Koszul コホモロジーは
+この場合零である（同84頁の証明末尾）。
+
+\begin{lemma}\label{dsm:lem:sectors}
+補題\ref{dsm:lem:period}の基礎環を標数零の代数閉体とし、変数の重みを $w_i$、
+重みシフトを $(1)$ とする。$\zeta\in\mu_d$ に対し
+$\zeta^{w_i}\ne1$ の変数の個数と重みの和を $c_\zeta,b_\zeta$ とし、
+それらを零と置いた式を $F_\zeta$ とする。各制限の臨界点も原点だけとする。
+対角を $\Delta$、重みシフト $k$ のグラフを $\Delta(k)$ とすると、座標を固定したベクトル空間の同型として
+\[
+ \Hom_{D(\mathcal D^e)}(\Delta,\Delta(k)[q])
+ \simeq
+ \bigoplus_{\substack{\zeta\in\mu_d\\q-c_\zeta\in2\mathbb Z}}
+ \operatorname{Jac}(F_\zeta)_{\,k+b_\zeta+d(q-c_\zeta)/2}.
+\]
+変数がないときの Jacobian 環は基礎体とする。
+$q=0$ の多項式の作用は恒等成分での剰余類であり、合成はその積である。
+\end{lemma}
+\begin{proof}
+二組の変数に対する内部次数を
+$\Lambda=\mathbb Z^2/\mathbb Z(d,-d)$ に細分し、左と右の重みをそれぞれ
+$(w_i,0),(0,w_i)$、$T$ の内部次数を $(-d,0)=(0,-d)$ とする。
+曲率 $T(F_r-F_l)$ の細分次数付き絶対導来圏で
+$Q=P_l^\vee\boxtimes P_r$ と置く。補題\ref{dsm:lem:period}と同じ関手で
+\[
+ \Psi(N)(i,j)=(P_l\otimes N\otimes P_r^\vee)_{(j,-i)}
+\]
+を取ると、$Q(-a,b)$ の像は
+$\mathcal D(a,j)\otimes\mathcal D(i,b)$ である。
+実際、式\eqref{dsm:eq:split}の左次数は $j-a$ を法 $d$ で指定されるので
+直和のうち一項だけが残る。また $Q(-a,b)$ から $N$ への射複体は
+$\Psi(N)(b,a)$ であり、恒等射は二つの恒等射の積に対応する。
+有限自由な始域からの射は絶対導来圏でもこの複体で計算できる。
+従って Yoneda の補題により $\Psi$ は $Q$ の全内部シフトの厚包で完全忠実である。
+ここでは $0\le a,b<d$ からのずれは周期で吸収した。
+
+次数の和を取る関手を $U$、その右随伴を $R$ とする。
+$R(M)_{(p,r)}=M_{p+r}$ であり、同じ総次数の成分を $d$ 個複製する。
+両関手は完全で短完全列の全複体を保つので商でも随伴である。
+$RUQ$ は $Q$ の $(a,-a)$ シフトの $d$ 項の直和となる。
+通常の座標対角を $O_\Delta$ とすると、補題\ref{dsm:lem:period}の生成の議論と
+この直和分解から $R(O_\Delta)$ とその全シフトは上記の厚包に入る。
+さらに
+\[
+   \Psi(RM)(i,j)\simeq(P_l\otimes M\otimes P_r^\vee)_{j-i}
+\]
+である。両端の斉次元の次数を $(j,-i)$ から引けば中央の成分の複製が一意に決まり、
+この選択はテンソルの平衡関係と両立するからである。
+従って $\Psi$ は $R(O_\Delta)(k,0)$ を
+$\Delta(k)(i,j)=\mathcal D(i,j+k)$ に移す。
+従って求める射は総次数で $UR(O_\Delta)$ から $O_\Delta(k)[q]$ への射となる。
+
+$UR(O_\Delta)$ の各単項式の複製を左次数の剰余 $a$ で区別する。
+各複製を $\zeta^a$ 倍して足す写像を全 $\zeta$ について並べると、
+有限 Fourier 変換により
+\[
+ UR(O_\Delta)\simeq\bigoplus_{\zeta\in\mu_d} O_{\Gamma_\zeta},
+ \qquad \Gamma_\zeta=\{y_{l,i}=\zeta^{w_i}y_{r,i}\}
+\]
+となる。実際、左の変数は剰余を $w_i$ 増やし、右の変数は剰余を保つ。
+随伴の余単位は $\zeta=1$ への射影である。
+
+各グラフの加群を補題\ref{dsm:lem:period}と同様に差分商で解消する。
+$a_i=y_{r,i}-\zeta^{-w_i}y_{l,i}$ とし、
+$F_r-F_l=\sum a_i b_i'$ と書く。
+これは $F(\zeta^{-w}y_l)=F(y_l)$ を用いて変数を一つずつ置換すればよい。
+対角に制限して双対を取ると、外積生成元の次数は $(1,-w_i)$、
+外積次数 $p$ の順序付き基底の双対を $(-1)^{p(p+1)/2}$ 倍して用いると、
+微分は $d(\phi)=-(-1)^p\phi d_K$ より
+\[
+             \sum_i a_i\epsilon_i-T\sum_i b_i'\iota_i
+\]
+である。ここで $a_i,b_i'$ は対角への制限を表す。
+移動変数では $a_i$ は各変数の非零定数倍、固定変数では零である。
+$\sum a_i b_i'=0$ なので移動部分の $b_i'$ は正則列の Koszul 関係であり、
+その収縮項は消去できる。詳しくは
+$[\iota_i\iota_j,\sum a_h\epsilon_h]=a_j\iota_i-a_i\iota_j$
+を使う。移動部分で $b_i'=\sum_j h_{ij}a_j$、$h_{ij}=-h_{ji}$ と書き、
+$M=T\sum_{i<j}h_{ij}\iota_i\iota_j$ と置くと、$e^M d e^{-M}$ でこの項は消える。
+$h_{ij}$ の重みは $d-w_i-w_j$ なので $M$ の次数は零で、二段目の交換子は消える。
+
+固定変数の外積次数による有限濾過を取ると、まず移動部分で最上外冪が残り、次数は $(c_\zeta,-b_\zeta)$ だけ動く。
+移動変数を零とした後、固定部分の $b_i'$ は $F_\zeta$ の偏微分である。
+これも正則列であり、固定部分の収縮型 Koszul 複体には外積次数零しか残らない。
+$T$ の冪を $(q-c_\zeta)/2$ とすれば表示式を得る。
+最後に多項式の乗法は随伴の余単位に乗法を合成したものなので、
+恒等成分の Koszul 増大を通してその剰余類を与える。
+乗法の合成は代表上で既に積である。非恒等成分の最上外冪の自明化は座標に依存し、
+これを同変な自明化としては用いない。
+\end{proof}
