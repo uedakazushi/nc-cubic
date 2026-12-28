@@ -1,4 +1,4 @@
-"""Build all three LuaLaTeX papers until their cross-paper references stabilize.
+"""Build all four LuaLaTeX papers until their cross-paper references stabilize.
 
 Requires latexmk, LuaLaTeX, LuaTeX-ja and the packages used by the shared preamble.
 Generated PDFs, aux files and console logs stay under build/ and are not tracked.
@@ -57,7 +57,7 @@ def main():
         current = label_state()
         problems = {name: unresolved(name) for name in PAPERS.values()}
         if round_number >= 2 and current == previous and not any(problems.values()):
-            print(f"OK: all three PDFs and cross-paper references stabilized after {round_number} rounds.")
+            print(f"OK: all four PDFs and cross-paper references stabilized after {round_number} rounds.")
             print("LIMIT: successful typesetting does not verify mathematical proofs.")
             return
         previous = current

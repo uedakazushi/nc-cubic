@@ -2,15 +2,15 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-28 / v100。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-28 / v101。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の三稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
+[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の四稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
 ## 現在の問題と到達点
 
-**第一論文の通読稿（主稿 §§27.9–27.15）**　任意の滑らかな複素次数一 del Pezzo 三様体の Ku を滑らかな三次五様体の Ku へ平滑化する。全モジュライスタックの行列式直線束 λ の零切断の近傍で構成し、零切断上では普遍三様体の相対成分、穿孔側では三次五様体のモジュライへの表現可能なエタール射を得る。Serre 三重積の余核は零切断上の λ⁴ であり、普遍特殊圏を保つ直積上の同時平滑化は存在しない。[相対対角](papers/sections/determinant_smoothing.tex)・[相対比較](papers/sections/determinant_window.tex)・[重み付き対角](papers/sections/determinant_sectors.tex)・[同時平滑化](papers/sections/determinant_moduli.tex)・[独立検証と先行研究](notes/fivefold-audit.md)。
+**[第一論文（veronese-smoothing.tex）](papers/veronese-smoothing.tex)**　任意の滑らかな複素次数一 del Pezzo 三様体の Ku を滑らかな三次五様体の Ku へ平滑化する。全モジュライスタックの行列式直線束 λ の零切断の近傍で構成し、零切断上では普遍三様体の相対成分、穿孔側では三次五様体のモジュライへの表現可能なエタール射を得る。Serre 三重積の余核は零切断上の λ⁴ であり、普遍特殊圏を保つ直積上の同時平滑化は存在しない。[相対対角](papers/sections/determinant_smoothing.tex)・[相対比較](papers/sections/determinant_window.tex)・[重み付き対角](papers/sections/determinant_sectors.tex)・[同時平滑化](papers/sections/determinant_moduli.tex)・[独立検証と先行研究](notes/fivefold-audit.md)。
 
-単独稿では補題2.7で生成次数による商を用いて相対回転を同定し、補題3.1で重み付き対角の固定成分と多項式の作用を導く。定理4.1では作用亜群上で比較を降下する。主張は定理1.1、最終段階は定理7.3（主稿定理27.52）。
+単独稿では補題2.7で生成次数による商を用いて相対回転を同定し、補題3.1で重み付き対角の固定成分と多項式の作用を導く。定理4.1では作用亜群上で比較を降下する。主張は定理1.1、最終段階は定理7.3。
 
 **接触次数の分類（通読稿 §§5–7）**　[小拡大に沿う同値の持上げ](papers/sections/determinant_lifting.tex)と[標識付き Artin 変形・接触次数](papers/sections/determinant_deformations.tex)を収録。35変数の完備化が標識付き dg Morita 変形の同型類を表す。滑らかな因子に沿う法線束の公式から、直線束 N 上で接触次数 m の同時平滑化が存在する条件は Nᵐ ≃ λ と分かる。Pic は λ で生成され位数 300。可能な m は 300 と互いに素な正整数で、底は同型を除き一意。圏族の一意性は含まない。[三次式を復元する別証明](notes/contact-cubic.md)では方程式の法線次数 2m も扱う。原稿の証明と独立読解による検証であり、外部査読・形式証明は未実施。
 
@@ -58,6 +58,7 @@
 
 | 原稿 | 内容 |
 |---|---|
+| [veronese-smoothing.tex](papers/veronese-smoothing.tex) | 第一論文。次数一 del Pezzo 三様体から三次五様体への同時平滑化、形式変形、接触次数の分類。 |
 | [nc-cubic.tex](papers/nc-cubic.tex) | 主原稿。可換実現、三次元・五次元反例、内在的判定、実現 locus |
 | [cubic-moduli-descent.tex](papers/cubic-moduli-descent.tex) | 標識、中心作用、相対積、比較核の降下・モジュライ |
 | [mixed-sklyanin-cubics.tex](papers/mixed-sklyanin-cubics.tex) | 因子別 PBW、混合 Sklyanin / Clifford 族、判別、比較核 |
@@ -75,6 +76,6 @@ python3 scripts/build_smoothing.py
 python3 scripts/build_papers.py
 ```
 
-`build_smoothing.py` は平滑化部分だけを他稿の aux なしで `build/veronese-smoothing.pdf` に組版する。主稿と同じ一組の本文を使い、引用した文献だけを収める。
+第一論文は `latexmk papers/veronese-smoothing.tex` または `python3 scripts/build_smoothing.py` で直接組版する。他稿の aux を必要とせず、`build/veronese-smoothing.pdf` と SyncTeX を出力する。本文は `papers/sections/determinant_*.tex`、文献は `papers/common/veronese-smoothing-references.tex` に置く。主稿からは V の略号で参照する。VS Code で第一論文だけを組版する場合は `papers/veronese-smoothing.tex` を開き、レシピ「LuaLaTeX (latexmk)」を選ぶ。
 
-三稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む三稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。
+四稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む四稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。

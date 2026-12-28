@@ -1,10 +1,10 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-28 / v100。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-28 / v101。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
 
-**第一論文に集中する。** 主稿 §§27.9–27.15 を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。単独の通読用 PDF は `python3 scripts/build_smoothing.py` で同じ本文から生成する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)まで同じ通読稿で読める。[証明監査](notes/fivefold-audit.md)を参照。
+**第一論文に集中する。** 独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)まで同じ原稿で読める。[証明監査](notes/fivefold-audit.md)を参照。
 
-[研究と公表の計画案](notes/publication-plan.md)に、候補ごとの中心定理・判定条件・周辺研究との分担・着手順を置く。現行三稿の本文と証明の所在を保ち、公表単位と著者・公開・投稿は両者で決める。
+[研究と公表の計画案](notes/publication-plan.md)に、候補ごとの中心定理・判定条件・周辺研究との分担・着手順を置く。現行四稿の本文と証明の所在を保つ。第一論文は独立した原稿として管理し、公表・著者・投稿は両者で決める。
 
 ## 1. 研究目標・達成基準（研究固有）
 
@@ -77,7 +77,7 @@
 - [計画案](notes/publication-plan.md)に従い、第一論文の通読稿は後続稿に証明を依存させない。五次元の偶符号比較は必要な長さで掲載先を決める。三次元の反例と肯定例は同じ分類証明に組み込む。
 - point / Poisson スキームの一致・不一致は可換実現から得られる幾何学的情報の限界を示す補助例。成立範囲の検証は [ku-realization.md](notes/ku-realization.md) に置き、独立の最優先予想にしない。
 - 精密算術・中心作用・Picard 障害・周期の課題は [moduli-descent.md](notes/moduli-descent.md) を参照し、実現可能性の特徴付けに必要なら優先度を上げる。
-- 現行三稿から、後続未公表稿に証明を依存しない単位で公表用原稿を整える。先行研究と一次資料・適用範囲・論理依存を確認し、反例と構成結果を適切に関連付ける。新規性の網羅的確認・外部査読・形式証明は未完了。
+- 現行四稿から、後続未公表稿に証明を依存しない単位で公表用原稿を整える。先行研究と一次資料・適用範囲・論理依存を確認し、反例と構成結果を適切に関連付ける。新規性の網羅的確認・外部査読・形式証明は未完了。
 
 ## 4. 正本・依存関係・再現
 

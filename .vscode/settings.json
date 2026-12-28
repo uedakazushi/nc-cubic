@@ -2,7 +2,7 @@
   "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/build",
   "latex-workshop.latex.tools": [
     {
-      "name": "build-three-papers",
+      "name": "build-all-papers",
       "command": "python3",
       "args": [
         "%WORKSPACE_FOLDER%/scripts/build_papers.py"
@@ -21,9 +21,9 @@
   ],
   "latex-workshop.latex.recipes": [
     {
-      "name": "LuaLaTeX: all three papers with cross-references",
+      "name": "LuaLaTeX: all four papers with cross-references",
       "tools": [
-        "build-three-papers"
+        "build-all-papers"
       ]
     },
     {
