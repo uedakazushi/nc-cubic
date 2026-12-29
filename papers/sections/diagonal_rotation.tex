@@ -1,0 +1,60 @@
+% !TEX root = ../diagonal-cubics.tex
+\section{回転を保つ比較と変数の追加}\label{dpc:sec:rotation}
+回転を保つ場合は、規格化で失われる情報も一つの Hochschild 数で検出できる。
+$2\le p\le4$ を $N+p\equiv2\pmod3$ となるように取り、
+$W=\sum_{a=1}^p w_a^3$ とする。回転と周期から
+\[
+ \mathcal S_p(\cQ)=
+   \bigl(\cQ\otimes\MF^\ZZ(W)\bigr)^{\ZZ/3}
+\]
+を作る。生成元は $\Rot\otimes(-1)$、その三乗の自明化は
+$\Rot^3\simeq[2]$ と $(-3)=[-2]$ から取る。ここで $(-1)$ は内部シフトである。
+
+\begin{proposition}\label{dpc:prop:suspension}
+$k'=(N+p-2)/3$ と置くと
+\[
+       \dim\HH_{k'}(\mathcal S_p(\cQ))\le N+p
+\]
+であり、等号は $\mathsf P(D)$ と同値である。
+\end{proposition}
+\begin{proof}
+命題\ref{dpc:prop:cover}および補題\ref{dpc:lem:sum}から
+$\mathcal S_p(\cQ)\simeq\cQ(D\oplus0_p,f+W)$ である。
+実際、群と乗数を変えずに新変数への作用を自明とし、被覆を $F+W$ とすればよい。
+この被覆は分離和の勾配により滑らかである。
+定理\ref{dpc:thm:unmarked}をこの圏に適用すると上界が得られ、
+等号条件は $E=(D\oplus0_p)^0$ に対する $\mathsf P(E)$ となる。
+
+規格化の式から $E$ の末尾 $p$ 列は全て同じ
+$-(D\one,0)^t/(N+p)$ である。ここで $(D\one,0)^t$ は $D\one$ の末尾に
+$p$ 個の零を付けた列ベクトルを表す。
+$\mathsf P(E)$ の置換行列を $T$ とし、末尾の相異なる二つの添字 $a,b$ を取る。
+$E(e_a-e_b)=0$ より $T(e_a-e_b)=e_a-e_b$ である。
+$1\ne-1$ なので $T$ は両方の添字を固定する。
+従って \eqref{dpc:eq:cycles} によりこの二列は零で、$D\one=0$ となる。
+ゆえに $E=D\oplus0_p$ であり $\mathsf P(D)$ を得る。
+逆に $\mathsf P(D)$ なら $D\one=0$ で、置換に $p$ 個の固定点を加えればよい。
+\end{proof}
+
+\begin{proof}[定理\ref{dpc:thm:marked}の証明]
+回転と周期を保つ同値は $\mathcal S_p$ の同値を誘導する。
+可換な三次式への変数の追加では命題\ref{dpc:prop:suspension}の等号が成り立つ。
+これが必要性であり、十分性は定理\ref{dpc:thm:construction}による。
+\end{proof}
+
+\begin{remark}\label{dpc:rem:multiple}
+$N=3k$ で回転を指定しない場合にも
+\[
+        \dim\HH_k(\cQ)=
+        \begin{cases}
+        1 & D\one\in\FF\one,\\
+        0 & \text{それ以外}
+        \end{cases}
+\]
+は従う。実際、命題\ref{dpc:prop:count}の固定点計算で $\sum m_j=3k=N$
+を満たすには全座標が同じレベルで $m=\one$ でなければならない。
+$K$ にスカラーが入ることも許すと、指標を相殺する唯一の元は
+$g=-D\one$ であり、これがスカラーかどうかだけが問題となる。
+この一つの次数からは置換は復元できない。
+変数を追加する操作には指定した回転が必要である。
+\end{remark}

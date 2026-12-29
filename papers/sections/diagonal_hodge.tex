@@ -1,0 +1,88 @@
+% !TEX root = ../diagonal-cubics.tex
+\section{二つの部分集合による固定点公式}\label{dpc:sec:hodge}
+まず $N$ の合同類によらない線型関係を導入する。$K\subset\FF^N$ と
+その上の交代形式 $B$ に対し
+\begin{equation}\label{dpc:eq:relation}
+ L(K,B)=\{(x,y):\, x-y\in K,\ (x+y)\cdot h=B(x-y,h)\ \ (h\in K)\}.
+\end{equation}
+差 $x-y$ を指定すると和の自由度は $N-\dim K$ だから $\dim L=N$ である。
+$h=x-y$ を代入すると $x\cdot x=y\cdot y$ を得る。
+特に任意の二解の差の左右の長さの二乗が $\FF$ で等しい。
+命題\ref{dpc:prop:cover}の $K,B$ に対しては
+\begin{equation}\label{dpc:eq:graph}
+       L(K,B)=\{((I+D)v,(I-D)v):\,v\in\FF^N\}.
+\end{equation}
+実際、右辺は定義式を満たし、和から $v$ が回収できる。
+また $L$ から差の像として $K$、和との内積から $B$ が一意に戻る。
+
+以下この節では $3\nmid N$, $D\one=0$ とする。$P=\one^\perp$,
+$\bar K=K\oplus\FF\one$ とし、$B$ を $\one$ 上零として $\bar B$ に延長する。
+$K\subset P$ なので $\bar L=L(\bar K,\bar B)$ は
+\begin{equation}\label{dpc:eq:scalar}
+ \bar L=(L(K,B)\cap(P\times P))\oplus\FF(\one,-\one).
+\end{equation}
+$L(K,B)$ 自身では最後の直線を $\FF(\one,\one)$ に替えればよい。
+部分集合 $U\subset\{1,\ldots,N\}$ に対して $x_U$ を
+$U$ 上 $-1$、補集合上 $1$ の符号ベクトルとする。
+$\FF$ では $x_U=\one+\one_U$ である。
+
+\begin{proposition}\label{dpc:prop:count}
+任意の $i>0$ について
+\[
+ \dim\HH_i(\cQ)=
+ \#\{(U,V):\,|U|+|V|=N-3i,\ (x_U,x_V)\in\bar L\}.
+\]
+特に二つの寄与 $(U,V),(U',V')$ は
+\begin{equation}\label{dpc:eq:distance}
+       |U\mathbin\triangle U'|\equiv |V\mathbin\triangle V'|\pmod3
+\end{equation}
+を満たす。ここで $\triangle$ は対称差である。
+\end{proposition}
+\begin{proof}
+命題\ref{dpc:prop:cover}により、正次数では例外列を除く前の
+$D^b(Y)^{K,B}$ で計算できる。不変三次式の滑らかな開集合は連結で
+Fermat 式を含む。相対商の中心指標成分も相対的に smooth proper なので
+\cite[Theorem~3.5]{DPCPerry}により $F=\sum x_j^3$ としてよい。
+
+ねじれ付き固定点公式 \cite[Theorem~5]{DPCBP} は
+$g\in K$ ごとに $\HH_i(Y^g)$ に指標 $h\mapsto\zeta^{B(g,h)}$
+を掛けた不変部分を取る。逆指標の規約でも $g\mapsto-g$ で和が一致する。
+$Y^g$ は $I=\{j:g_j=a\}$ ごとの Fermat 切断の非交和である。
+$|I|\le2$ の場合は正次数の寄与がない。
+それ以外で $p-q=i>0$ となる $H^{p,q}$ は中間原始部分に限られる。
+留数表示 \cite{DPCGriffiths}で Jacobian 環の基底を
+$\prod_{j\in I}x_j^{e_j-1}$ とすれば
+\[
+ e_j\in\{1,2\},\quad \sum_{j\in I} e_j=3(q+1),\qquad p+q=|I|-2 .
+\]
+$e_j=1$ のとき $m_j=1$、$e_j=2$ のとき $m_j=-1$、
+$I$ の外では $m_j=0$ と置く。留数分子の体積形式も含めた指標は
+$h\mapsto\zeta^{m\cdot h}$ であり、整数として $\sum m_j=3i$ である。
+従って $u=-g+a\one$ と置くと、不変性の条件は
+\[
+          m\cdot h=\bar B(u,h)\quad(h\in\bar K)
+\]
+となる。$\one$ での等式は $\sum m_j=3i$ による。
+
+各座標で $m_j,u_j$ のちょうど一方が非零なので
+$x=m+u,\ y=m-u$ は符号ベクトルで $(x,y)\in\bar L$ となる。
+$x=x_U,\ y=x_V$ のとき、符号を整数に持ち上げても $m_j=(x_j+y_j)/2$ だから
+$\sum m_j=N-|U|-|V|$ を得る。逆にこの等式と $\bar L$ への所属から
+$m,u$ を戻せる。$u=-g+a\one$ の表示は一意であり、
+$3i>0$ よりその零集合 $I$ は空でない。
+$3i=|I|-2\#\{j:m_j=-1\}$ から $|I|\ge3$ で、
+$e_j$ の和は三の倍数、対応する $q$ は非負となる。これで全単射を得た。
+最後に二解の差の長さの二乗を比べれば \eqref{dpc:eq:distance} が従う。
+\end{proof}
+
+\begin{remark}\label{dpc:rem:indicators}
+実際の検算では、$|U|+|V|=N-3i$ のとき和が $P$ に属することを使い、
+\eqref{dpc:eq:graph}と\eqref{dpc:eq:scalar}から得る
+\[
+ D(\one_U+\one_V)=\one_U-\one_V-
+                    \frac{|U|-|V|}{N}\one
+\]
+だけを調べればよい。$D=0$ で定理\ref{dpc:thm:unmarked}の次数を取ると、
+$U,V$ は等しい $d$ 元集合に限られる。実際、差が定数であり、
+$2d<N$ なので両方の外に点がある。これで可換側の値 $\binom Nd$ が得られる。
+\end{remark}

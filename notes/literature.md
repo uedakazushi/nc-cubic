@@ -179,7 +179,7 @@ Joseph H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Text
 
 ## 8. 再現の入口
 
-README の再生成手順で、ソース参照、二次・三次の保存済み証明書、LuaLaTeX 組版を確認できる。`python3 scripts/check_sources.py` で五稿の入力・引用・ラベル・他稿参照を検査し、ルートで `python3 scripts/build_papers.py` を実行して組版する。PDFは `build/veronese-smoothing.pdf`、`build/veronese-periods.pdf`、`build/nc-cubic.pdf`、`build/cubic-moduli-descent.pdf`、`build/mixed-sklyanin-cubics.pdf`、SyncTeXも同じ `build/` に出す。次数三の検証は Python・NumPy と C++17 コンパイラを用い、大きな行列を `build/jacobi-vertex/` に再生成する。証明に必要なテンソル・選択行・検証コードを保存し、再生成できる大行列自体は収録しない。
+README の再生成手順で、ソース参照、二次・三次の保存済み証明書、LuaLaTeX 組版を確認できる。`python3 scripts/check_sources.py` で六稿の入力・引用・ラベル・他稿参照を検査し、ルートで `python3 scripts/build_papers.py` を実行して組版する。PDFは `build/veronese-smoothing.pdf`、`build/veronese-periods.pdf`、`build/nc-cubic.pdf`、`build/cubic-moduli-descent.pdf`、`build/mixed-sklyanin-cubics.pdf`、SyncTeXも同じ `build/` に出す。次数三の検証は Python・NumPy と C++17 コンパイラを用い、大きな行列を `build/jacobi-vertex/` に再生成する。証明に必要なテンソル・選択行・検証コードを保存し、再生成できる大行列自体は収録しない。
 
 trace–Hessian の中心係数・八次代数 trace、全次元の KS 例、split Hesse の有理式と j 差、混合係数の二次恒等式についても、README と `notes/validation.md` にある該当手順と確認範囲を参照する。厳密な記号計算による係数検証を、未公表入力の非可換中心性・完備 MF 移送・一般点復元の全証明の独立検証と同一視しない。任意次元・任意基底の主張は、有限個の計算例だけでなく本文の相対証明に依拠する。
 

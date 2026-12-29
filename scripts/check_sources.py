@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAPERS = {
     "smoothing": "veronese-smoothing",
     "periods": "veronese-periods",
+    "diagonal": "diagonal-cubics",
     "main": "nc-cubic",
     "moduli": "cubic-moduli-descent",
     "mixed": "mixed-sklyanin-cubics",
@@ -97,7 +98,7 @@ def audit(only=None):
         assert refs <= labels[tag].keys(), \
             f"{name}: use explicit paperref for external/missing labels: {sorted(refs-labels[tag].keys())}"
         external = re.findall(r"\\paper(?:ref|eqref|pageref)\{([^}]+)\}\{([^}]+)\}", text)
-        if tag in {"smoothing", "periods"}:
+        if tag in {"smoothing", "periods", "diagonal"}:
             assert not external, f"{tag} must not depend on other papers"
         for target, key in external:
             if "#" in target + key:
