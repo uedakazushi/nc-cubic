@@ -1,6 +1,6 @@
 # 非可換三次の可換実現をめぐる研究と公表の計画
 
-2026-12-30 / v108。大川・植田共同研究の検討案。[研究方針](../00_research_plan.md)を先に読む。現稿に証明のある主張とこれから試す課題を分ける。論文の切り分け、著者、プレプリント公開、投稿は両者の合意後に決める。
+2026-12-30 / v109。大川・植田共同研究の検討案。[研究方針](../00_research_plan.md)を先に読む。現稿に証明のある主張とこれから試す課題を分ける。論文の切り分け、著者、プレプリント公開、投稿は両者の合意後に決める。
 
 ## 1. 全体を貫く問い
 
@@ -53,7 +53,7 @@
 
 | 優先順・候補 | 現稿の中心結果と読者にとっての意義 | 公表を決める検証・次の一手 |
 |---|---|---|
-| 三乗根交換型の全変数数 | [独立稿](../papers/diagonal-cubics.tex) 主定理 A・B。$3\nmid N$ で単一の Hochschild 数から実同値まで、回転と三乗周期を保つ場合は全 $N$ を判定。五変数の分類と異なる、数え上げと転置による一様な証明 | [監査](diagonal-cubics.md)。各作用の積、三巡回の補正と次数差を再点検。$3\mid N$ の無標識の判定、全対角係数の三様体との分担を詰める |
+| 三乗根交換型の全変数数 | [独立稿](../papers/diagonal-cubics.tex) 主定理 A–D。$N\ne6$ では高々三つの Hochschild 数から実同値まで、回転と三乗周期を保つ場合は全 $N$ を判定。六変数の負符号の Fermat 点では判別式3の K3 曲面と数値格子により四次元の反例を得る | [監査](diagonal-cubics.md)。各作用の積、三巡回の補正と次数差を再点検。六変数の非実現の二証明、単一の連結族、文献の判別式の記述を照合し、型 (4,2) の他の係数を調べる |
 | 並行して完成を目指す短い論文　対角量子三次三様体 | [HH 判定](../papers/sections/narrow_diagonal_clifford.tex) `ndc:cor:hh-characterization`。五変数対角量子多項式環の非零中心三次商で全 coherent 圏が smooth proper のとき、全残余圏の $\dim HH_1=5$、可換三次三様体の Ku と同値、そうした圏との smooth proper 変形連結性が同値。反例と肯定例を一つの分類にまとめる | 六乗根への還元、ねじれ HH、三角形型の分離、巡回型の核と型 II の双対三次を一続きで監査。第一論文に依存しないので先に整えば公表順を入れ替えられる |
 | 次の主力　三次四様体の幾何的変形 | [rotation の持上げ](../papers/sections/rotation_preserving_deformations.tex)と[Clifford 族](../papers/sections/mixed/interfactor_clifford_versal.tex)。形式変形22方向のうち幾何的な20方向を特徴付け、混合18と因子2による族で稠密開を実現する | 特殊点の標識、相対半直交分解、rotation 付き核の延長、Kodaira–Spencer 写像の階数20、有限エタール底変更を検査。全係数への拡張は保留 |
 | その次　固定境界の Sklyanin 族 | `ifp:thm:factorization` → `euk:thm:universal-kernel` → [smooth locus と実比較](../papers/sections/mixed/multicentral_bertini.tex)。所定の因子別多中心族で全 smooth 係数を扱う | 厳密な中心変数、三項の comonad と対角の局所性を点検。滑らかさを判定する $X_{\rm pol}$ と逐次比較先 $Y_{\rm it}$ の同定、旗の選択独立性を優先する |

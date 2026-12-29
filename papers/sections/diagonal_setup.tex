@@ -57,6 +57,27 @@ $\cQ\simeq\Ku(X)$ がある滑らかな三次超曲面 $X\subset\PP^{N-1}$ に�
 存在するための必要十分条件は $\mathsf P(D)$ である。
 \end{maintheorem}
 
+\begin{maintheorem}[三の倍数で回転を指定しない場合]\label{dpc:thm:multiple}
+$N=3k\ge9$ とし、$P=\one^\perp$、$V=P/\FF\one$ と置く。
+次の三条件は定理\ref{dpc:thm:unmarked}の \textup{(iii)}, \textup{(iv)} の
+それぞれと同値である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $(\dim\HH_k,\dim\HH_{k-1},\dim\HH_{k-2})(\cQ)=(1,0,\binom N3)$。
+ \item $D\one\in\FF\one$ であり、誘導される $\bar D$ の $V$ 上の
+ Cayley 変換が定義されていて、座標の置換から誘導される。
+ \item $D$ は $\one s^t-s\one^t$ を加えて条件 $\mathsf P$ を満たす行列にできる。
+\end{enumerate}
+さらに $\dim\HH_k=1$ と $\HH_{k-1}=0$ の下で $\dim\HH_{k-2}\le\binom N3$ である。
+\end{maintheorem}
+
+\begin{maintheorem}[四次元における反例]\label{dpc:thm:exception}
+$N=6$, $r=e_1-e_3$, $s=e_2-e_4$, $D=rs^t-sr^t$,
+$f=z_1^3+\cdots+z_6^3$ とする。$D^b(\qgr A)$ は smooth proper で、
+$\cQ(D,f)$ は Picard 数 $20$、判別式の絶対値 $3$ の K3 曲面の導来圏と同値である。
+これはある滑らかな可換三次四様体の残余圏と連結な smooth proper 族に入るが、
+どの滑らかな可換三次四様体の残余圏とも同値でない。
+\end{maintheorem}
+
 回転を保つとは、同値を介して二つの回転を結ぶ可逆双加群の同型を与え、
 その三回の合成を指定した周期と整合させることをいう。
 周期は回転と可換な周期であり、次数差による有限群作用に使う。
@@ -65,6 +86,8 @@ $\cQ\simeq\Ku(X)$ がある滑らかな三次超曲面 $X\subset\PP^{N-1}$ に�
 \cite[Theorem~3.5]{DPCPerry}を用いる。難点は (i) から置換を復元することと、
 その置換から実際に比較双加群を作ることにある。
 五変数でも二つの段階を区別する必要がある。
+一方、定理\ref{dpc:thm:exception}では通常の Hochschild 数が全て一致し、
+回転を忘れた後も残る障害は数値 Grothendieck 群の整係数の形式に現れる。
 三次三様体と三次五様体では、偶然どちらも $i=1$ となる。
 
 \subsection{行列表示と滑らかさ}
@@ -143,7 +166,8 @@ $\OO_Y(-b)$ からの評価射となる。この説明は $a=0$ にも通用し�
 \end{proof}
 
 \begin{lemma}\label{dpc:lem:twist}
-$s\in\im D$ とする。$D'=D+\one s^t-s\one^t$ に対して中心三次式 $f'$ があり、
+$s$ は $f$ に現れる全単項式の指数 $m$ に対し $s\cdot m=0$ を満たすとする。
+特に $s\in\im D$ ならよい。$D'=D+\one s^t-s\one^t$ に対して中心三次式 $f'$ があり、
 $\cQ(D,f)\simeq\cQ(D',f')$ となる。特に $3\nmid N$ なら $D^0$ を使える。
 \end{lemma}
 \begin{proof}

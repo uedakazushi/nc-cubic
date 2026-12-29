@@ -1,10 +1,19 @@
 # 計算の再現
 
-2026-12-30 / v108。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v109。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 三乗根交換型の可換実現
 
 `python3 computations/verify_diagonal_permutation.py` で [三乗根交換稿](../papers/diagonal-cubics.tex) §§2–3 の式を検算する。NumPy を用いて規格化した五変数の729行列、七変数の14,348,907行列の各寄与を数え、最大値を取る行列の集合を奇数長の巡回のみを持つ置換と比較する。固定レベルから独立にも五変数の全行列と七変数の130行列を調べる。計算法と数表は [監査](../notes/diagonal-cubics.md) にある。
+
+[verify_diagonal_quotient.py](verify_diagonal_quotient.py) は三乗根交換稿 §§7–8 の検算。六変数の規格化した729行列で二次数の次元、符号と巡回型、負符号の許容単項式を調べる。九・十二・十五変数ではそれぞれ50例。前節のスクリプトを読み込む。
+
+[verify_diagonal_k3.py](verify_diagonal_k3.py) は同稿 §§8–9 の検算。負符号の234作用から位数81の群へ移す936回の転置、二つの判別形式、偏極の数値例と階数20の Fourier 変換に使う多項式を調べる。
+
+```
+python3 computations/verify_diagonal_quotient.py
+python3 computations/verify_diagonal_k3.py
+```
 
 ## 行列式族
 

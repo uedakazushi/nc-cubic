@@ -1,6 +1,6 @@
 # 現行研究ノート — 入口
 
-2026-12-30 / v108。[研究方針](../00_research_plan.md) を最初に読む。
+2026-12-30 / v109。[研究方針](../00_research_plan.md) を最初に読む。
 
 旧全称予想は否定されている。現在の中心課題は可換実現可能なクラスの特徴付け、実現 locus、実比較核の構成である。第一論文は [veronese-smoothing.tex](../papers/veronese-smoothing.tex) に置く。原稿の主張と、実行した検算・独立読解の範囲は [検証範囲](validation.md) を参照する。
 
@@ -10,7 +10,7 @@
 | [fivefold-audit.md](fivefold-audit.md) | 第一論文の相対対角、Orlov の窓、固定成分、作用亜群への降下、標識付き同値の小拡大、接触次数の独立検証、自己同値の作用と平滑化の補間、零切断での形式分類・エタール近傍での実現と次数、文献比較 |
 | [polar-pencil.md](polar-pencil.md) | 完全偏極で得る束の特異値の数の独立な計算、特異値に作用する全対称群と二乗根の符号 |
 | [periods.md](periods.md) | 中間 Jacobian の極限、交叉格子と留数、Jacobian 環の平坦極限、法微分、接空間による復元、一般 Torelli と同種写像の範囲 |
-| [diagonal-cubics.md](diagonal-cubics.md) | 三乗根で交換する三次式の可換実現、群作用の積と内部シフト、回転を指定した場合、二つの部分集合の数え上げ |
+| [diagonal-cubics.md](diagonal-cubics.md) | 三乗根で交換する三次式の可換実現、群作用の積と内部シフト、回転を指定した場合、三の倍数での判定、判別式3の K3 曲面から得る四次元の反例と格子障害 |
 | [contact-cubic.md](contact-cubic.md) | 全モジュライ上で二重積から原始三次式を取り出す別証明。法線次数 2m と、固定した特殊圏の弧へ適用する際の制約 |
 | [ku-realization.md](ku-realization.md) | 三次元・五次元反例、周期付き生成対象と実比較、二成分への延長、対角量子三様体、分離比較、回復・point/Poisson 障害 |
 | [mixed-sklyanin.md](mixed-sklyanin.md) | 因子別 PBW・中心変数、多中心比較、relative smoothness、Eckardt/root・零係数境界 |

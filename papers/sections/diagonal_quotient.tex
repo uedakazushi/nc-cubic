@@ -1,0 +1,158 @@
+% !TEX root = ../diagonal-cubics.tex
+\section{スカラー直線と三元集合}\label{dpc:sec:quotient}
+$N=3k$ とし、$P=\one^\perp$、$V=P/\FF\one$ に誘導される非退化内積を用いる。
+$\dim\HH_k=1$ を仮定すると、注意\ref{dpc:rem:multiple}より $D\one\in\FF\one$ である。
+$\bar D$ を $V$ 上の誘導作用素とする。これを変えずに補題\ref{dpc:lem:twist}で
+$s=De_N$ と取れば、最後の列と行が零になり、行和も
+$D\one-(D\one)_N\one=0$ となる。以下この表示で計算する。
+特に $K=\im D$ は $P$ に含まれ、$\one$ を含まない。
+
+$\bar K=K\oplus\FF\one$ とし、$\one$ を根基とする延長 $\bar B$ を取る。
+$\bar L=L(\bar K,\bar B)$ は今度は
+\begin{equation}\label{dpc:eq:modulo}
+  \bar L=\{(x,y)\in P^2:x-y\equiv D(x+y)\pmod{\FF\one}\}
+\end{equation}
+である。実際、差が $P$ に入り、$\one$ に対する条件から和も $P$ に入る。
+$K$ 上の条件は $B$ の非退化性によって表示した合同式と同値になる。
+従って $(\one,0),(0,\one)\in\bar L$。左右のスカラーを除いた関係は
+$V$ 上の $\{((I+\bar D)v,(I-\bar D)v):v\in V\}$ である。
+
+\begin{lemma}\label{dpc:lem:degrees}
+$i\ge0$ に対し $\dim\HH_i(\cQ)$ は
+\[
+       |U|+|W|=N-3i,\qquad (\one_U,\one_W)\in\bar L
+\]
+を満たす組の個数である。特に $|U|,|W|$ はそれぞれ三の倍数である。
+\end{lemma}
+\begin{proof}
+$i>0$ については命題\ref{dpc:prop:count}の証明で
+$u=-g+a\one$ の一意性に $K\cap\FF\one=0$ を使い、
+符号ベクトルから独立に $(\one,0),(0,\one)$ を引けばよい。
+$i=0$ でも $m\ne0$ の寄与は同じである。非空のレベルはこのとき
+偶数個の座標を持ち、二座標なら三点の定数を除く二次元が留数に対応する。
+$m=0$ の解は $u\in\operatorname{rad}\bar B$ が全座標で非零の二つである。
+固定成分の周囲コホモロジーは対角作用で不変なので、$B$ の非退化性から
+$g=0$ でだけ残る。その次元 $N-1$ から例外列の $N-3$ を引いた二次元と
+この二解が対応する。
+\end{proof}
+
+$\bar L$ の左右の核を
+\[
+ A=\{x:(x,0)\in\bar L\},\qquad A'=\{y:(0,y)\in\bar L\}
+\]
+と書く。これらは $\one$ を含む全等方部分空間である。
+$\bar L$ は左右の内積の差について極大全等方なので、
+その左射影は $A^\perp$、右射影は $(A')^\perp$ である。
+実際、左射影と直交する $x$ に対し $(x,0)$ は $\bar L^\perp=\bar L$ に入る。
+従って関係は等長同型
+\[
+                     \phi:A^\perp/A\xrightarrow{\sim}(A')^\perp/A'
+\]
+を誘導する。補題\ref{dpc:lem:degrees}から $\HH_{k-1}=0$ は $A,A'$ のいずれも
+三元集合の指示ベクトルを含まないことと同値である。
+
+\begin{lemma}[三元集合の重複の評価]\label{dpc:lem:collisions}
+$N=3k\ge9$ とする。$\one$ を含み、三元集合の指示ベクトルを含まない
+全等方部分空間 $A\subset\FF^N$ を取る。$v\in A^\perp/A$ に対し、
+指示ベクトルが $v$ を表す三元集合の個数を $n_A(v)$ とし、
+指示ベクトルが $A$ に入る六元集合の個数を $b_A$ とする。このとき
+\[
+                \sum_v n_A(v)^2+2b_A\ \le\ \binom N3,
+\]
+等号は $A=\FF\one$ の場合に限る。
+\end{lemma}
+\begin{proof}
+指示ベクトルが $A^\perp$ に入る三元集合をここで有効と呼び、
+有効でない三元集合の数を $M$ とする。
+同じ $v$ を表す相異なる二つの有効な集合 $U,U'$ は互いに素である。
+その差は等方であり、対称差の大きさが $2,4,6$ のうち三の倍数であるためである。
+従って $n_A(v)\le N/3$。
+
+$U$ と同じ類に別の $U'$ が存在するとき、$U$ の二点を含む有効な三元集合は
+$U$ に限る。実際、他の候補 $C$ について
+$\one_C\cdot(\one_U-\one_{U'})=2-|C\cap U'|$ は $1$ または $2$ になる。
+このような $U$ の総数を $b$ とする。各 $U$ の一点を外の点に交換すると
+$3(N-3)$ 個の有効でない三元集合を得る。各結果から元に戻すには
+残した二点を選べばよく、その二点で $U$ が一意であるから重複は高々三回。
+従って
+\begin{equation}\label{dpc:eq:charge}
+         \sum_v n_A(v)(n_A(v)-1)\le (N/3-1)b\le M/3 .
+\end{equation}
+
+次に $b_A$ に数えた六元集合 $S$ を取る。$N=9$ なら補集合の指示ベクトルが
+$A$ に入ってしまうので $b_A=0$ である。$N\ge12$ とする。
+$S$ と二点で交わる三元集合は全て有効でなく、各 $S$ に $15(N-6)$ 個ある。
+固定した二点を含むこの種の六元集合は高々 $N-2$ 個である。
+実際、相異なる二つは内積零よりちょうど三点で交わる。
+固定した二点を除いた四元集合は互いに一点で交わるので、
+実指示ベクトルの Gram 行列が正定値となる。
+各三元集合についてその中の二点の選択が三通りであることも含めると
+\[
+       15(N-6)b_A\le3(N-2)M,\qquad
+       2b_A\le\frac{2(N-2)}{5(N-6)}M\le\frac23 M.
+\]
+$b_A>0$ なら \eqref{dpc:eq:charge} の最後の不等式は狭義である。
+実際、$S$ と二点で交わる三元集合のうち、$S$ の内外にまたがる二点は
+いかなる有効な三元集合にも延長できず、三回の重複は起こらない。
+従って $M>0$ なら両評価の和は $M$ より小さい。
+$\sum_v n_A(v)=\binom N3-M$ より所要の評価を得た。
+$M=0$ なら全ての三元集合の指示ベクトルの差が $P$ を張るから
+$A\subset\FF\one$ となる。逆に $A=\FF\one$ なら三元集合は全て有効で
+相異なる類を表し、$b_A=0$ となる。
+\end{proof}
+
+\begin{proposition}\label{dpc:prop:quotient-graph}
+定理\ref{dpc:thm:multiple}の上界および \textup{(i)} から \textup{(ii)} が成り立つ。
+\end{proposition}
+\begin{proof}
+$N-3(k-2)=6$ だから、型は $(3,3),(6,0),(0,6)$ のみである。よって
+\[
+ \dim\HH_{k-2}=\sum_v n_A(v)n_{A'}(\phi v)+b_A+b_{A'}
+ \le \tfrac12\left(\sum_v n_A(v)^2+2b_A+\sum_w n_{A'}(w)^2+2b_{A'}\right).
+\]
+補題\ref{dpc:lem:collisions}により上界を得る。
+等号なら $A=A'=\FF\one$ であり、$\phi$ は $V$ 上で三元集合の類全体を
+保つ等長変換である。従って $I+\bar D$ は可逆で、
+$\phi=(I-\bar D)(I+\bar D)^{-1}$ となる。
+
+相異なる三元集合の交わりの大きさは $0,1,2$ のいずれかであり、
+内積により区別される。従って交わりの大きさは保存される。
+どの二つも二点で交わる三元集合の最大族は固定二点を含む $N-2$ 個の族である。
+実際、補題\ref{dpc:lem:extremal}で見たように、共通二点を持たない族は
+高々四つである。これで二元集合の置換が得られ、
+二つの最大族が一つの三元集合を共有することから二元集合の交わりも分かる。
+再び一点を固定した最大族を使えば、三元集合の置換は座標置換から来る。
+これらの指示ベクトルの差が $V$ を張るので $\phi$ 自身がこの置換から来る。
+\end{proof}
+
+\begin{lemma}[置換の持上げと中心式]\label{dpc:lem:lift}
+$N=3k\ge6$ とし、$D\one\in\FF\one$ とする。
+$V$ 上の Cayley 変換が座標置換 $T$ から誘導されるなら、
+$T$ の全ての巡回は奇数長である。$E=(I-T)(I+T)^{-1}$ と置くと、
+$E=D+\one s^t-s\one^t$ と書け、この $s$ による twist は
+任意の中心三次式を保つ。
+\end{lemma}
+\begin{proof}
+偶数長の巡回があれば、交互符号の固有ベクトルは $P$ に入り、$V$ でも非零である。
+Cayley 変換には $-1$ 固有値がないため矛盾する。
+$D,E$ は $V$ 上で同じ作用を誘導するから、$D-E$ の交代形式は $P\times P$ 上零である。
+$e_i-e_N,e_j-e_N$ に代入すれば $s=(D-E)e_N$ で表示した式を得る。
+
+中心三次単項式の指数を $m$ とすれば $m\in P$、$Dm=0$ より $Em=c\one$、
+$c=s\cdot m$ である。もし $c\ne0$ なら $(I-T)m=2c\one$ であるから、
+各巡回で指数は法三で一定の非零の差を持つ。この場合、全ての巡回長は三の倍数で、
+各三歩で $0,1,2$ が一回ずつ現れる。非負の指数の和は少なくとも $N$ となり、
+三次式には不可能である。従って $c=0$ であり、補題\ref{dpc:lem:twist}を適用できる。
+\end{proof}
+
+\begin{proof}[定理\ref{dpc:thm:multiple}の証明]
+命題\ref{dpc:prop:quotient-graph}と補題\ref{dpc:lem:lift}により
+(i) から (ii)、(ii) から (iii) が従う。
+(iii) の行列を $E$ と書く。$\mathsf P(E)$ より $E\one=0$ で、
+$D\one$ はスカラー、$D$ と $E$ は $V$ 上で同じ作用を誘導する。
+従って (ii) が成立し、補題\ref{dpc:lem:lift}と定理\ref{dpc:thm:construction}により
+可換実現を得る。逆に可換三次の残余圏と変形連結なら、
+補題\ref{dpc:lem:degrees}で $D=0$ として (i) を得る。
+実際、三元集合の異なる二つの指示ベクトルがスカラーを法として一致することはなく、
+六元集合の指示ベクトルはスカラーでない。最後に\cite[Theorem~3.5]{DPCPerry}を使えばよい。
+\end{proof}

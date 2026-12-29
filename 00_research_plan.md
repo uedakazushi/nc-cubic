@@ -1,6 +1,6 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-30 / v108。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-30 / v109。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
 
 **第一論文に集中する。** 独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)に続き、[標識の変更](papers/sections/determinant_unmarked.tex)と[平滑化の補間](papers/sections/determinant_variation.tex)、[零切断全体での形式分類](papers/sections/determinant_relative.tex)、[エタール近傍での実現](papers/sections/determinant_algebraic.tex)まで同じ原稿で読める。[穿孔側の一般次数](papers/sections/determinant_degree.tex)と[三次式の束](papers/sections/determinant_pencil.tex)は §4 と命題7.1 の判別式の計算から読める。[証明監査](notes/fivefold-audit.md)を参照。
 
@@ -28,6 +28,7 @@
 | 中間 Jacobian の極限 | [周期稿](papers/veronese-periods.tex) 主定理 A・B、定理4.4・6.1。二乗底変更後に $H^5_{\rm lim}\simeq H^3(Z_H)(-1)$ を整偏極込みで得る。局所周期写像は方程式の $u$ 座標で階数35、三様体の像の閉包は三次五様体の像の閉包で因子。全パラメータでの局所比較と、法方向だけを動かした弧の非一意性を区別する。[照合と限界](notes/periods.md)。 |
 | 一般 Torelli と像の境界 | 周期稿 主定理 C、定理7.2・8.1・9.1。全ての滑らかな次数一三様体を周期の接空間から、一般のものを主偏極中間 Jacobian から復元する。実際の両像の交わりの閉包は次元33以下。非常に一般の点で中間 Jacobian の自己準同型は整数倍で、滑らかな三次五様体のものとは同種でない。 |
 | 三乗根交換型の全変数数 | [独立稿](papers/diagonal-cubics.tex) 主定理 A・B。$N=3k+2$ と $3k+1$ でそれぞれ $HH_k$ と $HH_{k-1}$ が上界に達することと可換実現は同値。規格化後の Cayley 変換から比較核を構成する。回転と三乗周期を指定すると、規格化前の行列で全 $N\ge5$ を判定できる。[監査](notes/diagonal-cubics.md)。 |
+| 三の倍数と四次元の反例 | [同稿 §§7–9](papers/diagonal-cubics.tex) 主定理 C・D。$N=3k\ge9$ では $HH_k,HH_{k-1},HH_{k-2}$ が判定する。六変数で負符号の Fermat 点は判別式3の K3 曲面の導来圏で、可換三次四様体の Ku と変形連結だが非実現。数値格子の全ての $A_2$ の直交補に根がある。[反例](papers/sections/diagonal_k3.tex)。 |
 | 三次元量子 Fermat 型 | `qfo:thm:obstruction`、`qfo:cor:central-family`。残余圏の HH₁, HH₀ の次元は (1,10)、滑らかな可換三次三様体では (5,2)。固定環の射影生成と例外対を確認。全滑らかな中心三次商で、通常の固定点公式を二つの群に適用しても同じ残余次元を得る。 |
 | 五次元反例 | `nfc:thm:counterexample`。変形連結な smooth proper 族で可換実現点と非実現点が共存する。Serre 関手に由来する自然変換環の積を利用。 |
 | 内在的必要条件・非閉性 | `nft:prop:triple`、`nft:prop:jacobian-necessary`、`nft:cor:nonclosed-cubic-locus`。七変数の三次式族で滑らかなパラメータ領域から原点を除いた実現 locus。三重積の階数が可換実現点35、原点34。必要条件を一般の十分条件とはしない。 |
@@ -43,7 +44,7 @@
 各公表候補について P0 の証明監査を最優先する。独立に閉じた部分は P3 の原稿整備に進め、P1・P2 の全解決を待たない。全体の問いは、可換実現性が変形でどこまで保たれ、その境界を何が検出するかである。誤りがあれば依存する主張も訂正する。
 
 1. 第一論文は全モジュライ上の同時平滑化と接触次数の分類を中心に置く。単独稿 §§1–7 の証明を独立に点検し、相対 Orlov 比較・重み付き対角・作用亜群上の降下を詳述した。調べた公開資料では同じ構成・分類を確認していない。次は両著者の通読で補題2.7・3.1、定理4.1、命題5.2・7.2を重点に照合し、未索引の関連研究の有無と公表範囲を確認する。一般の滑らかな因子での必要条件と、線束上での存在判定を区別する。§§8–9 では作用の逆極限、二次係数の比較、射影を固定する条件を点検する。§§10–11 では同値の降下と形式級数の代数性に使う準有限性を点検する。§§12–13 では六つの Fermat 表示を用いた下界と法座標の分離を確認する。正確な一般次数と開近傍での実現条件を調べる。中間 Jacobian の極限と法微分は別の独立稿で証明した。その入力に圏族の存在を使わない。
-2. [三乗根交換稿](papers/diagonal-cubics.tex)を独立に監査し、三の倍数個の変数で回転を指定しない場合と、五変数の全対角係数での HH₁ 判定を調べる。次の主力は rotation と二十変数 Clifford 族による三次四様体の幾何的変形の認識とする。
+2. [三乗根交換稿](papers/diagonal-cubics.tex)を独立に監査し、六変数の負符号の型 (4,2) の Fermat 点以外と、五変数の全対角係数での HH₁ 判定を調べる。次の主力は rotation と二十変数 Clifford 族による三次四様体の幾何的変形の認識とする。
 3. 固定境界 Sklyanin 族の全 smooth 係数での実比較、中心同変核の最小定義次数を順に精査する。抽象圏からの軌道生成対象の回収を長期課題とする。
 
 ### P0：次数一境界と既存の反例の検証
@@ -51,7 +52,8 @@
 **重点**　相対対角は特殊側の六剰余の生成、ねじれ格子、ホモトピー直和因子、穿孔側の三剰余への分解に分けて証明した。再検証の焦点は、グローバルな Serre 関手の線束因子、通常 Artin 変形と形式 hull の単射、全ての高次ジェットでの余核の自然性である。独立読解・計算・未確認範囲は [監査ノート](notes/fivefold-audit.md) に分ける。
 
 1. 五次元：`nfc:thm:counterexample`、`nft:prop:triple`、`nft:prop:jacobian-necessary`、`nft:cor:nonclosed-cubic-locus`。Serre 自己同値の内在性、twisted MF 対角核の sector、自然変換環と乗法、生成性、相対 smooth proper 性を原典と照合する。通常 HH の一定性と三重積の非一定性を区別する。
-2. 三次元：`qfo:thm:obstruction` の射影生成・twisted sector・例外対と対角三様体の肯定比較（`ndc:cor:five-diagonal`）を別々に点検する。Baranovsky–Petrov のねじれ HH は定理6。Lin–Zhang の Serre 代数と Perry の HH 底変更の適用条件を確認する。
+2. 四次元は [三乗根交換稿](papers/diagonal-cubics.tex) の命題8.2・9.1、補題9.2・9.4、命題9.5を順に追う。三次四様体の周期像で排除する根の符号と、K3 族の偏極の次数を分けて監査する。
+3. 三次元：`qfo:thm:obstruction` の射影生成・twisted sector・例外対と対角三様体の肯定比較（`ndc:cor:five-diagonal`）を別々に点検する。Baranovsky–Petrov のねじれ HH は定理6。Lin–Zhang の Serre 代数と Perry の HH 底変更の適用条件を確認する。
 
 五次元の Koszul 偶奇・全次数の次元・Serre 公式の仮定の照合は [検証範囲](notes/validation.md) に記録した。非零係数での厚生成と相対残余射影の底変更も主稿で確認した。三次元の射影生成では右加群の準逆と有限次元部分の対応を確認した。全対角三様体では既存の分類と実比較から HH₁ 次元五が可換実現の必要十分条件になる。巡回型の合成障害は六平面で検出した。一対輸送の指標恒等式は固定レベルの原始留数積と二座標 Fourier 変換から導出し、分離和の周期同期も因子ごとの三乗・交換関係で確認した。三角形型では指定係数の可換標的、勾配 resultant と変曲点差の比較線束を確認した。P1 の偶符号五様体では全滑らかな被覆について二次関係の射影共通零点の空性を可換実現の必要十分条件とした。零係数で全二次関係が一つの勾配空間になる条件も、中心方向の二次形式の階数一と決定した。二楕円因子の五様体では二次関係から分離型の非順序 j 対を復元し、一中心の t=0 線型結合切片で最細分解を決定した。非零 uQ の純ブロック二次類に対しても、両元ブロックが結合する場合の分解と一側の場合の極による判定を得た。同一二因子の係数平面で分離型 locus は三点を除いた放物線となる。固定した異なる楕円因子でも、外積境界核は各ブロックの一次変形をその純二次類全体へ写す。三次元量子 Fermat のねじれ HH は、位数 27 の中心拡大と位数 9 の商群から独立に回収した。
 
