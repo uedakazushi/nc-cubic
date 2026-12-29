@@ -24,8 +24,8 @@ $\OO,\ldots,\OO(a-1)$ が底上生成する部分の右直交である。
 
 \paragraph{主結果}
 $\mathfrak M$ を滑らかな次数一 del Pezzo 三様体のモジュライスタックとする。
-$f:Z\to\mathfrak M$ を普遍族、$L_{\rm can}$ を後述の標準形から定まる分極とし、
-$\mathcal V=(f_*L_{\rm can})^\vee$、$\lambda=\det\mathcal V$ と置く。
+$f:Z\to\mathfrak M$ を普遍族、$L_{\mathrm{can}}$ を後述の標準形から定まる分極とし、
+$\mathcal V=(f_*L_{\mathrm{can}})^\vee$、$\lambda=\det\mathcal V$ と置く。
 直線束 $N$ の全空間の零切断近傍で、相対 smooth proper dg 圏族を考える。
 零切断への制限には普遍三様体の成分との同定を指定し、外では各幾何点で
 滑らかな三次五様体の成分と同値であることを要求する。
@@ -44,6 +44,14 @@ $\mathcal V=(f_*L_{\rm can})^\vee$、$\lambda=\det\mathcal V$ と置く。
 である。さらに $\Pic(\mathfrak M)$ は $\lambda$ が生成する位数 $300$ の巡回群である。
 従って可能な次数は $300$ と互いに素な正整数に尽きる。
 \end{theorem}
+
+底の決定後も、圏族を選ぶ自由が残る。ここで底の取り替えは
+$\mathfrak M$ への射影を保つものに限る。
+例えば接触次数一の場合、三様体を一つ固定し、
+三次式への持上げだけを変えると、一般の三様体で $33$ 方向が既に二次までの
+圏の変形で区別できる。三様体の係数も動かせば、任意の許される $(N,m)$ について
+各 $L\ge1$ に対し $34L$ 次元の族があり、標識を忘れても異なる二点は
+零切断の $2mL$ 次近傍で区別できる（定理\ref{dsm:thm:lift-rank}、\ref{dsm:thm:many}）。
 
 \paragraph{構成と証明の道筋}
 $Z$ を $s^2+H(v,w)=0$ と書く。$v$ は重み一の三変数、$w,s$ の重みは二、三である。
@@ -67,6 +75,9 @@ $t^{-1}$ を含む行列因子化の自己射代数に、微分で閉じた格�
 三重積の先頭係数から一般の滑らかな因子に沿う法線束の公式が従う
 （命題\ref{dsm:prop:normal}）。これと判別式の指標の計算で分類を得る
 （命題\ref{dsm:prop:pic}、定理\ref{dsm:thm:contact}）。
+さらに、二重積から三次式を復元し、標識の変更が変形に誘導する作用の像を
+三様体の自己同型群と同定する（定理\ref{dsm:thm:unmarked}）。
+これにより標識なしの変形の比較が有限群の作用の計算に帰着する。
 
 \paragraph{先行研究との関係}
 Liu \cite[Section~2 と 2.0]{DsmLiuReport} はこの二種類の成分の三角同値を予想として掲げ、
@@ -137,7 +148,7 @@ $\mathcal V$ は標準表現に伴う束であり、中心の $-I$ は被覆対�
 二つの特異座標点を避けることは \cite[Theorem~1.2(i)]{DsmKP} による。
 $\omega_{Y/U}^{-1}$ の Kummer 境界は各幾何ファイバーで消えるので
 固有底変更により $R^2 f_*\mu_2$ への像が零となる
-\cite{DsmKummer}。この層は $U'\mapsto H^2_{\rm et}(Y_{U'},\mu_2)$
+\cite{DsmKummer}。この層は $U'\mapsto H^2_{\mathrm{et}}(Y_{U'},\mu_2)$
 の層化である。従ってエタール局所的に平方根 $L$ が存在する。
 幾何点上では二捩れ線束 $T_0$ は自明である。
 実際 Riemann--Roch と Kodaira 消滅から $h^0(T_0)=1$、
@@ -174,17 +185,17 @@ $-I$ は重み付きスカラー $-1$ を除けば $s\mapsto-s$ である。
 \end{proof}
 
 \begin{remark}[普遍分極と平方根]\label{dsm:rem:polarization}
-普遍族 $f:Z\to\mathfrak M$ の降下した分極を $L_{\rm can}$ と書くと、
+普遍族 $f:Z\to\mathfrak M$ の降下した分極を $L_{\mathrm{can}}$ と書くと、
 \[
-   (f_*L_{\rm can})^\vee=\mathcal V,\qquad
+   (f_*L_{\mathrm{can}})^\vee=\mathcal V,\qquad
    \omega_{Z/\mathfrak M}^{-1}
-       \simeq L_{\rm can}^{\otimes2}\otimes f^*\lambda .
+       \simeq L_{\mathrm{can}}^{\otimes2}\otimes f^*\lambda .
 \]
 実際、重み付き Euler 列の中項は
-$(f^*\mathcal V\otimes L_{\rm can})\oplus L_{\rm can}^2\oplus L_{\rm can}^3$
+$(f^*\mathcal V\otimes L_{\mathrm{can}})\oplus L_{\mathrm{can}}^2\oplus L_{\mathrm{can}}^3$
 であり、方程式は不変なので随伴公式を適用すればよい。
 従って証明の冒頭で局所的に取った平方根は普遍族上では取れない。
-もし取れれば、$L_{\rm can}$ との比はファイバーで自明だから
+もし取れれば、$L_{\mathrm{can}}$ との比はファイバーで自明だから
 底の線束の引戻しで、その線束の二乗が $\lambda$ となる。
 ところが被覆対合は線束の二乗には自明に、$\lambda$ には符号で作用する。
 \end{remark}

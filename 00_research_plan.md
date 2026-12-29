@@ -1,10 +1,10 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-30 / v103。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-30 / v104。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
 
-**第一論文に集中する。** 独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)まで同じ原稿で読める。[証明監査](notes/fivefold-audit.md)を参照。
+**第一論文に集中する。** 独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)に続き、[標識の変更](papers/sections/determinant_unmarked.tex)と[平滑化の補間](papers/sections/determinant_variation.tex)まで同じ原稿で読める。[証明監査](notes/fivefold-audit.md)を参照。
 
-同じ行列式族の [周期稿](papers/veronese-periods.tex) は [整サイクル](papers/sections/periods_cycles.tex) → [規格化した留数](papers/sections/periods_residues.tex) → [平坦極限と法微分](papers/sections/periods_differential.tex) → [主偏極の族](papers/sections/periods_moduli.tex) → [持上げの比較](papers/sections/periods_lifts.tex) の順に独立に読める。次は [検証の要点](notes/periods.md) に沿って整数係数と法微分を照合し、全モジュライ上の異なる平滑化および周期の像の重なりを調べる。
+同じ行列式族の [周期稿](papers/veronese-periods.tex) は [整サイクル](papers/sections/periods_cycles.tex) → [規格化した留数](papers/sections/periods_residues.tex) → [平坦極限と法微分](papers/sections/periods_differential.tex) → [主偏極の族](papers/sections/periods_moduli.tex) → [持上げの比較](papers/sections/periods_lifts.tex) の順に独立に読める。次は [検証の要点](notes/periods.md) に沿って整数係数と法微分を照合し、余法空間からの復元および周期の像の重なりを調べる。
 
 [研究と公表の計画案](notes/publication-plan.md)に、候補ごとの中心定理・判定条件・周辺研究との分担・着手順を置く。現行五稿の本文と証明の所在を保つ。第一論文は独立した原稿として管理し、公表・著者・投稿は両者で決める。
 
@@ -22,6 +22,7 @@
 |---|---|
 | 次数一三様体からの平滑化 | 定理 `dsm:thm:global`、系 `dsm:cor:product`。全滑らかな次数一三様体のモジュライスタックで λ＝標準形から降下した O(1) の切断束の双対の行列式。λ の零切断の開近傍で相対 smooth proper な同時平滑化。穿孔側から三次五様体のスタックへ表現可能エタール。Serre 三重積の余核は零切断上の λ⁴、普遍特殊圏を保つ直積は不可能。 |
 | 接触次数 | 通読稿の補題5.1・命題5.2で小拡大の比較を証明。定理6.1の35変数は標識付き通常 Artin 同型類を与える。滑らかな連結因子の法線束の m 乗は λ の引戻し（命題7.2）。全モジュライでの必要十分条件は Nᵐ ≃ λ、Pic は λ で生成され位数300（命題7.1・定理7.3）。[別証明](notes/contact-cubic.md)では原始三次式の行列式軌道への接触は 2m。 |
+| 標識を忘れた変形と非一意性 | 第一論文 §§8–9。自己同値が変形に誘導する作用の像は三様体の自己同型群。持上げだけの変更は一般点で33方向、係数を動かせば同じ $(N,m)$ で任意の $L\ge1$ について $34L$ 方向を区別する。比較はモジュライへの射影を固定。 |
 | 中間 Jacobian の極限 | [周期稿](papers/veronese-periods.tex) 主定理 A・B、定理4.4・6.1。二乗底変更後に $H^5_{\rm lim}\simeq H^3(Z_H)(-1)$ を整偏極込みで得る。局所周期写像は方程式の $u$ 座標で階数35、三様体の像の閉包は三次五様体の像の閉包で因子。全パラメータでの局所比較と、法方向だけを動かした弧の非一意性を区別する。[照合と限界](notes/periods.md)。 |
 | 三次元量子 Fermat 型 | `qfo:thm:obstruction`、`qfo:cor:central-family`。残余圏の HH₁, HH₀ の次元は (1,10)、滑らかな可換三次三様体では (5,2)。固定環の射影生成と例外対を確認。全滑らかな中心三次商で、通常の固定点公式を二つの群に適用しても同じ残余次元を得る。 |
 | 五次元反例 | `nfc:thm:counterexample`。変形連結な smooth proper 族で可換実現点と非実現点が共存する。Serre 関手に由来する自然変換環の積を利用。 |
@@ -37,7 +38,7 @@
 
 各公表候補について P0 の証明監査を最優先する。独立に閉じた部分は P3 の原稿整備に進め、P1・P2 の全解決を待たない。全体の問いは、可換実現性が変形でどこまで保たれ、その境界を何が検出するかである。誤りがあれば依存する主張も訂正する。
 
-1. 第一論文は全モジュライ上の同時平滑化と接触次数の分類を中心に置く。単独稿 §§1–7 の証明を独立に点検し、相対 Orlov 比較・重み付き対角・作用亜群上の降下を詳述した。調べた公開資料では同じ構成・分類を確認していない。次は両著者の通読で補題2.7・3.1、定理4.1、命題5.2・7.2を重点に照合し、未索引の関連研究の有無と公表範囲を確認する。一般の滑らかな因子での必要条件と、線束上での存在判定を区別する。中間 Jacobian の極限と法微分は別の独立稿で証明した。その入力に圏族の存在を使わない。
+1. 第一論文は全モジュライ上の同時平滑化と接触次数の分類を中心に置く。単独稿 §§1–7 の証明を独立に点検し、相対 Orlov 比較・重み付き対角・作用亜群上の降下を詳述した。調べた公開資料では同じ構成・分類を確認していない。次は両著者の通読で補題2.7・3.1、定理4.1、命題5.2・7.2を重点に照合し、未索引の関連研究の有無と公表範囲を確認する。一般の滑らかな因子での必要条件と、線束上での存在判定を区別する。§§8–9 では作用の逆極限、二次係数の比較、射影を固定する条件を点検する。中間 Jacobian の極限と法微分は別の独立稿で証明した。その入力に圏族の存在を使わない。
 2. 対角量子三次三様体の HH₁ 判定を並行して自立させる。次の主力は rotation と二十変数 Clifford 族による三次四様体の幾何的変形の認識とする。
 3. 固定境界 Sklyanin 族の全 smooth 係数での実比較、中心同変核の最小定義次数を順に精査する。抽象圏からの軌道生成対象の回収を長期課題とする。
 

@@ -1,8 +1,10 @@
 # 計算の再現
 
-2026-12-30 / v103。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v104。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 行列式族
+
+[verify_smoothing_lifts.py](verify_smoothing_lifts.py) は第一論文 §§8–9 の検算。階数一への制限・行列式軌道の階数50・34、二重積からの復元の核の次元1と2、九つの合同変換の微分を調べる。定理9.2の49次小行列式は、偏極の係数を Hessian から別に計算して整数上で求める。微分の階数は一般に33、Fermat の偏極持上げで12となる。自己同値の作用や切断の補間の証明には原稿の議論を使う。
 
 [verify_veronese_periods.py](verify_veronese_periods.py) は [周期稿](../papers/veronese-periods.tex) のチャートの行列式、体積形式、吹上げの表示を確認する。$G=w^3+\sum_i d_{ii}^3+k w d_{11}d_{12}+c w(\operatorname{adj}D)_{11}$、$(k,c)=(0,0),(0,1),(5,0)$ の三例で、式 (4.1) を $u^2=0$、$u=0$、$u=p=0$ と順に組み合わせて有理数上の Gröbner 基底を計算する。長さ256・128・126、次数七で $w\det M$ の非消滅、231 対に対する43係数の階数34と法方向を加えた階数35、二つの消滅空間と乗法の核の一致、Fermat の二持上げの法微分の差を検査する。サイクルの輸送・周期積分の同定は原稿による。
 
@@ -20,6 +22,7 @@ Python 3、requirements.txt（NumPy、SymPy）、必要に応じ C++17 コンパ
 python3 -m pip install -r requirements.txt
 python3 computations/verify_determinant_smoothing.py
 python3 computations/verify_veronese_periods.py
+python3 computations/verify_smoothing_lifts.py
 python3 computations/verify_cubic_orbit_generator.py
 python3 computations/verify_veronese_boundary_mutation.py
 python3 computations/verify_quantum_fermat_obstruction.py

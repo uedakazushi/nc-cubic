@@ -1,0 +1,232 @@
+% !TEX root = ../veronese-smoothing.tex
+\section{同じ底と接触次数を持つ平滑化の比較}
+\label{dsm:sec:variation}
+
+同時平滑化を比較するときは $\mathfrak M$ への射影を固定する。
+直線の形式座標の取り替えは許し、特殊圏の標識を保つことは要求しない。
+まず三次式への持上げを変える操作を調べる。
+
+\paragraph{二次の係数}
+$G_z$ を偏極による持上げとし、$G=G_0$ とする。別の持上げ $\widehat G_z$ を取り、
+$\widehat G_0-G=\operatorname{tr}((\operatorname{adj}D)K)$ と書く。
+補題\ref{dsm:lem:det-tangent}により、一次式を成分とする対称行列 $K$ は
+跡零の合同変換の微分を除いて決まる。
+$M$ は $d_DG=\operatorname{tr}(M\,dD)$ で定める。
+
+\begin{proposition}\label{dsm:prop:lift-jet}
+$\widehat G_z$ に定理\ref{dsm:thm:smoothing}の構成を施した族を、
+定理\ref{dsm:thm:versal}の座標 $(z',t')$ で表す。
+特殊化で同じ $Z_H$ を用いて標識し、必要なら被覆対合で標識を変えると、
+$z=0$ に沿って
+\[
+         t'=t+O(t^3),\qquad z'=t^2 Q_H(K)+O(t^4)
+\]
+である。ここで $U_H$ を $\mathcal J_6$ と同一視して
+\begin{equation}\label{dsm:eq:lift-jet}
+ Q_H(K)=-\left[
+       \operatorname{tr}(MK)+\operatorname{tr}((\operatorname{adj}K)D)
+                     \right]_{D=vv^{\mathsf t}}\in\mathcal J_6
+\end{equation}
+と置いた。この式は $\widehat G_0-G$ を $\det D$ の倍数を除いて与えれば決まる。
+\end{proposition}
+\begin{proof}
+新しい族に対し各 Artin 次数で標識付き比較を行う。三重積の退化イデアルは
+こちらでも $(t)$ なので $t'=th$、$h$ は単元である。
+定理\ref{dsm:thm:unmarked}の証明と同じように、
+\eqref{dsm:eq:formal-cubic} の右辺の $G_z$ を $\widehat G_z$ に換えた等式を得る。
+標識により $T_0$ は射影的に恒等である。
+実際、両方で $D,w$ の乗法は特殊化により $vv^{\mathsf t},w$ の乗法となる。
+$w^3$ の比較から $h_0^2=1$ で、被覆対合を使い $h_0=1$ とできる。
+前節と同じく $T_0=I,c=h^2$ と規格化する。
+両方の族で $t$ の符号変更が被覆対合に対応するので、標識付き座標の一意性により
+$z'$ は $t$ の偶関数、$t'$ は奇関数である。
+
+以下 $z=0$ とする。$T$ の一次項は零である。実際、行列式の一次項から
+$D'-D$ の一次項は合同変換の微分である。階数一に制限した行列式は
+$t^4$ で割れるから、両辺の $t^3$ の比較によって
+$\nabla_vH\cdot Av+H_w L(vv^{\mathsf t},w)=0$ を得る。
+ここで $A$ はその合同変換の微分を与え、$L$ は $w'-w$ の一次係数である。
+正則列の議論で $A=L=0$ となる。
+
+$D'=D+t^2K'+O(t^3)$、$h=1+t^2a+O(t^4)$ と書けば、$t^2$ の比較は
+\[
+        \operatorname{tr}((\operatorname{adj}D)(K'-K))=2a\det D
+\]
+を与える。次に $D=vv^{\mathsf t}$ で $t^4$ の項を比較する。
+行列式からの寄与は $\operatorname{tr}((\operatorname{adj}K')D)$ で、
+$w'-w$ の寄与は $H_w$ の倍数となる。
+$h^2$ の寄与は両方の持上げの制限が同じだから相殺する。
+これで右辺に $K'$ を使った \eqref{dsm:eq:lift-jet} を得る。
+
+補題\ref{dsm:lem:det-tangent}により $K'-K=AD+DA^{\mathsf t}$ である。
+これを加えても第一項は $\nabla_vH\cdot Av$ だけしか変わらない。
+第二項は $\det(D+xK)$ の $x^2$ の係数である。
+$D=vv^{\mathsf t}$ では行列式の二次微分は一方にこの合同軌道の接ベクトルを
+入れると零になる。実際、軌道上で余因子が恒等的に零だからである。
+従って $K$ を使ってよく、任意の $A$ に対する不変性も分かった。
+\end{proof}
+
+\begin{theorem}[持上げの三十三方向]\label{dsm:thm:lift-rank}
+$H$ を一般に取る。持上げの空間を $\det D$ の倍数による平行移動で割ると、
+$Q_H$ はこの $33$ 次元のアフィン空間から $\mathcal J_6$ への写像で、
+偏極による持上げでの微分は単射である。従ってその点の十分小さい複素近傍で、
+異なる点から得られる圏の弧は、標識を忘れ形式座標を取り替えても
+$t^3$ を法として既に異なる。
+\end{theorem}
+\begin{proof}
+持上げの差の空間は補題\ref{dsm:lem:det-tangent}により $34$ 次元である。
+$G$ に $b\det D$ を加える操作は $t^{-2}$ を $t^{-2}+b$ に移す。
+圏の形式変形での取り替えについては下で補足する。
+微分の像は $\mathcal J_6$ で六つの $M_{ij}(vv^{\mathsf t},w)$ に
+重み二の単項式を掛けたものが張る空間である。
+重み六の多項式空間に戻って $H_w$ に同じ七単項式を掛けたものも加える。
+$2M(vv^{\mathsf t},w)v=\nabla_v H$ なので、これら $49$ 本の張る空間には
+Jacobian イデアルの重み六の成分全体が含まれる。
+この成分は正則列の計算から $16$ 次元なので、$49$ 本の一次独立性を示せばよい。
+
+以下はそのための整数小行列式である。係数の多項式が恒等的には消えないことを
+調べるので、この検算点自体に滑らかさを課す必要はない。
+\[
+ B_4=\sum_i v_i^4,\qquad B_6=30v_1v_2v_3\sum_i v_i^3 .
+\]
+重み六の単項式から $v_3^2w^2$ を除いた係数行列の行列式の絶対値は
+$2^{43}3^{51}5^6$ である。計算を再現するため、$B_d$ の対称テンソルの
+成分を $b_d(I)$ と書く。$b_4$ は添字が全て等しいとき、$b_6$ は出現回数が
+$(4,1,1)$ の並べ替えのときに一であり、他は零である。
+$v_I$ は添字列に対応する単項式、$\nu(I)$ はその異なる並べ替えの個数とする。
+列に使う式は $H_w$ および
+\[
+ M_{ij}(vv^{\mathsf t},w)=
+ 3\sum_{|I|=4}\nu(I)b_6(ijI)v_I+
+ 2w\sum_{|I|=2}\nu(I)b_4(ijI)v_I
+\]
+で、和は非減少列を走る。
+例えば次の消去だけで法 $101$ での非消滅を検査できる。
+$P_d$ は重み $d$ の全単項式を $w$ 指数の昇順、同じ指数内で
+$v_1,v_2,v_3$ の辞書式降順に並べた列である。
+\begin{verbatim}
+rows = P6 without v3^2*w^2
+B = empty list
+for F in (Hw,M11,M12,M13,M22,M23,M33):
+  for m in P2:
+    a = [coefficient of r in m*F for r in rows] mod 101
+    for (j,b) in B:
+      a = a - a[j]*b mod 101
+    j = first nonzero position of a
+    append (j,a/a[j] mod 101) to B
+\end{verbatim}
+全 $49$ 段でピボットがあり、同じ順の行列式は $64$ となる。
+従って非空開で微分の階数は $49-16=33$ である。
+微分が単射なら $33$ 成分を選んで逆関数定理を適用できる。
+また一般の $H$ では $\Gamma_H=\{\pm I\}$ だから、標識を忘れても $z'$ は変わらない。
+二つの弧が同値なら法座標の取り替えの一次係数は $\pm1$ であり、
+二次の $z'$ は等しくなければならない。これで最後の主張を得る。
+\end{proof}
+
+\begin{remark}\label{dsm:rem:det-translation}
+$\widehat G_z=G_z+b\det D$ のときは全ての Artin 次数で
+$z'=z,\ t'=t(1+bt^2)^{-1/2}$ である。実際、この代入と $T=I$ は
+\eqref{dsm:eq:formal-cubic} の右辺を変更した等式を満たす。
+命題\ref{dsm:prop:lift-jet}の標識付き比較から得た解も閉点で同じ射影座標と
+同じ $t'/t$ を持つ。前者の基底の逆写像を使って二つの解を比較すれば、
+定理\ref{dsm:thm:unmarked}の高次項の消去が適用できる。
+これは形式変形の同型類についての主張であり、穿孔側だけの比較から
+指定された同値の核の延長を推論してはいない。
+\end{remark}
+\paragraph{全モジュライでの補間}
+以下、$N^{\otimes m}\simeq\lambda$ を固定する。$b\in B$ 上の
+$N$ のファイバーの座標を $x$ とし、上の同型が $t=x^m$ となるように基底を取る。
+$\Gamma_b=\Aut(Z_{H_b})$ の $N_b$ 上の指標を $\nu_b$ と書く。
+すると $\nu_b^m=\det|_{\Gamma_b}$ である。$m$ は奇数なので $\nu_b(-I)=-1$ となる。
+
+\begin{lemma}[軌道上の値の指定]\label{dsm:lem:interpolation}
+$B$ 上の $\GL(V)$ 同変ベクトル束について、互いに異なる有限個の軌道の
+代表点で、それぞれの安定化群が固定する値を指定できる。
+すなわち、それらを同時に取る同変正則切断があり、指定値に線型に選べる。
+\end{lemma}
+\begin{proof}
+命題\ref{dsm:prop:pic}の判別式表示により $B$ はアフィンである。
+全ての軌道は次元九であり、閉包の境界にはより低次元の軌道しか入らないから、
+$B$ の中では閉である。各軌道への同変切断は代表点での不変ベクトルと同じである。
+有限個の軌道の和への切断の制限はアフィン性により全射であり、
+標数零で $\GL(V)$ が線型簡約なので不変部分を取っても全射である。
+値の空間の基底ごとに持ち上げればよい。
+\end{proof}
+
+\begin{theorem}[平滑化の弧の補間と非一意性]\label{dsm:thm:many}
+前節の不変な切片を各点で選ぶ。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 任意の同時平滑化を $b$ 上の形式直線に制限し、普遍特殊圏の同定を標識に使う。
+$\Gamma_b$ 同変な形式座標の変更により、その変形の座標は
+\begin{equation}\label{dsm:eq:normal-arc}
+    t=x^m,\qquad z=\sum_{j\ge1}q_{2j}x^{2j},\qquad
+    gq_{2j}=\nu_b(g)^{2j}q_{2j}\quad(g\in\Gamma_b)
+\end{equation}
+と書ける。逆に、互いに異なる有限個の軌道の代表点で
+この条件を満たす任意の有限個の先頭係数を指定すると、
+それらを同時に実現する代数的な同時平滑化が存在する。
+\item 各正整数 $L$ に対し、同じ $(N,m)$ を実現する同時平滑化の
+$\mathbb A^{34L}$ による代数族がある。
+異なる二点の圏族は、標識を忘れ、$\mathfrak M$ 上の形式座標の取り替えを許しても、
+零切断の $2mL$ 次近傍で同値にならない。
+\item 三様体の係数を動かさず、同変な三次式への持上げを変えてから
+$m$ 乗写像で引き戻す方法だけでも、ある $33$ 次元代数族の原点の複素近傍で
+異なる二点を零切断の $2m$ 次近傍で区別できる。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{必要条件。}\enspace
+指定された標識に関し、$g\in\Gamma_b$ の輸送の特殊化は幾何的な $g$ である。
+従って定理\ref{dsm:thm:unmarked}より
+\[
+ z(\nu_b(g)x)=g z(x),\qquad t(\nu_b(g)x)=(\det g)t(x).
+\]
+接触次数から $t(x)=x^m e(x)$、$e(0)\ne0$ である。
+$e$ は不変なので、定数項の根を選べばその $m$ 乗根も不変である。
+$x e(x)^{1/m}$ を座標とし、$-I$ も使えば \eqref{dsm:eq:normal-arc} を得る。
+この規格化で標識を保つ座標の自由度は $m$ 乗根倍である。
+
+\textbf{実現。}\enspace
+$E=\Sym^4V^\vee\oplus\Sym^6V^\vee$ とし、アトラス上で $N$ に同じ記号を用いる。
+各 $2j$ で $\Hom(N^{\otimes 2j},B\times E)$ に
+補題\ref{dsm:lem:interpolation}を適用する。
+指定点で $x^{2j}\mapsto x^{2j}q_{2j}$ となる切断を $a_{2j}$ と書く。
+この表記では係数 $q_{2j}$ は各切片の方向として $E$ に入っている。
+有限個の項を用いて
+\[
+ (b,\xi)\longmapsto
+ \left(b+\sum_j a_{2j}(b)(\xi^{\otimes 2j}),\ \xi^{\otimes m}\right)
+\]
+と置く。第二成分には選んだ同型と、アトラス上での $\lambda$ の
+定数表現としての自明化を用いた。これは同変で零切断上は恒等である。
+値が定理\ref{dsm:thm:global}の開に入る逆像は零切断を含む。
+そこで同定理の族を引き戻す。退化イデアルは零切断のイデアルの $m$ 乗になり、
+指定した各直線上では切片の式そのものを得る。切断を係数に線型に選んだので
+係数の全空間をパラメータとする場合も零切断全体の開近傍で構成できる。
+
+\textbf{有限次数での区別。}\enspace
+安定化群が $\{\pm I\}$ である一つの点を選ぶ。
+$z=\sum_{j=1}^L q_j x^{2mj}$ として $q_j\in U_H$ を任意に動かす。
+同値と座標変更 $x\mapsto\phi(x)$ があれば、
+その点のファイバー上で定理\ref{dsm:thm:unmarked}により
+$\phi(x)^m=\pm x^m$ が $x^{2mL+1}$ を法として成り立つ。
+従って全ての $\phi(x)^{2mj}$ は同じ次数まで $x^{2mj}$ に等しく、
+$z$ の比較から全ての $q_j$ が一致する。これで (ii) を得る。
+
+最後に定理\ref{dsm:thm:lift-rank}を適用できる一般点を一つ選ぶ。
+$D=vv^{\mathsf t}$ 上で消える三次式の空間には $-I$ が自明に作用する。
+この表現の定数束に補題\ref{dsm:lem:interpolation}を適用し、
+指定点で $\C\det D$ の補空間を動く同変な持上げの差を得る。
+これを偏極による持上げに足し、$a=d_y G/3$ を使えば、
+定理\ref{dsm:thm:global}の格子と降下の構成がそのまま適用できる。
+$m$ 乗写像による引戻しの後、$t'$ の先頭係数を合わせると、
+$x^{2m}$ における $z'$ の係数は命題\ref{dsm:prop:lift-jet}の $Q_H$ である。
+座標変更の一次係数の $m$ 乗は再び $\pm1$ なので、
+この係数の違いで (iii) が従う。
+\end{proof}
+
+この比較では直線束の射影を固定することが重要である。
+例えば (ii) の構成で $m=1$ のとき、係数を動かす写像自体は
+零切断上で微分が恒等であり、形式近傍の自己同型になる。
+係数方向と直線方向を混ぜるこの取り替えまで許せば、上の引戻しは元の族と同一視できる。

@@ -341,9 +341,9 @@ $[X_0^2Y_0]G_{2,A}$ は全支持に含まれる。
 他の回収法における絶対的最小性を主張しない。
 \end{proof}
 
-この直接読出し式の全五十六単項式と四方向にわたる
-有限検算は \texttt{computations/verify\_hesse\_probe\_readout.py}
-に置く。実際の比較核から $G_{2,A},G_{3,A}$ を構成したり、
+直接読出し式の検算には
+\path{computations/verify_hesse_probe_readout.py} を用いる。
+全五十六単項式と四方向を調べた。実際の比較核から $G_{2,A},G_{3,A}$ を構成したり、
 そこに現れる十二 scalar の数値を決定したわけではない。
 
 この手続きの有限検算は
@@ -845,7 +845,7 @@ $w_s$ に対しても同じ等式が成立する。
 
 最後に、整列基底で直接
 \[
- m_1(e_2,e_3)=0,\qquad
+ m_1(e_2,e_3)=0,\quad
  m_1(e_3,e_{12})=-2d_{23}e_1+2d_{13}e_2,
  \qquad m_1(e_2,e_1)=2d_{12}e_\varnothing,
  \quad m_1(e_2,e_2)=0
@@ -1262,10 +1262,12 @@ $L=\OO_E(1)$、$A=\varphi_\tau^*\OO_{E'}(1)$ とする。
 式\eqref{ifj:eq:clifford-two-isogeny-weierstrass}の
 $a=A_\tau,b=B_\tau\ne0$ と
 \[
+ \begin{gathered}
  c=\frac{4(\tau^3-1)^2(\tau^3+8)}{27\tau^2},
- \quad r=\frac{1}{\tau^3+8},
- \quad W=3\tau(Z_0+Z_1)+(2+\tau^3)Z_2,
- \quad T=c(Z_2-rW),\quad S=c(Z_0-Z_1)
+ \qquad r=\frac{1}{\tau^3+8},\\
+ W=3\tau(Z_0+Z_1)+(2+\tau^3)Z_2,
+ \qquad T=c(Z_2-rW),\qquad S=c(Z_0-Z_1)
+ \end{gathered}
 \]
 を固定する。$W,T,S$ は一次独立な一次形式であり、
 \begin{equation}\label{ifj:eq:cubic-sextet-weierstrass}

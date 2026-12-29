@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-30 / v103。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-30 / v104。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の五稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -10,9 +10,11 @@
 
 **[第一論文（veronese-smoothing.tex）](papers/veronese-smoothing.tex)**　任意の滑らかな複素次数一 del Pezzo 三様体の Ku を滑らかな三次五様体の Ku へ平滑化する。全モジュライスタックの行列式直線束 λ の零切断の近傍で構成し、零切断上では普遍三様体の相対成分、穿孔側では三次五様体のモジュライへの表現可能なエタール射を得る。Serre 三重積の余核は零切断上の λ⁴ であり、普遍特殊圏を保つ直積上の同時平滑化は存在しない。[相対対角](papers/sections/determinant_smoothing.tex)・[相対比較](papers/sections/determinant_window.tex)・[重み付き対角](papers/sections/determinant_sectors.tex)・[同時平滑化](papers/sections/determinant_moduli.tex)・[独立検証と先行研究](notes/fivefold-audit.md)。
 
-単独稿では補題2.7で生成次数による商を用いて相対回転を同定し、補題3.1で重み付き対角の固定成分と多項式の作用を導く。定理4.1では作用亜群上で比較を降下する。主張は定理1.1、最終段階は定理7.3。
+単独稿では補題2.7で生成次数による商を用いて相対回転を同定し、補題3.1で重み付き対角の固定成分と多項式の作用を導く。定理4.1では作用亜群上で比較を降下する。主定理1.1の分類は定理7.3で完結する。
 
-**接触次数の分類（通読稿 §§5–7）**　[小拡大に沿う同値の持上げ](papers/sections/determinant_lifting.tex)と[標識付き Artin 変形・接触次数](papers/sections/determinant_deformations.tex)を収録。35変数の完備化が標識付き dg Morita 変形の同型類を表す。滑らかな因子に沿う法線束の公式から、直線束 N 上で接触次数 m の同時平滑化が存在する条件は Nᵐ ≃ λ と分かる。Pic は λ で生成され位数 300。可能な m は 300 と互いに素な正整数で、底は同型を除き一意。圏族の一意性は含まない。[三次式を復元する別証明](notes/contact-cubic.md)では方程式の法線次数 2m も扱う。原稿の証明と独立読解による検証であり、外部査読・形式証明は未実施。
+**接触次数の分類（通読稿 §§5–7）**　[小拡大に沿う同値の持上げ](papers/sections/determinant_lifting.tex)と[標識付き Artin 変形・接触次数](papers/sections/determinant_deformations.tex)を収録。35変数の完備化が標識付き dg Morita 変形の同型類を表す。滑らかな因子に沿う法線束の公式から、直線束 N 上で接触次数 m の同時平滑化が存在する条件は Nᵐ ≃ λ と分かる。Pic は λ で生成され位数 300。可能な m は 300 と互いに素な正整数で、底は同型を除き一意。[三次式を復元する別証明](notes/contact-cubic.md)では方程式の法線次数 2m も扱う。原稿の証明と独立読解による検証であり、外部査読・形式証明は未実施。
+
+**標識を忘れた比較と非一意性（§§8–9）**　[定理8.1](papers/sections/determinant_unmarked.tex) で、特殊圏の自己同値が形式変形に誘導する作用の像を三様体の自己同型群と同定した。[定理9.2・9.5](papers/sections/determinant_variation.tex) では、一般の三様体で三次式への持上げの33方向を区別する。全モジュライへの射影を固定すれば、可能な各 $(N,m)$ で任意の $L\ge1$ に対し、$34L$ 次元の代数族の各点を零切断の $2mL$ 次近傍で区別できる。[小行列式の検算](computations/verify_smoothing_lifts.py)。自己同値群の核や一般の圏族の大域的分類は含まない。
 
 **[中間 Jacobian と周期写像](papers/veronese-periods.tex)**　任意の滑らかな次数一 del Pezzo 三様体の主偏極中間 Jacobian を、三次五様体の主偏極中間 Jacobian の極限として実現する。方程式 $\det D+uG=0$ の一周は整係数で $-1$、$u=t^2$ で偏極整 Hodge 構造の変動と主偏極の族が延びる。標識を取った局所周期写像は $u$ に関して正則で、境界でも階数35。三様体の周期の像の閉包は三次五様体の周期の像の閉包内で余次元一となる。基底の全方向を変えれば二つの持上げは局所的に一致するが、三様体を固定した弧の像は無限通りある。[整格子](papers/sections/periods_cycles.tex)・[留数](papers/sections/periods_residues.tex)・[法微分](papers/sections/periods_differential.tex)・[持上げ](papers/sections/periods_lifts.tex)・[検証範囲](notes/periods.md)。独立した原稿証明。外部査読・形式証明は未実施。
 

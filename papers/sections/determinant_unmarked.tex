@@ -1,0 +1,173 @@
+% !TEX root = ../veronese-smoothing.tex
+\section{標識の変更と三様体の自己同型}
+\label{dsm:sec:unmarked}
+
+標識を忘れたとき、定理\ref{dsm:thm:versal}の座標のどれが同じ変形を与えるかを決める。
+$H$ を固定し、$\Gamma_H=\{g\in\GL(V)\mid H(gv,w)=H(v,w)\}$ とする。
+補題\ref{dsm:lem:stack}により $\Gamma_H=\Aut(Z_H)$ である。
+定理\ref{dsm:thm:global}の係数微分の計算から安定化群の Lie 代数は零であり、
+$\Gamma_H$ は有限である。係数空間で軌道方向への射影を平均し、
+$\Gamma_H$ 不変な補空間 $U_H\simeq\mathcal J_6$ を取る。
+切片を $H_z=H+z$、$z\in U_H$ とし、偏極による持上げを $G_z$ とする。
+この節で $gz$ は $z(g^{-1}v,w)$ を意味する。
+
+\begin{theorem}[標識の変更の像]\label{dsm:thm:unmarked}
+$\mathcal C_H=\Ku(Z_H)$ の dg Morita 自己同値の同型類の群には、
+幾何的自己同型による切断を持つ全射
+\[
+             \Aut_{\mathrm{Mor}}(\mathcal C_H)\longrightarrow\Gamma_H
+\]
+がある。標識の変更は定理\ref{dsm:thm:versal}の形式基底上でこの全射を通じて
+\begin{equation}\label{dsm:eq:mark-action}
+                 (z,t)\longmapsto(gz,(\det g)t)
+\end{equation}
+と作用し、$\Gamma_H$ の作用は忠実である。従って通常の局所 Artin 環 $A$ 上で
+特殊圏を $\mathcal C_H$ と同値とする標識なしの変形の同型類の集合は
+\[
+       \bigl((U_H\otimes\mathfrak m_A)\times\mathfrak m_A\bigr)/\Gamma_H
+\]
+である。ここで商は軌道集合を表す。
+\end{theorem}
+
+証明には三重積から得た因子と、二重積から得る三次式の両方を使う。
+後者は係数を動かした族から取り出す。
+
+\begin{lemma}[三次式の復元]\label{dsm:lem:recover}
+$R=\C[[z_1,\ldots,z_{34},t]]$、$\mathfrak m=(z,t)$ とする。
+定理\ref{dsm:thm:versal}の族で、$G_z$ は $H_z$ の任意の正則な持上げでもよい。
+$\mathcal V_1$ の座標を $D,w$ とする。対称代数の微分と二重積の合成
+\[
+ \Sym^3\mathcal V_1\longrightarrow\mathcal V_1\otimes\Sym^2\mathcal V_1
+             \longrightarrow\mathcal V_1\otimes\mathcal V_2
+\]
+の $R$ 上の核は、$F=\det D+t^2G_z$ を基底とする自由加群である。
+\end{lemma}
+\begin{proof}
+$\mathcal V_1,\mathcal V_2$ は階数 $7,21$ で任意の底変更と可換である。
+これは定理\ref{dsm:thm:transversality}の被約な底での議論による。
+$J\simeq\rho$ を選ぶと $D,w$ が基底になり、選択を変えると全基底が同じ単元倍になる。
+$F$ の各偏微分は穿孔側で二重積により零となるので、$R$ 上でも零となる。
+
+$t=0$ 上の一般点で調べる。四次の係数は恒等的には零でない。
+六次の係数だけなら切片は高々 $28$ 次元だからである。
+この点で二重積の核は $\operatorname{adj}D$ の六成分と
+$3w^2+\widetilde B_4(D)$ で張られる。ここで $\widetilde B_4$ は
+その点の四次式の任意の持上げである。
+全ての偏微分がこの空間に入る三次式を $f_3(D)+wf_2(D)+w^2f_1(D)+bw^3$ と書く。
+$wD$ の項が偏微分にないので $f_1=f_2=0$、四次式が非零なので $b=0$ である。
+$f_3$ は階数一の対称行列上で全偏微分が消える。
+階数一の二点を結ぶ直線上では両端で二重に消えるため恒等的に消える。
+これらの割線が稠密な行列式超曲面は被約既約なので、$f_3$ は $\det D$ の倍数である。
+
+従って $83$ 次小行列式の一つは非零であり、分数体上の核は $F$ の張る直線となる。
+$F$ には単元の係数があるので $R$ 上でも主張を得る。
+$B_4=0$ の閉点では $w^3$ も核に入るため、核の形成をこの点への底変更と
+交換することはできない。
+\end{proof}
+
+\begin{lemma}[行列式の微分]\label{dsm:lem:det-tangent}
+$K$ を $D,w$ の一次式を成分とする対称行列とする。
+$\operatorname{tr}((\operatorname{adj}D)K)=2a\det D$ なら
+\[
+             K=AD+DA^{\mathsf t},\qquad \operatorname{tr} A=a
+\]
+となる行列 $A$ が一意にある。
+\end{lemma}
+\begin{proof}
+$K\mapsto\operatorname{tr}((\operatorname{adj}D)K)$ の像は
+$D=vv^{\mathsf t}$ への制限で消える三次式全体である。
+実際、同じ単項式に移る積は二次小行列式による添字の組み替えで移り合う。
+制限は重み六の全空間への全射なので、像の次元は $84-(28+15+6+1)=34$、
+核の次元は $42-34=8$ である。
+合同変換を微分すると右辺の $K$ は指定した等式を満たす。
+$A\mapsto AD+DA^{\mathsf t}$ は単射であり、実際 $D=vv^{\mathsf t}$ として
+全ての $v$ で $Av=0$ が従う。よって跡零の行列で核を尽くす。
+\end{proof}
+
+\begin{proof}[定理\ref{dsm:thm:unmarked}の証明]
+\textbf{標識と二つの積。}\enspace
+標識 $\alpha$ を $\Phi\circ\alpha$ に変更する自己同値 $\Phi$ を取る。
+変形関手を表す形式基底の自己同型を $(z',t')$ と書く。
+各 $R/\mathfrak m^n$ 上で元の族からこの写像による引戻しへの同値で、
+特殊化が $\Phi$ となるものがある。二つの選択は同型である。
+実際、特殊化での同型を $HH^1=0$ と補題\ref{dsm:lem:obstruction}により
+順次持ち上げられる。従って Serre 関手の冪への射と積に誘導される同型は
+次数を下げる写像と両立する。これは同型な同値による共役が同じ写像を与え、
+Serre 双加群を与える双対が底変更と可換だからである。
+各次数での三重積の退化イデアルを比較して $(t')=(t)$、従って $t'=th$、
+$h\in R^\times$ を得る。
+
+一次の座標の引戻しを $(D',w')=T(D,w)$、$T\in\GL_7(R)$ と書く。
+補題\ref{dsm:lem:recover}を逆極限を取った後で使うと、単元 $c$ に対して
+\begin{equation}\label{dsm:eq:formal-cubic}
+       \det D'+t^2h^2G_{z'}(D',w')=c\bigl(\det D+t^2G_z(D,w)\bigr)
+\end{equation}
+となる。ここで各 Artin 商で三次式の核が階数一であることは使っていない。
+
+\textbf{閉点の合同変換と符号。}\enspace
+添字 $0$ を閉点での値とする。$T_0$ は行列式の射影超曲面を保つから、
+その特異 locus である Veronese 曲面の錐と、その唯一の特異点である頂点を保つ。
+頂点で割った射影空間上では Veronese 曲面を保つ。
+この曲面の自己同型は $\PP^2$ の自己同型から来て、曲面は空間を張るので
+射影変換が決まる。実際、曲面を点ごとに固定すれば既約性により一つの固有空間に
+曲面が含まれる。従って $T$ を定数倍して
+\[
+      T_0(D,w)=(gDg^{\mathsf t},w+l(D)),\qquad c_0=(\det g)^2
+\]
+とできる。$g$ は符号を除いて決まる。
+
+$z=0$ で \eqref{dsm:eq:formal-cubic} の $t$ の一次項を比較すると、
+$g^{-1}D'g^{-\mathsf t}$ の一次の変化は補題\ref{dsm:lem:det-tangent}により
+合同変換の微分である。よって $D=vv^{\mathsf t}$ では $D'$ は $t^2$ を法として
+階数一の行列で表せ、行列式は $t^4$ で割れる。
+実際、階数一行列では余因子も全て消える。
+同じ制限で $t^2$ の項を比較すれば
+\[
+          h_0^2 H(gv,w+l(vv^{\mathsf t}))=c_0 H(v,w)
+\]
+となる。$w^3,w^2$ の係数から $h_0^2=c_0$、$l=0$ を得る。
+従って $g\in\Gamma_H$ であり、$\det g=h_0$ となる符号が一意に決まる。
+
+\textbf{高次項の消去。}\enspace
+定理\ref{dsm:thm:global}の同変性により、幾何的な $g$ による輸送は
+\eqref{dsm:eq:mark-action} を与え、座標の引戻しは射影的に
+$(gDg^{\mathsf t},w)$ である。その逆を合成し $T_0=I$、$h_0=1$ とする。
+さらに $T$ に定数項一の単元を掛けて $c=h^2$ とできる。
+すると
+\[
+           \det D'-h^2\det D
+             =t^2 h^2\bigl(G_z(D,w)-G_{z'}(D',w')\bigr).
+\]
+$T-I,h-1,z'-z$ が $\mathfrak m^r$ に入るとし、$r\ge1$ とする。
+右辺は $\mathfrak m^{r+2}$ に入る。次数 $r$ の斉次部分を下付き $r$ で表すと
+補題\ref{dsm:lem:det-tangent}より
+\[
+       (D'-D)_r=A_rD+DA_r^{\mathsf t},\qquad \operatorname{tr} A_r=(h-1)_r .
+\]
+$D=vv^{\mathsf t}$ で $D'$ は $(I+A_r)D(I+A_r)^{\mathsf t}$ と
+$\mathfrak m^{r+1}$ を法として等しい。従って $\det D'\in\mathfrak m^{2r+2}$ であり、
+$2r+2>r+2$ である。右辺から $t^2$ を除いて次数 $r$ を取ると
+\[
+ (z'-z)_r(v,w)+\nabla_vH\cdot A_rv+H_w(w'-w)_r(vv^{\mathsf t},w)=0 .
+\]
+第一項は $\mathcal J_6$ に移して零、残りは偏微分の正則列に
+重み六の関係がないため全ての係数が零である。
+これで $\mathfrak m^{r+1}$ に進み、完備性より $T=I,h=1,z'=z$ となる。
+
+\textbf{忠実性。}\enspace
+一般の係数対の安定化群は $\{I,-I\}$ である。
+実際、一般の四次式の安定化群は有限である。
+例えば Fermat 四次式では無限小安定化群が零である。
+四次式を固定した有限群のうち六次式全体に自明に作用するのは
+スカラーで、四乗と六乗が共に一となるものだけである。
+他の各元の固定部分空間を避ければよい。
+この議論は幾何学的一般点で成り立ち、余分な安定化元の存在は構成可能な条件なので
+稠密開で成り立つ。$\GL(V)$ と切片の積から $B$ への射は優勢なので、
+切片上にもこのような点がある。切片を点ごとに固定し行列式が一なら $g=I$ となる。
+こうして標識の変更の作用から $g$ が一意に定まり、合成と両立する。
+標識を忘れることはこの作用で割ることだから最後の主張も従う。
+\end{proof}
+
+特に $\Phi$ が一つの変形上に持ち上がる条件は、その像 $g$ が
+\eqref{dsm:eq:mark-action} でその点を固定することである。
+ここでは自己同値群自体の核の分類も、変形の高次自己同型の分類も行っていない。

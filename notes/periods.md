@@ -1,6 +1,6 @@
 # 行列式族の中間 Jacobian と局所周期
 
-2026-12-30 / v103。正本は [周期稿](../papers/veronese-periods.tex)。[平滑化稿](../papers/veronese-smoothing.tex)と同じ方程式を使う独立した論証。
+2026-12-30 / v104。正本は [周期稿](../papers/veronese-periods.tex)。[平滑化稿](../papers/veronese-smoothing.tex)と同じ方程式を使う独立した論証。
 
 ## 読解と検証の要点
 
@@ -28,4 +28,4 @@
 ## 次の判定
 
 1. [余法空間](../papers/sections/periods_differential.tex)の二つの部分空間から次数一三様体をどこまで復元できるかを調べる。滑らかな三次五様体の周期像の閉包に含まれることと、実際に同一の主偏極中間 Jacobian を持つ滑らかな三次が存在することを区別する。
-2. [持上げの変化](../papers/sections/periods_lifts.tex)を全モジュライ上で同変に実現し、同じ底・接触次数でも異なる圏族を分離できるかを調べる。局所座標の一意性と核の同型の一意性は別である。
+2. [持上げの変化](../papers/sections/periods_lifts.tex)と[第一論文の命題9.1](../papers/sections/determinant_variation.tex)は独立の計算で同じ二次式を与えた。$u=t^2$ の一次の係数が、標識付き圏の $t$ の二次の係数である。第一論文の定理9.2の小行列式により、周期の接直線も一般点で33方向を検出する。同変な持上げの存在は同稿の定理9.5で扱った。次はこの写像の一般ファイバーと、偏極持上げでの階数の落ち方を調べる。
