@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-30 / v113。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v114。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -9,6 +9,16 @@
 [verify_multiple_marking.py](verify_multiple_marking.py) も同じ依存で動く。上の検算の基底と有理数上の行基本変形を再利用する。二組を含む十三変数で偶な関係から奇な偏微分を復元し、十二変数で Hessian の対称化条件と行列式による法線座標の変換を調べる。
 
 `python3 computations/verify_multiple_marking.py`
+
+## 九変数の一般の対角係数
+
+[verify_diagonal_nine.py](verify_diagonal_nine.py) は NumPy を用いる。三乗根だけの交換行列は [三乗根交換稿](../papers/diagonal-cubics.tex) 主定理 C で処理する。それ以外の [有限表](../papers/sections/all_diagonal_nine.tex) の全8,727件を検査する。次のオプションで群元の列挙との照合も全件で行う。
+
+```bash
+python3 computations/verify_diagonal_nine.py --all-sectors
+```
+
+三乗根型に対する商の置換の復元は、恒等行列と交換行列の和・差の二行の差をスカラー行を法として比較し、得た巡回から元の行列とのずれを全成分で照合する。九変数で符号成分があるときは、三成分で符号の一頂点の列を零にしてから下の判定を使う。詳しくは [監査ノート](../notes/diagonal-cubics.md) を参照。
 
 ## 任意の対角係数での二次関係の判定
 
@@ -38,7 +48,22 @@ python3 computations/verify_diagonal_rotation.py --input case.json
 }
 ```
 
-`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は変数数が三の倍数のとき適用外。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
+`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら三乗根のみで適用できる。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
+
+九変数で同じ符号三角形の積の有無を調べる例。ここでは分母を二にして、最初の三座標だけを反交換させる。対応する被覆には $\sum_{i=1}^3(x_i^2 u_i+u_i^3+w_i^3)+a x_1x_2x_3$ で $a=0$ と一般の非零の $a$ を使える。
+
+```bash
+python3 - <<'PY'
+import sys
+sys.path.insert(0, 'computations')
+from verify_diagonal_rotation import criterion
+c = [[int(i != j and max(i, j) < 3) for j in range(9)] for i in range(9)]
+for products in ([], [[0, 1, 2]]):
+    print(criterion(c, 2, False, products))
+PY
+```
+
+両方で行列条件は真であり、可換実現は順に偽、真となる。
 
 ## 一般の対角係数の五様体
 

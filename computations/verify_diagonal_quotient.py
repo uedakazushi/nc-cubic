@@ -12,6 +12,7 @@ from math import comb
 import numpy as np
 
 from verify_diagonal_permutation import alternating, from_permutation, independent_residues
+from verify_diagonal_rotation import normalize
 
 
 def inverse(a):
@@ -185,17 +186,20 @@ def samples():
             if n == 9:
                 assert h1 == independent_residues(d, 2)
                 assert h2 == independent_residues(d, 1)
-            if h1 == 0:
-                assert h2 <= comb(n, 3)
-                if cayley(reduced(d)) is None:
-                    singular += 1
-                    assert h2 < comb(n, 3)
-                if h2 == comb(n, 3):
-                    extremal += 1
+            assert h2 <= comb(n, 3)
+            normalized = normalize(d.tolist(), 3, False)
+            assert (normalized is not None) == (h2 == comb(n, 3))
+            if cayley(reduced(d)) is None:
+                singular += 1
+                assert h2 < comb(n, 3)
+            if h2 == comb(n, 3):
+                assert h1 == 0
+                extremal += 1
             if perm is not None:
+                assert np.array_equal(perm, normalized)
                 assert (h1, h2) == (0, comb(n, 3))
         print(f"N={n}: {checked} tests, {extremal} extremal, "
-              f"{singular} singular with vanishing first deficit.")
+              f"{singular} singular quotient matrices.")
 
 
 if __name__ == "__main__":

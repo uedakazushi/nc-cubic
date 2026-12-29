@@ -12,6 +12,47 @@ import json
 from pathlib import Path
 
 
+def ternary_lift(c, mod):
+    """Lift the Cayley permutation on 1^perp / <1> by comparing row differences.
+
+    This is used for pure ternary matrices in dimensions N=3k >= 9.
+    The differences of coordinate rows are distinct modulo the scalar row.
+    """
+    n = len(c)
+    d = [[3*x//mod for x in row] for row in c]
+    if len({sum(row) % 3 for row in d}) != 1:
+        return None
+
+    def key(i, j, sign):
+        row = [int(l == i)-int(l == j)+sign*(d[i][l]-d[j][l]) for l in range(n)]
+        return tuple((x-row[-1]) % 3 for x in row[:-1])
+
+    plus = {key(i, j, 1): (i, j) for i in range(n) for j in range(n) if i != j}
+    if len(plus) != n*(n-1):
+        return None
+    p = [None]*n
+    for j in range(1, n):
+        pair = plus.get(key(0, j, -1))
+        if pair is None or p[0] not in (None, pair[0]):
+            return None
+        p[0], p[j] = pair
+    if sorted(p) != list(range(n)):
+        return None
+    e = [[0]*n for _ in range(n)]
+    for i in range(n):
+        j, sign = p[i], -1
+        while j != i:
+            e[i][j] = sign % 3
+            j, sign = p[j], -sign
+        if sign != -1:
+            return None
+    s = [(d[i][-1]-e[i][-1]) % 3 for i in range(n)]
+    if any((d[i][j]+s[j]-s[i]-e[i][j]) % 3
+           for i in range(n) for j in range(n)):
+        return None
+    return [[x*mod//3 for x in row] for row in e]
+
+
 def normalize(numerator, denominator, marked):
     """Use the row sum correction only when the rotation is not specified."""
     m = denominator
@@ -30,7 +71,17 @@ def normalize(numerator, denominator, marked):
     if marked:
         return c
     if n % 3 == 0:
-        raise ValueError('The unmarked test requires N not divisible by 3.')
+        if n >= 9 and all(3*x % m == 0 for row in c for x in row):
+            return ternary_lift(c, m)
+        if n != 9:
+            raise ValueError('No general unmarked test for this multiple of 3.')
+        if any(6*x % m for row in c for x in row):
+            return None
+        # A nonzero binary row would have to be in a pure sign triangle.
+        # Its ternary column after normalization must be zero.
+        i = next(i for i, row in enumerate(c) if any(3*x % m for x in row))
+        s = [4*row[i] % m for row in c]  # projection to the three-part
+        return [[(c[j][k]+s[k]-s[j]) % m for k in range(n)] for j in range(n)]
     sums = [sum(row) % m for row in c]
     if any(3*a % m for a in sums):
         return None
@@ -141,6 +192,8 @@ def nonzero_sign_example(p, q, copies, expected):
     assert first_degree(c, 6) == expected
     assert blocks(normalize(c, 6, True), 6) is None
     return c
+
+
 def check_ternary():
     hist = Counter()
     for indices in product(range(3), repeat=10):

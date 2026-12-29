@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-30 / v113。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-30 / v114。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の六稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -30,7 +30,9 @@
 
 **[任意の対角交換係数での可換実現](papers/sections/all_diagonal_rotation.tex)**　$N\ge5$ 変数、非零中心三次式、全 coherent 圏が proper とする。回転を保つ場合は全 $N$、回転を指定しない場合は $3\nmid N$ で判定できる。後者では Serre 関手の三乗と、そこから作る自己同値への一次変換・二次関係だけを調べればよい。表示からは、行和の規格化後に三乗根の奇数長の巡回と三変数の符号反転とに分かれ、各符号三角形の三変数の積が現れることが必要十分。回転付きでは規格化前の行列を使う。[証明の点検](notes/diagonal-cubics.md)・[入力方法](computations/README.md)・[判定器](computations/verify_diagonal_rotation.py)。
 
-**[三乗根で交換する三次超曲面の可換実現](papers/diagonal-cubics.tex)**　$N\ge5$ 変数の量子多項式環の非零中心三次商で、全 coherent 圏が proper とする。$N=3k+2$ なら $\dim HH_k=N$、$N=3k+1$ なら $\dim HH_{k-1}=\binom N2$ が可換な三次超曲面の残余圏と同値となる必要十分条件である。$N=3k\ge9$ でも $\dim(HH_k,HH_{k-1},HH_{k-2})=(1,0,\binom N3)$ が必要十分となる。規格化した交換行列の Cayley 変換が置換から来る条件と同値である。回転と三乗周期を保つ同値は全 $N$ で規格化前の行列から判定できる。[監査](notes/diagonal-cubics.md)・[五変数と七変数の全数検査](computations/verify_diagonal_permutation.py)。
+**[三乗根で交換する三次超曲面の可換実現](papers/diagonal-cubics.tex)**　$N\ge5$ 変数の量子多項式環の非零中心三次商で、全 coherent 圏が proper とする。$N=3k+2$ なら $\dim HH_k=N$、$N=3k+1$ なら $\dim HH_{k-1}=\binom N2$ が可換な三次超曲面の残余圏と同値となる必要十分条件である。$N=3k\ge9$ でも $(\dim HH_k,\dim HH_{k-2})=(1,\binom N3)$ が必要十分となる。規格化した交換行列の Cayley 変換が置換から来る条件と同値である。回転と三乗周期を保つ同値は全 $N$ で規格化前の行列から判定できる。[監査](notes/diagonal-cubics.md)・[五変数と七変数の全数検査](computations/verify_diagonal_permutation.py)。
+
+**[一般の対角交換係数での七様体の分類](papers/sections/all_diagonal_nine.tex)**　九変数では $(\dim HH_3,\dim HH_1)=(1,84)$ が滑らかな三次七様体の Ku との変形連結性を判定する。このとき $HH^2$ 同士の積に双対な空間に非零の階数二以下の形式がなければ可換三次、あれば三変数の平方と別の三変数で書ける重み付き式の成分となる。後者の族は35次元。[証明の入力](notes/diagonal-cubics.md)・[有限検算](computations/verify_diagonal_nine.py)。
 
 **[一般の対角交換係数での五様体の分類](papers/sections/all_diagonal_low.tex)**　七変数の非零中心三次商で全 coherent 圏が proper なら、残余圏の $\dim HH_1$ は21以下。等号は可換三次五様体の Ku との変形連結性を判定する。その中で Serre 関手から作る三重積の階数35が可換三次実現を、34が特別な次数一 del Pezzo 三様体の Ku を判定し、積の核が圏を分類する。後者の標的は次元13。六変数で $\dim HH_2=1$ なら、三乗根型か三座標の偶符号型へ帰着する。[重みと有限計算](notes/diagonal-cubics.md)・[再現](computations/verify_diagonal_low.py)。
 

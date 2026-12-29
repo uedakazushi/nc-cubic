@@ -1,6 +1,6 @@
 # 複数の対称行列式による平滑化
 
-2026-12-30 / v113。[主稿 §30](../papers/sections/multiple_veronese_smoothing.tex) の定理30.1・30.2と命題30.4・30.7、系30.8。[式の復元と標識変更](../papers/sections/multiple_veronese_marking.tex)は定理30.9–30.11。第一論文の [一つの格子](../papers/sections/determinant_smoothing.tex) と [標識付き変形](../papers/sections/determinant_lifting.tex) を入力に使う。主稿の一般化を第一論文の証明の仮定には置かない。
+2026-12-30 / v114。[主稿 §30](../papers/sections/multiple_veronese_smoothing.tex) の定理30.1・30.2と命題30.4・30.7、系30.8。[式の復元と標識変更](../papers/sections/multiple_veronese_marking.tex)は定理30.9–30.11。第一論文の [一つの格子](../papers/sections/determinant_smoothing.tex) と [標識付き変形](../papers/sections/determinant_lifting.tex) を入力に使う。主稿の一般化を第一論文の証明の仮定には置かない。
 
 ## 何を動かすか
 
@@ -62,4 +62,4 @@ $r=1,b=1$ は次数一 del Pezzo 三様体。一般には重み付き射影空�
 
 ## 次に調べる点
 
-$3\mid N$ での一様有限性をどこまで一意性に強められるか、回転を忘れても作用の像が変わらないか、極限 Hodge 構造をどう比較するかが残る。$N$ が三の倍数のとき、ここで扱うブロック表示を持たない全対角交換型での無標識判定は別問題である。
+$3\mid N$ での一様有限性をどこまで一意性に強められるか、回転を忘れても作用の像が変わらないか、極限 Hodge 構造をどう比較するかが残る。[九変数の対角交換型](../papers/sections/all_diagonal_nine.tex)ではこのブロック表示への帰着を変形連結性の下で証明した。三の倍数で十二変数以上は一般の係数については残る。
