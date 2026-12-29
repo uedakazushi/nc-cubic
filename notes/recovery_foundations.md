@@ -43,4 +43,4 @@
 
 新たな計算では、原点stabilizationの有限Homとrotation核から \(V=H^0R\operatorname{Hom}(\Delta,P)\)、\(U=H^0R\operatorname{Hom}(\Delta,P^2)\) と積を直接構成し、既知の楕円比較で得た方程式との一致を調べる。独立のArtin・étale・point-schemeの広範な成果は `nc-cubic2` を正本とする。
 
-四稿のソース参照は `python3 scripts/check_sources.py`、他稿の定理番号付き参照を含む組版は `python3 scripts/build_papers.py` で確認する。出力は `build/<各稿名>.pdf` と対応するSyncTeXであり、実行済みの範囲は [検証範囲](validation.md) に記す。
+五稿のソース参照は `python3 scripts/check_sources.py`、他稿の定理番号付き参照を含む組版は `python3 scripts/build_papers.py` で確認する。出力は `build/<各稿名>.pdf` と対応するSyncTeXであり、実行済みの範囲は [検証範囲](validation.md) に記す。

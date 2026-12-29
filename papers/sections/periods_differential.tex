@@ -1,0 +1,172 @@
+% !TEX root = ../veronese-periods.tex
+\section{Jacobian 環の平坦極限と周期の法微分}\label{vp:sec:differential}
+
+$H$ を \eqref{vp:eq:normal} の形で固定する。
+三次式の持上げ $G$ はこの節でも自由に選べる。
+$G$ の $w^2$ の係数は $D$ の一次式で、$vv^{\mathsf t}$ 上で零だから恒等的に零である。
+対象とする次数付き環を $u$ の近傍で明示する。
+
+\subsection{余分な二つの次数}
+\begin{proposition}\label{vp:prop:flat}
+$U$ 上で $S$ の係数を構造層に拡大し、次の斉次関係で割った環を $\cR$ とする。
+\begin{equation}\label{vp:eq:ring}
+ \adj D+u M=0,\quad G_w=0,\quad DM=pI_3,\quad pD+u\adj M=0 .
+\end{equation}
+これは有限局所自由な階数 $128$ の代数で、$u\ne0$ で $\Jac(X_{G,u})$ に等しい。
+$u=0$ での環 $\cR_0$ は
+\begin{equation}\label{vp:eq:extension}
+ 0\longrightarrow \C p\oplus\C wp\longrightarrow\cR_0
+       \xrightarrow{\ D\mapsto vv^{\mathsf t},\ w\mapsto w\ }
+                 \bigoplus_{j\ge0}\cJ_{2j}\longrightarrow0
+\end{equation}
+を満たす。核は次数三、四にあり平方零である。
+$\cR$ では $p^2=-u\det M$ が成り立つ。
+\end{proposition}
+\begin{proof}
+$u$ が可逆なら最初の二式が Jacobian 関係である。
+第一式に $D$ を掛けて $DM=pI_3,\ \det D=-up$ を得る。
+$\adj(\adj D)=(\det D)D$ を用いれば第四式が出る。
+第四式に $M$ を掛ければ $p^2=-u\det M$ となり、この最後の計算は $u=0$ でも有効である。
+
+$u=0$ でさらに $p$ を零とする。$\adj D=0$ による商は
+$v_i v_j,w$ で生成される偶数部分である。実際、同じ $v$ 単項式の二つの対分けは
+二対の組替えで移り合い、組替えの差は二次小行列式である。
+$DM$ の成分は $\frac12 v_i H_{v_j}$ に移る。
+$H_{v_j}$ の奇重みの係数は各 $v_i$ と偶数部分との積の和になるから、
+$G_w$ と合わせてちょうど Jacobian イデアルの偶数部分を得る。
+一方 $pD=0$ であり、$G_w$ の $w^2$ の係数は単元なので $pw^2=0$ である。
+従って $(p)$ の次元は高々二である。
+
+補題\ref{vp:lem:hodge}の次元にこの二つの上界を足すと、各次数で
+$(1+r)^7$ の係数に等しい。各次数の有限表示加群のファイバー次元は
+上半連続であり、稠密開 $u\ne0$ ではまさにこの次元である。
+よって全て等号であり、特に $p,wp$ はともに生き残る。
+底は被約なので各次数の表示行列の階数一定から局所自由性が従う。
+次数八以上は消える。これで \eqref{vp:eq:extension} も得た。
+\end{proof}
+
+\begin{lemma}\label{vp:lem:socle}
+$w\det M_0$ は $\cJ_{14}$ を生成する。
+\end{lemma}
+\begin{proof}
+$L=\C[v,w]$ とし、次の二つの有限長完全交叉の間の自然な全射を取る。
+\[
+      \cJ=L/(H_w,M_0v)\longrightarrow L/(H_w,v)\simeq\C[w]/(w^2).
+\]
+それぞれの四つの生成元を結ぶ行列は $\operatorname{diag}(1,M_0)$ である。
+この外冪で Koszul 解消を比較し $\Ext^4_L(-,L)$ を取ると、
+次数移動を除いて逆向きの $\det M_0$ 倍となる。
+全射の核の $\Ext^3_L(-,L)$ は有限長性により消えるので、この逆向きの写像は単射である。
+右辺の $w$ は零でなく、従って $w\det M_0\ne0$ である。
+\end{proof}
+
+\subsection{周期の微分から得る次数七の汎関数}
+平坦な枠での偏極を $Q$、Gauss--Manin 接続を $\nabla$ と書く。
+$F^3$ は Lagrange 部分空間なので、周期の微分を
+\[
+ B_\xi(R,S')=Q(\nabla_\xi\alpha_R,\alpha_{S'}),\qquad R,S'\in S_2
+\]
+という対称双線型形式として読む。これは切断の値のみに依存する。
+実際、$Q(F^3,F^3)=0$ から枠の微分のうち $F^3$ 内の項は消え、
+同じ等式を微分すると対称性が出る。
+$u=0$ での $\partial_u$ には、系\ref{vp:cor:vhs}の偶関数表示を
+平坦な枠で微分する意味を持たせる。
+
+\begin{lemma}\label{vp:lem:trace}
+$S_7$ 上の汎関数 $\tau_{G,u}$ が $G,u$ に正則に依存して定まり、
+$\cR_7$ を通る。係数方向 $h\in S_3$ と $u\ne0$ の法方向について
+\begin{equation}\label{vp:eq:trace}
+  B_h(R,S')=\tau_{G,u}(hRS'),\qquad
+  B_{\partial_u}(R,S')=u^{-1}\tau_{G,u}(pRS')
+\end{equation}
+が成り立つ。$\tau_{G,0}$ は $\cR_{0,7}\simeq\cJ_{14}$ 上で非零である。
+\end{lemma}
+\begin{proof}
+まず $u\ne0$ とする。係数 $G$ を $h$ の方向に動かすと、
+管積分を微分することで
+\[
+ \nabla_h\alpha_R=-3t^{-3}\Res_X\frac{hR\Omega_X}{W^4}
+\]
+となる。実際、管は近くの超曲面も避けるように固定できる。
+従って $B_h(R,S')$ は第一の入力では $hR$ の類だけに依存し、
+第二の入力では $S'$ の類だけに依存する。第一の入力を
+$\grF^2$ に移すとき補題\ref{vp:lem:hodge}の留数表示を使う。
+
+$B_h(R,S')$ が三つの多項式の積だけで決まることを確認する。
+七つの一次因子をラベル付きで並べ、最後の二次式 $S'$ に二つを割り当てる。
+残り五つの $hR$ への分け方は自由である。
+互いに交わらない二つの二元集合は、$R,S'$ の対称性で交換できる。
+任意の二つの二元集合に対し、両方と交わらない二元集合が存在する。
+従って割当てに依存せず、単項式で定めて線型に延長すれば
+$S_7$ 上の所要の汎関数となる。偏微分の各二次式を $S'$ としてよいので
+Jacobian イデアルを殺す。一般の $h$ を使うために、ここでは
+$G$ を標準形の切片に制限していない。
+
+各単項式上の値は、延長された $\alpha$ の係数微分と偏極で与えられる。
+従って $u$ に関し正則に延び、\eqref{vp:eq:ring} の全関係の次数七の倍を
+稠密開で殺すので、零点でも殺す。
+$\partial_u W=-u^{-2}\det D$ は Jacobian 環で $p/u$ に等しい。
+$t^{-3}$ の微分は $F^3$ 内の項であるから第二式を得る。
+
+最後に $u=0$ での係数微分は、命題\ref{vp:prop:period-limit}と
+係数方向の平坦性により $Z_H$ の周期微分である。
+$\grF^2 H^3\to\grF^1 H^3$ の表示では
+\begin{equation}\label{vp:eq:weighted-ivhs}
+      \cJ_4\longrightarrow\cJ_{10},\qquad
+      a\longmapsto -2h(vv^{\mathsf t},w)a
+\end{equation}
+となる。これは六次側で同じ管積分の微分を極位数二に用いた式である。
+$\cJ_4\cJ_4$ は $\cJ_8$ を張る。実際、重み八の単項式は $v_i v_j,w$ の四つの積である。
+完全交叉の完全対 $\cJ_6\otimes\cJ_8\to\cJ_{14}$ により、
+$\cJ_6$ の非零元は \eqref{vp:eq:weighted-ivhs} で非零の写像を与える。
+偏極は二つの Hodge 商の完全対を与えるから $\tau_{G,0}$ は非零である。
+\end{proof}
+
+\subsection{消える関係のうち一本を検出する}
+$F^3_{\mathrm{lim}}$ を \eqref{vp:eq:normalization} の枠で
+$\cJ_4=\cR_{0,2}$ と同定し、二つの全射
+\begin{equation}\label{vp:eq:conormal}
+ \Sym^2\cJ_4\xrightarrow{\ m_0\ }\cR_{0,4}
+                 \xrightarrow{\ \varpi\ }\cJ_8
+\end{equation}
+を取る。$m_0$ は次数付き環 $\cR_0$ の積である。
+
+\begin{theorem}[延長された周期の余法空間]\label{vp:thm:conormal}
+$\ker(\varpi m_0)$ は三様体の $34$ 方向の消滅空間である。
+その中で $m_0(q)=a\,wp$ ならば
+\begin{equation}\label{vp:eq:normal-derivative}
+          B_{\partial_u}(q)=-a\,\tau_{G,0}(w\det M_0) .
+\end{equation}
+特に $35$ 方向全体の消滅空間は $\ker m_0$ である。
+この二つの部分空間は $H$ から決まり、$G$ の選択によらない。
+\end{theorem}
+\begin{proof}
+係数方向の双線型形式は \eqref{vp:eq:trace} と \eqref{vp:eq:extension} により
+$\varpi m_0$ を通る。$\cJ_6$ の完全対と補題\ref{vp:lem:trace}より、
+これらは $\cJ_8$ の双対全体を与える。
+
+$q$ を二次式の対の和で持ち上げ、その積の和を $R_q\in S_4$ とする。
+$\ker\varpi=\C wp$ であるから、$q\in\ker(\varpi m_0)$ なら
+$\cR_4$ の中で $R_q=a\,wp+uL$ と書ける。
+ここでは $G$ を固定しており、$L$ は $u=0$ の近くの正則な切断である。
+\eqref{vp:eq:trace} の第二式に入れると
+\[
+ u^{-1}\tau_{G,u}(pR_q)
+       =-a\,\tau_{G,u}(w\det M)+\tau_{G,u}(pL).
+\]
+最後の項は $u=0$ で消える。実際、\eqref{vp:eq:extension} の核の次数七は零である。
+第一項の係数は補題\ref{vp:lem:socle}と補題\ref{vp:lem:trace}により非零である。
+これで \eqref{vp:eq:normal-derivative} が従う。
+特に $wp$ を任意に二次式の積の和で表したものが法方向を検出する。
+
+$G$ を変えても $\adj D=0$ の下で $G_w$ は同じであり、
+$DM$ は成分ごとに $\frac12v_iH_{v_j}$ である。従って $p$ も同じで、
+\eqref{vp:eq:ring} の $u=0$ の関係は変わらない。これで独立性も示された。
+\end{proof}
+
+\begin{proof}[主定理\ref{vp:thm:differential}の証明]
+$\dim\cR_{0,4}=35$、$\dim\cJ_8=34$ だから
+定理\ref{vp:thm:conormal}で二つの階数を得る。
+$(z,t)\mapsto(z,t^2)$ による引戻しで最後の列だけが $2t$ 倍される。
+$u$ 側で一つの最大サイズの小行列式が単元だから、$t$ 側のイデアルは $(t)$ である。
+\end{proof}

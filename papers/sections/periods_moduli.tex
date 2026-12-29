@@ -1,0 +1,82 @@
+% !TEX root = ../veronese-periods.tex
+\section{主偏極の族と周期の像}\label{vp:sec:moduli}
+
+\begin{proof}[主定理\ref{vp:thm:integral}の証明の完結]
+命題\ref{vp:prop:lattice}と系\ref{vp:cor:vhs}により、延長された変動を
+$\HHZ$ とすると、$\HHZ(3)$ は無捩れで型 $(-1,0),(0,-1)$ の偏極整変動である。
+底 $\widetilde U$ は滑らかな複素代数多様体である。
+従って Deligne \cite[Rappel~4.4.3]{VPdeligne} の同値を適用できる。
+解析的な商
+\[
+              \mathbb H_{\C}/(F^3+\HHZ)
+\]
+はアーベルスキームの解析化である。偏極が定める双対への同型も
+完全忠実性で代数的であり、整交叉形式が完全なので主偏極である。
+穿孔側では通常の中間 Jacobian の族であり、
+零切断上での $\HHZ(3)\simeq H^3(Z_H,\ZZ)(2)$ も同じ同値で
+主偏極アーベルスキームの同型を与える。
+\end{proof}
+
+\subsection{座標変換と法線}
+標準形 \eqref{vp:eq:normal} の滑らかな係数開を $B^{\mathrm{sm}}$ とする。
+$B_{2j}$ を対称 $2j$ 重線型形式に戻し、二つの添字ずつ $D$ と縮約して
+$G$ を選ぶ。$\mathfrak M=[B^{\mathrm{sm}}/\GL(V)]$ とし、$\lambda$ を
+行列式指標に伴う線束とする。作用は $B_i\mapsto B_i\circ g^{-1}$ である。
+$\mathfrak M$ 上の普遍三様体は $v\mapsto gv,\ w\mapsto w,\ s\mapsto s$ で与える。
+点 $-I$ の作用は射影的には被覆対合である。
+
+\begin{proposition}\label{vp:prop:descent}
+主定理\ref{vp:thm:integral}の主偏極の族は $\operatorname{Tot}(\lambda)$ の
+零切断を含む開に降りる。零切断上では普遍三様体の中間 Jacobian との同定が
+自己同型の作用を含めて成り立つ。$u$ を法座標とすると、
+局所周期写像の法微分は $\lambda^{\otimes2}$ から周期領域の接束の
+三様体方向による商への部分線束を与える。
+\end{proposition}
+\begin{proof}
+$\chi=\det g$ と書くと、選んだ持上げに対し
+\[
+           (D,w,t)\longmapsto (gDg^{\mathsf t},w,\chi t)
+\]
+は $W$ を保つ。補題\ref{vp:lem:smooth}の開集合も保つ。
+穿孔側の整局所系の輸送は、作用亜群の両射で引き戻した延長の間に一意に延びる。
+実際、零切断の近くでは平坦な枠での一定行列であり、Hodge フィルトレーションの
+保存と輸送の合成則は稠密開で検査できる。
+$\Omega_X$ は $\chi^4$ 倍、$t^{-3}$ は $\chi^{-3}$ 倍、$\Omega_Z$ は $\chi$ 倍となる。
+従って $R$ も座標変換すると \eqref{vp:eq:period-limit} の両側は同じ因子で変換される。
+系\ref{vp:cor:vhs}の最後の比較により零切断上の整同型も同変である。
+Deligne の同値の完全忠実性を滑らかな作用亜群の各項で用いれば
+主偏極の族の降下データを得る。
+
+局所的に標識を替えると周期領域の接空間は対応するシンプレクティック変換で同定される。
+この束は $(\Sym^2 F^3)^\vee$ であり、三様体方向の像は階数 $34$ の部分束をなす。
+$u$ の変換は $u\mapsto\chi^2u$ で、切片を変えたときの接方向の差は
+三様体方向で消える。従って法微分は述べた束の間の写像である。
+主定理\ref{vp:thm:differential}により各点で非零である。
+\end{proof}
+
+ここで $u$ 側の穿孔円板の中間 Jacobian の族自体は、
+原点までアーベルスキームとして延びない。もし延びれば一次ホモロジーの
+モノドロミーが自明となり、命題\ref{vp:prop:lattice}に反する。
+$t$ 側での対合は零切断上のアーベル多様体の反転である。
+
+\subsection{像の次元}
+\begin{corollary}\label{vp:cor:divisor}
+主偏極アーベル多様体の粗モジュライ空間 $\cA_{21}$ において、
+滑らかな三次五様体の中間 Jacobian の像の Zariski 閉包は次元 $35$ である。
+この中で滑らかな次数一 del Pezzo 三様体の中間 Jacobian の像の
+Zariski 閉包は既約な余次元一の閉部分多様体である。
+\end{corollary}
+\begin{proof}
+いずれの滑らかな係数開も既約であり、その周期写像は代数的である。
+後者は前述の Deligne の同値を各普遍族に用いれば従う。
+零切断上の同定により閉包の包含を得る。
+局所的な標識を忘れる写像は有限群による商なので像の局所次元を保つ。
+従って主定理\ref{vp:thm:differential}より下界はそれぞれ $35,34$ である。
+上界は三様体では補題\ref{vp:lem:hodge}による。
+三次側では七つの偏微分に一次係数の関係がないので、
+射影線型群の軌道は次元 $48$ である。よって上界は $83-48=35$ である。
+\end{proof}
+
+この系は閉包の中での位置を述べる。
+その因子の一般点が滑らかな三次五様体の中間 Jacobian とも同型になるか、
+大域的な周期像がその点で何本の枝を持つかは、局所的な階数計算だけからは従わない。

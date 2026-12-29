@@ -21,7 +21,7 @@
   ],
   "latex-workshop.latex.recipes": [
     {
-      "name": "LuaLaTeX: all four papers with cross-references",
+      "name": "LuaLaTeX: all papers with cross-references",
       "tools": [
         "build-all-papers"
       ]

@@ -1,8 +1,10 @@
 # 計算の再現
 
-2026-12-28 / v101。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v103。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 行列式族
+
+[verify_veronese_periods.py](verify_veronese_periods.py) は [周期稿](../papers/veronese-periods.tex) のチャートの行列式、体積形式、吹上げの表示を確認する。$G=w^3+\sum_i d_{ii}^3+k w d_{11}d_{12}+c w(\operatorname{adj}D)_{11}$、$(k,c)=(0,0),(0,1),(5,0)$ の三例で、式 (4.1) を $u^2=0$、$u=0$、$u=p=0$ と順に組み合わせて有理数上の Gröbner 基底を計算する。長さ256・128・126、次数七で $w\det M$ の非消滅、231 対に対する43係数の階数34と法方向を加えた階数35、二つの消滅空間と乗法の核の一致、Fermat の二持上げの法微分の差を検査する。サイクルの輸送・周期積分の同定は原稿による。
 
 [verify_determinant_smoothing.py](verify_determinant_smoothing.py) の `check_sectors` は、二つの Fermat 式について各固定空間上で Jacobian 単項式を数え、シフト次数 0–7、HH⁰・HH¹・HH² と各成分の内訳を検査する。Koszul 双対の基底の符号も調べる。一般の式や双加群の同定は [補題3.1](../papers/sections/determinant_sectors.tex) による。
 
@@ -17,6 +19,7 @@ Python 3、requirements.txt（NumPy、SymPy）、必要に応じ C++17 コンパ
 ```sh
 python3 -m pip install -r requirements.txt
 python3 computations/verify_determinant_smoothing.py
+python3 computations/verify_veronese_periods.py
 python3 computations/verify_cubic_orbit_generator.py
 python3 computations/verify_veronese_boundary_mutation.py
 python3 computations/verify_quantum_fermat_obstruction.py
@@ -55,7 +58,7 @@ python3 computations/verify_jacobi_rank.py --verify build/jacobi_rank_certificat
 
 通常の混合第五の検算は保存した [harmonic_linear_products.json](data/harmonic_linear_products.json) の必要な73項を使う。原データからの抽出・規約の再検証は同 JSON の出典・SHA-256 を参照し、`star5.txt`、`kontsevich_2_k.txt`、`weights_kontsevich_2_k.txt`（k=1,…,5）を用意して、`python3 computations/verify_mixed_fifth.py --source-directory build/harmonic-source` を実行する。全73項について star5 の係数/2^k=raw weight/|Aut| を照合する。外部の全データを Git に追加しない。
 
-補助ノートの組版：`latexmk -lualatex -outdir=build/notes notes/relative_construction_obstacles.tex`、`latexmk -lualatex -outdir=build/notes notes/central_cubic_generic_smoothness.tex`。四稿の相互参照込み組版は `python3 scripts/build_papers.py`。量子化の再現は [別 repo の再現入口](https://github.com/uedakazushi/cubic-quantization/blob/main/computations/quantization/README.md) を参照する。
+補助ノートの組版：`latexmk -lualatex -outdir=build/notes notes/relative_construction_obstacles.tex`、`latexmk -lualatex -outdir=build/notes notes/central_cubic_generic_smoothness.tex`。五稿の相互参照込み組版は `python3 scripts/build_papers.py`。量子化の再現は [別 repo の再現入口](https://github.com/uedakazushi/cubic-quantization/blob/main/computations/quantization/README.md) を参照する。
 
 ## 計算資産索引
 

@@ -2,9 +2,9 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-28 / v102。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-30 / v103。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の四稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
+[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の五稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
 ## 現在の問題と到達点
 
@@ -13,6 +13,8 @@
 単独稿では補題2.7で生成次数による商を用いて相対回転を同定し、補題3.1で重み付き対角の固定成分と多項式の作用を導く。定理4.1では作用亜群上で比較を降下する。主張は定理1.1、最終段階は定理7.3。
 
 **接触次数の分類（通読稿 §§5–7）**　[小拡大に沿う同値の持上げ](papers/sections/determinant_lifting.tex)と[標識付き Artin 変形・接触次数](papers/sections/determinant_deformations.tex)を収録。35変数の完備化が標識付き dg Morita 変形の同型類を表す。滑らかな因子に沿う法線束の公式から、直線束 N 上で接触次数 m の同時平滑化が存在する条件は Nᵐ ≃ λ と分かる。Pic は λ で生成され位数 300。可能な m は 300 と互いに素な正整数で、底は同型を除き一意。圏族の一意性は含まない。[三次式を復元する別証明](notes/contact-cubic.md)では方程式の法線次数 2m も扱う。原稿の証明と独立読解による検証であり、外部査読・形式証明は未実施。
+
+**[中間 Jacobian と周期写像](papers/veronese-periods.tex)**　任意の滑らかな次数一 del Pezzo 三様体の主偏極中間 Jacobian を、三次五様体の主偏極中間 Jacobian の極限として実現する。方程式 $\det D+uG=0$ の一周は整係数で $-1$、$u=t^2$ で偏極整 Hodge 構造の変動と主偏極の族が延びる。標識を取った局所周期写像は $u$ に関して正則で、境界でも階数35。三様体の周期の像の閉包は三次五様体の周期の像の閉包内で余次元一となる。基底の全方向を変えれば二つの持上げは局所的に一致するが、三様体を固定した弧の像は無限通りある。[整格子](papers/sections/periods_cycles.tex)・[留数](papers/sections/periods_residues.tex)・[法微分](papers/sections/periods_differential.tex)・[持上げ](papers/sections/periods_lifts.tex)・[検証範囲](notes/periods.md)。独立した原稿証明。外部査読・形式証明は未実施。
 
 任意の滑らかな非可換三次超曲面が同次元の可換三次超曲面の Ku と同値になるという旧全称予想は、三次元の量子 Fermat 型反例と、smooth proper な圏族で変形連結な五次元の反例によって否定された。現在の目標は **可換実現可能なクラスの内在的特徴付けと実現領域の決定** である。
 
@@ -59,6 +61,7 @@
 | 原稿 | 内容 |
 |---|---|
 | [veronese-smoothing.tex](papers/veronese-smoothing.tex) | 第一論文。次数一 del Pezzo 三様体から三次五様体への同時平滑化、形式変形、接触次数の分類。 |
+| [veronese-periods.tex](papers/veronese-periods.tex) | 極限の整 Hodge 構造、主偏極中間 Jacobian、周期の法微分と持上げの比較。単独で読める。 |
 | [nc-cubic.tex](papers/nc-cubic.tex) | 主原稿。可換実現、三次元・五次元反例、内在的判定、実現 locus |
 | [cubic-moduli-descent.tex](papers/cubic-moduli-descent.tex) | 標識、中心作用、相対積、比較核の降下・モジュライ |
 | [mixed-sklyanin-cubics.tex](papers/mixed-sklyanin-cubics.tex) | 因子別 PBW、混合 Sklyanin / Clifford 族、判別、比較核 |
@@ -73,9 +76,12 @@
 python3 -m pip install -r requirements.txt
 python3 scripts/check_sources.py
 python3 scripts/build_smoothing.py
+latexmk papers/veronese-periods.tex
 python3 scripts/build_papers.py
 ```
 
 第一論文は `latexmk papers/veronese-smoothing.tex` または `python3 scripts/build_smoothing.py` で直接組版する。他稿の aux を必要とせず、`build/veronese-smoothing.pdf` と SyncTeX を出力する。本文は `papers/sections/determinant_*.tex`、文献は `papers/common/veronese-smoothing-references.tex` に置く。主稿からは V の略号で参照する。VS Code で第一論文だけを組版する場合は `papers/veronese-smoothing.tex` を開き、レシピ「LuaLaTeX (latexmk)」を選ぶ。
 
-四稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む四稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は四稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。
+周期稿は `latexmk papers/veronese-periods.tex` で単独組版できる。分割ソースは `papers/sections/periods_*.tex`、文献は `papers/common/veronese-periods-references.tex`、出力は `build/veronese-periods.pdf` と SyncTeX である。
+
+五稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む五稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は五稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。

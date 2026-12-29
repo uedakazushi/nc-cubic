@@ -29,7 +29,7 @@
 \newtheorem{example}[theorem]{例}
 \newtheorem{conjecture}[theorem]{予想}
 \renewcommand{\proofname}{証明}
-% 四稿で共通に用いる記号。本文と証明はそれぞれ一つの稿に置く。
+% 各稿で共通に用いる記号。本文と証明はそれぞれ一つの稿に置く。
 \providecommand{\ZZ}{\mathbb Z}
 \providecommand{\cK}{\mathcal K}
 \providecommand{\cP}{\mathcal P}
@@ -76,11 +76,11 @@
 \newcommand{\QGr}{\operatorname{QGr}}
 
 % 他稿の番号には R (可換復元), M (モジュライ・降下), S (混合族), V (平滑化) を添える。
-% clean build では scripts/build_papers.py が四稿の aux を順に生成・収束させる。
+% clean build では scripts/build_papers.py が各稿の aux を順に生成・収束させる。
 \newcommand{\SetPaper}[1]{%
   \def\CurrentPaper{#1}%
-  % 平滑化稿は他稿の aux を必要としない。
-  \ifstrequal{#1}{smoothing}{}{%
+  % 平滑化稿と周期稿はそれぞれ他稿の aux を必要としない。
+  \ifboolexpr{test {\ifstrequal{#1}{smoothing}} or test {\ifstrequal{#1}{periods}}}{}{%
     \ifstrequal{#1}{main}{}{\externaldocument[main-][nocite]{build/nc-cubic}[nc-cubic.pdf]}%
     \ifstrequal{#1}{moduli}{}{\externaldocument[moduli-][nocite]{build/cubic-moduli-descent}[cubic-moduli-descent.pdf]}%
     \ifstrequal{#1}{mixed}{}{\externaldocument[mixed-][nocite]{build/mixed-sklyanin-cubics}[mixed-sklyanin-cubics.pdf]}%

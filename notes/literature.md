@@ -1,12 +1,14 @@
 # 一次資料・外部入力・再現上の注意
 
-2026-12-28 / v101。論文の参考文献に対応する一次資料確認箇所、外部入力の適用範囲。実行手順は計算再現を参照する。
+2026-12-30 / v103。論文の参考文献に対応する一次資料確認箇所、外部入力の適用範囲。実行手順は計算再現を参照する。
 
 [研究ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [検証範囲](validation.md)
 
 ## 7. 一次資料の確認箇所と引用上の注意
 
-本文の引用文献の書誌とURLは `papers/references.tex`。以下は議論に直結する確認箇所と、ノートだけの補助経路の一次資料であり、全論文を監査したという一覧ではない。
+[周期稿の原典と適用箇所](periods.md#原典との比較)に重み付き留数、整変動の代数化、割線三次への退化、次数一の中間 Jacobian との比較をまとめた。
+
+相互参照する三稿の書誌と URL は `papers/references.tex`。平滑化稿と周期稿の文献はそれぞれ `papers/common/veronese-smoothing-references.tex` と `papers/common/veronese-periods-references.tex`。以下は議論に直結する確認箇所と、ノートだけの補助経路の一次資料であり、全論文を監査したという一覧ではない。
 
 Lin–Rennemo–Zhang は滑らかな Veronese double cone について Ku からの偶数 Jacobian 部分の復元、勾配イデアルの復元と Fourier–Mukai 型 categorical Torelli を証明している。主稿では、偶符号五様体から次数一 del Pezzo 三様体への実核を先に構成し、その像を判定する際にこの Torelli を用いる。[arXiv:2408.08266v1, Theorem 4.3, Proposition 4.11, Theorem 4.12](https://arxiv.org/abs/2408.08266v1)
 
@@ -177,7 +179,7 @@ Joseph H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Text
 
 ## 8. 再現の入口
 
-README の再生成手順で、ソース参照、二次・三次の保存済み証明書、LuaLaTeX 組版を確認できる。`python3 scripts/check_sources.py` で四稿の入力・引用・ラベル・他稿参照を検査し、ルートで `python3 scripts/build_papers.py` を実行して組版する。PDFは `build/veronese-smoothing.pdf`、`build/nc-cubic.pdf`、`build/cubic-moduli-descent.pdf`、`build/mixed-sklyanin-cubics.pdf`、SyncTeXも同じ `build/` に出す。次数三の検証は Python・NumPy と C++17 コンパイラを用い、大きな行列を `build/jacobi-vertex/` に再生成する。証明に必要なテンソル・選択行・検証コードを保存し、再生成できる大行列自体は収録しない。
+README の再生成手順で、ソース参照、二次・三次の保存済み証明書、LuaLaTeX 組版を確認できる。`python3 scripts/check_sources.py` で五稿の入力・引用・ラベル・他稿参照を検査し、ルートで `python3 scripts/build_papers.py` を実行して組版する。PDFは `build/veronese-smoothing.pdf`、`build/veronese-periods.pdf`、`build/nc-cubic.pdf`、`build/cubic-moduli-descent.pdf`、`build/mixed-sklyanin-cubics.pdf`、SyncTeXも同じ `build/` に出す。次数三の検証は Python・NumPy と C++17 コンパイラを用い、大きな行列を `build/jacobi-vertex/` に再生成する。証明に必要なテンソル・選択行・検証コードを保存し、再生成できる大行列自体は収録しない。
 
 trace–Hessian の中心係数・八次代数 trace、全次元の KS 例、split Hesse の有理式と j 差、混合係数の二次恒等式についても、README と `notes/validation.md` にある該当手順と確認範囲を参照する。厳密な記号計算による係数検証を、未公表入力の非可換中心性・完備 MF 移送・一般点復元の全証明の独立検証と同一視しない。任意次元・任意基底の主張は、有限個の計算例だけでなく本文の相対証明に依拠する。
 

@@ -1,0 +1,110 @@
+% !TEX root = ../veronese-periods.tex
+\section{留数の規格化と極限 Hodge 構造}\label{vp:sec:residues}
+
+交叉形式が一致しても Hodge 部分空間の極限はまだ決まらない。
+そのために、前節で用いた同じ開集合で極位数の変化を計算する。
+留数は法円周を正に一周する管上の積分を $2\pi\II$ で割る規約とする。
+射影的な体積形式 $\Omega$ は、座標の外積を重み付き Euler 場で収縮したものである。
+座標は三次側で $(d_{11},d_{12},d_{13},d_{22},d_{23},d_{33},w)$、
+六次側で $(v_1,v_2,v_3,w,s)$ の順に取る。
+
+\begin{lemma}[二変数を除く留数公式]\label{vp:lem:residue}
+$F=xz+f(y)$、$\omega$ を $B=\C^4$ 上の正則四形式とする。
+$P^\circ=P\cap E=\{x=0,f=0\}$ の $E$ への包含を $i^\circ$ と書く。
+$k\ge1$ に対して $H^5(E,\C)$ で
+\[
+ \Res_{F=0}\frac{dx\wedge dz\wedge\omega}{F^{k+1}}
+      =-\frac{2\pi\II}{k}\,
+       i^\circ_!\pi^*\!\left(\Res_{f=0}\frac{\omega}{f^k}\right).
+\]
+\end{lemma}
+\begin{proof}
+$F\ne0$ の開集合で考える。さらに $x\ne0$ なら左の有理形式は
+\[
+                 d\left(\frac{dx}{x}\wedge\frac{\omega}{kF^k}\right)
+\]
+である。原始形式の $x=0$ に沿う対数留数は $\omega/(k f^k)$ である。
+従って $F\ne0$ 全体での六形式の類はこの四形式の Gysin 像の
+$-2\pi\II$ 倍である。実際、括弧内を局所可積分なカレントとして微分すると
+通常の微分に、$x=0$ 上の留数の押出しの $2\pi\II$ 倍が加わる。
+これは $|x|=\varepsilon$ 上の Stokes 公式で得られる。
+$F=0$ と $x=0$ は交わりで $df\ne0$ により横断的である。
+従って $F=0$ に沿う管積分と $x=0$ の Gysin 写像は可換である。
+二本の法座標を $F,x$ と取れば、一方の円周積分と他方の実二次の Thom 類の積である。
+$x=0$ 上では $F=f$ だから求める式を得る。
+\end{proof}
+
+$R\in S_2$ に対し、$W=t^{-2}\det D+G(D,w)$ として
+\begin{equation}\label{vp:eq:normalization}
+ \alpha_R(t)=t^{-3}\Res_{X_{G,t^2}}\frac{R(D,w)\Omega_X}{W^3},
+ \qquad
+ \beta_R=\Res_{Z_H}\frac{R(vv^{\mathsf t},w)\Omega_Z}{(s^2+H)^2}
+\end{equation}
+と置く。$W$ の規格化が重要である。
+$\det D+t^2G$ を分母の三乗の中に使えば、外の係数は $t^3$ となる。
+
+\begin{proposition}\label{vp:prop:period-limit}
+命題\ref{vp:prop:lattice}のサイクルの同型を $\Gamma_t$ と書く。
+任意の $\gamma\in H_3(Z_H)$ に対して
+\begin{equation}\label{vp:eq:period-limit}
+       \lim_{t\to0}\int_{\Gamma_t\gamma}\alpha_R(t)
+                   =c\int_\gamma\beta_R
+\end{equation}
+が成り立つ。$c$ は $G,R,\gamma$ に依存しない非零定数である。
+規格化した切断 $\alpha_R$ は局所系の平坦な枠で $G,t$ に関して正則に延びる。
+\end{proposition}
+\begin{proof}
+\eqref{vp:eq:chart} で $W$ は $F_t$ となり、
+$\Omega_X=\II t^3 dx\wedge dz\wedge da\wedge db\wedge dw\wedge ds$ である。
+サイクルを運んだ相対コンパクトな開集合で小さい法円周束も一緒に取れる。
+実際、管を取るコンパクト部分の近傍で $dF_t$ のファイバー方向の成分は非零である。
+従って管上では分母を零から一様に離して積分でき、規格化した積分の極限は
+\[
+            \II\Res_{E}
+            \frac{dx\wedge dz\wedge R(vv^{\mathsf t},w)\,dy}{(xz+f)^3},
+       \qquad dy=da\wedge db\wedge dw\wedge ds
+\]
+の $\Gamma$ によるサイクル上の積分となる。ここでは $E_0$ で
+$D_0=vv^{\mathsf t}$ であることを用いた。
+補題\ref{vp:lem:residue}で $k=2$ とすれば、この類は
+$i^\circ_!\pi^*(\beta_R|_A)$ の非零定数倍である。
+\eqref{vp:eq:sign} の第二式で主張を得る。定数には体積形式の係数 $\II$、
+留数公式の $-2\pi\II/2$、自己交叉の $-1$ だけが入る。
+
+この計算は係数の多重円板上の有限個の基底サイクルについて一様にできる。
+穿孔側の各周期は正則で、上の計算で局所有界だから可除特異点の定理を適用できる。
+\end{proof}
+
+\begin{corollary}\label{vp:cor:vhs}
+主定理\ref{vp:thm:integral}の偏極整 Hodge 構造の変動の延長と零切断上の同定が成り立つ。
+局所的な平坦な標識で周期写像は $G,u$ の正則関数になる。
+\end{corollary}
+\begin{proof}
+局所系は命題\ref{vp:prop:lattice}により一意に延びる。
+$S_2\to\cJ_4$ は全射である。実際、重み四の単項式は $v_i v_j,w$ の二つの積に分かれる。
+従って $\beta_R$ の基底を与える $21$ 個の $R$ を選べる。
+対応する $\alpha_R$ は \eqref{vp:eq:period-limit} により零切断まで独立で、
+延長された階数 $21$ の $F^3$ を張る。零切断ではこれが $F^2H^3(Z_H)$ に対応する。
+残る Hodge フィルトレーションは型から決まり、Griffiths 横断性も満たす。
+交叉形式の負号は、原始中間コホモロジーの偏極の符号
+$(-1)^{n(n-1)/2}$ が $n=3,5$ で逆になることに対応する。
+よってこの整同型は Tate 捻りを含めて偏極を保つ。
+局所モノドロミーの冪零対数は零であり、極限フィルトレーションは
+延長の値そのものであるから、極限混合 Hodge 構造は純である。
+
+チャートの選択に依存しないことも確認する。
+$v_1$ の選択には $\mathrm{SL}(V)$ の基底変更を用いた。
+$D\mapsto gDg^{\mathsf t}$ の行列式は $(\det g)^4$ なので、
+この変更で二つの体積形式はともに不変である。
+任意の選択で \eqref{vp:eq:period-limit} の定数は同じであるから、
+二つの整同型の双対は $F^3$ 上で一致する。
+実係数の写像であり、複素共役の部分上でも一致する。
+従って零切断全体で同型が貼り合わさる。留数公式の定数は
+複素ベクトル空間での枠の対応を記述する。格子の整性はサイクルの構成から従う。
+
+$t$ と $-t$ の間の幾何的同一視は平坦な枠で $-\Id$ である。
+従って $F^3$ は両点で同じ部分空間になる。
+さらに \eqref{vp:eq:normalization} で $t^{-3}$ も符号を変えるので、
+平坦な枠で書いた $\alpha_R$ 自身が偶関数である。
+正則な偶関数は $u=t^2$ の正則関数であり、主張が従う。
+\end{proof}
