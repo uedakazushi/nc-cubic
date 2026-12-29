@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-30 / v110。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-30 / v111。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の六稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -23,6 +23,8 @@
 **[中間 Jacobian の極限と一般 Torelli](papers/veronese-periods.tex)**　全ての滑らかな次数一 del Pezzo 三様体の主偏極中間 Jacobian が、滑らかな三次五様体の主偏極中間 Jacobian の極限となる。$\det D+uG=0$ の一周は整係数で $-1$、$u=t^2$ で偏極整 Hodge 構造の変動と主偏極の族が延びる。標識を取った周期写像は $u$ で階数35。[整格子](papers/sections/periods_cycles.tex)・[留数](papers/sections/periods_residues.tex)・[法微分](papers/sections/periods_differential.tex)・[持上げ](papers/sections/periods_lifts.tex)。
 
 **周期像の境界（主定理 C）**　[接空間の一次延長](papers/sections/periods_prolongation.tex)が三様体の34方向を回収し、[この空間から三様体を復元](papers/sections/periods_torelli.tex)できる。三様体の周期像の閉包は三次五様体の像の閉包の因子だが、滑らかな両側の像の交わりは次元33以下。一般の三様体は主偏極中間 Jacobian から決まる。非常に一般の三様体では、どの滑らかな三次五様体の中間 Jacobian とも同種でない。[対応と同種写像](papers/sections/periods_isogenies.tex)・[検証範囲と未解決事項](notes/periods.md)。原稿での証明。形式証明・外部査読は未実施。
+
+**[任意の対角交換係数での可換実現](papers/sections/all_diagonal_rotation.tex)**　$N\ge5$ 変数、非零中心三次式、全 coherent 圏が proper とする。回転を保つ場合は全 $N$、回転を指定しない場合は $3\nmid N$ で判定できる。後者では Serre 関手の三乗と、そこから作る自己同値への一次変換・二次関係だけを調べればよい。表示からは、行和の規格化後に三乗根の奇数長の巡回と三変数の符号反転とに分かれ、各符号三角形の三変数の積が現れることが必要十分。回転付きでは規格化前の行列を使う。[証明の点検](notes/diagonal-cubics.md)・[入力方法](computations/README.md)・[判定器](computations/verify_diagonal_rotation.py)。
 
 **[三乗根で交換する三次超曲面の可換実現](papers/diagonal-cubics.tex)**　$N\ge5$ 変数の量子多項式環の非零中心三次商で、全 coherent 圏が proper とする。$N=3k+2$ なら $\dim HH_k=N$、$N=3k+1$ なら $\dim HH_{k-1}=\binom N2$ が可換な三次超曲面の残余圏と同値となる必要十分条件である。$N=3k\ge9$ でも $\dim(HH_k,HH_{k-1},HH_{k-2})=(1,0,\binom N3)$ が必要十分となる。規格化した交換行列の Cayley 変換が置換から来る条件と同値である。回転と三乗周期を保つ同値は全 $N$ で規格化前の行列から判定できる。[監査](notes/diagonal-cubics.md)・[五変数と七変数の全数検査](computations/verify_diagonal_permutation.py)。
 

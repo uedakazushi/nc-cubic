@@ -1,6 +1,36 @@
 # 計算の再現
 
-2026-12-30 / v110。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v111。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+
+## 任意の対角係数での二次関係の判定
+
+[判定器](verify_diagonal_rotation.py)は標準 Python で動く。入力なしで五変数の三乗根型と七変数の[有限表](../papers/sections/all_diagonal_low.tex)、高次元の行列例を検査する。JSON を与えると[定理29.2・29.3](../papers/sections/all_diagonal_rotation.tex)の表示からの判定を実行する。整数行列 $E$、正の整数 $M$ に対して $q_{ij}=\exp(2\pi\sqrt{-1}\,E_{ij}/M)$ とする。
+
+```bash
+python3 computations/verify_diagonal_rotation.py
+python3 computations/verify_diagonal_rotation.py --input case.json
+```
+
+`case.json` の例。添字は0始まり。交換行列と異なる三添字の積の支持を与える。
+
+```json
+{
+  "numerator": [
+    [0,1,1,0,0,0,0],
+    [1,0,1,0,0,0,0],
+    [1,1,0,0,0,0,0],
+    [0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0]
+  ],
+  "denominator": 2,
+  "marked": false,
+  "triples": [[0,1,2]]
+}
+```
+
+`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は変数数が三の倍数のとき適用外。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
 
 ## 一般の対角係数の五様体
 

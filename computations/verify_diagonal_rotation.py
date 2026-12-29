@@ -1,0 +1,237 @@
+"""Test the two criteria in all_diagonal_rotation.tex using exact residues.
+
+Input C is numerator / denominator modulo one. Indices are zero-based.
+The theorems assume a nonzero central cubic and properness of the full
+bounded coherent category. This code does not test those hypotheses.
+With no input file, perform cross-checks on explicit families.
+"""
+from argparse import ArgumentParser
+from collections import Counter
+from itertools import combinations, product
+import json
+from pathlib import Path
+
+
+def normalize(numerator, denominator, marked):
+    """Use the row sum correction only when the rotation is not specified."""
+    m = denominator
+    n = len(numerator)
+    if not isinstance(m, int) or m < 1 or n < 5:
+        raise ValueError('Give an integer denominator > 0 and N >= 5.')
+    if any(len(row) != n or any(not isinstance(x, int) for x in row)
+           for row in numerator):
+        raise ValueError('Expected a square integer matrix.')
+    if not isinstance(marked, bool):
+        raise ValueError('Specify marked as true or false.')
+    c = [[x % m for x in row] for row in numerator]
+    if any(c[i][i] or any((c[i][j]+c[j][i]) % m for j in range(i))
+           for i in range(n)):
+        raise ValueError('The input must be alternating modulo the denominator.')
+    if marked:
+        return c
+    if n % 3 == 0:
+        raise ValueError('The unmarked test requires N not divisible by 3.')
+    sums = [sum(row) % m for row in c]
+    if any(3*a % m for a in sums):
+        return None
+    s = [(n % 3)*x % m for x in sums]
+    return [[(c[i][j]+s[j]-s[i]) % m for j in range(n)] for i in range(n)]
+
+
+def blocks(c, m):
+    """Recover nonzero blocks, including the oriented ternary cycles.
+
+    I-D = T(I+D) is tested by row matching. The equality implies that
+    both I+D and I+T are invertible, so each row has a unique match.
+    """
+    if c is None:
+        return None
+    todo = set(range(len(c)))
+    zeros, signs, cycles = [], [], []
+    while todo:
+        i = min(todo)
+        group = sorted({i} | {j for j, x in enumerate(c[i]) if x})
+        if not todo.issuperset(group):
+            return None
+        todo.difference_update(group)
+        if len(group) == 1:
+            zeros.append(i)
+            continue
+        if any({j for j, x in enumerate(c[k]) if x} | {k} != set(group)
+               for k in group):
+            return None
+        if len(group) == 3 and all(2*c[k][l] == m
+                                   for k, l in combinations(group, 2)):
+            signs.append(group)
+            continue
+        if len(group) % 2 == 0 or any(3*c[k][l] % m
+                                      for k, l in combinations(group, 2)):
+            return None
+
+        def rows(sign):
+            return {tuple((int(k == l)+sign*(3*c[k][l]//m)) % 3 for l in group): k
+                    for k in group}
+        plus, minus = rows(1), rows(-1)
+        if len(plus) != len(group) or plus.keys() != minus.keys():
+            return None
+        successor = {plus[r]: minus[r] for r in plus}
+        cycle = [i]
+        while successor[cycle[-1]] != i:
+            cycle.append(successor[cycle[-1]])
+        assert len(cycle) == len(group)
+        cycles.append(cycle)
+    return dict(zero_columns=zeros, sign_triangles=signs, ternary_cycles=cycles)
+
+
+def criterion(numerator, denominator, marked, triples):
+    """Conditional result. triples lists all distinct-index products in f."""
+    n = len(numerator)
+    if any(len(t) != 3 or len(set(t)) != 3 or not set(t) <= set(range(n))
+           for t in triples):
+        raise ValueError('Each product is given by three distinct coordinate indices.')
+    c = normalize(numerator, denominator, marked)
+    data = blocks(c, denominator)
+    if data is None:
+        return dict(matrix_condition=False, realizable_if_proper=False)
+    products = {tuple(sorted(t)) for t in triples}
+    missing = [b for b in data['sign_triangles'] if tuple(b) not in products]
+    minimum = len(data['sign_triangles'])+2*len(missing)
+    if len(data['zero_columns']) < minimum:
+        raise ValueError('This sign pattern cannot occur on the proper locus.')
+    return dict(matrix_condition=True, missing_products=missing,
+                realizable_if_proper=not missing, **data)
+
+
+def first_degree(c, m):
+    """Evaluate the three counts in the graph lemma, independently of blocks."""
+    n = len(c)
+    a = sum(all(x % m == 0 for x in row) for row in c)
+    b = d = 0
+    for i, j in combinations(range(n), 2):
+        outside = {(c[i][k]+c[j][k]) % m for k in range(n) if k not in (i, j)}
+        if len(outside) != 1:
+            continue
+        x = outside.pop()
+        if x == 0 and c[i][j] % m:
+            b += 1
+        elif x and 3*x % m == 0 and not c[i][j] % m:
+            d += 1
+    if d:
+        assert a+b+d <= 4
+    return a, b, d
+
+
+def nonzero_sign_example(p, q, copies, expected):
+    """Two ternary weights +/-A and 'copies' variables of weight B.
+
+    x_i and u_i have the same ternary weight. Only the x_i anticommute.
+    The invariant cover is the sum of u_i*x_i^2+u_i^3 and pure y_j^3.
+    """
+    weights = [1]*p+[-1]*q
+    size = 2*(p+q)
+    c = [[0]*(size+copies) for _ in range(size+copies)]
+    for i, j in combinations(range(p+q), 2):
+        c[i][j] = c[j][i] = 3
+    for i, value in enumerate(weights*2):
+        for j in range(size, size+copies):
+            c[i][j], c[j][i] = 2*value, -2*value
+    assert all((2*c[i][k]+c[i+p+q][k]) % 6 == 0
+               for i in range(p+q) for k in range(len(c)))
+    assert all(3*x % 6 == 0 for row in c[p+q:] for x in row)
+    assert first_degree(c, 6) == expected
+    assert blocks(normalize(c, 6, True), 6) is None
+    return c
+def check_ternary():
+    hist = Counter()
+    for indices in product(range(3), repeat=10):
+        c = [[0]*5 for _ in range(5)]
+        for (i, j), x in zip(combinations(range(5), 2), indices):
+            c[i][j], c[j][i] = x, (-x) % 3
+        a, b, d = first_degree(c, 3)
+        marked = blocks(c, 3) is not None
+        unmarked = blocks(normalize(c, 3, False), 3) is not None
+        assert marked == (a+b+d == 5)
+        hist['marked'] += marked
+        hist['unmarked'] += unmarked
+        hist['exceptional'] += int(d > 0)
+    assert hist['marked'] == 45 and hist['unmarked'] == 45*81
+    print('Five variables, 59049 ternary matrices:', dict(hist))
+
+
+def check_seven():
+    from verify_diagonal_low import ZERO, count, fourths, mixed, ninths
+
+    def cases():
+        for p, q, r in [(1, 1, 0), (1, 1, 1), (2, 1, 0), (2, 1, 1)]:
+            w = [(1, 0)]*p+[(0, 1)]*q+[(1, 1)]*r+[ZERO]*(7-p-q-r)
+            for c in mixed(w, 2):
+                yield c, 6
+        for w in fourths():
+            for c in mixed(w, 4):
+                yield c, 12
+        for c in ninths():
+            yield c, 9
+
+    hist = Counter()
+    for c, m in cases():
+        adjusted = normalize(c, m, False)
+        form = blocks(adjusted, m)
+        equality = count(c, m) == 21
+        assert equality == (form is not None)
+        if equality:
+            assert form['sign_triangles'] == [[0, 1, 2]]
+            assert criterion(c, m, False, [[2, 0, 1]])['realizable_if_proper']
+            assert sum(first_degree(adjusted, m)) == 7
+            if not form['ternary_cycles']:
+                assert not criterion(c, m, False, [])['realizable_if_proper']
+            hist[('success', len(form['zero_columns']))] += 1
+        else:
+            hist['excluded'] += 1
+    assert hist == {'excluded': 19035, ('success', 4): 1, ('success', 1): 8}
+    print('Seven variables, mixed and higher order tests:', dict(hist))
+
+
+def check_other():
+    # One 4-cycle has no excess of determinant relations, but the repeated
+    # nonzero columns give isolated vertices, hence insufficient first degree.
+    nonzero_sign_example(2, 2, 3, (0, 4, 0))
+    # Balanced example with the right first dimension but too many minors.
+    c = nonzero_sign_example(4, 7, 6, (0, 28, 0))
+    assert all(sum(row) % 6 == 0 for row in c)
+    assert not criterion(c, 6, False, [])['realizable_if_proper']
+
+    # Two sign triples, a ternary 5-cycle, and six neutral columns.
+    c = [[0]*17 for _ in range(17)]
+    for b in (range(3), range(3, 6)):
+        for i, j in combinations(b, 2):
+            c[i][j] = c[j][i] = 3
+    for i in range(5):
+        for j in range(1, 5):
+            c[6+i][6+(i+j) % 5] = 2 if j % 2 else 4
+    assert first_degree(c, 6) == (6, 11, 0)
+    for z in (0, 1, 2):
+        outcome = criterion(c, 6, True, [[0, 1, 2], [3, 4, 5]][z:])
+        assert outcome['realizable_if_proper'] == (z == 0)
+        assert len(outcome['missing_products']) == z
+    # Add a change of product arising from an inner character of the five-cycle.
+    twisted = [[v+c[i][6]*2-c[j][6]*2 for j, v in enumerate(row)]
+               for i, row in enumerate(c)]
+    assert normalize(twisted, 6, False) == c
+    assert not criterion(twisted, 6, True, [[0, 1, 2], [3, 4, 5]])['realizable_if_proper']
+    print('OK: K_2,2, K_4,7, two sign triples, a 5-cycle and a change of product.')
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--input', type=Path, help='JSON object with numerator, denominator, marked, triples')
+    args = parser.parse_args()
+    if args.input:
+        print(json.dumps(criterion(**json.loads(args.input.read_text())), indent=2))
+    else:
+        check_other()
+        check_ternary()
+        check_seven()
+
+
+if __name__ == '__main__':
+    main()
