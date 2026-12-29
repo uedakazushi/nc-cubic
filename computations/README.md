@@ -1,8 +1,12 @@
 # 計算の再現
 
-2026-12-30 / v106。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v107。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 行列式族
+
+[verify_polar_degree.py](verify_polar_degree.py) は第一論文 §12 の検算。正二十面体の軸から作る二表示の偏極と係数を法31で、四面体の対称性を持つ四表示の偏極を二次体上で、滑らかさと微分の行列式を法23・19で検査する。三つ組の比35個、枠の行列式の比、安定化群を用いた下界の算術も調べる。偏極の再帰公式は下の行列式族のスクリプトを使う。
+
+[verify_polar_pencil.py](verify_polar_pencil.py) は第一論文 §13 と [補足](../notes/polar-pencil.md) の検算。判別式と交点数の二つの式を照合し、六変数・七変数のそれぞれで階数二と三の行列に所定の勾配を与え、Hessian の非退化性を有理数上で検査する。一般のファイバー数や分岐の一意性の証明は原稿と補足にある。
 
 [verify_formal_smoothing.py](verify_formal_smoothing.py) は第一論文 §§10–11 で使う符号と法座標の規格化、平面曲線の滑らかさ、代数的な枝の反転公式と飛び飛びの指数の比較を有限範囲で検査する。判定の証明には降下、正規化と射影曲線上の因子の議論が必要である。
 
@@ -29,6 +33,8 @@ python3 computations/verify_veronese_periods.py
 python3 computations/verify_period_torelli.py
 python3 computations/verify_smoothing_lifts.py
 python3 computations/verify_formal_smoothing.py
+python3 computations/verify_polar_degree.py
+python3 computations/verify_polar_pencil.py
 python3 computations/verify_cubic_orbit_generator.py
 python3 computations/verify_veronese_boundary_mutation.py
 python3 computations/verify_quantum_fermat_obstruction.py

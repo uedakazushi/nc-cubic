@@ -1,11 +1,11 @@
 # Research instructions — nc-cubic
 
-2026-12-30 / v106。
+2026-12-30 / v107。
 
 ## 再開と研究の現在地
 
 - 大川新之介・植田一石の共同研究。README 冒頭の共同研究表示を維持し、共同研究者による確認、著者決定、公開・投稿の合意を推測しない。共同研究の範囲・アクセス権を維持する。開始時と保存直前に main を確認する。
-- 第一論文の正本は `papers/veronese-smoothing.tex` とそこから読む `papers/sections/determinant_*.tex`。独立に `latexmk papers/veronese-smoothing.tex` で組版できる。相対対角 `dsm:prop:smooth`、相対比較 `dsm:lem:window`、対角計算 `dsm:lem:sectors` と重複度 `dsm:thm:transversality`、同時平滑化 `dsm:thm:global`、標識付き比較 `dsm:prop:coordinates`・`dsm:thm:versal`、法線束と分類 `dsm:prop:normal`・`dsm:thm:contact`、標識の変更と同時平滑化の比較 `dsm:thm:unmarked`・`dsm:thm:many`、零切断に沿う形式分類 `dsm:thm:relative`・`dsm:thm:formal-classification`、代数族での実現 `dsm:thm:algebraization`・`dsm:thm:etale-degree` の順に依存を追う。`notes/fivefold-audit.md` を参照。`notes/contact-cubic.md` は全モジュライでの別証明。半安定モデル上の指定核の延長と高次自己同型の分類を含めない。
+- 第一論文の正本は `papers/veronese-smoothing.tex` とそこから読む `papers/sections/determinant_*.tex`。独立に `latexmk papers/veronese-smoothing.tex` で組版できる。相対対角 `dsm:prop:smooth`、相対比較 `dsm:lem:window`、対角計算 `dsm:lem:sectors` と重複度 `dsm:thm:transversality`、同時平滑化 `dsm:thm:global`、標識付き比較 `dsm:prop:coordinates`・`dsm:thm:versal`、法線束と分類 `dsm:prop:normal`・`dsm:thm:contact`、標識の変更と同時平滑化の比較 `dsm:thm:unmarked`・`dsm:thm:many`、零切断に沿う形式分類 `dsm:thm:relative`・`dsm:thm:formal-classification`、代数族での実現 `dsm:thm:algebraization`・`dsm:thm:etale-degree` の順に依存を追う。§§12–13 の `dsm:thm:degree`・`dsm:thm:pencil` は方程式から直接示す。一般次数と各束の特異値数を区別する。`notes/fivefold-audit.md` を参照。`notes/contact-cubic.md` は全モジュライでの別証明。半安定モデル上の指定核の延長と高次自己同型の分類を含めない。
 - 周期稿の正本は `papers/veronese-periods.tex` と `papers/sections/periods_*.tex`。`notes/periods.md` を参照。平滑化稿と周期稿はともに他稿の aux なしで直接組版できるように保つ。二乗底変更前後の局所系、標識付き周期写像と粗空間、持上げ変更と固定した弧の同一視を区別する。周期像の復元は定理7.2・8.1・9.1で、全点の接空間、一般点の主偏極、非常に一般の点の同種関係を区別する。
 
 - 各公表候補で P0 の証明監査を最優先し、独立に閉じた部分の推敲（P3）を内在的特徴付け（P1）・実現領域と降下（P2）と並行する。平滑化と対角三様体の判定を先に扱う。`00_research_plan.md` と `notes/publication-plan.md` を参照。第一論文は独立原稿として管理する。著者・外部公開・投稿の合意を推測しない。
