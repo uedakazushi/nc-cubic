@@ -1,6 +1,14 @@
 # 非可換三次超曲面：検証範囲
 
-2026-12-30 / v105。
+2026-12-30 / v106。
+
+## 形式平滑化の分類と代数性
+
+[第一論文 §§10–11](../papers/veronese-smoothing.tex) の [点検](fivefold-audit.md#形式比較と代数化の点検) では、正則な底での補正後の複体、降下に使う同型と合成則、符号と法座標の変更、三次式の準有限性、平面曲線への押出しを確認した。Stacks Project [035Q](https://stacks.math.columbia.edu/tag/035Q)・[0BXR](https://stacks.math.columbia.edu/tag/0BXR)（正規化）、[07QW](https://stacks.math.columbia.edu/tag/07QW)・[0C23](https://stacks.math.columbia.edu/tag/0C23)（完備化）、[039M](https://stacks.math.columbia.edu/tag/039M)（エタール判定）を照合。指定した同値のグラフの代数化と開近傍上の全同型類の分類は含まない。
+
+[有理数上の検算](../computations/verify_formal_smoothing.py)を実行。法300で許される代表の符号、法座標の根と射影変更の補正を26次まで、次数3・4・7・11の平面曲線の滑らかさと各枝の18項、飛び飛びの指数の不等式の有限例を確認。無限級数と降下の主張は原稿の論証による。
+
+v106 は189個の TeX ファイルと2536個のラベルを検査、五稿の組版で二巡後に相互参照が安定した。単独でも組版した平滑化稿は41頁。追加部分のページ画像を確認した。未解決参照、重複、欠字と Overfull は検出されず、小さい数式のフォントのサイズ代替は残る。形式証明・外部査読は未実施。
 
 ## 周期の接空間と一般 Torelli
 

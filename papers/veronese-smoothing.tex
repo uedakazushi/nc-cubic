@@ -3,7 +3,7 @@
 \SetPaper{smoothing}
 \title{次数一 del Pezzo 三様体の Kuznetsov 成分から\\三次五様体の成分への同時平滑化と接触次数}
 \author{}
-\date{2026年12月30日・研究稿 v104}
+\date{2026年12月30日・研究稿 v106}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -17,8 +17,11 @@ Serre 関手に付随する三重積がこの二種類の成分を区別し、�
 普遍特殊圏を保つ接触次数 $m$ の平滑化が直線束 $N$ 上に存在する条件は
 $N^{\otimes m}\simeq\lambda$ である。可能な次数は $300$ と互いに素な正整数に尽きる。
 標識の変更が変形に及ぼす作用の像は三様体の自己同型群である。
-これを使って、同じ $N,m$ でも射影を固定すると任意に多くのパラメータを持つ
-互いに同値でない平滑化を構成できることを示す。
+射影を保つ形式座標の変更を許すと、平滑化の形式同型類は
+三様体のモジュライの接束に値を持つ偶数次の級数の有限群商で記述できる。
+零切断を固定して係数方向も動かせば、同じ $N,m$ で形式同型類は一つとなる。
+射影を保つ場合にはエタール近傍での実現を級数の代数性で判定し、
+必要な近傍の次数に一様な上界がないことを示す。
 構成の要点は対称行列式の因子化の自己射代数に微分で閉じた格子を取り、
 相対対角の完全性を格子の厚生成と周期の剰余分解で証明することである。
 \end{abstract}
@@ -30,6 +33,8 @@ $N^{\otimes m}\simeq\lambda$ である。可能な次数は $300$ と互いに�
 \input{papers/sections/determinant_deformations.tex}
 \input{papers/sections/determinant_unmarked.tex}
 \input{papers/sections/determinant_variation.tex}
+\input{papers/sections/determinant_relative.tex}
+\input{papers/sections/determinant_algebraic.tex}
 
 \input{papers/common/veronese-smoothing-references.tex}
 \end{document}
