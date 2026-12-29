@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-30 / v112。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-30 / v113。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の六稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -25,6 +25,8 @@
 **周期像の境界（主定理 C）**　[接空間の一次延長](papers/sections/periods_prolongation.tex)が三様体の34方向を回収し、[この空間から三様体を復元](papers/sections/periods_torelli.tex)できる。三様体の周期像の閉包は三次五様体の像の閉包の因子だが、滑らかな両側の像の交わりは次元33以下。一般の三様体は主偏極中間 Jacobian から決まる。非常に一般の三様体では、どの滑らかな三次五様体の中間 Jacobian とも同種でない。[対応と同種写像](papers/sections/periods_isogenies.tex)・[検証範囲と未解決事項](notes/periods.md)。原稿での証明。形式証明・外部査読は未実施。
 
 **[複数の対称行列式による平滑化と境界の横断](papers/sections/multiple_veronese_smoothing.tex)**　$N=6r+b\ge7$ 変数で、$r$ 個の対称行列式を独立に平滑化する。標識付き変形の底で可換三次実現の補集合は $t_1\cdots t_r=0$ の単純正規交叉因子になる。交わる成分の個数は、回転を指定せず $HH^2\otimes HH^2\to HH^4$ から復元できる。これにより全ての次元 $n\ge5$ に、可換三次の成分と変形連結でありながら可換三次では実現できない例を得る。[構成と検証範囲](notes/multiple-veronese.md)・[十二変数の検算](computations/verify_multiple_veronese.py)。
+
+**[境界の圏から重み付き式を復元する](papers/sections/multiple_veronese_marking.tex)**　回転を保つ同値の下で次数四までの自然変換の積が重み付き式を座標変換まで決める。標識変更による作用の像は式の安定化群をスカラー $\mu_3$ で割ったもので、各法線には三変数の座標変換の行列式が作用する。$3\nmid N$ なら回転の指定を外せる。$3\mid N$ でも、同じ圏を与える式の同型類の個数と変形の底への作用の位数の積は $N$ だけで抑えられる。
 
 **[任意の対角交換係数での可換実現](papers/sections/all_diagonal_rotation.tex)**　$N\ge5$ 変数、非零中心三次式、全 coherent 圏が proper とする。回転を保つ場合は全 $N$、回転を指定しない場合は $3\nmid N$ で判定できる。後者では Serre 関手の三乗と、そこから作る自己同値への一次変換・二次関係だけを調べればよい。表示からは、行和の規格化後に三乗根の奇数長の巡回と三変数の符号反転とに分かれ、各符号三角形の三変数の積が現れることが必要十分。回転付きでは規格化前の行列を使う。[証明の点検](notes/diagonal-cubics.md)・[入力方法](computations/README.md)・[判定器](computations/verify_diagonal_rotation.py)。
 

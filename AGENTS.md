@@ -1,6 +1,6 @@
 # Research instructions — nc-cubic
 
-2026-12-30 / v112。
+2026-12-30 / v113。
 
 ## 再開と研究の現在地
 
@@ -10,7 +10,7 @@
 
 - 三乗根交換稿は `papers/diagonal-cubics.tex` と `papers/sections/diagonal_*.tex`。他稿の aux に依存させない。`notes/diagonal-cubics.md` を参照。無標識での行和の規格化、周期付きでの変数の追加、一般の対角係数を持つ五変数の結果を区別する。五～七変数の一般の係数については主稿 `all_diagonal_low.tex` の `adl:lem:orders`、`adl:lem:levels`、`adl:prop:finite`、`adl:thm:fivefold`、`adl:prop:fourfold` の順で追う。三乗根交換稿から主稿への参照を作らない。任意変数数での一般の対角型は `all_diagonal_rotation.tex` の `adr:thm:marked`・`adr:thm:unmarked`。補題 `adr:lem:sectors` の動く座標数と指標、`adr:lem:minors` の残りの群の作用、符号三角形の消去を優先する。無標識で三の倍数は別問題。四次元の反例は §8 の符号と指標作用、§9 の楕円曲線の商・数値格子の根・偏極の族に分けて監査する。
 
-- 複数の対称行列式は主稿の `multiple_veronese_smoothing.tex`、`notes/multiple-veronese.md`。`mvs:thm:family` で六剰余からの相対対角の帰納、`mvs:thm:intrinsic` で HH² の積による復元を区別する。第一論文から主稿への依存を作らない。
+- 複数の対称行列式は主稿の `multiple_veronese_smoothing.tex`、`notes/multiple-veronese.md`。`mvs:thm:family` で六剰余からの相対対角の帰納、`mvs:thm:intrinsic` で HH² の積による復元を区別する。`multiple_veronese_marking.tex` の `mvm:thm:recover`・`mvm:thm:action` では回転の保存を、`mvm:thm:bound` では回転を忘れた後の作用の有限性を調べる。同値の形式変形から一般点の部分環を比較する段階と、有限個の切片で代表を区別する段階を分けて読む。第一論文から主稿への依存を作らない。
 
 - 各公表候補で P0 の証明監査を最優先し、独立に閉じた部分の推敲（P3）を内在的特徴付け（P1）・実現領域と降下（P2）と並行する。平滑化と対角三様体の判定を先に扱う。`00_research_plan.md` と `notes/publication-plan.md` を参照。第一論文は独立原稿として管理する。著者・外部公開・投稿の合意を推測しない。
 - [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa) の nc-cubic 項目、`00_research_plan.md`、本書、`notes/research_notes.md` を読む。中心課題は可換実現可能なクラスの内在的特徴付け。旧全称予想は三次元以上の各次元の反例により否定された。

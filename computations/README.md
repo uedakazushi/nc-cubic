@@ -1,10 +1,14 @@
 # 計算の再現
 
-2026-12-30 / v112。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v113。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
 `python3 computations/verify_multiple_veronese.py` は SymPy と標準 Python を使う。[主稿 §30](../papers/sections/multiple_veronese_smoothing.tex) の表示により七・八・九・十二・十三・十八変数の純冪型で一次元の座標に対応する双線型形式の階数、二組の混合例で有理数上の二次・三次関係と変形方向を調べる。[検算例の式と数表](../notes/multiple-veronese.md)。
+
+[verify_multiple_marking.py](verify_multiple_marking.py) も同じ依存で動く。上の検算の基底と有理数上の行基本変形を再利用する。二組を含む十三変数で偶な関係から奇な偏微分を復元し、十二変数で Hessian の対称化条件と行列式による法線座標の変換を調べる。
+
+`python3 computations/verify_multiple_marking.py`
 
 ## 任意の対角係数での二次関係の判定
 
