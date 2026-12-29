@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-30 / v109。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-30 / v110。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の六稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -25,6 +25,8 @@
 **周期像の境界（主定理 C）**　[接空間の一次延長](papers/sections/periods_prolongation.tex)が三様体の34方向を回収し、[この空間から三様体を復元](papers/sections/periods_torelli.tex)できる。三様体の周期像の閉包は三次五様体の像の閉包の因子だが、滑らかな両側の像の交わりは次元33以下。一般の三様体は主偏極中間 Jacobian から決まる。非常に一般の三様体では、どの滑らかな三次五様体の中間 Jacobian とも同種でない。[対応と同種写像](papers/sections/periods_isogenies.tex)・[検証範囲と未解決事項](notes/periods.md)。原稿での証明。形式証明・外部査読は未実施。
 
 **[三乗根で交換する三次超曲面の可換実現](papers/diagonal-cubics.tex)**　$N\ge5$ 変数の量子多項式環の非零中心三次商で、全 coherent 圏が proper とする。$N=3k+2$ なら $\dim HH_k=N$、$N=3k+1$ なら $\dim HH_{k-1}=\binom N2$ が可換な三次超曲面の残余圏と同値となる必要十分条件である。$N=3k\ge9$ でも $\dim(HH_k,HH_{k-1},HH_{k-2})=(1,0,\binom N3)$ が必要十分となる。規格化した交換行列の Cayley 変換が置換から来る条件と同値である。回転と三乗周期を保つ同値は全 $N$ で規格化前の行列から判定できる。[監査](notes/diagonal-cubics.md)・[五変数と七変数の全数検査](computations/verify_diagonal_permutation.py)。
+
+**[一般の対角交換係数での五様体の分類](papers/sections/all_diagonal_low.tex)**　七変数の非零中心三次商で全 coherent 圏が proper なら、残余圏の $\dim HH_1$ は21以下。等号は可換三次五様体の Ku との変形連結性を判定する。その中で Serre 関手から作る三重積の階数35が可換三次実現を、34が特別な次数一 del Pezzo 三様体の Ku を判定し、積の核が圏を分類する。後者の標的は次元13。六変数で $\dim HH_2=1$ なら、三乗根型か三座標の偶符号型へ帰着する。[重みと有限計算](notes/diagonal-cubics.md)・[再現](computations/verify_diagonal_low.py)。
 
 **[三次四様体の反例](papers/sections/diagonal_k3.tex)**　$r=e_1-e_3,\ s=e_2-e_4,\ D=rs^t-sr^t$ と六変数 Fermat 式から判別式3の K3 曲面の導来圏を得た。この圏は可換三次四様体の Ku と連結な smooth proper 族に入るが、どの滑らかな可換三次四様体の Ku とも同値でない。数値格子のどの $A_2$ の直交補にも平方 $-2$ の元が残る。[六変数の分類](papers/sections/diagonal_six.tex)・[二つの格子計算と参照箇所](notes/diagonal-cubics.md)・[有限検算](computations/verify_diagonal_k3.py)。
 

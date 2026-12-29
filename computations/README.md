@@ -1,6 +1,14 @@
 # 計算の再現
 
-2026-12-30 / v109。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v110。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+
+## 一般の対角係数の五様体
+
+[verify_diagonal_low.py](verify_diagonal_low.py) は標準 Python だけを用いる。[主稿の有限表](../papers/sections/all_diagonal_low.tex)の全19,044件を各175項で検査する。通常は各値の最初の例、101件ごとおよび20以上の全例を群元からも計算する。次の指定は全件を二通りで検査する。
+
+```bash
+python3 computations/verify_diagonal_low.py --all-sectors
+```
 
 ## 三乗根交換型の可換実現
 

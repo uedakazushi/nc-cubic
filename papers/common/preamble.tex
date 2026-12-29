@@ -75,7 +75,7 @@
 \newcommand{\qgr}{\operatorname{qgr}}
 \newcommand{\QGr}{\operatorname{QGr}}
 
-% 他稿の番号には R (可換復元), M (モジュライ・降下), S (混合族), V (平滑化) を添える。
+% 他稿の番号には R (可換復元), M (モジュライ・降下), S (混合族), V (平滑化), D (三乗根交換) を添える。
 % clean build では scripts/build_papers.py が各稿の aux を順に生成・収束させる。
 \newcommand{\SetPaper}[1]{%
   \def\CurrentPaper{#1}%
@@ -85,6 +85,7 @@
     \ifstrequal{#1}{moduli}{}{\externaldocument[moduli-][nocite]{build/cubic-moduli-descent}[cubic-moduli-descent.pdf]}%
     \ifstrequal{#1}{mixed}{}{\externaldocument[mixed-][nocite]{build/mixed-sklyanin-cubics}[mixed-sklyanin-cubics.pdf]}%
     \externaldocument[smoothing-][nocite]{build/veronese-smoothing}[veronese-smoothing.pdf]%
+    \ifstrequal{#1}{main}{\externaldocument[diagonal-][nocite]{build/diagonal-cubics}[diagonal-cubics.pdf]}{}%
   }%
 }
 \makeatletter
@@ -92,6 +93,7 @@
 \def\PaperTag@moduli{M}
 \def\PaperTag@mixed{S}
 \def\PaperTag@smoothing{V}
+\def\PaperTag@diagonal{D}
 \newcommand{\PaperRefText}[2]{\textnormal{[\csname PaperTag@#1\endcsname,~\ref{#1-#2}]}}
 \newcommand{\PaperEqRefText}[2]{\textnormal{[\csname PaperTag@#1\endcsname,~\eqref{#1-#2}]}}
 \DeclareRobustCommand{\paperref}[2]{\ifmmode\text{\PaperRefText{#1}{#2}}\else\PaperRefText{#1}{#2}\fi}
