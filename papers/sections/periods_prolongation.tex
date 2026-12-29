@@ -1,0 +1,128 @@
+% !TEX root = ../veronese-periods.tex
+\section{周期の接空間に内在する三次形式}\label{vp:sec:prolongation}
+
+線型空間 $U,V'$ と部分空間 $T\subset\Hom(U,V')$ に対し
+\[
+ \begin{aligned}
+ T^{(1)}&=\{a:U\to T\text{ 線型}\mid
+                 a(x)(y)=a(y)(x)\ \text{for all }x,y\in U\},\\
+ E(T)&=\operatorname{im}\bigl(T^{(1)}\otimes U
+                 \xrightarrow{\ \mathrm{ev}\ }T\bigr)
+ \end{aligned}
+\]
+と定める。$T^{(1)}$ は一次延長で、積に対する Donagi の対称化
+\cite[\S6]{VPdonagi} に対応する。
+$U,V'$ の独立な基底変換に関し自然であり、$T_1\subset T_2$ なら
+$T_1^{(1)}\subset T_2^{(1)}$ である。偏極により $V'=U^\vee$ とし、
+$T\subset\Sym^2 U^\vee$ なら、$T^{(1)}$ は全ての一次偏微分が $T$ に入る
+三次形式の空間であり、$E(T)$ はそれらの偏微分の張る空間である。
+
+\begin{lemma}[二次の元での表示]\label{vp:lem:prolongation}
+$A$ は次数一で生成された標準次数付き可換代数で、関係式は次数四以下で生成されるとする。
+$U=A_2$ とし、積の双対で $T=A_4^\vee\subset\Sym^2 U^\vee$ と置くと、
+\[
+ A_6^\vee\xrightarrow{\ \sim\ }T^{(1)},\qquad
+       \ell\longmapsto\bigl((x,y,z)\mapsto \ell(xyz)\bigr).
+\]
+この同定で評価写像の双対は $A_4\to\Hom(A_2,A_6)$、$b\mapsto(x\mapsto bx)$ である。
+\end{lemma}
+\begin{proof}
+$K=\ker(\Sym^2 U\to A_4)$ とすれば定義から
+$(T^{(1)})^\vee=\Sym^3 U/(UK)$ である。
+六つの一次因子の積を三対に分けるとき、二対の組み替えは $K$ による関係を与える。
+任意の対分けをこのように移し合えるから、
+$\Sym^6 A_1$ からこの商への全射を得る。
+さらに次数四以下の関係式に単項式を掛けて次数六にしたものは、
+残りから一対を切り出すと他の四因子の部分が $A_4$ で零である。
+従って全射は $A_6$ を経由し、積による逆を持つ。双対を取ればよい。
+この議論は各次数が局所自由であるような族にもそのまま適用できる。
+\end{proof}
+
+局所的な標識を取り、滑らかな三次五様体の周期の接空間を $T_X$、
+滑らかな次数一三様体のものを $T_Z$ とする。
+また $u=0$ での $35$ 方向の延長された接空間を $T_+$ とする。
+接空間はいずれも対応する上側の Hodge 部分空間 $U$ 上の対称形式の空間に入る。
+\[
+       B=\Jac(X),\qquad A_j=\cJ_{2j},\qquad C=\cR_0
+\]
+と置く。$A$ は $\cJ$ の偶数部分である。$B,A$ はともに socle 次数七で
+各相補次数に完全対を持つ。$C$ に関しては完全対を仮定しない。
+
+\begin{theorem}[周期の接空間の判別]\label{vp:thm:prolongation}
+各点で次が成り立つ。
+\[
+ \begin{array}{c|c|c|c|c}
+ T& U&T\text{ の表示}&\dim T^{(1)}&E(T)\\ \hline
+ T_X&B_2&B_4^\vee&7&T_X\quad(\dim=35)\\
+ T_Z&A_2&A_4^\vee&7&T_Z\quad(\dim=34)\\
+ T_+&C_2&C_4^\vee&7&T_Z\quad(\dim=34)
+ \end{array}
+\]
+さらに主定理\ref{vp:thm:differential}の $(z,u)$ の近傍で
+$35$ 次元の接空間をなす束を $\mathcal T$、上側の Hodge 束を $\mathcal U$ とすると
+\[
+   \operatorname{coker}\bigl(\mathcal T^{(1)}\otimes\mathcal U
+                         \longrightarrow\mathcal T\bigr)\simeq\OO/(u)
+\]
+が局所的に成り立つ。従って延長された周期像のこの枝において、三様体の像を
+接空間の族だけから重複度一で回収できる。
+\end{theorem}
+\begin{proof}
+\textbf{三種類の積。}\enspace
+三次側の留数表示では、$B_3$ の変形の $B_2$ への作用は
+$B_3\otimes B_2\to B_5$ の積である。偏極と合わせた三重の式は
+補題\ref{vp:lem:trace}と同じ七因子の議論で $B_7$ の汎関数を通る。
+これは非零である。実際、$B_3 B_2=B_5$ であり、
+$\grF^2$ は偏極で $F^3$ と完全に対をなす。
+よって $T_X$ は積 $\Sym^2 B_2\to B_4$ の双対の像である。
+$T_Z,T_+$ については定理\ref{vp:thm:conormal}で
+$\Sym^2 A_2\to A_4$、$\Sym^2 C_2\to C_4$ の双対の像と同定した。
+
+$B$ の関係は二次、$C$ は \eqref{vp:eq:ring} により四次以下、
+$A$ はさらに $p=0$ として二次と三次で生成される。
+補題\ref{vp:lem:prolongation}より一次延長の次元は各々次数六の次元 $7$ である。
+$A,B$ では次数二の元全てに殺される次数四の元は零である。
+次数三の元にも殺され、完全対に反するからである。
+よって $E(T_Z)=T_Z$、$E(T_X)=T_X$ となる。
+$T_Z\subset T_+$ かつ一次延長の次元は等しいから、一次延長は同じである。
+これで $E(T_+)=T_Z$ を得る。
+
+\textbf{重複度。}\enspace
+系\ref{vp:cor:vhs}の正則な留数表示により
+$\mathcal U\simeq\cR_2$ である。実際、各ファイバーでこの同型を与え、
+関係式は被約な底の上で消える。$\mathcal T$ も積の双対により $\cR_4^\vee$ と一致する。
+これは両者が部分束で穿孔部で一致することからも分かる。
+補題\ref{vp:lem:prolongation}を族に使えば
+$\mathcal T^{(1)}=\cR_6^\vee$ であり、調べる写像の双対は
+\[
+                  \cR_4\longrightarrow\Hom(\cR_2,\cR_6)
+\]
+となる。$u=0$ での核は $\C wp$ である。
+その元は \eqref{vp:eq:extension} により確かに全二次式を殺し、他に核はない。
+
+係数 $z$ を固定した $u^2=0$ 上で、$wp$ がこの写像の核に持ち上がったとする。
+このとき $wp+uL$ が全二次式を殺すから三次式 $p$ も殺すはずである。
+しかし $pL$ は $u=0$ で零であり
+\[
+                (wp+uL)p=-u\,w\det M\ne0\pmod{u^2}
+\]
+となる。最後は補題\ref{vp:lem:socle}と平坦性による。
+従って階数 $34$ の単元部分を分離すると残りの一列は、
+成分が全て $u$ で割れ、少なくとも一つは $u$ の単元倍である。
+双対に戻して結論を得る。
+\end{proof}
+
+特に零切断上でこの余核は $\mathcal T|_{u=0}/T_Z$ である。
+命題\ref{vp:prop:descent}の記号によれば、これらは法微分を介して
+$\lambda^{\otimes2}$ に貼り合わさる。$t$ の底に戻した評価の余核の
+第零 Fitting イデアルは $(t^2)$ となる。ここで使う接空間の束は
+$u$ 側から引き戻したもので、$t$ 側の微分の像とは零切断で異なる。
+
+\begin{corollary}\label{vp:cor:noncontain}
+$U$ と $V'$ のそれぞれを任意に線型同一視しても、
+$T_Z\subset T_X$ は成り立たない。
+\end{corollary}
+\begin{proof}
+包含があれば七次元の一次延長が一致し、評価の像も一致する。
+これは像の次元が $34,35$ であることに反する。
+\end{proof}

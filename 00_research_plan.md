@@ -1,10 +1,10 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-30 / v104。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-30 / v105。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
 
 **第一論文に集中する。** 独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)に続き、[標識の変更](papers/sections/determinant_unmarked.tex)と[平滑化の補間](papers/sections/determinant_variation.tex)まで同じ原稿で読める。[証明監査](notes/fivefold-audit.md)を参照。
 
-同じ行列式族の [周期稿](papers/veronese-periods.tex) は [整サイクル](papers/sections/periods_cycles.tex) → [規格化した留数](papers/sections/periods_residues.tex) → [平坦極限と法微分](papers/sections/periods_differential.tex) → [主偏極の族](papers/sections/periods_moduli.tex) → [持上げの比較](papers/sections/periods_lifts.tex) の順に独立に読める。次は [検証の要点](notes/periods.md) に沿って整数係数と法微分を照合し、余法空間からの復元および周期の像の重なりを調べる。
+同じ行列式族の [周期稿](papers/veronese-periods.tex) は [整サイクル](papers/sections/periods_cycles.tex) → [規格化した留数](papers/sections/periods_residues.tex) → [平坦極限と法微分](papers/sections/periods_differential.tex) → [主偏極の族](papers/sections/periods_moduli.tex) → [持上げの比較](papers/sections/periods_lifts.tex) → [接空間の一次延長](papers/sections/periods_prolongation.tex) → [三様体の復元](papers/sections/periods_torelli.tex) → [同種写像](papers/sections/periods_isogenies.tex) の順に独立に読める。次は [検証の要点](notes/periods.md) に沿って一般 Torelli と像の境界を照合し、特殊点での両像の重なりを調べる。
 
 [研究と公表の計画案](notes/publication-plan.md)に、候補ごとの中心定理・判定条件・周辺研究との分担・着手順を置く。現行五稿の本文と証明の所在を保つ。第一論文は独立した原稿として管理し、公表・著者・投稿は両者で決める。
 
@@ -24,6 +24,7 @@
 | 接触次数 | 通読稿の補題5.1・命題5.2で小拡大の比較を証明。定理6.1の35変数は標識付き通常 Artin 同型類を与える。滑らかな連結因子の法線束の m 乗は λ の引戻し（命題7.2）。全モジュライでの必要十分条件は Nᵐ ≃ λ、Pic は λ で生成され位数300（命題7.1・定理7.3）。[別証明](notes/contact-cubic.md)では原始三次式の行列式軌道への接触は 2m。 |
 | 標識を忘れた変形と非一意性 | 第一論文 §§8–9。自己同値が変形に誘導する作用の像は三様体の自己同型群。持上げだけの変更は一般点で33方向、係数を動かせば同じ $(N,m)$ で任意の $L\ge1$ について $34L$ 方向を区別する。比較はモジュライへの射影を固定。 |
 | 中間 Jacobian の極限 | [周期稿](papers/veronese-periods.tex) 主定理 A・B、定理4.4・6.1。二乗底変更後に $H^5_{\rm lim}\simeq H^3(Z_H)(-1)$ を整偏極込みで得る。局所周期写像は方程式の $u$ 座標で階数35、三様体の像の閉包は三次五様体の像の閉包で因子。全パラメータでの局所比較と、法方向だけを動かした弧の非一意性を区別する。[照合と限界](notes/periods.md)。 |
+| 一般 Torelli と像の境界 | 周期稿 主定理 C、定理7.2・8.1・9.1。全ての滑らかな次数一三様体を周期の接空間から、一般のものを主偏極中間 Jacobian から復元する。実際の両像の交わりの閉包は次元33以下。非常に一般の点で中間 Jacobian の自己準同型は整数倍で、滑らかな三次五様体のものとは同種でない。 |
 | 三次元量子 Fermat 型 | `qfo:thm:obstruction`、`qfo:cor:central-family`。残余圏の HH₁, HH₀ の次元は (1,10)、滑らかな可換三次三様体では (5,2)。固定環の射影生成と例外対を確認。全滑らかな中心三次商で、通常の固定点公式を二つの群に適用しても同じ残余次元を得る。 |
 | 五次元反例 | `nfc:thm:counterexample`。変形連結な smooth proper 族で可換実現点と非実現点が共存する。Serre 関手に由来する自然変換環の積を利用。 |
 | 内在的必要条件・非閉性 | `nft:prop:triple`、`nft:prop:jacobian-necessary`、`nft:cor:nonclosed-cubic-locus`。七変数の三次式族で滑らかなパラメータ領域から原点を除いた実現 locus。三重積の階数が可換実現点35、原点34。必要条件を一般の十分条件とはしない。 |

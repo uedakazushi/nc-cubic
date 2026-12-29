@@ -1,8 +1,10 @@
 # 計算の再現
 
-2026-12-30 / v104。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v105。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 行列式族
+
+[verify_period_torelli.py](verify_period_torelli.py) は周期稿 §§7–9 の検算。滑らかな Fermat 三次と二種類の三様体で、接空間の行列から一次延長と評価を有理数上で解き、二次の積の一意性と三次の積の階数を調べる。二つの境界例では一次延長の一致、八つの一次関係と六つの二次式、$u^2=0$ での評価の双対の階数69、二つの独立な行列による可換条件の解が同じスカラーに限られることを確認する。下の周期稿のスクリプトから単項式の剰余計算を読み込む。
 
 [verify_smoothing_lifts.py](verify_smoothing_lifts.py) は第一論文 §§8–9 の検算。階数一への制限・行列式軌道の階数50・34、二重積からの復元の核の次元1と2、九つの合同変換の微分を調べる。定理9.2の49次小行列式は、偏極の係数を Hessian から別に計算して整数上で求める。微分の階数は一般に33、Fermat の偏極持上げで12となる。自己同値の作用や切断の補間の証明には原稿の議論を使う。
 
@@ -22,6 +24,7 @@ Python 3、requirements.txt（NumPy、SymPy）、必要に応じ C++17 コンパ
 python3 -m pip install -r requirements.txt
 python3 computations/verify_determinant_smoothing.py
 python3 computations/verify_veronese_periods.py
+python3 computations/verify_period_torelli.py
 python3 computations/verify_smoothing_lifts.py
 python3 computations/verify_cubic_orbit_generator.py
 python3 computations/verify_veronese_boundary_mutation.py

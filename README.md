@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-30 / v104。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-30 / v105。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の五稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -16,7 +16,9 @@
 
 **標識を忘れた比較と非一意性（§§8–9）**　[定理8.1](papers/sections/determinant_unmarked.tex) で、特殊圏の自己同値が形式変形に誘導する作用の像を三様体の自己同型群と同定した。[定理9.2・9.5](papers/sections/determinant_variation.tex) では、一般の三様体で三次式への持上げの33方向を区別する。全モジュライへの射影を固定すれば、可能な各 $(N,m)$ で任意の $L\ge1$ に対し、$34L$ 次元の代数族の各点を零切断の $2mL$ 次近傍で区別できる。[小行列式の検算](computations/verify_smoothing_lifts.py)。自己同値群の核や一般の圏族の大域的分類は含まない。
 
-**[中間 Jacobian と周期写像](papers/veronese-periods.tex)**　任意の滑らかな次数一 del Pezzo 三様体の主偏極中間 Jacobian を、三次五様体の主偏極中間 Jacobian の極限として実現する。方程式 $\det D+uG=0$ の一周は整係数で $-1$、$u=t^2$ で偏極整 Hodge 構造の変動と主偏極の族が延びる。標識を取った局所周期写像は $u$ に関して正則で、境界でも階数35。三様体の周期の像の閉包は三次五様体の周期の像の閉包内で余次元一となる。基底の全方向を変えれば二つの持上げは局所的に一致するが、三様体を固定した弧の像は無限通りある。[整格子](papers/sections/periods_cycles.tex)・[留数](papers/sections/periods_residues.tex)・[法微分](papers/sections/periods_differential.tex)・[持上げ](papers/sections/periods_lifts.tex)・[検証範囲](notes/periods.md)。独立した原稿証明。外部査読・形式証明は未実施。
+**[中間 Jacobian の極限と一般 Torelli](papers/veronese-periods.tex)**　全ての滑らかな次数一 del Pezzo 三様体の主偏極中間 Jacobian が、滑らかな三次五様体の主偏極中間 Jacobian の極限となる。$\det D+uG=0$ の一周は整係数で $-1$、$u=t^2$ で偏極整 Hodge 構造の変動と主偏極の族が延びる。標識を取った周期写像は $u$ で階数35。[整格子](papers/sections/periods_cycles.tex)・[留数](papers/sections/periods_residues.tex)・[法微分](papers/sections/periods_differential.tex)・[持上げ](papers/sections/periods_lifts.tex)。
+
+**周期像の境界（主定理 C）**　[接空間の一次延長](papers/sections/periods_prolongation.tex)が三様体の34方向を回収し、[この空間から三様体を復元](papers/sections/periods_torelli.tex)できる。三様体の周期像の閉包は三次五様体の像の閉包の因子だが、滑らかな両側の像の交わりは次元33以下。一般の三様体は主偏極中間 Jacobian から決まる。非常に一般の三様体では、どの滑らかな三次五様体の中間 Jacobian とも同種でない。[対応と同種写像](papers/sections/periods_isogenies.tex)・[検証範囲と未解決事項](notes/periods.md)。原稿での証明。形式証明・外部査読は未実施。
 
 任意の滑らかな非可換三次超曲面が同次元の可換三次超曲面の Ku と同値になるという旧全称予想は、三次元の量子 Fermat 型反例と、smooth proper な圏族で変形連結な五次元の反例によって否定された。現在の目標は **可換実現可能なクラスの内在的特徴付けと実現領域の決定** である。
 

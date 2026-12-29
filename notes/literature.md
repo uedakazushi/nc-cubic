@@ -1,12 +1,12 @@
 # 一次資料・外部入力・再現上の注意
 
-2026-12-30 / v103。論文の参考文献に対応する一次資料確認箇所、外部入力の適用範囲。実行手順は計算再現を参照する。
+2026-12-30 / v105。論文の参考文献に対応する一次資料確認箇所、外部入力の適用範囲。実行手順は計算再現を参照する。
 
 [研究ノート入口](research_notes.md) · [研究方針](../00_research_plan.md) · [検証範囲](validation.md)
 
 ## 7. 一次資料の確認箇所と引用上の注意
 
-[周期稿の原典と適用箇所](periods.md#原典との比較)に重み付き留数、整変動の代数化、割線三次への退化、次数一の中間 Jacobian との比較をまとめた。
+[周期稿の原典と適用箇所](periods.md#原典との比較)に重み付き留数、整変動の代数化、割線三次への退化、次数一の中間 Jacobian との比較、Donagi–Tu の次数仮定と Lin–Rennemo–Zhang の偶数部分の復元との関係をまとめた。
 
 相互参照する三稿の書誌と URL は `papers/references.tex`。平滑化稿と周期稿の文献はそれぞれ `papers/common/veronese-smoothing-references.tex` と `papers/common/veronese-periods-references.tex`。以下は議論に直結する確認箇所と、ノートだけの補助経路の一次資料であり、全論文を監査したという一覧ではない。
 
