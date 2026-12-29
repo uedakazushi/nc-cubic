@@ -1,0 +1,497 @@
+% !TEX root = ../nc-cubic.tex
+\section{複数の対称行列式による平滑化と境界の横断}\label{mvs:sec:multiple}
+
+$N\ge7$、$N=6r+b$、$r,b\ge0$ とする。消える三変数の積が複数あるとき、
+それぞれに平滑化のパラメータが一つ必要になる。
+まず対角量子表示から離れて、より一般の重み付き六次式でこの現象を調べる。
+特に $3\mid N$ の場合にも、自己同値を指定せずに退化の個数を検出する。
+
+$r>0$ のとき、三変数の列 $v_a$ と一変数 $s_a$ を $1\le a\le r$ について取り、
+更に $w=(w_1,\ldots,w_b)$ を取る。重みは $v_a,s_a,w$ の順に $1,3,2$ とする。
+$H(v,w)$ を各 $v_a$ ごとに偶な重み六の式とし、
+\[
+      W=\sum_{a=1}^r s_a^2+H(v,w)
+\]
+の臨界点は原点だけとする。群 $\Gamma=(\ZZ/2)^r$ の第 $a$ 生成元は
+$v_a,s_a$ を同時に反転する。全生成元の積は重みのスカラー $-1$ である。
+最後の生成元を除くものが張る群を $\Gamma'$ とし、
+\[
+       \mathcal C_H=\MF^\ZZ(W)^{\Gamma'},\qquad J=(2)
+\]
+と定める。群 $\mathbb G_m\times\Gamma'$ は
+$(\mathbb G_m\times\Gamma)/\langle(-1,1_{\rm all})\rangle$ と同型で、
+$1_{\rm all}$ は全反転である。よって最後に置く添字に依存しない。
+$J$ はこの表示でも符号部分で自明である。
+$\tau_a$ を $s_a$ だけの反転による自己同値とする。
+$r=0$ なら $H(w)$ は通常の滑らかな三次式であり、
+$\mathcal C_H=\MF^\ZZ(H)=\Ku(V(H))$、$J=(1)$ と読む。
+いずれも $J^3=[2]$ である。
+
+各 $a$ に三次対称行列 $D_a$ を取り、$y=(D_1,\ldots,D_r,w)$ の $N$ 座標を
+全て次数一とする。$D_a=v_a v_a^t$ で $H$ に制限される三次式 $G(y)$ は
+各列の添字を対に分ければ作れる。
+
+\begin{theorem}[交わる平滑化の方向]\label{mvs:thm:family}
+$r>0$ とし $h=\binom N3$ と置く。$H$ の $h-r$ 変数の線型変形 $H_z$ と
+その線型な持上げ $G_z$ を取って、$(z,t_1,\ldots,t_r)\in\mathbb A^h$ の
+原点の近傍に、次の性質を持つ相対 smooth proper dg 圏と自己同値 $J$ を構成できる。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 全ての $t_a$ が非零なら
+\[
+               \sum_{a=1}^r t_a^{-2}\det D_a+G_z(D,w)=0
+               \quad\text{in }\PP^{N-1}
+\]
+は滑らかな三次超曲面で、圏はその $\Ku$ である。
+$I=\{a:t_a=0\}$ が空でなければ、$a\in I$ で $D_a=v_av_a^t$ とし、
+$a\notin I$ の行列式項だけを残した式に $\sum_{a\in I}s_a^2$ を加える。
+圏は上の定義の $r$ を $|I|$ に替えたものである。特に原点で $\mathcal C_H$ を得る。
+\item $\mathcal V_j=H^0\RHom(\Id,J^j)$ を相対双加群で計算すると
+\[
+          \operatorname{coker}(\Sym^3\mathcal V_1\longrightarrow\mathcal V_3)
+                \simeq\bigoplus_{a=1}^r\OO/(t_a).
+\]
+\item 原点での完備化は $\mathcal C_H$ の通常の局所 Artin 環上の
+標識付き dg Morita 変形の同型類を表す。ここで変形に $J$ の指定は不要である。
+$\tau_a$ による標識の変更は $t_a$ だけを反転する。
+\item 全ての $t_a$ が非零の開集合に $\PGL_N$ を掛けたものから
+滑らかな三次式の射影空間内の開集合への方程式写像はエタールである。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[圏からの個数の復元]\label{mvs:thm:intrinsic}
+$r=0$ を含め、固定した $N$ に対し $r$ は $\mathcal C_H$ の
+Hochschild コホモロジーの積 $\HH^2\otimes\HH^2\to\HH^4$ から復元できる。
+特に定理\ref{mvs:thm:family}の族で、回転の指定なしに
+可換三次の成分で実現できる点は正確に $\prod_a t_a\ne0$ の点である。
+従って非実現点を被約構造で取ると、式 $\prod_a t_a=0$ の単純正規交叉因子になる。
+\end{theorem}
+
+\subsection{重みと有限群を含む対角の計算}
+\begin{lemma}\label{mvs:lem:series}
+$\mathcal C_H$ は smooth proper で $\HH^1=0$ である。
+$V_j=\Hom(\Id,J^j)$ とすれば
+\[
+      \dim V_j=\binom Nj+2[2j=N]\qquad(j\ge0).
+\]
+$A$ を恒等成分の環とし、$r>0$ では
+$A_j=(\operatorname{Jac}H)_{2j}^{\Gamma}$、$r=0$ では
+$A_j=(\operatorname{Jac}H)_j$ とする。$A$ は $V_1$ で生成される部分環である。
+$\HH^2=V_3$ は $A_3$ と $r$ 本の直線の直和で、それぞれの直線で
+$\tau_a$ のうち対応するもの一つだけが $-1$ で作用する。
+\end{lemma}
+\begin{proof}
+有限群を付ける前には補題\paperref{smoothing}{dsm:lem:gen}、
+\paperref{smoothing}{dsm:lem:period}を用いる。射複体の有限性は偏微分が零ホモトピックで
+その共通零点が原点だけであることから従う。
+有限群作用を付けた後は誘導対象で生成し、射は作用で移した射の有限直和になる。
+対角は元の対角を左右に誘導したものの直和因子である。
+実際、作用を含む圏の対角への合成は各群元とその逆の対を入れて平均すると分裂する。
+よって smooth proper 性は保たれる。
+
+$r=0$ では恒等元以外の二つのスカラーが全変数を動かす。
+補題\paperref{smoothing}{dsm:lem:sectors}よりこれらは $2j=N$ にのみ寄与し、
+$\HH^1$ には寄与しない。恒等部分の Hilbert 級数は $(1+u)^N$ である。
+$r>0$ では \cite[Theorem~5.39 の一般式と証明]{NFBFKKernels}を
+$\mathbb G_m\times\Gamma'$ に適用する。曲率指標の核は
+$\mu_3\times\Gamma$ となる。移動座標の個数 $c$、重みの和 $d$ に対し、
+$V_j$ では $c$ が偶数で重み $2j+d-3c$ の固定式の Jacobian 環を取り、
+移動座標の行列式の逆を掛けて有限群不変部分を取る。
+固定式の孤立性は固定空間上での外方向の偏微分の消滅による。
+
+三乗根部分が非自明なら全 $v,w$ と反転した $s_a$ が動き、$d-3c=-N$ である。
+固定式の Jacobian 環は体であり、行列式の条件で全ての $s_a$ が動く必要がある。
+従って二つの追加項は $2j=N$ に限る。
+三乗根部分が自明で、添字集合 $B$ のブロックを反転すると
+$(c,d)=(4|B|,6|B|)$ で行列式の符号は自明である。
+寄与は $H$ で $v_a=0$（$a\in B$）とした式の不変 Jacobian 環を
+次数 $3|B|$ 進めたものになる。$\HH^1$ では $c$ が奇数でなければならず、
+可能な重み $3-N$ は負である。
+
+偏微分は正則列であり、$v$ の各変数とその偏微分の符号は同じである。
+Koszul 分解で一つの三変数ブロックが恒等部分に与える因子は
+\[
+    L(u)=\left[(1+x+x^2+x^3+x^4)^3\right]_{\rm even,\;x^2=u}
+                  =(1+u)^6-u^3 .
+\]
+$w$ の一変数は $1+u$ を与える。従って $A$ の Hilbert 級数は
+$L(u)^r(1+u)^b$、全 $B$ の和では $(L(u)+u^3)^r(1+u)^b=(1+u)^N$ となる。
+不変多項式は $v_av_a^t,w$ の座標で生成され、その作用と積は恒等部分での剰余である。
+$j=3$ では非恒等項は $|B|=1$ の定数のみで、反転する $s_a$ の行列式の逆が
+ちょうど主張の作用を与える。
+\end{proof}
+\subsection{行列式ごとの格子と相対対角}
+まず $G$ を動かす係数の数を制限しない。$M_a$ を
+$d_{D_a}G=\operatorname{tr}(M_a\,dD_a)$ で定める。
+基底と $\PP^{N-1}$ の積で
+\begin{equation}\label{mvs:eq:critical}
+ \operatorname{adj}D_a=-t_a^2 M_a,\qquad
+ D_a M_a=\tfrac13\operatorname{tr}(D_aM_a) I_3,\qquad
+ \partial_wG=0
+\end{equation}
+を課し、その射影の像を除く。$t_a=0$ なら $D_a=v_av_a^t$ と書け、
+第二式で右辺の階数は一以下だから零になる。従って $M_a v_a=0$ である。
+これは $v_a=0$ でも成立する。$t_a\ne0$ なら第二式は第一式から従う。
+よって全ての $t_a$ が零である指定点は残り、各層で定理の式は原点以外に臨界点を持たない。
+実際、$s_a$ 方向の臨界条件は $s_a=0$、$v_a$ 方向の偏微分は $2M_a v_a$ である。
+以下この開の中で原点を含む主開集合を取り、その環を $R$ とする。
+各 $t_a$ の符号反転で安定に取れる。
+
+平滑化稿の定理\paperref{smoothing}{dsm:thm:smoothing}の
+行列式の因子化を各 $D_a$ に用いる。周期元 $T$ は全因子で共通にする。
+$S=R[D,w,T^{\pm1}]$、$|T|=(2,-3)$ とし、$L_a$ の微分、
+その自己射の微分および格子を
+\[
+    d_a=\begin{pmatrix}0&D_a\\T\operatorname{adj}D_a&0\end{pmatrix},
+    \quad E_a=\End L_a,\quad\delta_a=[d_a,-],\quad
+    \mathcal L_a=(\ker\delta_a+t_a E_a,\ \delta_a/t_a)
+\]
+とする。$G=\sum y_i A_i$ と書き、Koszul 因子化 $K=K(y;A)$ を取る。
+\begin{equation}\label{mvs:eq:lattice}
+     \mathcal L=\bigotimes_{a=1}^r\mathcal L_a,\qquad
+     \mathcal B=\mathcal L\otimes_S\End K,\qquad
+     \mathcal D(i,j)=\mathcal B_{j-i}\quad(0\le i,j<3).
+\end{equation}
+格子のテンソル積は $S$ 上で、各格子は自分の変数だけで作ってから
+他の変数を添加する。このため各二重次数片は $R$ 上有限自由である。
+実際、共通の $T$ の冪を一つの因子に集め、残りはコホモロジー次数を
+二剰余で代表させると、固定した二重次数では有限和になる。
+$y_i$ の作用は $K$ の外積で零ホモトピックなので、
+補題\paperref{smoothing}{dsm:lem:proper}により proper で通常の底変更を使える。
+
+格子一つの特殊化は補題\paperref{smoothing}{dsm:lem:cohom}とその直後の計算で
+\[
+ \mathcal L_a/(t_a)\ \longrightarrow\
+ S/(t_a)\langle\eta_{ai}\rangle/
+       (\eta_{ai}\eta_{aj}=-T d_{a,ij})
+\]
+という擬同型を持つ。右辺の生成元は同一ブロック内で通常の積で可換であり、
+異なるブロック間ではコホモロジー次数による符号を取る。核が底線型に可縮なので
+他の因子を掛けた後も擬同型である。内部次数を二倍して
+\[
+      D_a=v_av_a^t,\qquad \eta_{ai}=v_{ai}\theta_a,\quad
+      \theta_a=\iota_{s_a}-T\epsilon_{s_a},\qquad \theta_a^2=-T
+\]
+と置く。$\theta_a$ は $K(s_a;s_a)$ 上の閉演算子である。右辺の記述は
+$K(s_a;s_a)$ の自己射と変数 $v_a$ に対する同時反転不変部分に対応する。
+実際、$1,\theta_a$ の代数の包含は $s_a$ の Koszul 収縮によって擬同型であり、
+不変単項式は $v_a$ の次数の偶奇と $\theta_a$ の指数の偶奇が一致するものだけである。
+これら全てが $\eta_{ai}$ の積になる。
+
+\begin{proposition}\label{mvs:prop:relative}
+\eqref{mvs:eq:lattice} の対角は基底上相対的に完全である。
+各層への制限で定理\ref{mvs:thm:family}\textup{(i)} の比較を得て、
+一つ進めるシフトは指定した $J$ に対応する。
+\end{proposition}
+\begin{proof}
+六剰余を用いて同時に帰納する。既に $p$ 個の行列を $v_av_a^t$ に替え、
+残る $q=r-p$ 個には格子を用いる。内部次数は二倍、$|T|=(2,-6)$ とし、
+$K$ は既に置き換えた変数で引き戻して $p$ 個の $K(s_a;s_a)$ を掛けた
+因子化 $K'$ に替える。まず群不変部分を取らず全六剰余の圏を考える。
+係数環には $v_a,s_a$ と、残る $D_a,w$ の変数を使う。
+コホモロジー上で零になる作用は $s_a,v_{ai}^2$ および残る $D_a,w$ の各座標なので、
+proper 性と底変更の議論は引き続き有効である。
+
+$q=0$ では有限自由な $K'$ は正の階数で原点で微分零であり、
+補題\paperref{smoothing}{dsm:lem:gen}、\paperref{smoothing}{dsm:lem:period}が
+そのまま適用できる。$q>0$ で格子一つを $t_a=0$ に制限すると、上の計算により
+$(p+1,q-1)$ の六剰余の模型の新しい同時反転による不変射が得られる。
+これは対象に自然な線型化を取った同変圏の充満部分で、同変圏を厚生成する。
+実際、$\theta_a$ は可逆で奇な指標を持ち、内部次数 $-3$、コホモロジー次数一なので、
+符号指標を掛けた全シフトも厚包に入る。これらと自明指標とで誘導対象を得る。
+有限群への誘導と平均化は基底上でも使えるから、帰納法で
+各 $t_a=0$ 上の制限は相対 smooth proper である。
+
+これだけで全空間の smooth 性を仮定せず、
+命題\paperref{smoothing}{dsm:prop:smooth}の格子による検査を行う。
+$u=\prod t_a$ を残る $q$ 個のパラメータの積とする。
+左右の格子の間の有限曲率双加群に対し、両端に $K'_l,(K'_r)^\vee$ を掛け
+内部次数 $j-i$ を取る同命題の関手 $\Phi$ を使う。
+曲率の指定は $K'$ のポテンシャルの右と左の差に $T$ を掛けたものである。
+$t_a$ で消える双加群の像は $R/(t_a)$ 上完全であり、上で得た
+その面での対角の完全性から、面の包絡圏上完全となる。
+表現可能加群上の $t_a$ 倍の cone により、全空間へ制限しても完全である。
+$u^k$ で消える有限双加群にも、積を一因子ずつ掛けた像の濾過で同じ結論を得る。
+
+従って $u$ を反転した有限曲率双加群の中で、ある格子の $\Phi$ 像が完全となるものは、
+引用した命題と同じく厚部分圏をなし短完全列の全複体を含む。
+具体的には分母を $u$ の冪で払え、二つの格子を和格子に入れた商は
+$u$ の冪で消える。直和因子の検査では、格子 $M$ に対する
+$M/uM$ の像が完全であるため、完全加群で割った商で $u$ 倍が可逆になる。
+これは $u$ が単独の正則パラメータであることを要しない。
+
+全 $t_a$ を反転した後、残りの格子の積は
+$\bigotimes_a(L_a,t_a^{-1}d_a)$ の行列代数である。
+従って穿孔側での左右の行列 Morita 対応により、正則対角は座標対角へ、
+\[
+       (\mathcal L_l\otimes (K'_l)^\vee)\boxtimes
+       (K'_r\otimes\mathcal L_r)
+\]
+は $P_l^\vee\boxtimes P_r$ へ移る。ここで $\mathcal L$ は残る格子の積で、
+$P$ は上の行列因子の積に $K'$ を掛けたものである。
+後者の外積の格子の像は式\papereqref{smoothing}{dsm:eq:split}の六剰余の分解で完全である。
+$P$ は原点で微分零であり、左右二組の曲率差は原点でのみ臨界となる。
+よって補題\paperref{smoothing}{dsm:lem:period}の差分商と生成により、
+座標対角は絶対導来圏でこの外積の全シフトの厚包に入る。
+厚部分圏で割った商に移せば、元の正則対角の像も完全である。
+これで六剰余での帰納法を終えた。$p=0$ では全内部次数が偶数で、
+六剰余は互いに直交する三剰余の二つのコピーになる。その一方が求める圏である。
+
+各層の比較も確認する。$I=\varnothing$ なら次数を元に戻した $P$ で通常の
+三次の行列因子化を得る。$I\ne\varnothing$ なら偶数シフト間の射を取るため、
+$|I|-1$ 個の同時反転で不変なら最後の同時反転でも不変である。
+各 $\theta_a$ のうち最後のものはこの部分群に対して自明な文字を持ち、
+奇数シフトを与える。他の $\theta_a$ で残る全指標を得る。
+従って偶数シフトだけで指定された同変圏を厚生成する。
+各同定は周期元とシフトを保つ。さらに $t_a\mapsto-t_a$ の際に
+$E_a$ 上でコホモロジー次数による符号を掛ければ微分を保つ。
+特殊化で $\eta_{ai}$ の符号が変わるから、この作用は $\theta_a$ の符号を変える
+$s_a$ の反転そのものである。
+\end{proof}
+\subsection{三重積の余核と標識付き変形}
+
+\begin{proof}[定理\ref{mvs:thm:family}の証明]
+命題\ref{mvs:prop:relative}で \textup{(i)} を得た。相対的な
+$\RHom(\Id,J^j)$ は perfect で、補題\ref{mvs:lem:series}より全層で
+次数零の次元が一定である。被約な底上で隣り合う二つの微分の階数が一定なので、
+$\mathcal V_j$ は局所自由で任意の底変更に従う。
+$\mathcal V_1$ の基底は $y=(D,w)$ の乗法である。
+これらの積は可換で、各層で対応する不変 Jacobian 部分環を生成する。
+
+$M_a$ は \eqref{mvs:eq:critical} のものとし、
+$p_a=\tfrac13\operatorname{tr}(D_a M_a)\in\mathcal V_3$ とする。
+全 $t_a$ が非零の開集合での Jacobian 関係と
+定理\paperref{smoothing}{dsm:thm:transversality}の余因子行列の恒等式より
+\[
+    D_a M_a=p_a I_3,\qquad \det D_a=-t_a^2p_a,\qquad
+    p_aD_a=-t_a^2\operatorname{adj}M_a,\qquad p_a^2=-t_a^2\det M_a .
+\]
+局所自由性から全ての式が全空間で成り立つ。$t_a=0$ 上では
+$2M_a v_a=\partial_{v_a}H_{\rm str}$ がその層の偏微分なので $p_a$ は零に移る。
+この面は被約であるから、一意に
+\[
+                  p_a=t_a P_a,\qquad
+                  P_aD_a=-t_a\operatorname{adj}M_a,\qquad P_a^2=-\det M_a
+\]
+と書ける。$P_a$ は $t_a$ の反転に対して奇、他の反転に対して偶である。
+
+原点で $M_a$ を $D_i=v_iv_i^t$ に制限した行列を $\overline M_a$ とする。
+任意の添字集合 $B$ について
+\begin{equation}\label{mvs:eq:det-injection}
+     \operatorname{Jac}(H|_{v_a=0,\ a\in B})
+       \ \xrightarrow{\ \prod_{a\in B}\det\overline M_a\ }\ %
+     \operatorname{Jac}(H)
+\end{equation}
+は単射である。実際、右辺の勾配のうち対応するものを
+$\overline M_a v_a$ とし、これらを $v_a$ に替えれば左辺の表示になる。
+両列は固定空間での孤立性により同じ長さの正則列である。
+Koszul 分解を比較して周囲の多項式環に関する最高次の $\Ext$ を取れば、
+全射の双対が表示した行列式の積の乗法になる。これは有限長加群上での双対性により
+単射である。各行列式は $\Gamma$ 不変なので不変部分にも同じことがいえる。
+
+従って $P_a(0)$ は非零であり、反転の文字から $A_3$ を補う $r$ 本の基底を与える。
+$A_3$ の基底を $h-r$ 個の多項式の積で取り、その持上げと $P_a$ を並べれば
+原点近傍で $\mathcal V_3$ の基底となる。この基底で三重積の $P_a$ 係数は
+$t_a=0$ で反転により零となる。一方 $t_aP_a=p_a$ は三重積の像に入るので
+\textup{(ii)} が従う。
+
+$A_3$ の基底を与える不変式を $h_\nu(v,w)$ とし、
+$H_z=H+\sum_{\nu=1}^{h-r}z_\nu h_\nu$ に取る。
+その持上げを $G_z=G+\sum_\nu z_\nu g_\nu(D,w)$ とする。
+この選択でも上の構成は成立する。一次の標識付き変形が自明なら、
+自己同値 $J$ も定数の持上げと同型になる。実際、
+$\Ext^1(J,J)=\HH^1=0$ なので補題\paperref{smoothing}{dsm:lem:obstruction}の
+同型の持上げが使える。従って三重積の余核も定数でなければならない。
+二重数環上では各 $t_a$ が零のとき長さ二、非零なら長さ一を与えるから、
+全ての $t_a$ の一次変化が零になる。
+
+残りを $H+\varepsilon h'$ とする。自明化の $V_1$ への作用を
+\[
+      D_a\longmapsto D_a+\varepsilon B_a(D,w),\qquad
+      w_j\longmapsto w_j+\varepsilon l_j(D,w)
+\]
+と書く。各ブロック内の二次小行列式の関係は $t=0$ の全係数上で成立する。
+$D_a=v_a v_a^t$ とした $B_a$ の成分を $b_{ik}$、このブロックの $v_a$ の
+成分を $x_i$ と略記すると、定数側に移した関係は
+\[
+   x_k^2 b_{ii}+x_i^2 b_{kk}-2x_ix_k b_{ik}
+            \ \in\ \langle H_{w_1},\ldots,H_{w_b}\rangle_\C .
+\]
+左辺は全 $v=0$ で零であり、右の偏微分はその制限で独立である。
+実際、制限した $H(0,w)$ は原点の外に臨界点を持たない。$b=0$ なら右辺は零である。
+従って多項式として左辺は零であり、$x_i=0$ を代入して
+$b_{ii}=2x_i a_i$、続いて $b_{ik}=x_i a_k+x_k a_i$ と書ける。
+各 $a_i$ は符号からこのブロックだけの一次式である。
+以上の座標変更は重み零の導分 $\delta$ から来る。
+$G_z=0$ の三次関係を定数側に移せば $h'+\delta H\in(\nabla H)$、
+従って $h'$ の全係数変化は零となる。
+これで命題\paperref{smoothing}{dsm:prop:coordinates}が適用でき、
+各反転の同変性と合わせて \textup{(iii)} を得る。
+
+最後に全 $t_a$ が非零のところで、三次の Jacobian 環での $t_a$ 微分は
+$-2t_a^{-3}\det D_a=2P_a$ となる。$g_\nu$ と合わせた基底は原点で独立で、
+基底を縮めれば全点で独立となる。三次の偏微分の間に一次係数の関係はなく、
+$\PGL_N$ の微分が射影的な勾配イデアルの三次部分を張る。
+両者を合わせた微分は同型なので \textup{(iv)} が従う。
+\end{proof}
+
+特に三重積の余核の第零 Fitting イデアルは $(\prod_a t_a)$ であり、
+標識付き形式弧で各 $t_a$ が恒等的には零でないときの余核の長さは
+$\sum_a\operatorname{ord} t_a$ となる。$3\mid N$ では $J$ が
+Serre 関手のみで決まることは用いていない。次にこの指定を外す。
+\subsection{回転を使わない階数不変量}
+
+\begin{lemma}\label{mvs:lem:rank}
+$A$ を補題\ref{mvs:lem:series}の環とする。
+非零の $\lambda\in A_6^*$ に対し、$A_3$ 上の双線型形式
+$(x,y)\mapsto\lambda(xy)$ の階数は三以上である。
+\end{lemma}
+\begin{proof}
+$A$ は次数一で生成され、定義関係の次数は高々三である。
+実際 $r>0$ では不変多項式環の関係は各 $D_a$ の二次小行列式である。
+不変な勾配イデアルは $H_{w_j}$ と $v_{ai}\partial_{v_{ak}}H$ で生成される。
+後者の偏微分に掛かる係数は $a$ でだけ奇なので、同じ組の $v_{ai}$ の一つを
+括れば不変になるからである。$r=0$ では通常の二次の偏微分だけでよい。
+
+$\lambda$ を六次以外で零とし、積を通じてこれを消す元全体で $A$ を割った環を
+$B$ とする。$B$ は次数六を socle とする標準次数付き Gorenstein 環で、
+$\dim B_3$ が求める階数である。これが二以下なら $\dim B_5\le2$ となる。
+実際、単項式順序を取ると、標準単項式の約数は標準単項式である。
+五次単項式で三次の約数が二つ以下のものは $x^5,x^4y$ の形に限られ、
+三次の標準単項式が二つ以下なら五次も高々二つである。
+従って $s=\dim B_1=\dim B_5\le2$ である。
+
+$A$ の関係を $s$ 個の変数に線型に制限したものは、有限次元性により
+共通の非零零点を持たない。次数三になるまで任意の単項式を掛けた空間も同様で、
+そこから $s$ 本の三次式の正則列を取れる。実際、各段で残る正次元の
+既約成分上で恒等零となる有限個の真部分空間を避ければよい。
+その完全交叉の socle 次数は $2s\le4$ であり、商 $B$ の六次は零となって矛盾する。
+\end{proof}
+
+\begin{proof}[定理\ref{mvs:thm:intrinsic}の証明]
+$V=\HH^2$、$U=\operatorname{im}(\Sym^2V\to\HH^4)$ とする。
+$J^3=[2]$ を用いてこの積を $V_3 V_3\subset V_6$ として計算する。
+$r>0$ では上の $P_a(0)$ を改めて $P_a$ と書くと
+\begin{equation}\label{mvs:eq:product}
+ V=A_3\oplus\bigoplus_a\C P_a,\qquad
+ U=A_6\oplus\bigoplus_a P_a A_3\oplus\bigoplus_{a<c}\C P_a P_c .
+\end{equation}
+実際 $P_a^2=-\det\overline M_a$ であり、異なる項は反転の文字で区別される。
+$P_a$ と $A$ の元の積では左右の作用が一致する。これは相対積について
+全 $t_a$ が非零の稠密開で成立し、各次数の相対射が局所自由であるためである。
+$P_a$ は $D_a$ の全成分で消え、$A$ をこれらの成分で割ると
+$v_a=0$ に制限した不変 Jacobian 環になる。
+式\eqref{mvs:eq:det-injection}を用いて $P_a$ をもう一度掛ければ、
+この商からの $P_a$ 倍は単射と分かる。
+同じ式で二つの添字を取れば $P_a P_c\ne0$ も従う。よって
+\[
+                 \dim P_a A_3=\binom{N-6}3-(r-1).
+\]
+$r=0$ では $V=A_3$、$U=A_6$ である。
+特に $N=12$ でも $\HH^4$ の全てを $U$ と置いてはいない。
+
+$N\ge9$ では、$U^*\subset\Sym^2V^*$ の中で階数二以下の元の張る空間の次元を
+$e$ とする。補題\ref{mvs:lem:rank}から全てのそのような元は $A_6$ を消す。
+逆に \eqref{mvs:eq:product} の $P_a A_3$ の双対は $P_a$ と $A_3$ との
+交差項一組だけを持つため、各元の階数は二以下である。
+$\C P_a P_c$ の双対でも同じことがいえる。ゆえに
+\begin{equation}\label{mvs:eq:depth}
+                  e=r\binom{N-6}3-\binom r2 .
+\end{equation}
+これは $0\le r\le\lfloor N/6\rfloor$ で狭義増加する。従って $r$ が分かる。
+
+$N=7,8$ なら $r=0,1$ だけで、$r=1$ のとき $P_1 V$ は一次元である。
+$r=0$ の三次の Jacobian 環 $A$ においては、非零の $x\in A_3$ で
+$\dim x A_3\le1$ とはならない。実際、$A/\operatorname{ann}(x)$ は
+socle 次数 $N-3\ge4$ の Gorenstein 環である。
+三次の次元が一以下なら標準単項式の議論でそれ以降は各次元一以下であり、
+対称性から一次の次元も一以下である。そこへ制限した二次関係は共通非零零点を持たず、
+四次以上が非零となることに反する。
+以上では $V$ とその積以外を不変量の定義に使っていない。
+各層に結論を適用し、定理\ref{mvs:thm:family}\textup{(i)} と合わせればよい。
+\end{proof}
+
+\begin{remark}\label{mvs:rem:reflection}
+この非実現性は自己同値が引き起こす反転からも分かる。
+滑らかな三次の $V=A_3$ の任意の超平面 $L$ に対し $L L$ は $A_6$ を張る。
+さもなければこれを消す非零の汎関数が階数二以下の形式を与える。
+従って $L$ を各点で固定する線型反転が積を保てば、$U$ 上で恒等となる。
+負の固有ベクトル $x$ は $L$ を消し、$\dim xV\le1$ となるが、
+上の $A/\operatorname{ann}(x)$ の議論は全 $N\ge7$ でこれを排除する。
+$r>0$ では各 $\tau_a$ がまさにそのような反転を与える。
+可換三次側の $\HH^2$ が生成する環については、
+$3\mid N$, $N\ge9$ の場合に \cite[Proposition~3.6]{NFMLinZhangPartners} も参照。
+\end{remark}
+
+\begin{proposition}[全次数での平坦な表示]\label{mvs:prop:ring}
+定理\ref{mvs:thm:family}の原点近傍を縮めると、
+$\bigoplus_j\mathcal V_j$ の $y,P_1,\ldots,P_r$ で生成される部分環は
+これらを次数一、三の変数とする可換多項式環を次の関係で割った環になる。
+\[
+ \begin{gathered}
+     \partial_wG=0,\qquad
+     \operatorname{adj}D_a=-t_a^2M_a,\qquad D_a M_a=t_aP_a I_3,\\
+     P_aD_a=-t_a\operatorname{adj}M_a,\qquad P_a^2=-\det M_a .
+ \end{gathered}
+\]
+ここでは $G=G_z$ とする。各次数は局所自由で Hilbert 級数は $(1+u)^N$。
+$N$ が偶数なら次数 $N/2$ にだけ階数二の商加群が残る。
+\end{proposition}
+\begin{proof}
+可換性と関係は全 $t_a$ を反転したところでの Jacobian 環の積と、
+相対射の局所自由性から従う。表示した商を $B$ とする。
+原点での $y$ の関係は $A$ の定義関係である。
+実際、$\operatorname{adj}D_a$ は二次小行列式を尽くし、
+$D_a\overline M_a$ の各成分が
+$v_{ai}\partial_{v_{ak}}H/2$ となる。
+$P_I=\prod_{a\in I}P_a$ と置くと、原点の $B$ は
+\[
+               \sum_{I\subseteq\{1,\ldots,r\}}
+               P_I\left(A/(\,D_a:a\in I\,)\right)
+\]
+で張られる。各商は $v_a=0$（$a\in I$）の不変 Jacobian 環である。
+もう一度 $P_I$ を掛けて \eqref{mvs:eq:det-injection}を使えば
+各項から自然変換への写像は単射である。
+また反転の文字が全て異なるので和は直和であり、
+補題\ref{mvs:lem:series}の計算により Hilbert 級数は $(1+u)^N$ である。
+
+各次数で原点の基底を持ち上げると、有限生成性により近傍で $B_j$ を生成する。
+像は $\mathcal V_j$ の局所直和因子の基底となるから、関係はこれで尽くされる。
+一斉に用いる次数は $0\le j\le N+3$ で十分である。
+実際 $B_{N+1},B_{N+2},B_{N+3}$ が零なら生成元の次数により先も零になる。
+\end{proof}
+
+\subsection{対角交換型への適用}
+
+\begin{corollary}\label{mvs:cor:signs}
+$N\ge7$ とし、定理\ref{adr:thm:marked}の $\mathsf B(C,f)$ のうち
+行列の条件だけを仮定する。三変数の積の係数が零である符号三角形の個数を $r$ とする。
+このとき $\mathcal Q$ はある $\mathcal C_H$ と同値である。
+従って $3\mid N$ の場合にも、この表示の中では回転を指定せず
+$r=0$ が可換実現の必要十分条件である。特に全ての次元 $n=N-2\ge5$ で、
+可換三次の成分と変形連結でそれ自身は可換三次の成分でない例がある。
+\end{corollary}
+\begin{proof}
+非零の符号三角形は定理\ref{adr:thm:marked}の証明で順に消す。
+三乗根巡回の比較はその分離因子だけで行い、残りの符号作用を保つ。
+実際、長さ三なら補題\paperref{diagonal}{dpc:lem:triangle}、
+長さ五以上なら定理\paperref{diagonal}{dpc:thm:construction}をその因子に適用し、
+補題\paperref{diagonal}{dpc:lem:sum}で分離和に移す。
+残る被覆は命題\ref{adr:prop:nonempty}の独立性を用いて
+\[
+       \sum_{a=1}^r\sum_{i=1}^3 u_{ai}x_{ai}^2+g(u,w)
+\]
+と書ける。$H=g((v_{ai}^2)_{ai},w)$ と置く。
+非零臨界点があれば $u_{ai}=v_{ai}^2$、
+$x_{ai}^2=-\partial_{u_{ai}}g$ として被覆に非零臨界点を得るので、孤立性を満たす。
+
+比較には定理\ref{nft:thm:sign-sextic-kernel}の生成対象を用い、
+各組で射影表現を掛ける。各 $x_{ai}$ の Koszul 収縮の後、不変部分の基底は
+各 $\eta_{ai}$ の平方自由積である。$\eta_{ai}^2=-T u_{ai}$、
+同じ組の二元は可換、異なる組の二元は反交換する。実際、異なる組で
+行列係数は可換なので Clifford 変数の負号だけが残る。
+従って $u_{ai}\mapsto v_{ai}^2$、$\eta_{ai}\mapsto v_{ai}\theta_a$ は
+$K_g$ の自己射を共通に掛けた模型を、標的の偶シフト間の不変射の模型に同定する。
+命題\ref{mvs:prop:relative}と同じく $\theta_a$ の可逆性、剰余体の生成と平均化で
+全圏の比較になる。これで定理\ref{mvs:thm:intrinsic}が適用できる。
+最後に $r=1$ の例は $g$ を純三乗の和に取ればよい。
+\end{proof}
