@@ -1,0 +1,349 @@
+% !TEX root = ../veronese-smoothing.tex
+\section{三次四様体の表示の一般次数}
+\label{dsm:sec:fourfold-degree}
+
+六変数では補題\ref{dsm:lem:critical-orbit}の軌道全体で Euler 数を計算できる。
+方法は、対称行列の一つの対角成分について先に積分し、残る成分を
+平面二次曲線上の式でまとめることである。二次曲線が二重直線になるところで
+その式に基点が生じる。
+
+\begin{theorem}\label{dsm:thm:exact-six}
+完全偏極による一般の滑らかな三次四様体の表示はちょうど
+\[
+                              d_6=24555
+\]
+個である。対応する $24555$ 個の平面六次曲線は互いに射影同値でない。
+\end{theorem}
+
+\paragraph{一成分についての積分}
+$S=E^\vee$ とし、$F$ を $S$ 上の一般の三次式とする。
+$P\in\Sym^3 S$ に対する対合を $F(P)$ と書く。
+$\mathcal O_6$ の点は、$S$ の基底を成分とする
+\[
+ \begin{pmatrix}
+ A&B&U\\ B&C&V\\ U&V&W
+ \end{pmatrix},\qquad
+ q=AC-B^2,\qquad \Psi=AV^2-2BUV+CU^2
+\]
+の行列式 $qW-\Psi$ の射影類である。合同変換で割ることでこの軌道を得る。
+ここでは $V,W$ は行列の成分を表す。
+
+$3\le k\le5$ に対し、旗 $D\subset K\subset H\subset S$ と
+$[q]\in\PP(\Sym^2 D)$ を動かす。次元は順に $3,k,5,6$ で、同次元のものは一致させる。
+まず $q$ は階数三とする。$D$ の基底 $A,B,C$ で $q=AC-B^2$ と書き、
+\[
+ \mathcal V_K=(K\oplus K)/\langle(A,B),(B,C)\rangle,\qquad
+ \mathcal R_H=\Sym^3 H/(qH)
+\]
+を考える。$\PP(\mathcal V_K)$ は二成分 $(U,V)$ の類をパラメータとし、
+$\Psi\bmod qH$ により $\PP(\mathcal R_H)$ に写る。
+$A,B,C$ の選択は二行二列行列の合同変換の分だけ任意である。
+実際、滑らかな平面二次曲線の射影自己同型は全て二変数の変換から来る。
+この変換で $(U,V)$ も同時に変換し、$\Psi$ は行列式の平方倍となる。
+また二つのベクトル $(A,B),(B,C)$ による平行移動は $\Psi$ を $qH$ の元だけ変える。
+従って射影空間と射は選択によらずに定まる。
+
+この射は閉埋込みである。$A=x^2,B=xy,C=y^2$ と置くと、
+$\Sym H/(q)$ は $x,y$ と $D$ の補空間の変数の多項式環の部分環となり、
+\[
+                      \Psi=(xV-yU)^2
+\]
+である。$xV-yU$ が消えるのは $(U,V)$ が上の二ベクトルの一次結合のときに限る。
+整域内の平方を使うため射影化すれば単射で微分も単射となる。
+基底の選択はエタール局所で可能だから、以上は族に対しても成り立つ。
+
+$e_k$ をこの射影空間族で
+\begin{equation}\label{dsm:eq:three-conditions}
+             F(qH)=0,\qquad F(qS)\ne0,\qquad F(\Psi)\ne0
+\end{equation}
+を満たす局所閉集合の Euler 数とする。第一式の下で第三式は代表元によらない。
+
+\begin{lemma}\label{dsm:lem:frame-euler}
+$3d_6=e_5-e_4+e_3$ である。
+\end{lemma}
+\begin{proof}
+$\mathrm{GL}_3$ による合同変換の代わりに、
+右上の二行一列が零のブロック下三角群で割る。
+核の $\{\pm I\}$ はこの群にも含まれ、ファイバーは $\PP^2$ となる。
+従って $F(qW-\Psi)\ne0$ での Euler 数は補題\ref{dsm:lem:critical-orbit}から
+$-3d_6$ である。
+
+最初の二行二列を合同変換で割ると $(D,[q])$ を得る。
+残る平行移動と第三行の尺度を除くと $(U,V)$ は $\PP(\mathcal V_S)$ の点であり、
+$D$ を法として独立である。逆にここまで指定すると代表を固定でき、
+$W$ に残る作用は自明である。実際、最初のブロックを固定する二行二列の変換は
+$\pm I$ に限り、$(U,V)$ を固定すれば全体でも $\pm I$ に限る。
+$H=D+\langle U,V\rangle$ として $W\in S$ の条件は
+\[
+                    W\notin H,\qquad F(qW)\ne F(\Psi)
+\]
+である。このファイバーの Euler 数は、除く二つの超平面が相異なる平行な超平面のとき
+$-1$ であり、他の場合は零である。線型形式 $F(q\cdot)$ が零の場合もこの記述に含む。
+従って \eqref{dsm:eq:three-conditions} がちょうど非零寄与の条件となる。
+
+最後に $H$ を旗の一部とし、$D$ を法とする $(U,V)$ の階数二の条件を包除で表す。
+階数が $2,1,0$ のとき二成分を含む四次元の $K$ の空間の Euler 数は順に $0,1,2$、
+$K=D$ に含まれるのは階数零のときだけである。
+従って $e_5-e_4+e_3$ が階数二の部分の Euler 数となる。
+\end{proof}
+
+\paragraph{二次曲線のコンパクト化}
+旗の上の $\PP(\Sym^2 D)$ を階数一の軌跡でブローアップしたものを $B_k$ とする。
+二次曲線の境界は、例外因子と階数二以下の軌跡の狭義変換からなる。
+前者では二重直線に加えて、残る二変数の二次式の射影類が指定される。
+後で用いる局所座標で、この二因子が単純正規交叉であることも分かる。
+$Q$ を $q$ の張る直線束、$\mathcal R_H=\Sym^3 H/(Q\otimes H)$ とする。
+積写像は各点で単射なので $\mathcal R_H$ は $B_k$ 上で局所自由である。
+$\pi:\PP(\mathcal R_H)\to B_k$ 上の同語反復直線束を $L$ とし、
+階数三の上での $\PP(\mathcal V_K)$ の像を $Y_k$ と書く。
+
+\begin{lemma}\label{dsm:lem:euler-incidence}
+$N=(Q\otimes H)^\vee$、$M=(Q\otimes(S/H))^\vee$ とすると
+\[
+ e_k=\int_{B_k}\frac{c_5(N)}{c(N)c(M)}
+                     \ \pi_*\left(\frac{c_{\mathrm{SM}}(Y_k)}{c(L^\vee)}\right).
+\]
+\end{lemma}
+\begin{proof}
+$Y_k$ の閉包で境界を対数解消する。$F(qH)=0$ は $N$ の切断の零点であり、
+その上で $F(qS)\ne0$ と $F(\Psi)\ne0$ は $M,L^\vee$ の切断の非消滅である。
+解消上でも全ての点で $F$ を動かしてこれらの七つの条件を独立に課せる。
+実際、$qS\cap\Sym^3 H=qH$ であり $L$ はその商で非零の直線である。
+このため一般の $F$ に対して、各境界層でも一つ目の切断と後二つの任意の組の
+同時零点は期待次元で滑らか、または空である。
+解消上で随伴公式と包除を適用し、射影公式で押し出すと主張を得る。
+\end{proof}
+
+\paragraph{固定点の近傍}
+$S$ の基底の各成分を独立に拡大するトーラスを用いる。
+以下、固定された旗をその重みの集合 $D\subset K\subset H\subset S$ でも表す。
+$D$ の基底を $A,B,C$、重みを順に $a,b,c$ とする。
+二次式は完全対称積の単項式であり、固定された $[q]$ は $BC$ または $A^2$ である。
+後者では例外因子上の指定が $BC$ または $B^2$ となる。
+以下ではこの三種類を順に I, II, III とする。
+I, II は各々三通り、III は六通りある。
+
+以下の表示は固定点の近くのエタール座標で、境界の各方程式の平方根を取ったものである。
+$P,R,T$ の二行二列対称行列は、左上を $P$、右下を $T$、非対角を $R$ とする。
+\[
+\begin{array}{c|c|ccc}
+ &q&P&R&T\\\hline
+ \mathrm I   &BC-t^2 A^2&B&tA&C\\
+ \mathrm {II}&A^2-r^2 BC&rB&A&rC\\
+ \mathrm {III}&A^2-r^2(B^2-t^2C^2)&r(B+tC)&A&r(B-tC)
+\end{array}
+\]
+ここで $A,B,C$ は次の通り動かす。
+I では $B,C$ の各々に他の二成分の任意の一次結合を加える。
+II, III では $A$ に $B,C$ の一次結合を加え、さらに II では
+$B,C$ の各々に他方の倍数を加え、III では $B$ に $C$ の倍数を加える。
+実際、I では $BC$ を除く単項式の係数を微分すれば、
+$t^2$ と合わせて五方向全てを得る。II, III では $A$ で平方完成した残りの二次式に
+ブローアップの座標を使う。$r^2$ が例外因子、III の $t^2$ が狭義変換を切る。
+旗については座標旗の通常のアフィン座標を使う。
+文字 $t,r$ はこの節だけの局所座標である。
+
+この被覆上で
+\[
+        (K\oplus K)/\langle(P,R),(R,T)\rangle,\qquad
+                  \Psi=PV^2-2RUV+TU^2
+\]
+を使う。ずらす二ベクトルは常に一次独立である。
+$PT-R^2=\pm q$ なので、平行移動により $\Psi$ は $qH$ を法として変わらない。
+
+\begin{lemma}\label{dsm:lem:double-line}
+上の射影束から $\PP(\mathcal R_H)$ への $\Psi$ による写像は、
+II, III での互いに交わらない二つの中心
+\[
+              r=0,\ U=0\quad\text{と}\quad r=0,\ V=0
+\]
+をブローアップすれば正則となる。ここで $r=0$ での各成分は $K/\langle A\rangle$
+で読む。境界の被約全逆像は単純正規交叉である。
+\end{lemma}
+\begin{proof}
+階数三では既に示した。階数二では I の $t=0$ の形に合同変換できる。
+実際、III で $r\ne0,t=0$ なら対角成分が等しい行列を対角化すればよい。
+$BV^2+CU^2$ が $BC$ で割り切れるなら、$B=0,C=0$ の各々への制限から
+$U$ は $B$ の倍数、$V$ は $C$ の倍数となる。従って基点はない。
+
+$r=0$ では $\Psi=-2AUV\bmod A^2$ である。
+従って基点集合は記載した二つの中心である。
+$U=0,V\ne0$ の方では法方向の一次項は
+\[
+                       -2A\,\dot U V+\dot r\, (P/r)V^2\pmod {A^2}
+\]
+となる。$P/r$ は $A$ を法として非零であり、$A$ で割った商環は整域なので、
+この写像は法空間で単射である。従って基点イデアルは中心のイデアルである。
+他方も同様である。局所的に $K$ で $A$ の補空間を取り、両成分をその中に取れば
+中心と境界は座標部分空間で表せる。従ってブローアップ後も主張の交叉条件を満たす。
+\end{proof}
+
+補題\ref{dsm:lem:euler-incidence}の $\pi_*$ の部分は各固定点の近くで以上のモデルから計算できる。
+実際、エタール制限は境界の対数解消を引き戻して計算してよい。
+その上の平方根の被覆は境界外で次数 $2,2,4$ である。
+補題\ref{dsm:lem:double-line}のブローアップから元の射影束への写像は固有であり、
+境界を除いた部分の指示関数を押し出すと $Y_k$ の指示関数の被覆次数倍である。
+従って被約境界に沿う対数接束の Chern 類を押し出し、この次数で割ればよい。
+同変計算では必要に応じてトーラスの有限被覆を取り、有理数係数で重みを記す。
+\paragraph{積分の有限和}
+計算の再現のため、固定点一個からの寄与を記す。重みのリストには重複を許し、
+連結を $\sqcup$、全要素の積を $\prod$ で表す。
+$\Delta(I,J)=(j-i)_{i\in I,j\in J}$ と置く。
+旗の接空間の重みは
+\[
+ \mathcal A_0=
+   \Delta(D,S\setminus D)\sqcup
+   \Delta(K\setminus D,S\setminus K)\sqcup
+   \Delta(H\setminus K,S\setminus H).
+\]
+下表で $\mu$ は $Q$ の重み、$\rho$ は $r$ の重み（I では零とする）、
+$\mathcal A_1$ は二次曲線を境界層内で動かす重み、
+$\mathcal B$ は平方根を取る前の境界の法方向の重みである。
+$p,q'$ は $P,T$ の重みから $r$ の分を除いたものである。
+\[
+ \begin{array}{c|ccc|l|l}
+     &\mu&(p,q')&\rho&\mathcal A_1&\mathcal B\\\hline
+ \mathrm I& b+c&(b,c)&0&
+       b-c,c-b,a-b,a-c&2a-b-c\\
+ \mathrm {II}&2a&(b,c)&(b+c)/2-a&
+       b-a,c-a,b-c,c-b&b+c-2a\\
+ \mathrm {III}&2a&(b,b)&b-a&
+       b-a,c-a,c-b&2b-2a,2c-2b
+ \end{array}
+\]
+$\mathcal A=\mathcal A_0\sqcup\mathcal A_1$、$m=k-1$ と置く。
+リスト $\Lambda$ を次で定める。
+\[
+\begin{array}{c|l}
+ \mathrm I
+   &(q'+2i)_{i\in K\setminus\{p\}}\sqcup
+                           (p+2i)_{i\in K\setminus\{q'\}}\\
+ \mathrm {II},\mathrm {III}
+   &(u+2i-\rho)_{u\in(p,q'),\ i\in J},\qquad J=K\setminus\{a\}
+\end{array}
+\]
+形式変数 $z$ で二つの関数を定める。
+\[
+ \begin{aligned}
+ V_0(z)&=\frac{z^{2m-1}}2
+       \left(1-\prod_{\lambda\in\Lambda}\frac{1+\lambda z}{1-\lambda z}\right),\\
+ V_1(z)&=\rho(-1)^m z^{2m+1}
+ \sum_{u\in(p,q')}\ \sum_{i\in J}
+ \frac{R_i(z)}{(1-(2i+u-\rho)z)(1-(2i+u)z)},\\
+ R_i(z)&=\prod_{j\in J}\frac{a+i+j}{1-(a+i+j)z}
+          \prod_{j\in J\setminus\{i\}}\frac{1+(j-i)z}{j-i}.
+ \end{aligned}
+\]
+I では $V_1=0$ とする。III の外側の和には同じ項が二度入る。
+
+\begin{lemma}\label{dsm:lem:local-fourfold}
+$e_k$ に対する一固定点の寄与は $d=\dim B_k+2m-1-5$ として
+\begin{equation}\label{dsm:eq:fourfold-sum}
+ \frac{\prod_{i\in H}(-\mu-i)}{\prod(\mathcal A\sqcup\mathcal B)}
+   [z^d]\,
+   \frac{\prod_{w\in\mathcal A}(1+wz)}
+        {\prod_{i\in S}(1-(\mu+i)z)}
+                  \bigl(V_0(z)+V_1(z)\bigr)
+\end{equation}
+となる。
+\end{lemma}
+\begin{proof}
+補題\ref{dsm:lem:euler-incidence}に局所化を適用する。
+$N$ の重みは $(-\mu-i)_{i\in H}$、$N$ と $M$ を合わせると $S$ 全体の添字となる。
+境界の法方向は対数接束で重み零に置き換わるから、分子には $\mathcal A$ のみが現れる。
+平方根を取ると法方向の接重みが半分になるが、被覆次数で割るので
+分母には元の $\mathcal B$ を用いる。次数五を $c_5(N)$ に使ったので、
+残りは $z^d$ の係数を取ればよい。後は射影束とブローアップの寄与を求める。
+
+\textbf{射影束。}\enspace
+$U,V$ に対して $K$ の元としての変換に重み $q'/2,p/2$ をそれぞれ加える。
+これは $(P,R),(R,T)$ の張る部分空間を保つ作用である。
+実際、$P,R,T$ の重みは I で $p,(p+q')/2,q'$、
+II, III で $p-\rho,(p+q')/2-\rho,q'-\rho$ である。
+ここで動く式の重み $w$ とは、トーラスで変換した式が
+移った底点の式の重み $w$ の指標倍となることをいう。
+従って商のベクトル空間の重みを $h_j$ とすれば
+$\lambda_j=2h_j-\rho$ が上の $\Lambda$ である。
+ブローアップの前の二次式の値の直線束は第 $j$ 座標でこの重みを持つ。
+すなわち、基点を除く前は $\mathcal O(-2)$ に重み $-\rho$ を加えて使う。
+
+まず $h_j$ を相異なるとして、ブローアップ前の寄与は
+\[
+          \sum_j
+   \frac{\prod_{\ell\ne j}(1+(h_\ell-h_j)z)}
+        {(1-(2h_j-\rho)z)\prod_{\ell\ne j}(h_\ell-h_j)}
+                          =V_0(z)
+\]
+である。等式は
+\[
+        \frac{1}{1-(2x-\rho)z}
+                  \prod_{\ell=1}^{2m}
+                         \frac{1+(h_\ell-x)z}{h_\ell-x}
+\]
+の留数を足せば得られる。$x=h_j$ での留数の負が左辺の各項で、
+他の極は $x=(z^{-1}+\rho)/2$ と無限遠点である。
+
+\textbf{例外因子。}\enspace
+II, III の各座標点は一方の中心に入る。$V$ 側の第 $i$ 座標とし $u=p$ と書く。
+$U$ 側では $p,q'$ を交換する。中心の中の垂直接重みは $j-i$、
+$j\in J\setminus\{i\}$ である。中心の法重みは
+\[
+         \mathcal N=(\rho)\sqcup(\beta_j)_{j\in J},\qquad
+         \beta_j=j-i+(q'-p)/2 .
+\]
+$\lambda=2i+p-\rho$ と置くと $\lambda+\beta_j=a+i+j$ である。
+ブローアップで法重み $v\in\mathcal N$ の方向に取った座標点では、
+例外因子が接重み $v$ の境界となり、他の法重みは $w-v$ となる。
+$r=0$ の狭義変換の方向も対数接束では重み零である。
+また基点イデアルを一度除くため、値の直線の重みは $\lambda+v$ となる。
+従って法方向の寄与は
+\[
+ \begin{split}
+ &\sum_{v\in\mathcal N}
+  \frac{\prod_{j\in J}(1+(\beta_j-v)z)}
+       {v\prod_{w\ne v}(w-v)\,(1-(\lambda+v)z)}\\
+ &\quad=\frac{\prod_j(1+\beta_j z)}
+                 {(\prod\mathcal N)(1-\lambda z)}
+    +\frac{(-1)^m z^{2m+1}\prod_j(\lambda+\beta_j)}
+            {(1-\lambda z)\prod_{w\in\mathcal N}(1-(\lambda+w)z)} .
+ \end{split}
+\]
+実際、左辺の分数で $v$ を $x$ とし、分母の積を $w\in\mathcal N$ 全体として
+留数を取れば、他の極は $0$ と $z^{-1}-\lambda$ となる。
+第一項はブローアップ前の寄与である。第二項に中心内の垂直接重みの因子と、
+既に分母 $\prod\mathcal B$ で数えた $r$ 方向を戻すための $\rho$ を掛け、
+各座標点について足すと $V_1$ になる。
+
+\textbf{重みの重複。}\enspace
+III で $p=q'$ となる場合も、以上の式の極限を取れる。
+例えば中心に沿う座標で $K$ の $A$ の補空間を選び、両成分をそこで表すと
+中心は $r=0$ と一方の成分の消滅で定まる。
+このモデル上で二成分を逆の重みで拡大する補助トーラスを使える。
+積分に現れる値の直線束は上の二次式の束に例外因子を加えたものだから、
+この補助作用で束を線型化してから重みを零に戻せばよい。
+実際、$V_0,V_1$ の表示には $p-q'$ を分母に持つ項はない。
+\end{proof}
+
+\begin{proof}[定理\ref{dsm:thm:exact-six}の証明]
+$S$ の六重みに $2\cdot5^i$、$0\le i\le5$ を取る。
+$H$ を六通り、$D$ をその中の十通りの三元部分集合、
+$K$ をその間の $\binom{2}{k-3}$ 通りに取り、さらに上の十二通りを足す。
+\eqref{dsm:eq:fourfold-sum} で $V_0,V_1$ からの和を $e_k^{(0)},e_k^{(1)}$ とすると、
+次の表を得る。
+\[
+ \begin{array}{c|r|r|r|r|r}
+ k&d&\text{固定点数}&128e_k^{(0)}&128e_k^{(1)}& e_k\\\hline
+ 3&14&720 &12370671&  5692689&141120\\
+ 4&17&1440&39139509&-16158645&179538\\
+ 5&18&720 &15916683& -1570059&112083
+ \end{array}
+\]
+各項では定数一から始め、分子 $1+uz$ を掛けるたびに係数を高次から低次に、
+分母 $1-uz$ で割るたびに低次から高次に、$a_j\leftarrow a_j+u a_{j-1}$
+と $1\le j\le d$ で更新すればよい。
+従って補題\ref{dsm:lem:frame-euler}により
+\[
+                   d_6=(112083-179538+141120)/3=24555
+\]
+となる。曲線の区別は定理\ref{dsm:thm:pencil}による。
+\end{proof}
