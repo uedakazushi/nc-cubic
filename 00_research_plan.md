@@ -1,8 +1,8 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-30 / v116。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-30 / v117。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
 
-**第一論文に集中する。** 独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)に続き、[標識の変更](papers/sections/determinant_unmarked.tex)と[平滑化の補間](papers/sections/determinant_variation.tex)、[零切断全体での形式分類](papers/sections/determinant_relative.tex)、[エタール近傍での実現](papers/sections/determinant_algebraic.tex)まで同じ原稿で読める。[穿孔側の一般次数](papers/sections/determinant_degree.tex)と[三次式の束](papers/sections/determinant_pencil.tex)は §4 と命題7.1 の判別式の計算から読める。[証明監査](notes/fivefold-audit.md)を参照。
+**第一論文に集中する。** 独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)に続き、[標識の変更](papers/sections/determinant_unmarked.tex)と[平滑化の補間](papers/sections/determinant_variation.tex)、[零切断全体での形式分類](papers/sections/determinant_relative.tex)、[エタール近傍での実現](papers/sections/determinant_algebraic.tex)まで同じ原稿で読める。[穿孔側の一般次数](papers/sections/determinant_degree.tex)と[三次式の束](papers/sections/determinant_pencil.tex)は §4 と命題7.1 の判別式の計算から読める。§14 の[軌道上の臨界点](papers/sections/determinant_critical.tex)で一般次数の下界を改良する。[証明監査](notes/fivefold-audit.md)を参照。
 
 同じ行列式族の [周期稿](papers/veronese-periods.tex) は [整サイクル](papers/sections/periods_cycles.tex) → [規格化した留数](papers/sections/periods_residues.tex) → [平坦極限と法微分](papers/sections/periods_differential.tex) → [主偏極の族](papers/sections/periods_moduli.tex) → [持上げの比較](papers/sections/periods_lifts.tex) → [接空間の一次延長](papers/sections/periods_prolongation.tex) → [三様体の復元](papers/sections/periods_torelli.tex) → [同種写像](papers/sections/periods_isogenies.tex) の順に独立に読める。次は [検証の要点](notes/periods.md) に沿って一般 Torelli と像の境界を照合し、特殊点での両像の重なりを調べる。
 
@@ -24,7 +24,7 @@
 | 接触次数 | 通読稿の補題5.1・命題5.2で小拡大の比較を証明。定理6.1の35変数は標識付き通常 Artin 同型類を与える。滑らかな連結因子の法線束の m 乗は λ の引戻し（命題7.2）。全モジュライでの必要十分条件は Nᵐ ≃ λ、Pic は λ で生成され位数300（命題7.1・定理7.3）。[別証明](notes/contact-cubic.md)では原始三次式の行列式軌道への接触は 2m。 |
 | 標識を忘れた変形と非一意性 | 第一論文 §§8–9。自己同値が変形に誘導する作用の像は三様体の自己同型群。持上げだけの変更は一般点で33方向、係数を動かせば同じ $(N,m)$ で任意の $L\ge1$ について $34L$ 方向を区別する。比較はモジュライへの射影を固定。 |
 | 形式分類と代数性 | 第一論文 §§10–11。各 $(N,m)$ で射影を固定すれば $T_{\mathfrak M}\otimes N^{-2j}$ の切断の列の $\mu_m$ 商、零切断上恒等な全ての形式自己同型を許せば一点。前者で開近傍上の実現、エタール近傍上の実現、全形式同型類は順に真の包含となる。中央の判定は級数の代数性で、必要な近傍の次数は非有界。 |
-| 穿孔側の表示の個数 | 第一論文 §§12–13。一般の三次五様体を通る完全偏極の平滑化で、少なくとも356,724個の互いに同値でない特殊圏を得る。六変数の表示は少なくとも972個。各束の原点以外の特異値は七変数234個、六変数117個で、係数空間上での置換は全対称群。[交点数と置換](notes/polar-pencil.md)。 |
+| 穿孔側の表示の個数 | 第一論文 §§12–14。一般の三次五様体を通る完全偏極の平滑化で、少なくとも2,195,316個の互いに同値でない特殊圏を得る。六変数の表示は一般に少なくとも3,024個、Fermat 式上の枠はちょうど972点。各束の原点以外の特異値は七変数234個、六変数117個で、係数空間上での置換は全対称群。[交点数と置換](notes/polar-pencil.md)。 |
 | 中間 Jacobian の極限 | [周期稿](papers/veronese-periods.tex) 主定理 A・B、定理4.4・6.1。二乗底変更後に $H^5_{\rm lim}\simeq H^3(Z_H)(-1)$ を整偏極込みで得る。局所周期写像は方程式の $u$ 座標で階数35、三様体の像の閉包は三次五様体の像の閉包で因子。全パラメータでの局所比較と、法方向だけを動かした弧の非一意性を区別する。[照合と限界](notes/periods.md)。 |
 | 一般 Torelli と像の境界 | 周期稿 主定理 C、定理7.2・8.1・9.1。全ての滑らかな次数一三様体を周期の接空間から、一般のものを主偏極中間 Jacobian から復元する。実際の両像の交わりの閉包は次元33以下。非常に一般の点で中間 Jacobian の自己準同型は整数倍で、滑らかな三次五様体のものとは同種でない。 |
 | 三乗根交換型の全変数数 | [独立稿](papers/diagonal-cubics.tex) 主定理 A・B。$N=3k+2$ と $3k+1$ でそれぞれ $HH_k$ と $HH_{k-1}$ が上界に達することと可換実現は同値。規格化後の Cayley 変換から比較核を構成する。回転と三乗周期を指定すると、規格化前の行列で全 $N\ge5$ を判定できる。[監査](notes/diagonal-cubics.md)。 |
@@ -50,7 +50,7 @@
 
 各公表候補について P0 の証明監査を最優先する。独立に閉じた部分は P3 の原稿整備に進め、P1・P2 の全解決を待たない。全体の問いは、可換実現性が変形でどこまで保たれ、その境界を何が検出するかである。誤りがあれば依存する主張も訂正する。
 
-1. 第一論文は全モジュライ上の同時平滑化と接触次数の分類を中心に置く。単独稿 §§1–7 の証明を独立に点検し、相対 Orlov 比較・重み付き対角・作用亜群上の降下を詳述した。調べた公開資料では同じ構成・分類を確認していない。次は両著者の通読で補題2.7・3.1、定理4.1、命題5.2・7.2を重点に照合し、未索引の関連研究の有無と公表範囲を確認する。一般の滑らかな因子での必要条件と、線束上での存在判定を区別する。§§8–9 では作用の逆極限、二次係数の比較、射影を固定する条件を点検する。§§10–11 では同値の降下と形式級数の代数性に使う準有限性を点検する。§§12–13 では六つの Fermat 表示を用いた下界と法座標の分離を確認する。正確な一般次数と開近傍での実現条件を調べる。中間 Jacobian の極限と法微分は別の独立稿で証明した。その入力に圏族の存在を使わない。
+1. 第一論文は全モジュライ上の同時平滑化と接触次数の分類を中心に置く。単独稿 §§1–7 の証明を独立に点検し、相対 Orlov 比較・重み付き対角・作用亜群上の降下を詳述した。調べた公開資料では同じ構成・分類を確認していない。次は両著者の通読で補題2.7・3.1、定理4.1、命題5.2・7.2を重点に照合し、未索引の関連研究の有無と公表範囲を確認する。一般の滑らかな因子での必要条件と、線束上での存在判定を区別する。§§8–9 では作用の逆極限、二次係数の比較、射影を固定する条件を点検する。§§10–11 では同値の降下と形式級数の代数性に使う準有限性を点検する。§§12–13 では六つの Fermat 表示を用いた下界と法座標の分離を確認する。§14 の Euler 数の積分と四乗底変更を点検する。正確な一般次数については軌道の一般超平面補集合と極限で退化する枠の寄与を、形式分類については開近傍での実現条件を調べる。中間 Jacobian の極限と法微分は別の独立稿で証明した。その入力に圏族の存在を使わない。
 2. [三乗根交換稿](papers/diagonal-cubics.tex)を独立に監査し、五変数と七変数の HH₁ 判定を、主稿 §29 の二次関係による一般の判定と照合する。九変数の全係数での無標識判定を点検し、十二変数以上の三の倍数へ広げる。符号では Euler 数の等号条件を高階数に広げ、他の位数を含む場合は部分群の公式を使う。複数の行列式の相対対角と特殊圏の復元を監査し、$3\mid N$ での回転を忘れた一意性と極限の幾何を調べる。六変数の偶符号の次数14の格子を監査し、三乗根の負符号の型 (4,2) の Fermat 点以外での可換実現性を調べる。次の主力は rotation と二十変数 Clifford 族による三次四様体の幾何的変形の認識とする。
 3. 固定境界 Sklyanin 族の全 smooth 係数での実比較、中心同変核の最小定義次数を順に精査する。抽象圏からの軌道生成対象の回収を長期課題とする。
 
