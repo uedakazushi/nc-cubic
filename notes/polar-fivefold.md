@@ -1,6 +1,6 @@
 # 三次五様体の表示の個数と超平面切断
 
-2026-12-30 / v118。第一論文の [補題14.2](../papers/sections/determinant_critical.tex) と [§15](../papers/sections/determinant_fourfold_degree.tex) の補足。七変数での一般次数の**一項**を求める。一般次数の下界は定理14.1にある。以下で $15{,}831{,}360$ は符号付き補正を加える前の数である。
+2026-12-30 / v119。第一論文の [補題14.2](../papers/sections/determinant_critical.tex) と [§15](../papers/sections/determinant_fourfold_degree.tex) の補足。七変数での一般次数の**一項**を求める。一般次数の下界は定理14.1にある。[階数による四項への分解](polar-ranks.md)はこれとは別の計算である。以下で $15{,}831{,}360$ は符号付き補正を加える前の数である。
 
 ## 超平面切断への帰着
 

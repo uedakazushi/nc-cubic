@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-30 / v118。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-30 / v119。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の六稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -10,7 +10,7 @@
 
 **[第一論文（veronese-smoothing.tex）](papers/veronese-smoothing.tex)**　任意の滑らかな複素次数一 del Pezzo 三様体の Ku を滑らかな三次五様体の Ku へ平滑化する。全モジュライスタックの行列式直線束 λ の零切断の近傍で構成し、零切断上では普遍三様体の相対成分、穿孔側では三次五様体のモジュライへの表現可能なエタール射を得る。Serre 三重積の余核は零切断上の λ⁴ であり、普遍特殊圏を保つ直積上の同時平滑化は存在しない。[相対対角](papers/sections/determinant_smoothing.tex)・[相対比較](papers/sections/determinant_window.tex)・[重み付き対角](papers/sections/determinant_sectors.tex)・[同時平滑化](papers/sections/determinant_moduli.tex)・[独立検証と先行研究](notes/fivefold-audit.md)。
 
-**一般の三次五様体を通る平滑化（§§12–15）**　完全偏極を用いると、一般の三次五様体を一つ指定したとき、少なくとも **2,195,316** 個の互いに同型でない次数一 del Pezzo 三様体から、この五様体を一つの非零ファイバーとして持つ平滑化が得られる。特殊圏も互いに dg Morita 同値でない。[表示の個数](papers/sections/determinant_degree.tex)・[三様体の区別](papers/sections/determinant_pencil.tex)・[Fermat 式の変形で現れる表示](papers/sections/determinant_critical.tex)。六変数では Fermat 式上の枠は972点で、[一般の三次四様体の表示](papers/sections/determinant_fourfold_degree.tex)はちょうど **24,555** 個ある。対応する平面六次曲線は全て射影同値でない。[六軌道](computations/verify_polar_degree.py)・[六点配置](computations/verify_polar_critical.py)・[一般次数の積分](computations/verify_fourfold_degree.py)の検算を収録した。七変数の正確な一般次数には[接超平面からの寄与](notes/polar-fivefold.md)が残る。係数を固定した方程式の束で、原点以外に現れる234個の特異値の置換については [別の検算とモノドロミー](notes/polar-pencil.md) を参照。
+**一般の三次五様体を通る平滑化（§§12–15）**　完全偏極を用いると、一般の三次五様体を一つ指定したとき、少なくとも **2,195,316** 個の互いに同型でない次数一 del Pezzo 三様体から、この五様体を一つの非零ファイバーとして持つ平滑化が得られる。特殊圏も互いに dg Morita 同値でない。[表示の個数](papers/sections/determinant_degree.tex)・[三様体の区別](papers/sections/determinant_pencil.tex)・[Fermat 式の変形で現れる表示](papers/sections/determinant_critical.tex)。六変数では Fermat 式上の枠は972点で、[一般の三次四様体の表示](papers/sections/determinant_fourfold_degree.tex)はちょうど **24,555** 個ある。対応する平面六次曲線は全て射影同値でない。[六軌道](computations/verify_polar_degree.py)・[六点配置](computations/verify_polar_critical.py)・[一般次数の積分](computations/verify_fourfold_degree.py)の検算を収録した。七変数の正確な一般次数を計算するために、[接超平面からの寄与](notes/polar-fivefold.md)と[対称行列の階数による分解](notes/polar-ranks.md)を調べている。係数を固定した方程式の束で、原点以外に現れる234個の特異値の置換については [別の検算とモノドロミー](notes/polar-pencil.md) を参照。
 
 単独稿では補題2.7で生成次数による商を用いて相対回転を同定し、補題3.1で重み付き対角の固定成分と多項式の作用を導く。定理4.1では作用亜群上で比較を降下する。主定理1.1の分類は定理7.3で完結する。
 
