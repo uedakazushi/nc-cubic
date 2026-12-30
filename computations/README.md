@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-30 / v119。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v120。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -132,6 +132,8 @@ python3 computations/verify_diagonal_k3.py
 
 [verify_polar_ranks.py](verify_polar_ranks.py) は[七変数の四項の分解](../notes/polar-ranks.md)に使う計算。標準ライブラリで Aronhold の交代式の係数、長さ三以下の入射の Euler 数を二組の重みで計算し、外側の四条件を外した対照計算も行う。B₃ だけを求める。一般次数そのものの計算は未完。
 
+[verify_polar_marginals.py](verify_polar_marginals.py) は[二つの条件の個別の積分](../notes/polar-localization.md)の計算。標準ライブラリで動き、旗と二次曲線の列挙には `verify_fourfold_degree.py` を使う。二組の七重みと旗の取り方による恒等式を比較する。補正前の値から七変数の一般次数を結論しない。
+
 [verify_formal_smoothing.py](verify_formal_smoothing.py) は第一論文 §§10–11 で使う符号と法座標の規格化、平面曲線の滑らかさ、代数的な枝の反転公式と飛び飛びの指数の比較を有限範囲で検査する。判定の証明には降下、正規化と射影曲線上の因子の議論が必要である。
 
 [verify_period_torelli.py](verify_period_torelli.py) は周期稿 §§7–9 の検算。滑らかな Fermat 三次と二種類の三様体で、接空間の行列から一次延長と評価を有理数上で解き、二次の積の一意性と三次の積の階数を調べる。二つの境界例では一次延長の一致、八つの一次関係と六つの二次式、$u^2=0$ での評価の双対の階数69、二つの独立な行列による可換条件の解が同じスカラーに限られることを確認する。下の周期稿のスクリプトから単項式の剰余計算を読み込む。
@@ -162,6 +164,7 @@ python3 computations/verify_polar_pencil.py
 python3 computations/verify_polar_critical.py
 python3 computations/verify_fourfold_degree.py
 python3 computations/verify_polar_ranks.py
+python3 computations/verify_polar_marginals.py
 python3 computations/verify_cubic_orbit_generator.py
 python3 computations/verify_veronese_boundary_mutation.py
 python3 computations/verify_quantum_fermat_obstruction.py
