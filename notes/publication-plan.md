@@ -1,6 +1,6 @@
 # 非可換三次の可換実現をめぐる研究と公表の計画
 
-2026-12-30 / v115。大川・植田共同研究の検討案。[研究方針](../00_research_plan.md)を先に読む。現稿に証明のある主張とこれから試す課題を分ける。論文の切り分け、著者、プレプリント公開、投稿は両者の合意後に決める。
+2026-12-30 / v116。大川・植田共同研究の検討案。[研究方針](../00_research_plan.md)を先に読む。現稿に証明のある主張とこれから試す課題を分ける。論文の切り分け、著者、プレプリント公開、投稿は両者の合意後に決める。
 
 ## 1. 全体を貫く問い
 
@@ -55,10 +55,11 @@
 |---|---|---|
 | 三乗根交換型の全変数数 | [独立稿](../papers/diagonal-cubics.tex) 主定理 A–D。$N\ne6$ では高々二つの Hochschild 数から実同値まで、回転と三乗周期を保つ場合は全 $N$ を判定。六変数の負符号の Fermat 点では判別式3の K3 曲面と数値格子により四次元の反例を得る | [監査](diagonal-cubics.md)。各作用の積、三巡回の補正と次数差を再点検。六変数の非実現の二証明、単一の連結族、文献の判別式の記述を照合し、型 (4,2) の他の係数を調べる |
 | 複数の平滑化方向 | [主稿 §30](../papers/sections/multiple_veronese_smoothing.tex) の標識付き変形と単純正規交叉境界。三重積の余核と、回転を使わない二次 Hochschild コホモロジーの積の両方で境界を測る。五次元以上の全次元の反例。[式の復元と標識の変更](../papers/sections/multiple_veronese_marking.tex) | [六剰余の比較](multiple-veronese.md)と次数六上の階数条件を点検する。回転を保つ復元と、回転を忘れた後の一様有限性に分ける。平滑化稿の格子・相対対角・変形の命題を使用。第一論文は独立性を保つ |
+| 平面二重被覆と特別な三次四様体 | [主稿 §30.13](../papers/sections/double_plane_cubic.tex) の定理、任意の射影 K3 曲面での格子による有限判定。六変数の符号型に適用 | K3 曲面の主張自体は非可換三次の入力に依存しない。判別式14と次数二の偏極の関係、格子・六十四点の検算、三重接線の上界への依存を確認し、単独稿に切り出すことも検討 |
 | 交換係数と Euler 数 | [主稿 §30.11–12](../papers/sections/sign_euler.tex) で一般の対角係数の Euler 数を部分群の位数から計算する。符号では十九変数まで、また階数六まで全ての変数の数で、Euler 数によって変形連結性を判定 | 十一頂点までの重複を許す[列挙](../computations/verify_sign_euler.cpp)と、無限の範囲を除く確率の評価を独立に点検。可換三次実現の十分性は符号の比較に、積が消える場合の障害は複数の行列式に依存 |
 | 一般の対角係数での七様体 | [主稿 §30.9–10](../papers/sections/all_diagonal_nine.tex) の $HH_3,HH_1$ による変形連結性の判定、$HH^2$ 同士の積による可換実現、非実現点の35次元の族 | [有限評価](../computations/verify_diagonal_nine.py)の網羅性と被覆の滑らかさを別々に検証。三乗根交換稿の主定理 C と複数の行列式の圏比較を使用 |
 | 任意の対角係数の二次関係 | [主稿 §29](../papers/sections/all_diagonal_rotation.tex) の定理29.2・29.3は全変数数で回転を保つ判定、三の倍数以外で無標識の判定を与える。有限表への依存はない | [監査](diagonal-cubics.md)で移動部分の指標と不変 Clifford 代数の中心性を点検。三乗根交換稿の構成と主稿の符号比較に依存し、単独稿には未分離 |
-| 一般の対角係数での五様体 | [主稿の定理](../papers/sections/all_diagonal_low.tex)で一次 Hochschild 数と三重積による二段階の判定。全非実現点のうち変形連結なものの標的を次数一三様体の次元13の像に同定 | [有限計算](../computations/verify_diagonal_low.py)の手計算への縮約、独立稿の三巡回と主稿の偶符号の比較の接続、六変数では K3 曲面からの可換実現の可能性を監査 |
+| 一般の対角係数での五様体 | [主稿の定理](../papers/sections/all_diagonal_low.tex)で一次 Hochschild 数と三重積による二段階の判定。全非実現点のうち変形連結なものの標的を次数一三様体の次元13の像に同定 | [有限計算](../computations/verify_diagonal_low.py)の手計算への縮約、独立稿の三巡回と主稿の偶符号の比較の接続、六変数では平面二重被覆への同値を監査 |
 | 並行して完成を目指す短い論文　対角量子三次三様体 | [HH 判定](../papers/sections/narrow_diagonal_clifford.tex) `ndc:cor:hh-characterization`。五変数対角量子多項式環の非零中心三次商で全 coherent 圏が smooth proper のとき、全残余圏の $\dim HH_1=5$、可換三次三様体の Ku と同値、そうした圏との smooth proper 変形連結性が同値。反例と肯定例を一つの分類にまとめる | 六乗根への還元、ねじれ HH、三角形型の分離、巡回型の核と型 II の双対三次を一続きで監査。第一論文に依存しないので先に整えば公表順を入れ替えられる |
 | 次の主力　三次四様体の幾何的変形 | [rotation の持上げ](../papers/sections/rotation_preserving_deformations.tex)と[Clifford 族](../papers/sections/mixed/interfactor_clifford_versal.tex)。形式変形22方向のうち幾何的な20方向を特徴付け、混合18と因子2による族で稠密開を実現する | 特殊点の標識、相対半直交分解、rotation 付き核の延長、Kodaira–Spencer 写像の階数20、有限エタール底変更を検査。全係数への拡張は保留 |
 | その次　固定境界の Sklyanin 族 | `ifp:thm:factorization` → `euk:thm:universal-kernel` → [smooth locus と実比較](../papers/sections/mixed/multicentral_bertini.tex)。所定の因子別多中心族で全 smooth 係数を扱う | 厳密な中心変数、三項の comonad と対角の局所性を点検。滑らかさを判定する $X_{\rm pol}$ と逐次比較先 $Y_{\rm it}$ の同定、旗の選択独立性を優先する |

@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-30 / v115。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-30 / v116。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の六稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -37,6 +37,8 @@
 **[一般の対角交換係数での七様体の分類](papers/sections/all_diagonal_nine.tex)**　九変数では $(\dim HH_3,\dim HH_1)=(1,84)$ が滑らかな三次七様体の Ku との変形連結性を判定する。このとき $HH^2$ 同士の積に双対な空間に非零の階数二以下の形式がなければ可換三次、あれば三変数の平方と別の三変数で書ける重み付き式の成分となる。後者の族は35次元。[証明の入力](notes/diagonal-cubics.md)・[有限検算](computations/verify_diagonal_nine.py)。
 
 **[一般の対角交換係数での五様体の分類](papers/sections/all_diagonal_low.tex)**　七変数の非零中心三次商で全 coherent 圏が proper なら、残余圏の $\dim HH_1$ は21以下。等号は可換三次五様体の Ku との変形連結性を判定する。その中で Serre 関手から作る三重積の階数35が可換三次実現を、34が特別な次数一 del Pezzo 三様体の Ku を判定し、積の核が圏を分類する。後者の標的は次元13。六変数で $\dim HH_2=1$ なら、三乗根型か三座標の偶符号型へ帰着する。[重みと有限計算](notes/diagonal-cubics.md)・[再現](computations/verify_diagonal_low.py)。
+
+**[平面二重被覆から三次四様体を得る](papers/sections/double_plane_cubic.tex)**　滑らかな平面六次曲線で分岐する K3 曲面で、直線の引戻しを保つシンプレクティックな Klein 四元群の作用があれば、その導来圏は判別式14の滑らかな三次四様体の Ku で実現できる。Picard 数を制限しない。これにより六変数の符号型では積が消える場合も、回転を指定しなければ可換実現できる。[格子](computations/verify_double_plane_lattice.cpp)と[組合せ](computations/verify_double_plane_grid.cpp)の整数計算を使う。
 
 **[三次四様体の反例](papers/sections/diagonal_k3.tex)**　$r=e_1-e_3,\ s=e_2-e_4,\ D=rs^t-sr^t$ と六変数 Fermat 式から判別式3の K3 曲面の導来圏を得た。この圏は可換三次四様体の Ku と連結な smooth proper 族に入るが、どの滑らかな可換三次四様体の Ku とも同値でない。数値格子のどの $A_2$ の直交補にも平方 $-2$ の元が残る。[六変数の分類](papers/sections/diagonal_six.tex)・[二つの格子計算と参照箇所](notes/diagonal-cubics.md)・[有限検算](computations/verify_diagonal_k3.py)。
 

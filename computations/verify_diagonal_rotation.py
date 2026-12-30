@@ -185,9 +185,11 @@ def criterion(numerator, denominator, marked, triples):
     minimum = len(data['sign_triangles'])+2*len(missing)
     if len(data['zero_columns']) < minimum:
         raise ValueError('This sign pattern cannot occur on the proper locus.')
-    # The double plane at a missing product in N=6 needs an unmarked
-    # K3 comparison; its deformation criterion does not decide realization.
-    realized = None if not marked and n == 6 and missing else not missing
+    # The double plane at a missing product in N=6 has a discriminant-14
+    # cubic realization. The original rotation does not extend across it.
+    realized = not missing or (not marked and n == 6)
+    if not marked and n == 6 and missing:
+        extra['special_cubic_discriminant'] = 14
     return dict(matrix_condition=True, missing_products=missing,
                 realizable_if_proper=realized, **data, **extra)
 
@@ -325,7 +327,9 @@ def check_signs():
         if n >= 4*t+2:
             result = criterion(c, 6, False, triples[1:])
             assert result['deformation_connected_if_proper']
-            assert result['realizable_if_proper'] is (None if n == 6 else False)
+            assert result['realizable_if_proper'] == (n == 6)
+            if n == 6:
+                assert result['special_cubic_discriminant'] == 14
             assert criterion(c, 6, True, triples[1:])['realizable_if_proper'] is False
         c[0][1] = c[1][0] = 0
         assert not criterion(c, 6, False, [])['deformation_connected_if_proper']

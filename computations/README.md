@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-30 / v115。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v116。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -9,6 +9,24 @@
 [verify_multiple_marking.py](verify_multiple_marking.py) も同じ依存で動く。上の検算の基底と有理数上の行基本変形を再利用する。二組を含む十三変数で偶な関係から奇な偏微分を復元し、十二変数で Hessian の対称化条件と行列式による法線座標の変換を調べる。
 
 `python3 computations/verify_multiple_marking.py`
+
+## 平面二重被覆の判別式14の実現
+
+[主稿 §30.13](../papers/sections/double_plane_cubic.tex) の二つの有限計算。ともに C++17 の標準ライブラリだけを用いる。外部の表・データ・乱数を必要としない。
+
+```bash
+python3 computations/verify_double_plane_source.py
+g++ -std=c++17 -Wall -Wextra -pedantic -O3 computations/verify_double_plane_lattice.cpp -o /tmp/verify_double_plane_lattice
+/tmp/verify_double_plane_lattice
+g++ -std=c++17 -Wall -Wextra -pedantic -O3 computations/verify_double_plane_grid.cpp -o /tmp/verify_double_plane_grid
+/tmp/verify_double_plane_grid
+```
+
+[原論文の入力との照合](verify_double_plane_source.py)は標準 Python で動く。楕円曲面の切断と六つの特異ファイバーの交点から行列を組み、主稿の表と C++ の行列に照合する。指定した次数・交点数と、平方長18だけでは不十分な例も検査する。
+
+[格子](verify_double_plane_lattice.cpp) は Gram 行列と逆行列の四倍を照合し、分母を払った平方完成で双対格子の類の表を生成する。六十四点の近傍を三組同時に指定した4,096対全てで平方長18の証人を検査する。一次の条件が同じ候補を途中で省くため、平方長18の適合ベクトル総数を返す計算ではない。
+
+[組合せ](verify_double_plane_grid.cpp) は各集合が零を含むように平行移動した後、第一の集合だけを文字と座標の置換で割る。二集合から残る点集合の和の補集合の最大値、第三の集合で残る点の最小値を調べる。原稿でこの結果から三組を同時に避けるための不等式を得る。[幾何と有限表の対応](../notes/diagonal-cubics.md)。
 
 ## Euler 数と符号型での変形連結性
 
@@ -64,7 +82,7 @@ python3 computations/verify_diagonal_rotation.py --input case.json
 }
 ```
 
-`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら三乗根のみの場合と符号型の既知の範囲で適用できる。符号型では十九変数まで、また二進階数六までと行和が偶数で非零行が十一以下の場合を含む。`deformation_connected_if_proper` は符号型の変形連結性を示す。六変数の符号型で積が消える場合の無標識実現は `null`。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
+`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら三乗根のみの場合と符号型の既知の範囲で適用できる。符号型では十九変数まで、また二進階数六までと行和が偶数で非零行が十一以下の場合を含む。`deformation_connected_if_proper` は符号型の変形連結性を示す。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
 
 九変数で同じ符号三角形の積の有無を調べる例。ここでは分母を二にして、最初の三座標だけを反交換させる。対応する被覆には $\sum_{i=1}^3(x_i^2 u_i+u_i^3+w_i^3)+a x_1x_2x_3$ で $a=0$ と一般の非零の $a$ を使える。
 

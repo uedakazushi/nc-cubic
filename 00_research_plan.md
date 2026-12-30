@@ -1,6 +1,6 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-30 / v115。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-30 / v116。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
 
 **第一論文に集中する。** 独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)に続き、[標識の変更](papers/sections/determinant_unmarked.tex)と[平滑化の補間](papers/sections/determinant_variation.tex)、[零切断全体での形式分類](papers/sections/determinant_relative.tex)、[エタール近傍での実現](papers/sections/determinant_algebraic.tex)まで同じ原稿で読める。[穿孔側の一般次数](papers/sections/determinant_degree.tex)と[三次式の束](papers/sections/determinant_pencil.tex)は §4 と命題7.1 の判別式の計算から読める。[証明監査](notes/fivefold-audit.md)を参照。
 
@@ -32,6 +32,7 @@
 | 複数の対称行列式 | [主稿 §30](papers/sections/multiple_veronese_smoothing.tex)で三次の変数数 $N=6r+b\ge7$ に対し $r$ 方向の平滑化、三重積の余核 $\bigoplus_a\mathcal O/(t_a)$、標識付き形式変形、可換実現の補集合の単純正規交叉を証明。$HH^2$ の積から交わる成分数が分かる。全 $n\ge5$ に変形連結な反例。[監査](notes/multiple-veronese.md)。 |
 | 特殊圏の式と標識の変更 | [主稿 §30.6–8](papers/sections/multiple_veronese_marking.tex)。回転を保てば次数四までの積で元の重み付き式が決まる。標識変更の作用の像は安定化群の $\mu_3$ 商。回転を忘れても式の同型類の個数と誘導される作用の位数の積に $N$ のみの上界がある。境界の成分を保つ座標で線型化できる。 |
 | 一般の対角型の可換実現 | [主稿 §29](papers/sections/all_diagonal_rotation.tex)、回転付きは全 $N\ge5$、無標識は $3\nmid N$ で判定。Serre 三乗・二次関係による条件と、三乗根巡回と符号三角形のブロックおよび支持条件。可換実現なら全係数が六乗根。[判定器](computations/verify_diagonal_rotation.py)。 |
+| 平面二重被覆と三次四様体 | [主稿 §30.13](papers/sections/double_plane_cubic.tex)。シンプレクティックな Klein 四元群が次数二の偏極を保つ平面二重被覆の導来圏を、判別式14の三次四様体で実現。六変数の符号型の変形連結性と無標識実現が同値。[格子の検算](computations/verify_double_plane_lattice.cpp)・[組合せの検算](computations/verify_double_plane_grid.cpp)。 |
 | 符号による交換 | [主稿 §30.11–12](papers/sections/sign_euler.tex)で一般の交換行列から Euler 数を求める。符号なら十九変数まで、また二進階数六までの全変数数で、可換三次の Euler 数との一致が変形連結性を判定。積の有無で実現を判定する部分は六変数を除く。[整数による有限表](computations/verify_sign_euler.cpp)・[固定点公式の検算](computations/verify_diagonal_euler.py)。 |
 | 任意の対角係数の七様体 | [主稿 §30.9–10](papers/sections/all_diagonal_nine.tex)。九変数で $(\dim HH_3,\dim HH_1)=(1,84)$ と変形連結性が同値。その中で $HH^2$ 同士の積の双対に階数二の非零形式があるときに限り可換三次で非実現。三変数の平方を用いる35次元の族。[検算](computations/verify_diagonal_nine.py)。 |
 | 任意の対角係数の低次元 | [主稿](papers/sections/all_diagonal_low.tex)で重みの二軌道から五変数の六乗根制約を再証明。七変数では $\dim HH_1=21$ と変形連結性が同値。その中で三重積の階数35が三次五様体での実現を判定し、残りは次元13の次数一三様体の像。六変数では $\dim HH_2=1$ の下で三乗根型か偶符号型に帰着。[検算](computations/verify_diagonal_low.py)。 |
@@ -50,7 +51,7 @@
 各公表候補について P0 の証明監査を最優先する。独立に閉じた部分は P3 の原稿整備に進め、P1・P2 の全解決を待たない。全体の問いは、可換実現性が変形でどこまで保たれ、その境界を何が検出するかである。誤りがあれば依存する主張も訂正する。
 
 1. 第一論文は全モジュライ上の同時平滑化と接触次数の分類を中心に置く。単独稿 §§1–7 の証明を独立に点検し、相対 Orlov 比較・重み付き対角・作用亜群上の降下を詳述した。調べた公開資料では同じ構成・分類を確認していない。次は両著者の通読で補題2.7・3.1、定理4.1、命題5.2・7.2を重点に照合し、未索引の関連研究の有無と公表範囲を確認する。一般の滑らかな因子での必要条件と、線束上での存在判定を区別する。§§8–9 では作用の逆極限、二次係数の比較、射影を固定する条件を点検する。§§10–11 では同値の降下と形式級数の代数性に使う準有限性を点検する。§§12–13 では六つの Fermat 表示を用いた下界と法座標の分離を確認する。正確な一般次数と開近傍での実現条件を調べる。中間 Jacobian の極限と法微分は別の独立稿で証明した。その入力に圏族の存在を使わない。
-2. [三乗根交換稿](papers/diagonal-cubics.tex)を独立に監査し、五変数と七変数の HH₁ 判定を、主稿 §29 の二次関係による一般の判定と照合する。九変数の全係数での無標識判定を点検し、十二変数以上の三の倍数へ広げる。符号では Euler 数の等号条件を高階数に広げ、他の位数を含む場合は部分群の公式を使う。複数の行列式の相対対角と特殊圏の復元を監査し、$3\mid N$ での回転を忘れた一意性と極限の幾何を調べる。六変数の負符号の型 (4,2) の Fermat 点以外、偶符号の平面六次曲線の二重被覆での可換三次実現性を調べる。次の主力は rotation と二十変数 Clifford 族による三次四様体の幾何的変形の認識とする。
+2. [三乗根交換稿](papers/diagonal-cubics.tex)を独立に監査し、五変数と七変数の HH₁ 判定を、主稿 §29 の二次関係による一般の判定と照合する。九変数の全係数での無標識判定を点検し、十二変数以上の三の倍数へ広げる。符号では Euler 数の等号条件を高階数に広げ、他の位数を含む場合は部分群の公式を使う。複数の行列式の相対対角と特殊圏の復元を監査し、$3\mid N$ での回転を忘れた一意性と極限の幾何を調べる。六変数の偶符号の次数14の格子を監査し、三乗根の負符号の型 (4,2) の Fermat 点以外での可換実現性を調べる。次の主力は rotation と二十変数 Clifford 族による三次四様体の幾何的変形の認識とする。
 3. 固定境界 Sklyanin 族の全 smooth 係数での実比較、中心同変核の最小定義次数を順に精査する。抽象圏からの軌道生成対象の回収を長期課題とする。
 
 ### P0：次数一境界と既存の反例の検証
