@@ -53,6 +53,28 @@ def ternary_lift(c, mod):
     return [[x*mod//3 for x in row] for row in e]
 
 
+def binary_rank(c):
+    """Rank of the zero/nonzero pattern over F_2 for sign matrices."""
+    pivot = {}
+    for row in c:
+        a = sum(1 << i for i, x in enumerate(row) if x)
+        while a:
+            i = a.bit_length()
+            if i not in pivot:
+                pivot[i] = a
+                break
+            a ^= pivot[i]
+    return len(pivot)
+
+
+def sign_range(c):
+    """Cases covered by the sign Euler theorem or its odd-parity lemma."""
+    rank = binary_rank(c)
+    even = all(sum(bool(x) for x in row) % 2 == 0 for row in c)
+    return (len(c) <= 19 or rank <= 6 or (not even and rank == 8)
+            or (even and sum(any(row) for row in c) <= 11))
+
+
 def normalize(numerator, denominator, marked):
     """Use the row sum correction only when the rotation is not specified."""
     m = denominator
@@ -71,6 +93,12 @@ def normalize(numerator, denominator, marked):
     if marked:
         return c
     if n % 3 == 0:
+        if all(2*x % m == 0 for row in c for x in row):
+            if any(sum(row) % m for row in c):
+                return None
+            if sign_range(c) or blocks(c, m) is not None:
+                return c
+            raise ValueError('No general unmarked test in this sign range.')
         if n >= 9 and all(3*x % m == 0 for row in c for x in row):
             return ternary_lift(c, m)
         if n != 9:
@@ -141,16 +169,27 @@ def criterion(numerator, denominator, marked, triples):
            for t in triples):
         raise ValueError('Each product is given by three distinct coordinate indices.')
     c = normalize(numerator, denominator, marked)
+    raw = [[x % denominator for x in row] for row in numerator]
+    extra = {}
+    if all(2*x % denominator == 0 for row in raw for x in row):
+        connected = blocks(raw, denominator) is not None
+        top_excluded = n % 3 == 0 and any(sum(row) % denominator for row in raw)
+        if not (connected or sign_range(raw) or top_excluded):
+            connected = None
+        extra['deformation_connected_if_proper'] = connected
     data = blocks(c, denominator)
     if data is None:
-        return dict(matrix_condition=False, realizable_if_proper=False)
+        return dict(matrix_condition=False, realizable_if_proper=False, **extra)
     products = {tuple(sorted(t)) for t in triples}
     missing = [b for b in data['sign_triangles'] if tuple(b) not in products]
     minimum = len(data['sign_triangles'])+2*len(missing)
     if len(data['zero_columns']) < minimum:
         raise ValueError('This sign pattern cannot occur on the proper locus.')
+    # The double plane at a missing product in N=6 needs an unmarked
+    # K3 comparison; its deformation criterion does not decide realization.
+    realized = None if not marked and n == 6 and missing else not missing
     return dict(matrix_condition=True, missing_products=missing,
-                realizable_if_proper=not missing, **data)
+                realizable_if_proper=realized, **data, **extra)
 
 
 def first_degree(c, m):
@@ -274,6 +313,28 @@ def check_other():
     print('OK: K_2,2, K_4,7, two sign triples, a 5-cycle and a change of product.')
 
 
+def check_signs():
+    for n, t in [(6, 1), (12, 2), (15, 3), (18, 4), (21, 3), (24, 6)]:
+        c = [[0]*n for _ in range(n)]
+        triples = [list(range(3*i, 3*i+3)) for i in range(t)]
+        for block in triples:
+            for i, j in combinations(block, 2):
+                c[i][j] = c[j][i] = 3
+        assert binary_rank(c) == 2*t
+        assert criterion(c, 6, False, triples)['realizable_if_proper']
+        if n >= 4*t+2:
+            result = criterion(c, 6, False, triples[1:])
+            assert result['deformation_connected_if_proper']
+            assert result['realizable_if_proper'] is (None if n == 6 else False)
+            assert criterion(c, 6, True, triples[1:])['realizable_if_proper'] is False
+        c[0][1] = c[1][0] = 0
+        assert not criterion(c, 6, False, [])['deformation_connected_if_proper']
+    for n in (12, 15, 18, 21):
+        c = [[int(i < 4 and j < 4 and (i-j) % 2) for j in range(n)] for i in range(n)]
+        assert not criterion(c, 2, False, [])['realizable_if_proper']
+    print('OK: sign matrices, ranks and missing products in 6 to 24 variables.')
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, help='JSON object with numerator, denominator, marked, triples')
@@ -281,6 +342,7 @@ def main():
     if args.input:
         print(json.dumps(criterion(**json.loads(args.input.read_text())), indent=2))
     else:
+        check_signs()
         check_other()
         check_ternary()
         check_seven()

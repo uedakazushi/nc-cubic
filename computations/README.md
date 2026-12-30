@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-30 / v114。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-30 / v115。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -9,6 +9,22 @@
 [verify_multiple_marking.py](verify_multiple_marking.py) も同じ依存で動く。上の検算の基底と有理数上の行基本変形を再利用する。二組を含む十三変数で偶な関係から奇な偏微分を復元し、十二変数で Hessian の対称化条件と行列式による法線座標の変換を調べる。
 
 `python3 computations/verify_multiple_marking.py`
+
+## Euler 数と符号型での変形連結性
+
+[部分群と共通固定部分の照合](verify_diagonal_euler.py)は標準 Python で動く。下の判定器と同じ JSON の整数行列と分母を使う。入力がなければ五変数の全符号行列、合成数を含む他の分母の例で二つの有理式を比較し、階数六・八での上界と合同式を有理数で確認する。入力があると、空集合を含む部分集合の和を計算する。オプション `--pairs` は全群元の対を列挙するため小さい群用。proper 性を仮定して初めて計算値を Euler 数と解釈できる。
+
+```bash
+python3 computations/verify_diagonal_euler.py
+python3 computations/verify_diagonal_euler.py --input case.json --pairs
+```
+
+[符号の有限表](verify_sign_euler.cpp)は C++17 の標準ライブラリのみを使う。孤立頂点を除いた三～十一頂点の全ての偶数次数グラフについて、同型なものの重複を許す列挙と整数の部分集合和を実行する。完成数3,249,086、主小行列の階数との照合4,655件。[証明](../papers/sections/sign_euler.tex)ではこの表のほかに、階数の小さい場合の上界と階数八の別の議論が必要である。
+
+```bash
+g++ -std=c++17 -O3 -Wall -Wextra -pedantic computations/verify_sign_euler.cpp -o /tmp/verify_sign_euler
+/tmp/verify_sign_euler
+```
 
 ## 九変数の一般の対角係数
 
@@ -48,7 +64,7 @@ python3 computations/verify_diagonal_rotation.py --input case.json
 }
 ```
 
-`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら三乗根のみで適用できる。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
+`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら三乗根のみの場合と符号型の既知の範囲で適用できる。符号型では十九変数まで、また二進階数六までと行和が偶数で非零行が十一以下の場合を含む。`deformation_connected_if_proper` は符号型の変形連結性を示す。六変数の符号型で積が消える場合の無標識実現は `null`。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
 
 九変数で同じ符号三角形の積の有無を調べる例。ここでは分母を二にして、最初の三座標だけを反交換させる。対応する被覆には $\sum_{i=1}^3(x_i^2 u_i+u_i^3+w_i^3)+a x_1x_2x_3$ で $a=0$ と一般の非零の $a$ を使える。
 

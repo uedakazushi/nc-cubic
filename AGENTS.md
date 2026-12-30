@@ -1,6 +1,6 @@
 # Research instructions — nc-cubic
 
-2026-12-30 / v114。
+2026-12-30 / v115。
 
 ## 再開と研究の現在地
 
@@ -9,6 +9,8 @@
 - 周期稿の正本は `papers/veronese-periods.tex` と `papers/sections/periods_*.tex`。`notes/periods.md` を参照。平滑化稿と周期稿はともに他稿の aux なしで直接組版できるように保つ。二乗底変更前後の局所系、標識付き周期写像と粗空間、持上げ変更と固定した弧の同一視を区別する。周期像の復元は定理7.2・8.1・9.1で、全点の接空間、一般点の主偏極、非常に一般の点の同種関係を区別する。
 
 - 三乗根交換稿は `papers/diagonal-cubics.tex` と `papers/sections/diagonal_*.tex`。他稿の aux に依存させない。`notes/diagonal-cubics.md` を参照。無標識での行和の規格化、周期付きでの変数の追加、一般の対角係数を持つ五変数の結果を区別する。五～七変数の一般の係数については主稿 `all_diagonal_low.tex` の `adl:lem:orders`、`adl:lem:levels`、`adl:prop:finite`、`adl:thm:fivefold`、`adl:prop:fourfold` の順で追う。三乗根交換稿から主稿への参照を作らない。任意変数数での一般の対角型は `all_diagonal_rotation.tex` の `adr:thm:marked`・`adr:thm:unmarked`。補題 `adr:lem:sectors` の動く座標数と指標、`adr:lem:minors` の残りの群の作用、符号三角形の消去を優先する。九変数は `all_diagonal_nine.tex` の `adn:thm:sevenfold`。三乗根交換稿主定理 C では最上次数の二つ下を使い直下の消滅は仮定しない。九変数の `adn:prop:finite` で九位数の反復軌道と符号の混在、指数四への射影、五つの非零符号重みの除外を確認する。その他の三の倍数は一般の係数での無標識判定が残る。四次元の反例は §8 の符号と指標作用、§9 の楕円曲線の商・数値格子の根・偏極の族に分けて監査する。
+
+- 符号型での変形連結性は主稿 `sign_euler.tex`。`sge:prop:euler` の一般の交換係数の公式、`sge:lem:ratio` の符号の偶奇、`sge:lem:packing` の上界、`sge:lem:eleven` の全列挙、`sge:lem:radical` と階数八の場合の順に確認する。有限表の件数は同型類の個数ではない。`sge:thm:binary` の実現性の部分は六変数を除く。
 
 - 複数の対称行列式は主稿の `multiple_veronese_smoothing.tex`、`notes/multiple-veronese.md`。`mvs:thm:family` で六剰余からの相対対角の帰納、`mvs:thm:intrinsic` で HH² の積による復元を区別する。`multiple_veronese_marking.tex` の `mvm:thm:recover`・`mvm:thm:action` では回転の保存を、`mvm:thm:bound` では回転を忘れた後の作用の有限性を調べる。同値の形式変形から一般点の部分環を比較する段階と、有限個の切片で代表を区別する段階を分けて読む。第一論文から主稿への依存を作らない。
 
