@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v162。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v163。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -152,6 +152,13 @@ build/sign-twenty-one-direct
 ```bash
 python3 computations/verify_diagonal_euler.py
 python3 computations/verify_diagonal_euler.py --input case.json --pairs
+```
+
+[三辺の六端点](../papers/sections/all_diagonal_three_edges.tex)の [計算](verify_diagonal_three_edges.py) は定理30.80の有限和を二通りに実行する。六点の番号を区別した計算と同型でまとめた計算で最小値を照合する。[二座標の上界](../papers/sections/all_diagonal_pair.tex)の [検算](verify_diagonal_pair.py) は小さい台での集合の対の最大個数、奇数長巡回での等式、辺と成分の重複度を調べる。ともに標準 Python で実行できる。
+
+```sh
+python3 computations/verify_diagonal_three_edges.py
+python3 computations/verify_diagonal_pair.py
 ```
 
 [反転のグラフ](../papers/sections/all_diagonal_matching.tex)の [検算](verify_diagonal_matching.py) は標準 Python で実行できる。六頂点までの単純グラフと四頂点の多重グラフで、三次単項式の重み、完全マッチング、切断の大きさからの復元を調べる。同符号の辺を含む場合と、二つの部分的な全単射を比較する場合の有限検算を含む。
