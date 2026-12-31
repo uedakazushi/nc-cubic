@@ -1,0 +1,100 @@
+% !TEX root = ../cubic-torelli.tex
+\subsection{三元集合を含む六元集合の個数}\label{ct:sub:shadows}
+
+$d=3$、$N\ge12$ とする。以下の数を使う。
+\[
+      m=\binom N2,\qquad M=\binom{N-1}2,\qquad
+      H=M-2=m-(N+1),\qquad P=\binom N5 .
+\]
+$\{1,\ldots,N\}$ の三元部分集合を $s$ 個選び、
+少なくとも一つを含む六元集合を数える。この個数の最小値を $f(s)$ とする。
+Kruskal--Katona の定理 \cite[Theorem~1]{CTKK} により、
+三元集合を辞書式順序で初めから $s$ 個取れば最小値になる。
+補集合を取り、添字の順を逆にすると同定理の順序となる。
+特に $0\le s\le M$ では最初の一点を含む三元集合だけを使えばよい。
+
+\begin{lemma}\label{ct:lem:shadow}
+次の二つの不等式が成り立つ。
+\begin{align}
+  f(s)+f(m-s)&>P
+      &&\left(N+2\le s\le m/2\right),\label{ct:eq:shadow1}\\
+  f(s)+f(H-s)&>P
+      &&\left((H-N-1)/2\le s\le H/2\right).\label{ct:eq:shadow2}
+\end{align}
+\end{lemma}
+\begin{proof}
+\textbf{個数の式。}\enspace
+最初の一点を除き、$N-1$ 点の二元集合を辞書式順序で取る。
+$m_i=M-\binom{N-1-i}2$ と置く。初めの $i$ 点を使う対を全て取ったとき、
+これを一つでも含む五元集合の個数を数えると
+\[
+       f(m_i)=\binom{N-1}5-\binom{N-1-i}5 .
+\]
+さらに次の点とそれより後の $j$ 点との対を取れば
+\begin{equation}\label{ct:eq:shadow-f}
+ f(m_i+j)=f(m_i)+\binom{N-2-i}4-\binom{N-2-i-j}4,
+                    \qquad 0\le j\le N-2-i
+\end{equation}
+となる。ここで上が下より小さい二項係数は零である。
+$F$ を $m_i$ で $f$ に等しく各区間で線型な関数とする。
+区間内で $f$ の増分は非増加なので $f\ge F$ である。
+各区間の傾きは $r=N-2-i$ として $\binom r4/r$ だから、
+$F$ は全体でも凹である。従って $F(s)+F(a-s)$ の下界は、
+$s\le a/2$ の区間では左端から得られる。
+
+\medskip
+\textbf{小さい場合。}\enspace
+$N=12,13,14$ でそれぞれの範囲の整数 $s$ に
+\eqref{ct:eq:shadow-f}を代入すると次を得る。
+表の二つの最小値はともに $P$ より大きい。
+\[
+\begin{array}{c|r|cc|cc}
+ N & P &\eqref{ct:eq:shadow1}\text{ の範囲}&\text{最小値}
+       &\eqref{ct:eq:shadow2}\text{ の範囲}&\text{最小値}\\ \hline
+ 12&792 &14\text{--}33&793&20\text{--}26&812\\
+ 13&1287&15\text{--}39&1317&25\text{--}32&1401\\
+ 14&2002&16\text{--}45&2077&31\text{--}38&2231
+\end{array}
+\]
+計算には $s$ と $m-s$ または $H-s$ のそれぞれについて、
+$m_i$ がその数以下の最大の $i$ を取り、残りを $j$ とすればよい。
+
+\medskip
+\textbf{第一の不等式。}\enspace
+以下 $N\ge15$ とする。$N+2\le s\le N+5$ なら
+$m-s\ge M-6$ なので $f(m-s)=\binom{N-1}5$ である。
+一方、$f(s)\ge f(N+2)>\binom{N-1}4$ である。
+実際、最後の差は
+\[
+   \binom{N-3}4-\binom{N-7}4-\binom{N-2}3
+          =\frac{z^3+13z^2+44z+2}{2}\qquad (z=N-12)
+\]
+となる。$s\ge N+5$ なら $F$ の和を $s=N+5$ で評価する。
+$F(M-6)=\binom{N-1}5$ であり、さらに
+\[
+            F(N+5)=\binom{N-2}4+\frac74\binom{N-4}3>\binom{N-1}4
+\]
+である。最後の不等式は $N^2-19N+62>0$ と同値である。
+
+\medskip
+\textbf{第二の不等式。}\enspace
+$(H-N-1)/2\ge m_2=2N-5$ なので、$F$ の和を $s=m_2$ で評価する。
+第一項は $\binom{N-1}5-\binom{N-3}5$ である。
+第二項では $H-m_2=M-(2N-3)$ に注意する。
+$\binom{N-1}5-F(M-t)$ は
+$t=\binom r2$ で値 $\binom r5$ を取る折れ線である。
+この折れ線は凸であり、原点を通る。
+従って $2N-3\le\binom{N-6}2$ より、$t=2N-3$ でのこの値は
+\[
+         (2N-3)\frac{\binom{N-6}5}{\binom{N-6}2}
+               =\frac{(2N-3)(N-8)(N-9)(N-10)}{60}
+\]
+以下である。従って $F$ の和から $P$ を引いた差は少なくとも
+\[
+ \begin{aligned}
+ &\binom{N-3}4-\binom{N-2}3-\frac{(2N-3)(N-8)(N-9)(N-10)}{60}\\
+ &\hspace{20mm}=\frac{v^4+60v^3+989v^2+5490v+7200}{120}
+ \end{aligned}
+\]
+である。ここで $v=N-14$ であり、右辺は正である。
+\end{proof}
