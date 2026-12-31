@@ -71,7 +71,7 @@ def sign_range(c):
     """Cases covered by the sign Euler theorem or its odd-parity lemma."""
     rank = binary_rank(c)
     even = all(sum(bool(x) for x in row) % 2 == 0 for row in c)
-    return (len(c) <= 19 or rank <= 6 or (not even and rank == 8)
+    return (len(c) <= 19 or len(c) == 21 or rank <= 6 or (not even and rank == 8)
             or (even and sum(any(row) for row in c) <= 11))
 
 
@@ -96,9 +96,7 @@ def normalize(numerator, denominator, marked):
         if all(2*x % m == 0 for row in c for x in row):
             if any(sum(row) % m for row in c):
                 return None
-            if n >= 27 or sign_range(c) or blocks(c, m) is not None:
-                return c
-            raise ValueError('No general unmarked test in this sign range.')
+            return c
         if n >= 9 and all(3*x % m == 0 for row in c for x in row):
             return ternary_lift(c, m)
         if n != 9:
@@ -337,15 +335,15 @@ def check_signs():
     for n in (12, 15, 18, 21):
         c = [[int(i < 4 and j < 4 and (i-j) % 2) for j in range(n)] for i in range(n)]
         assert not criterion(c, 2, False, [])['realizable_if_proper']
-    # The Torelli argument decides unmarked realizability, without deciding
-    # deformation connectivity for the twelve-cycle in this range.
-    for n in (27, 30):
+    # At 21 the Euler test with top homology works. Above that, the
+    # Torelli argument for realizability alone does not decide connectivity.
+    for n in (21, 24, 27, 30):
         cycle = [[int(i < 12 and j < 12 and (i - j) % 12 in (1, 11))
                   for j in range(n)] for i in range(n)]
-        assert binary_rank(cycle) == 10 and not sign_range(cycle)
+        assert binary_rank(cycle) == 10 and sign_range(cycle) == (n == 21)
         result = criterion(cycle, 2, False, [])
         assert not result['realizable_if_proper']
-        assert result['deformation_connected_if_proper'] is None
+        assert result['deformation_connected_if_proper'] is (False if n == 21 else None)
     print('OK: sign matrices, ranks and missing products in 6 to 30 variables.')
 
 

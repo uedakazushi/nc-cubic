@@ -1,12 +1,12 @@
 # 現行研究ノート — 入口
 
-2026-12-31 / v125。[研究方針](../00_research_plan.md) を最初に読む。
+2026-12-31 / v126。[研究方針](../00_research_plan.md) を最初に読む。
 
 旧全称予想は否定されている。現在の中心課題は可換実現可能なクラスの特徴付け、実現 locus、実比較核の構成である。第一論文は [veronese-smoothing.tex](../papers/veronese-smoothing.tex) に置く。原稿の主張と、実行した検算・独立読解の範囲は [検証範囲](validation.md) を参照する。
 
 | ノート | 内容 |
 |---|---|
-| [cubic-torelli.md](cubic-torelli.md) | 三次 Veronese 部分環の Hochschild コホモロジー、二次完全交叉の復元、Torelli の三条件、行列式の境界への延長 |
+| [cubic-torelli.md](cubic-torelli.md) | 三次 Veronese 部分環の Hochschild コホモロジー、判別式と二次完全交叉の復元、Torelli の三条件、行列式の境界への延長 |
 | [publication-plan.md](publication-plan.md) | 第一論文の論理依存、公表前の判定、同時平滑化と極限周期の試案、関連研究との分担 |
 | [fivefold-audit.md](fivefold-audit.md) | 第一論文の相対対角、Orlov の窓、固定成分、作用亜群への降下、標識付き同値の小拡大、接触次数の独立検証、自己同値の作用と平滑化の補間、零切断での形式分類・エタール近傍での実現と次数、Fermat 式の変形で現れる表示と六・七変数の一般次数の積分、文献比較 |
 | [polar-flag.md](polar-flag.md) | 七変数の完全旗での二・三次元の項の別計算、階数一のカスプでの検算 |
@@ -17,7 +17,7 @@
 | [periods.md](periods.md) | 中間 Jacobian の極限、交叉格子と留数、Jacobian 環の平坦極限、法微分、接空間による復元、一般 Torelli と同種写像の範囲 |
 | [veronese-recovery.md](veronese-recovery.md) | 完全交叉の多項式構造の剛性と一様有限性、分離和の表示の一意性、射影自己同型と圏自己同値の標識付き変形への作用、個数の比較 |
 | [multiple-veronese.md](multiple-veronese.md) | 複数の対称行列式による平滑化、六剰余での相対対角、可換実現の境界の単純正規交叉、$HH^2$ の積からの個数の復元、回転付きでの式の一意性、標識変更の作用と一様有限性 |
-| [diagonal-cubics.md](diagonal-cubics.md) | 三乗根で交換する三次式の可換実現、群作用の積と内部シフト、回転を指定した場合、三の倍数での判定、判別式3の K3 曲面から得る四次元の反例と格子障害、一般の対角係数での五様体・七様体の判定、六変数の平面二重被覆の判別式14の実現と三重接線、一般の Euler 数と符号型での変形連結性、双対群の交代跡による全変数数での判定、二次関係とブロック分解による可換実現 |
+| [diagonal-cubics.md](diagonal-cubics.md) | 全符号型の無標識実現と二十一変数、三乗根で交換する三次式の可換実現、群作用の積と内部シフト、回転を指定した場合、三の倍数での判定、判別式3の K3 曲面から得る四次元の反例と格子障害、一般の対角係数での五様体・七様体の判定、六変数の平面二重被覆の判別式14の実現と三重接線、一般の Euler 数と符号型での変形連結性、双対群の交代跡による全変数数での判定、二次関係とブロック分解による可換実現 |
 | [contact-cubic.md](contact-cubic.md) | 全モジュライ上で二重積から原始三次式を取り出す別証明。法線次数 2m と、固定した特殊圏の弧へ適用する際の制約 |
 | [ku-realization.md](ku-realization.md) | 三次元・五次元反例、周期付き生成対象と実比較、二成分への延長、対角量子三様体、分離比較、回復・point/Poisson 障害 |
 | [mixed-sklyanin.md](mixed-sklyanin.md) | 因子別 PBW・中心変数、多中心比較、relative smoothness、Eckardt/root・零係数境界 |

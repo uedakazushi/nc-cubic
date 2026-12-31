@@ -1,6 +1,6 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-31 / v125。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-31 / v126。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
 
 **第一論文と並行し、三次 Torelli の証明を監査する。** [三次 Torelli 稿](papers/cubic-torelli.tex) の比較定理と普遍二次式の復元を点検し、必要な変数数を減らす。次に無標識の同値への帰結を確認する。独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)に続き、[標識の変更](papers/sections/determinant_unmarked.tex)と[平滑化の補間](papers/sections/determinant_variation.tex)、[零切断全体での形式分類](papers/sections/determinant_relative.tex)、[エタール近傍での実現](papers/sections/determinant_algebraic.tex)まで同じ原稿で読める。[穿孔側の一般次数](papers/sections/determinant_degree.tex)と[三次式の束](papers/sections/determinant_pencil.tex)は §4 と命題7.1 の判別式の計算から読める。§14 の[軌道上の臨界点](papers/sections/determinant_critical.tex)で一般次数の下界を改良し、§15 で[三次四様体の表示の一般次数](papers/sections/determinant_fourfold_degree.tex)を求めた。§16 では[七変数での完全旗](papers/sections/determinant_fivefold_degree.tex)から二つの非消滅条件を一緒に扱う局所方程式を得て、§17 で[三次五様体の表示の一般次数](papers/sections/determinant_fivefold_localization.tex)を決定した。[証明監査](notes/fivefold-audit.md)を参照。
 
@@ -33,8 +33,9 @@
 | 特殊圏の式と標識の変更 | [主稿 §30.6–8](papers/sections/multiple_veronese_marking.tex)。回転を保てば次数四までの積で元の重み付き式が決まる。標識変更の作用の像は安定化群の $\mu_3$ 商。回転を忘れても式の同型類の個数と誘導される作用の位数の積に $N$ のみの上界がある。境界の成分を保つ座標で線型化できる。 |
 | 一般の対角型の可換実現 | [主稿 §29](papers/sections/all_diagonal_rotation.tex)、回転付きは全 $N\ge5$、無標識は $3\nmid N$ で判定。Serre 三乗・二次関係による条件と、三乗根巡回と符号三角形のブロックおよび支持条件。可換実現なら全係数が六乗根。[判定器](computations/verify_diagonal_rotation.py)。 |
 | 平面二重被覆と三次四様体 | [主稿 §30.13](papers/sections/double_plane_cubic.tex)。シンプレクティックな Klein 四元群が次数二の偏極を保つ平面二重被覆の導来圏を、判別式14の三次四様体で実現。六変数の符号型の変形連結性と無標識実現が同値。[格子の検算](computations/verify_double_plane_lattice.cpp)・[組合せの検算](computations/verify_double_plane_grid.cpp)。 |
+| 符号型での無標識実現 | [主稿 §30.19](papers/sections/sign_twenty_one.tex)で全ての $N\ge5$ を判定。孤立点と三角形の直和で、六変数以外は各三角形の積の出現が必要十分。二十一変数の変形連結性には最高次の HH と Euler 数を使う。[二つの検算](notes/diagonal-cubics.md) |
 | 符号による交換 | [主稿 §30.11–12](papers/sections/sign_euler.tex)で一般の交換行列から Euler 数を求める。符号なら十九変数まで、また二進階数六までの全変数数で、可換三次の Euler 数との一致が変形連結性を判定。積の有無で実現を判定する部分は六変数を除く。[整数による有限表](computations/verify_sign_euler.cpp)・[固定点公式の検算](computations/verify_diagonal_euler.py)。 |
-| 大きな変数数の三次 Torelli | [独立稿](papers/cubic-torelli.tex)で $N\ge26$ の二次完全交叉の復元。$N=3k\ge27$ の無限小変動・圏論的 Torelli と非常に一般の点での有理 Torelli。[主稿 §30.18](papers/sections/torelli_boundary.tex)で同値の作用、複数の行列式の境界の一意性、符号型の可換実現を回転なしで判定。 |
+| 大きな変数数の三次 Torelli | [独立稿](papers/cubic-torelli.tex)で $N\ge23$ の二次完全交叉の復元。$N=3k\ge24$ の無限小変動・圏論的 Torelli と非常に一般の点での有理 Torelli。[主稿 §30.18](papers/sections/torelli_boundary.tex)で同値の作用、複数の行列式の境界の一意性、符号型の可換実現を回転なしで判定。 |
 | Veronese 部分環と回転を忘れた同値 | [主稿 §§30.15–17](papers/sections/cubic_veronese_recovery.tex)で $N(d-2)\ge2d+1$ の完全交叉の多項式構造の剛性と一様有限性。三次、$N\ge9$ で分離和の表示は一意。$N=3k\ge9$ の分離和では全ての同値の標識付き変形への作用を復元する。 |
 | 符号型の対合を保つ問題 | [主稿 §30.14](papers/sections/sign_character.tex)で、双対群の交代跡が射影線型作用で得られる条件と各対合を伴う変形連結性を全 $N\ge5$ で判定。$N=3k\ge9$ で双対群の $HH^2$ への作用が座標変換から来る可換実現は、回転を保つ実現と同値。[検算](computations/verify_sign_character.py)。 |
 | 任意の対角係数の七様体 | [主稿 §30.9–10](papers/sections/all_diagonal_nine.tex)。九変数で $(\dim HH_3,\dim HH_1)=(1,84)$ と変形連結性が同値。その中で $HH^2$ 同士の積の双対に階数二の非零形式があるときに限り可換三次で非実現。三変数の平方を用いる35次元の族。[検算](computations/verify_diagonal_nine.py)。 |
@@ -71,7 +72,7 @@
 
 ### P1：可換実現可能性の内在的特徴付け
 
-- [三次 Torelli の比較](notes/cubic-torelli.md)で高い次数の積を低い次数の関係に置き換え、$N=9,12,\ldots,24$ の可換三次に近づく。一般点での対象の復元だけで、全点での自己同値の作用と符号型での無標識実現の判定に足りる。[分離和での復元と全点での剛性](notes/veronese-recovery.md)を出発点に、分離しない式で多項式構造が二つあり得るか、両方が勾配の変形と両立するかを調べる。
+- [三次 Torelli の比較](notes/cubic-torelli.md)で判別式を階数一のテンソルから復元した。さらに積の次数を下げ、$N=9,12,\ldots,21$ の可換三次に近づく。一般点での対象の復元だけで全点での自己同値の作用を決定できる。対角交換型では三乗根と符号が混在する場合と、それ以外の位数を調べる。[分離和での復元と全点での剛性](notes/veronese-recovery.md)を出発点に、分離しない式で多項式構造が二つあり得るか、両方が勾配の変形と両立するかを調べる。
 - Serre 自然変換環の積・生成次数・Jacobian 完全交叉性・勾配の積分可能性を精密化する。まず具体的 Sklyanin / Clifford 族で必要条件の十分性を検討し、反例があれば追加の内在的不変量を探す。
 - 十分性は再構成と実比較核を伴う場合にのみ主張する。通常 HH の一致や smooth proper 変形連結性だけを十分条件としない。入口は [ku-realization.md](notes/ku-realization.md) と [優先検算](computations/README.md)。
 

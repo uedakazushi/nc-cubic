@@ -1,24 +1,66 @@
 % !TEX root = ../cubic-torelli.tex
 \section{三次式の空間と余核層}\label{ct:sec:reconstruct}
 
+\begin{lemma}[一つの積からの判別式の復元]\label{ct:lem:segre}
+$N\ge7$ とし、$K=\ker(P_3\otimes M_2\to M_5)$ と置く。
+$K$ の零化空間 $K^\perp\subset P_3^\vee\otimes M_2^\vee$ の中で、
+階数一のテンソル $\alpha\otimes\beta$ に現れる $[\alpha]$ の集合は
+\[
+       \nu_3(\Delta)\subset\PP(P_3^\vee),\qquad
+       \Delta=\{[t]\in\PP(Q):\det H(t)=0\}
+\]
+に等しい。ここで $\nu_3([t])$ は三次式の $t$ での評価の直線である。
+この集合上で消える二次式全体は $\nu_3(\PP(Q))$ の二次関係全体に一致する。
+\end{lemma}
+
+\begin{proof}
+$\beta$ を $V\otimes P_2$ に引き戻し、$v\in V$ における成分を
+$\beta_v\in P_2^\vee$ と書く。階数一のテンソルが $K$ を消すならば、
+各 $v$ について $\alpha\otimes\beta_v$ は $P_5$ の線型汎関数の引戻しである。
+従って五つの一次式に関する多重線型形式として対称である。
+$\beta_v\ne0$ となる $v$ を選ぶ。$a,b,c,d,e\in P_1$ について
+\[
+            \alpha(abc)\beta_v(de)=\alpha(abd)\beta_v(ce).
+\]
+$\beta_v(de)\ne0$ となる $d,e$ を固定すれば、$\alpha(abc)$ は
+$c$ の一次式 $c(t)=\beta_v(ce)$ と $a,b$ の双線型形式の積になる。
+三変数の対称性から $\alpha$ は $t$ での評価の非零倍である。
+同じ交換式に戻ると、全ての $v$ について
+$\beta_v(de)=l(v)d(t)e(t)$ と書ける。ただし $0\ne l\in V^\vee$ である。
+
+この $\beta$ が $M_2$ 上で定まるための条件は $lH(t)=0$ である。
+実際 $P_1$ の元を掛けた列関係を評価すればよい。
+逆にこの条件が成り立てば $V\otimes P_5$ 上の $l$ と評価の積が
+$M_5$ に降りるので、求める階数一のテンソルが得られる。
+以上で集合としての等式が従う。
+
+補題\ref{ct:lem:discriminant}より各既約成分の一般点で $H(t)$ の余階数は一である。
+核を $x$ が張るとき随伴行列は $xx^t$ の非零倍であるから、
+行列式の $q\in Q$ 方向の微分は $q(x,x)$ の非零定数倍である。
+共通零点がないので、この微分は全方向で零にはならない。
+従って行列式は重複因子を持たない。
+$\PP(P_3^\vee)$ の二次式を $\nu_3$ で引き戻すと次数六になる。
+$\Delta$ で消えれば次数 $N>6$ の行列式で割り切れ、恒等的に零となる。
+\end{proof}
+
 \begin{proof}[定理\ref{ct:thm:algebra}の証明]
-\textbf{二つの空間と二つの核。}\enspace
-命題\ref{ct:prop:pieces}と定理\ref{ct:thm:comparison}を次の四箇所に適用する。
+\textbf{二つの空間と一つの核。}\enspace
+命題\ref{ct:prop:pieces}と定理\ref{ct:thm:comparison}を次の三箇所に適用する。
 表の右端では所要の範囲の最小値を示した。
 \[
 \begin{array}{c|c|r|c|c}
  (p,a)&\HH^p(A)_a&N-a&\rho\text{ に要る性質}& N\text{ の下限}\\ \hline
  (6,-6)&P_3&N+6&\text{同型}&17\\
  (4,-3)&M_2&N+3&\text{同型}&14\\
- (12,-12)&P_6&N+12&\text{単射}&26\\
  (10,-9)&M_5&N+9&\text{単射}&23
 \end{array}
 \]
 $\rho$ はカップ積を保つので、第\ref{ct:sec:intro}節の表の対応が得られる。
-特に $P_6$ や $M_5$ 全体を $\HH^*(B)$ の対応次数と同一視する必要はない。
+特に $M_5$ 全体を $\HH^*(B)$ の対応次数と同一視する必要はない。
 
 \textbf{基底となる射影空間。}\enspace
-$\Sym^2 P_3\to P_6$ の核は、三次 Veronese 埋込みの像の二次関係である。
+補題\ref{ct:lem:segre}により、三次 Veronese 埋込みの像の二次関係
+$\ker(\Sym^2 P_3\to P_6)$ が得られる。
 全ての関係はこれらで生成される。
 実際、単項式の全ての因子を三つずつの組に分ける方法は、
 異なる二組の間で一つずつ交換して移り合う。
@@ -79,7 +121,9 @@ $T=RL^{-1}$ とすれば $HT$ が対称で、$T^t H=HT$ である。
 
 \begin{remark}\label{ct:rem:range}
 ここでの変数数の条件は制限写像の評価による十分条件である。
-例えば $p=12$ で $N$ が小さいとき、部分環の正規化 Hochschild 鎖は
-内部次数が少なくとも $36$ である。$N+12<36$ なら
-$\HH^{12}(B)_{-12}=0$ なので、表の第三行をそのまま使うことはできない。
+$N\ge26$ なら定理\ref{ct:thm:comparison}により
+$P_6\to\HH^{12}(B)_{-12}$ が単射なので、$\Sym^2 P_3\to P_6$ の核は
+直接カップ積からも読める。$N+12<36$ のときは部分環の正規化
+Hochschild 鎖の内部次数の下限から $\HH^{12}(B)_{-12}=0$ である。
+同じ理由で $N+9<30$ なら $\HH^{10}(B)_{-9}=0$ となる。
 \end{remark}

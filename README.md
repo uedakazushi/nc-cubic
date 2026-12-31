@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v125。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v126。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、三次 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の七稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -32,9 +32,11 @@
 
 **[三乗根で交換する三次超曲面の可換実現](papers/diagonal-cubics.tex)**　$N\ge5$ 変数の量子多項式環の非零中心三次商で、全 coherent 圏が proper とする。$N=3k+2$ なら $\dim HH_k=N$、$N=3k+1$ なら $\dim HH_{k-1}=\binom N2$ が可換な三次超曲面の残余圏と同値となる必要十分条件である。$N=3k\ge9$ でも $(\dim HH_k,\dim HH_{k-2})=(1,\binom N3)$ が必要十分となる。規格化した交換行列の Cayley 変換が置換から来る条件と同値である。回転と三乗周期を保つ同値は全 $N$ で規格化前の行列から判定できる。[監査](notes/diagonal-cubics.md)・[五変数と七変数の全数検査](computations/verify_diagonal_permutation.py)。
 
+**[符号型の無標識実現](papers/sections/sign_twenty_one.tex)**　全ての $N\ge5$ で判定できる。非零中心三次式と全 coherent 圏の proper 性を仮定する。必要十分条件は、グラフが孤立頂点と三角形の直和であり、六変数以外は全ての三角形で三変数の積が現れること。六変数の例外は判別式14の実現による。二十一変数では $\dim HH_7=1$ と Euler 数の一致の組が変形連結性を判定する。[再現](computations/README.md)・[判定器](computations/verify_diagonal_rotation.py)。
+
 **[符号で交換する場合の変形連結性](papers/sections/sign_euler.tex)**　$5\le N\le19$ または符号行列の二進階数が六以下なら、Hochschild の Euler 数が $(8+(-2)^N)/3$ となること、可換三次の Ku との変形連結性、グラフが孤立頂点と三角形の直和であることが同値。六変数を除き、各三角形の三変数の積が式にあれば可換三次の Ku として実現でき、一つでも欠ければできない。Euler 数の公式は符号以外の係数にも適用できる。[検算](computations/verify_diagonal_euler.py)・[有限表](computations/verify_sign_euler.cpp)。
 
-**[三次超曲面の Torelli 定理](papers/cubic-torelli.tex)**　$N\ge26$ 変数の二次 Artin 完全交叉の同型類を、三の倍数次だけを残した環の Hochschild コホモロジーから復元する。$N=3k\ge27$ なら滑らかな複素三次超曲面は無限小 Hodge 変動からも、回転を指定しない Ku からも決まり、非常に一般のものは原始有理 Hodge 構造から決まる。[主稿 §30.18](papers/sections/torelli_boundary.tex)で同値の変形への作用、複数の行列式の境界での一意性と、符号型での無標識実現判定まで得る。[証明の点検](notes/cubic-torelli.md)・[bar 複体の検算](computations/verify_torelli_bar.py)。
+**[三次超曲面の Torelli 定理](papers/cubic-torelli.tex)**　$N\ge23$ 変数の二次 Artin 完全交叉の同型類を、三の倍数次だけを残した環の Hochschild コホモロジーから復元する。$N=3k\ge24$ なら滑らかな複素三次超曲面は無限小 Hodge 変動からも、回転を指定しない Ku からも決まり、非常に一般のものは原始有理 Hodge 構造から決まる。[主稿 §30.18](papers/sections/torelli_boundary.tex)で同値の変形への作用、複数の行列式の境界での一意性と、符号型での無標識実現判定まで得る。[証明の点検](notes/cubic-torelli.md)・[bar 複体](computations/verify_torelli_bar.py)・[判別式の復元の検算](computations/verify_torelli_rank_one.py)。
 
 **[Veronese 部分環と回転を忘れた同値](papers/sections/cubic_veronese_recovery.tex)**　$N$ 本の $(d-1)$ 次式の Artin 完全交叉を $d$ 次ごとに残した環について、$N(d-2)\ge2d+1$ ならその多項式構造は無限小剛性を持ち、変数変換を除いて一様に有限。二次完全交叉の三次 Veronese 部分環で $N\ge9$、元の環が非自明なテンソル積なら、全ての表示とその間の同型を復元できる。$N=3k\ge9$ の滑らかな分離和の三次超曲面では、Ku の任意の同値が標識付き変形に与える作用は一意な射影線型同型による。[範囲と文献](notes/veronese-recovery.md)・[接空間の検算](computations/verify_cubic_veronese.py)。
 

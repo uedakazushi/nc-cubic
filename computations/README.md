@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v125。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v126。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -33,13 +33,23 @@ g++ -std=c++17 -Wall -Wextra -pedantic -O3 computations/verify_double_plane_grid
 ```sh
 python3 computations/verify_cubic_veronese.py
 python3 computations/verify_torelli_bar.py
+python3 computations/verify_torelli_rank_one.py
 ```
 
-[三次 Torelli 稿](../papers/cubic-torelli.tex) の [二側係数の検算](verify_torelli_bar.py)は、Fermat 型の $HH_2(B,A)$ の内部次数 $N+2$ を正規化 bar 境界の疎行列から法1009で計算する。標準 Python のみ。$N=7,8,9$ を比較する。
+[三次 Torelli 稿](../papers/cubic-torelli.tex) の [二側係数の検算](verify_torelli_bar.py)は、Fermat 型の $HH_2(B,A)$ の内部次数 $N+2$ を正規化 bar 境界の疎行列から法1009で計算する。標準 Python のみ。$N=7,8,9$ を比較する。[判別式の検査](verify_torelli_rank_one.py)では三元体上で三変数の三次式の双対射影空間を列挙し、階数一条件のファイバーを線型方程式から求める。六・七変数では対角判別式の像上の二次式を単項式で検査する。
 
 [主稿 §§30.15–17](../papers/sections/cubic_veronese_recovery.tex) の [接空間の検算](verify_cubic_veronese.py)。標準 Python で、二つの単項式の積を並べ替えて得る全ての関係を微分し、法1009の疎行列の消去で接空間と部分環の次数零の導分の次元を別々に求める。適用外の六変数、七・九変数の Fermat 型と三変数ごとに Hesse 型を入れた二次完全交叉、五変数の Fermat 四次を含む。法1009での階数が標数零での階数の下界を与える。
 
 ## Euler 数と符号型での変形連結性
+
+[主稿 §30.19](../papers/sections/sign_twenty_one.tex) の二十一変数、階数八の部分の検算は次で再現できる。[Python 版](verify_sign_twenty_one.py)は NumPy の整数積で二重変換を使い、[C++17 版](verify_sign_twenty_one_direct.cpp)は元の符号で重みを直接足す。二重変換を使わずに交代形式を検査できる。両方で候補数と上界を比較する。
+
+```sh
+python3 computations/verify_sign_twenty_one.py
+mkdir -p build
+g++ -std=c++17 -O3 computations/verify_sign_twenty_one_direct.cpp -o build/sign-twenty-one-direct
+build/sign-twenty-one-direct
+```
 
 [部分群と共通固定部分の照合](verify_diagonal_euler.py)は標準 Python で動く。下の判定器と同じ JSON の整数行列と分母を使う。入力がなければ五変数の全符号行列、合成数を含む他の分母の例で二つの有理式を比較し、階数六・八での上界と合同式を有理数で確認する。入力があると、空集合を含む部分集合の和を計算する。オプション `--pairs` は全群元の対を列挙するため小さい群用。proper 性を仮定して初めて計算値を Euler 数と解釈できる。
 
@@ -99,7 +109,7 @@ python3 computations/verify_diagonal_rotation.py --input case.json
 }
 ```
 
-`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら三乗根のみの場合と符号型の既知の範囲で適用できる。符号型の可換実現は十九変数までと二十七変数以上、また二進階数六までと行和が偶数で非零行が十一以下の場合を含む。`deformation_connected_if_proper` は符号型の変形連結性を示す。実現を否定しただけでは変形非連結は従わず、この欄が `null` の場合もある。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
+`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら三乗根のみの場合と符号型の全てで適用できる。`deformation_connected_if_proper` は符号型の変形連結性を示す。実現を否定しただけでは変形非連結は従わず、この欄が `null` の場合もある。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
 
 九変数で同じ符号三角形の積の有無を調べる例。ここでは分母を二にして、最初の三座標だけを反交換させる。対応する被覆には $\sum_{i=1}^3(x_i^2 u_i+u_i^3+w_i^3)+a x_1x_2x_3$ で $a=0$ と一般の非零の $a$ を使える。
 

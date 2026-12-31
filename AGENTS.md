@@ -1,17 +1,19 @@
 # Research instructions — nc-cubic
 
-2026-12-31 / v125。
+2026-12-31 / v126。
 
 ## 再開と研究の現在地
 
 - 大川新之介・植田一石の共同研究。README 冒頭の共同研究表示を維持し、共同研究者による確認、著者決定、公開・投稿の合意を推測しない。共同研究の範囲・アクセス権を維持する。開始時と保存直前に main を確認する。
 - 第一論文の正本は `papers/veronese-smoothing.tex` とそこから読む `papers/sections/determinant_*.tex`。独立に `latexmk papers/veronese-smoothing.tex` で組版できる。相対対角 `dsm:prop:smooth`、相対比較 `dsm:lem:window`、対角計算 `dsm:lem:sectors` と重複度 `dsm:thm:transversality`、同時平滑化 `dsm:thm:global`、標識付き比較 `dsm:prop:coordinates`・`dsm:thm:versal`、法線束と分類 `dsm:prop:normal`・`dsm:thm:contact`、標識の変更と同時平滑化の比較 `dsm:thm:unmarked`・`dsm:thm:many`、零切断に沿う形式分類 `dsm:thm:relative`・`dsm:thm:formal-classification`、代数族での実現 `dsm:thm:algebraization`・`dsm:thm:etale-degree` の順に依存を追う。§§12–13 の `dsm:thm:degree`・`dsm:thm:pencil` は方程式から直接示す。§14 の `dsm:lem:critical-orbit`・`dsm:lem:six-configurations`・`dsm:thm:critical` では、一般次数の Euler 数による記述、配置空間での符号商と節点の補正、四乗底変更後の単純解を分けて追う。§15 では `dsm:lem:frame-euler` の符号と三倍、`dsm:lem:euler-incidence` の七条件、`dsm:lem:double-line` の二中心、`dsm:lem:local-fourfold` の例外因子から `dsm:thm:exact-six` を追う。Fermat 上の枠数、一般次数、各束の特異値数を区別する。§16 は下三角の商の重みと交代和 `dsm:prop:seven-flag`、第三対角成分を戻す操作、`dsm:lem:seven-cube`・`dsm:lem:seven-zero` と二段の消去 `dsm:lem:seven-nilpotent`・`dsm:lem:seven-weighted` の順で確認する。§17 で `dsm:lem:seven-rules` の二単項式と境界変数、階数一の重み付き直線とその一点の差、`dsm:lem:seven-fixed` の被覆次数、`dsm:thm:exact-seven` の四倍した表を確認する。`notes/polar-flag.md` に二・三次元の別計算を置く。七変数の次数の別の二つの分解は `notes/polar-fivefold.md`・`notes/polar-ranks.md`。後者の三次元の項は二点の衝突と二本の直線の順序の係数を確認する。二つの分解の途中の数を足さない。`notes/polar-localization.md` の個別の Euler 数と積の積分を分け、二重直線での二つの例外点、局所公式1と3の無限遠点を確認する。`notes/fivefold-audit.md` を参照。`notes/contact-cubic.md` は全モジュライでの別証明。半安定モデル上の指定核の延長と高次自己同型の分類を含めない。
-- 三次 Torelli 稿は `papers/cubic-torelli.tex` と `papers/sections/torelli_{koszul,comparison,reconstruction,applications}.tex`。他稿に依存しない。`ct:thm:comparison` の内部次数、`ct:thm:algebra` の環の同型類と個々の同型の区別、`ct:thm:torelli` の三条件を確認する。境界への適用 `ctb:thm:unmarked` は主稿 `torelli_boundary.tex`。`notes/cubic-torelli.md` を参照。
+- 三次 Torelli 稿は `papers/cubic-torelli.tex` と `papers/sections/torelli_{koszul,comparison,reconstruction,applications}.tex`。他稿に依存しない。`ct:thm:comparison` の内部次数、`ct:lem:segre` の判別式と階数一、`ct:thm:algebra` の環の同型類と個々の同型の区別、`ct:thm:torelli` の三条件を確認する。境界への適用 `ctb:thm:unmarked` は主稿 `torelli_boundary.tex`。`notes/cubic-torelli.md` を参照。
 - 周期稿の正本は `papers/veronese-periods.tex` と `papers/sections/periods_*.tex`。`notes/periods.md` を参照。平滑化稿と周期稿はともに他稿の aux なしで直接組版できるように保つ。二乗底変更前後の局所系、標識付き周期写像と粗空間、持上げ変更と固定した弧の同一視を区別する。周期像の復元は定理7.2・8.1・9.1で、全点の接空間、一般点の主偏極、非常に一般の点の同種関係を区別する。
 
 - 三乗根交換稿は `papers/diagonal-cubics.tex` と `papers/sections/diagonal_*.tex`。他稿の aux に依存させない。`notes/diagonal-cubics.md` を参照。無標識での行和の規格化、周期付きでの変数の追加、一般の対角係数を持つ五変数の結果を区別する。五～七変数の一般の係数については主稿 `all_diagonal_low.tex` の `adl:lem:orders`、`adl:lem:levels`、`adl:prop:finite`、`adl:thm:fivefold`、`adl:prop:fourfold` の順で追う。三乗根交換稿から主稿への参照を作らない。任意変数数での一般の対角型は `all_diagonal_rotation.tex` の `adr:thm:marked`・`adr:thm:unmarked`。補題 `adr:lem:sectors` の動く座標数と指標、`adr:lem:minors` の残りの群の作用、符号三角形の消去を優先する。九変数は `all_diagonal_nine.tex` の `adn:thm:sevenfold`。三乗根交換稿主定理 C では最上次数の二つ下を使い直下の消滅は仮定しない。九変数の `adn:prop:finite` で九位数の反復軌道と符号の混在、指数四への射影、五つの非零符号重みの除外を確認する。その他の三の倍数は一般の係数での無標識判定が残る。四次元の反例は §8 の符号と指標作用、§9 の楕円曲線の商・数値格子の根・偏極の族に分けて監査する。
 
 - 符号型での変形連結性は主稿 `sign_euler.tex`。`sge:prop:euler` の一般の交換係数の公式、`sge:lem:ratio` の符号の偶奇、`sge:lem:packing` の上界、`sge:lem:eleven` の全列挙、`sge:lem:radical` と階数八の場合の順に確認する。有限表の件数は同型類の個数ではない。双対群の各対合を伴う問題には `sign_character.tex` を読む。`sgc:lem:parity` の奇数重み、`sgc:lem:bound` の下界、`sgc:lem:graph` の全域木と法九の重複度、`sgc:thm:geometric` の余分な二直線、`sgc:cor:family` の関手の比較を確認する。各対合を持ち上げる条件と無標識の任意の変形を区別する。`sge:thm:binary` の実現性の部分で残る六変数は `double_plane_cubic.tex`。`dpl:prop:locus` で原始格子全体における長根の可除性、`dpl:lem:degree` の平方零の類、`dpl:lem:lattice`・`dpl:lem:grid` の二つの整数計算、`dpl:lem:height` の三重接線の重複を点検する。`dpl:cor:binary` の積が消える点の実現は回転を保たない。
+
+- 符号型の無標識実現は主稿 `sign_twenty_one.tex` の `st:thm:all` で全変数数を判定する。二十一変数での滑らかさと独立集合、二つの実装による交代形式の検算を確認する。単なる変形連結性への逆向きの推論に注意する。
 
 - 主稿の `cubic_veronese_recovery.tex` は次数の倍数だけを残した完全交叉の問題。`cvr:thm:rigid` の総次数と Koszul 余鎖、`cvr:thm:split` の導分の固有値と小さい側が一変数の場合、`cvr:thm:action` の混合変形と全 Artin 次数を点検する。`notes/veronese-recovery.md` に文献との比較を置く。分離和での対象の一意性は Lin–Zhang Remark 1.5 で Wu に帰されている。圏自己同値の変形への作用と自己同値自体を区別する。
 
