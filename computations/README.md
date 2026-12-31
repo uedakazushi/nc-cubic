@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v142。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v143。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -110,6 +110,12 @@ build/sign-twenty-one-direct
 ```bash
 python3 computations/verify_diagonal_euler.py
 python3 computations/verify_diagonal_euler.py --input case.json --pairs
+```
+
+[三と互いに素な位数](../papers/sections/all_diagonal_coprime.tex)の検算は [verify_diagonal_coprime.py](verify_diagonal_coprime.py) を使う。標準 Python で動く。円分多項式で文字和を直接簡約した結果と、同じ巡回群ごとにまとめた部分群の式を比較する。非零の全ての文字で最小付値の選択を確認し、最高位の符号の重複度と二次の階数差も検査する。群の式の検査には幾何学的実現を仮定しない。
+
+```bash
+python3 computations/verify_diagonal_coprime.py
 ```
 
 [双対群の交代跡](verify_sign_character.py) は [主稿 §30.14](../papers/sections/sign_character.tex) の恒等式の検算。標準 Python で、奇数次数の頂点がある場合の Fourier 係数の符号、偶数次数の場合の二つの和、各座標の下界と法九での合同式を確認する。グラフの標識を残す。引数なしで七頂点まで（奇数次数は六頂点まで）、短い検査は次の通り。

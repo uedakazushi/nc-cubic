@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v142。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v143。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の七稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -29,6 +29,8 @@
 **[境界の圏から重み付き式を復元する](papers/sections/multiple_veronese_marking.tex)**　回転を保つ同値の下で次数四までの自然変換の積が重み付き式を座標変換まで決める。標識変更による作用の像は式の安定化群をスカラー $\mu_3$ で割ったもので、各法線には三変数の座標変換の行列式が作用する。$3\nmid N$ なら回転の指定を外せる。$3\mid N$ でも、同じ圏を与える式の同型類の個数と変形の底への作用の位数の積は $N$ だけで抑えられる。
 
 **[任意の対角交換係数での可換実現](papers/sections/all_diagonal_rotation.tex)**　$N\ge5$ 変数、非零中心三次式、全 coherent 圏が proper とする。回転を保つ場合は全 $N$、回転を指定しない場合は $3\nmid N$ で判定できる。後者では Serre 関手の三乗と、そこから作る自己同値への一次変換・二次関係だけを調べればよい。表示からは、行和の規格化後に三乗根の奇数長の巡回と三変数の符号反転とに分かれ、各符号三角形の三変数の積が現れることが必要十分。回転付きでは規格化前の行列を使う。[証明の点検](notes/diagonal-cubics.md)・[入力方法](computations/README.md)・[判定器](computations/verify_diagonal_rotation.py)。
+
+**[三と互いに素な位数の交換係数](papers/sections/all_diagonal_coprime.tex)**　上の非零性と proper 性の下で、双対群は $N\ge5$ の全てで Hochschild ホモロジーに忠実に作用する。六変数を除き、回転を指定しない可換三次による実現の必要十分条件は、交換係数が全て符号で、グラフが孤立点と三角形の直和であり、各三角形の三つの変数の積が現れることである。二準素部分の位数や階数に制限はない。[証明の要点](notes/diagonal-cubics.md)・[文字和と次元の検算](computations/verify_diagonal_coprime.py)。
 
 **[十二変数の全ての対角交換係数](papers/sections/all_diagonal_twelve.tex)**　上の非零性と proper 性の下で、$(\dim HH_4,\dim HH_2)=(1,220)$ が三次十様体の Ku との変形連結性を判定する。さらに $HH^2$ 同士の積の双対像で階数二以下の形式が張る空間の次元は $0,20,39$ で、零のときに限り可換実現がある。$\dim HH_4=1$ の下で $\dim HH_2>220$ となるのは、許された変更と置換を除き、五頂点の完全グラフと七つの孤立点の符号型だけで、値は340。[計算の再現](computations/README.md)・[証明の点検](notes/diagonal-cubics.md)。
 
