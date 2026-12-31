@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v163。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v164。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十二稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -40,9 +40,9 @@
 
 **[境界の圏から重み付き式を復元する](papers/sections/multiple_veronese_marking.tex)**　回転を保つ同値の下で次数四までの自然変換の積が重み付き式を座標変換まで決める。標識変更による作用の像は式の安定化群をスカラー $\mu_3$ で割ったもので、各法線には三変数の座標変換の行列式が作用する。$3\nmid N$ なら回転の指定を外せる。$3\mid N$ でも、同じ圏を与える式の同型類の個数と変形の底への作用の位数の積は $N$ だけで抑えられる。
 
-**[任意の対角交換係数での可換実現](papers/sections/all_diagonal_rotation.tex)**　$N\ge5$ 変数、非零中心三次式、全 coherent 圏が proper とする。回転を保つ場合は全 $N$、回転を指定しない場合は $3\nmid N$ で判定できる。後者では Serre 関手の三乗と、そこから作る自己同値への一次変換・二次関係だけを調べればよい。表示からは、行和の規格化後に三乗根の奇数長の巡回と三変数の符号反転とに分かれ、各符号三角形の三変数の積が現れることが必要十分。回転付きでは規格化前の行列を使う。[証明の点検](notes/diagonal-cubics.md)・[入力方法](computations/README.md)・[判定器](computations/verify_diagonal_rotation.py)。
+**[任意の対角交換係数での可換実現](papers/sections/all_diagonal_graph.tex)**　複素数体上の $N\ge5$ 変数、非零中心三次式、全 coherent 圏が proper とする。無標識でも六変数を除き、三捩れの変更後に交換行列が三乗根の奇数長巡回、符号三角形、零列に分かれ、各符号三角形の三変数の積が現れることが必要十分。特に全交換係数は六乗根となり、番号付きの規格化した行列は一意である。[回転付きの判定](papers/sections/all_diagonal_rotation.tex)では全 $N$ で変更前の行列を使う。$3\nmid N$ の無標識判定には Serre 関手の三乗と、そこから作る自己同値への一次変換・二次関係を使える。[証明の点検](notes/diagonal-graph.md)・[入力方法](computations/README.md)・[判定器](computations/verify_diagonal_rotation.py)。
 
-**[反転のグラフからの三角形の復元](papers/sections/all_diagonal_matching.tex)**　$N=3k\ge15$ の無標識の可換実現で、下記の反転のグラフに非自明な成分が二つ以上あるか、離れた三辺があれば、行列の変更後に回転を保つ実現がある。六座標で完全マッチングが一意となり、四座標と二座標の重複度を孤立点数で抑えられる。二座標での等号一つから奇数成分全体を置換で記述できる。[四座標と六座標](notes/diagonal-matching.md)・[三辺の六端点への帰着](notes/diagonal-three-edges.md)・[二座標の等号と二成分](notes/diagonal-pair.md)。
+**[反転のグラフからの三角形の復元](papers/sections/all_diagonal_matching.tex)**　$N=3k\ge15$ の無標識の可換実現では、六座標で完全マッチングが一意となり、四座標と二座標の重複度を孤立点数で抑えられる。二座標での等号一つから奇数成分全体を置換で記述できる。多重辺を持つ星では、六つの葉が作る定数分子が矛盾を与える。[四座標と六座標](notes/diagonal-matching.md)・[三辺の六端点への帰着](notes/diagonal-three-edges.md)・[二座標の等号と二成分](notes/diagonal-pair.md)・[一成分の検算](computations/verify_diagonal_graph.py)。
 
 **[混合型での双対群の作用](papers/sections/all_diagonal_effective.tex)**　$N=3k\ge15$ では、交換係数の位数を制限せず、回転を指定しない可換実現に対する必要条件を得た。二準素部分の双対の変形空間への作用は符号であり、可換側の一次式に現れる非零の重みはもとの二座標の反転である。二準素部分が非零なら作用は非自明である。[証明の要点](notes/diagonal-effective.md)・[二つの重複度の検算](computations/verify_diagonal_effective.py)。
 

@@ -3,6 +3,10 @@
 Input C is numerator / denominator modulo one. Indices are zero-based.
 The theorems assume a nonzero central cubic and properness of the full
 bounded coherent category. This code does not test those hypotheses.
+The unmarked test covers all coefficients for N >= 5 except N = 6.
+In six variables a separate test applies outside the unresolved ternary
+case. A successful test records the shift s with s[0] = 0 in the input
+denominator, so the normalized matrix can be independently checked.
 With no input file, perform cross-checks on explicit families.
 """
 from argparse import ArgumentParser
@@ -137,8 +141,7 @@ def normalize(numerator, denominator, marked):
             if n >= 9:
                 return ternary_lift(c, m)
             raise ValueError('No general unmarked test for the six-variable ternary case.')
-        if n >= 15 and not sign_triangles(c, m):
-            raise ValueError('No general unmarked test for these mixed coefficients.')
+        # The unmarked graph theorem excludes all other binary parts.
         if n >= 12 and not mixed_triangles(c, m):
             return None
         if any(6*x % m for row in c for x in row):
@@ -232,6 +235,14 @@ def criterion(numerator, denominator, marked, triples):
     data = blocks(c, denominator)
     if data is None:
         return dict(matrix_condition=False, realizable_if_proper=False, **extra)
+    # Certificate for the fixed numbering, not a test of properness or
+    # centrality. A common scalar in the shift does not change C.
+    s = [(a-b) % denominator for a, b in zip(c[0], raw[0])]
+    assert all(3*x % denominator == 0 for x in s)
+    assert all((raw[i][j]+s[j]-s[i]-c[i][j]) % denominator == 0
+               for i, j in product(range(n), repeat=2))
+    extra['shift_numerator'] = s
+    extra['shift_denominator'] = denominator
     products = {tuple(sorted(t)) for t in triples}
     missing = [b for b in data['sign_triangles'] if tuple(b) not in products]
     minimum = len(data['sign_triangles'])+2*len(missing)
@@ -367,6 +378,43 @@ def check_other():
     print('OK: K_2,2, K_4,7, two sign triples, a 5-cycle and a change of product.')
 
 
+def check_mixed_graphs():
+    # A K_2,2 sign on four active vertices and a disjoint ternary cycle.
+    # Row sums vanish; the sign shape is the obstruction.
+    cases = 0
+    for n in (15, 18, 21, 24, 30, 45):
+        for denominator in (6, 12, 18, 30):
+            a = denominator//2
+            b = denominator//3
+            raw = [[0]*n for _ in range(n)]
+            for i in range(4):
+                raw[i][(i+1) % 4] = raw[(i+1) % 4][i] = a
+            for i in range(5):
+                for j in range(1, 5):
+                    raw[4+i][4+(i+j) % 5] = b if j % 2 else 2*b
+            assert top_matches(raw, denominator)
+            assert not sign_triangles(raw, denominator)
+            for marked in (True, False):
+                ans = criterion(raw, denominator, marked, [])
+                assert not ans['matrix_condition']
+                assert not ans['realizable_if_proper']
+            # Replace the square by a triangle and apply a change of product.
+            for i, j in product(range(4), repeat=2):
+                raw[i][j] = a if i != j and i < 3 and j < 3 else 0
+            shift = [row[5] for row in raw]
+            twisted = [[(x+shift[j]-shift[i]) % denominator
+                        for j, x in enumerate(row)] for i, row in enumerate(raw)]
+            for products in ([], [[2, 0, 1]]):
+                ans = criterion(twisted, denominator, False, products)
+                assert ans['matrix_condition'] and ans['deformation_connected_if_proper']
+                assert ans['realizable_if_proper'] == bool(products)
+                assert ans['shift_numerator'] == [-x % denominator for x in shift]
+                assert ans['shift_denominator'] == denominator
+                assert not criterion(twisted, denominator, True, products)['realizable_if_proper']
+            cases += 1
+    print('Mixed graph obstructions and positive certificates:', cases)
+
+
 def check_signs():
     for n, t in [(6, 1), (12, 2), (15, 3), (18, 4), (21, 3), (24, 6),
                  (27, 6), (30, 7)]:
@@ -409,6 +457,7 @@ def main():
         print(json.dumps(criterion(**json.loads(args.input.read_text())), indent=2))
     else:
         check_signs()
+        check_mixed_graphs()
         check_other()
         check_ternary()
         check_seven()

@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v163。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v164。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -154,6 +154,12 @@ python3 computations/verify_diagonal_euler.py
 python3 computations/verify_diagonal_euler.py --input case.json --pairs
 ```
 
+[連結な一成分](../papers/sections/all_diagonal_graph.tex)の [検算](verify_diagonal_graph.py) は四～八頂点のグラフの型を判定し、四・五頂点の重複度を三次対称冪の指標公式で調べる。三百変数以下では二重辺を持つ星の不等式を検査する。標準 Python を使う。
+
+```sh
+python3 computations/verify_diagonal_graph.py
+```
+
 [三辺の六端点](../papers/sections/all_diagonal_three_edges.tex)の [計算](verify_diagonal_three_edges.py) は定理30.80の有限和を二通りに実行する。六点の番号を区別した計算と同型でまとめた計算で最小値を照合する。[二座標の上界](../papers/sections/all_diagonal_pair.tex)の [検算](verify_diagonal_pair.py) は小さい台での集合の対の最大個数、奇数長巡回での等式、辺と成分の重複度を調べる。ともに標準 Python で実行できる。
 
 ```sh
@@ -227,7 +233,7 @@ build/twelve-count --audit <build/twelve-input.txt
 
 ## 任意の対角係数での二次関係の判定
 
-[判定器](verify_diagonal_rotation.py)は標準 Python で動く。入力なしで五変数の三乗根型と七変数の[有限表](../papers/sections/all_diagonal_low.tex)、高次元の行列例を検査する。JSON を与えると[定理29.2・29.3](../papers/sections/all_diagonal_rotation.tex)の表示からの判定を実行する。整数行列 $E$、正の整数 $M$ に対して $q_{ij}=\exp(2\pi\sqrt{-1}\,E_{ij}/M)$ とする。
+[判定器](verify_diagonal_rotation.py)は標準 Python で動く。入力なしで五変数の三乗根型と七変数の[有限表](../papers/sections/all_diagonal_low.tex)、高次元の行列例を検査する。JSON を与えると[定理29.2・29.3](../papers/sections/all_diagonal_rotation.tex)と[定理30.86・系30.90](../papers/sections/all_diagonal_graph.tex)の表示からの判定を実行する。整数行列 $E$、正の整数 $M$ に対して $q_{ij}=\exp(2\pi\sqrt{-1}\,E_{ij}/M)$ とする。
 
 ```bash
 python3 computations/verify_diagonal_rotation.py
@@ -253,7 +259,7 @@ python3 computations/verify_diagonal_rotation.py --input case.json
 }
 ```
 
-`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9,12$ なら全係数、$3\mid N,\ N\ge15$ なら奇数位数、符号型、二準素部分が符号三角形と孤立頂点の直和である混合型および最上次数の条件に反する場合に適用できる。六変数では二成分が非零の場合、三乗根以外を含む場合、最上次数の条件を満たさない場合にも使える。`deformation_connected_if_proper` は判定できる範囲で変形連結性を示す。実現を否定しただけでは変形非連結は従わず、この欄が `null` の場合もある。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
+`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は六変数を除く全ての $N\ge5$ で全係数に適用できる。行列条件が成立すれば `shift_numerator` と `shift_denominator` の商が $s_0=0$ とした列 $s$ を与える。変更後の成分は $C_{ij}+s_j-s_i$ である。六変数では二成分が非零の場合、三乗根以外を含む場合、最上次数の条件を満たさない場合にも使える。`deformation_connected_if_proper` は判定できる範囲で変形連結性を示す。実現を否定しただけでは変形非連結は従わず、この欄が `null` の場合もある。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
 
 九変数で同じ符号三角形の積の有無を調べる例。ここでは分母を二にして、最初の三座標だけを反交換させる。対応する被覆には $\sum_{i=1}^3(x_i^2 u_i+u_i^3+w_i^3)+a x_1x_2x_3$ で $a=0$ と一般の非零の $a$ を使える。
 

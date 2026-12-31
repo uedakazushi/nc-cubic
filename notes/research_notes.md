@@ -1,6 +1,6 @@
 # 現行研究ノート — 入口
 
-2026-12-31 / v163。[研究方針](../00_research_plan.md) を最初に読む。
+2026-12-31 / v164。[研究方針](../00_research_plan.md) を最初に読む。
 
 旧全称予想は否定されている。現在の中心課題は可換実現可能なクラスの特徴付け、実現 locus、実比較核の構成である。第一論文は [veronese-smoothing.tex](../papers/veronese-smoothing.tex) に置く。原稿の主張と、実行した検算・独立読解の範囲は [検証範囲](validation.md) を参照する。
 
@@ -28,6 +28,7 @@
 | [periods.md](periods.md) | 中間 Jacobian の極限、交叉格子と留数、Jacobian 環の平坦極限、法微分、接空間による復元、一般 Torelli と同種写像の範囲 |
 | [veronese-recovery.md](veronese-recovery.md) | 完全交叉の多項式構造の剛性と一様有限性、分離和の表示の一意性、射影自己同型と圏自己同値の標識付き変形への作用、個数の比較 |
 | [multiple-veronese.md](multiple-veronese.md) | 複数の対称行列式による平滑化、六剰余での相対対角、可換実現の境界の単純正規交叉、$HH^2$ の積からの個数の復元、回転付きでの式の一意性、標識変更の作用と一様有限性 |
+| [diagonal-graph.md](diagonal-graph.md) | 無標識の対角交換型の判定と一意性、二重辺を持つ星の六つの葉、交わらない二辺からの帰着 |
 | [diagonal-pair.md](diagonal-pair.md) | 二座標の反転の重複度、等号での置換の復元、二成分の比較 |
 | [diagonal-three-edges.md](diagonal-three-edges.md) | 互いに交わらない三辺の外の頂点の形、六点上の有限和と二つの実装 |
 | [diagonal-matching.md](diagonal-matching.md) | 四座標の重複度と孤立点数、完全マッチングの一意性、離れた反転の組からの符号三角形の復元 |

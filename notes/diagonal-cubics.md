@@ -1,6 +1,6 @@
 # 対角交換型の可換実現と変形連結性
 
-2026-12-31 / v163。[独立稿](../papers/diagonal-cubics.tex)の仮定と証明の点検。全変数数を通じて三乗根の交換係数と非零中心三次式を扱う。一般の対角係数では、主稿の[五変数の系](../papers/sections/narrow_diagonal_clifford.tex)と[七変数の分類・六変数の帰着](../papers/sections/all_diagonal_low.tex)、[全変数数での回転付き判定と三の倍数以外での無標識判定](../papers/sections/all_diagonal_rotation.tex)を使う。
+2026-12-31 / v164。[独立稿](../papers/diagonal-cubics.tex)の仮定と証明の点検。全変数数を通じて三乗根の交換係数と非零中心三次式を扱う。一般の対角係数では、主稿の[五変数の系](../papers/sections/narrow_diagonal_clifford.tex)と[七変数の分類・六変数の帰着](../papers/sections/all_diagonal_low.tex)、[全変数数での回転付き判定](../papers/sections/all_diagonal_rotation.tex)と[六変数を除く無標識判定](diagonal-graph.md)を使う。
 
 Euler 数の一般公式と符号型の変形連結性は [主稿 §30.11–12](../papers/sections/sign_euler.tex)、一般の係数に対する無標識判定は九変数で [主稿 §30.9–10](../papers/sections/all_diagonal_nine.tex)、十二変数で [主稿 §30.23](../papers/sections/all_diagonal_twelve.tex) にある。
 
@@ -99,7 +99,7 @@ $N=28$、変数を $x_1,\ldots,x_{11},u_1,\ldots,u_{11},y_1,\ldots,y_6$ とす�
 
 ## 混合型での二準素部分の作用
 
-[定理30.70の点検](diagonal-effective.md)では $N=3k\ge15$ の可換実現を仮定し、双対群の作用に核があっても一次式の重みを二座標の反転と零に限る。これは奇数成分に三捩れがあるときにも使える。[定理30.73](diagonal-matching.md)の四点での上界と六点での一意性に、[定理30.80](diagonal-three-edges.md)の有限和と[定理30.81](diagonal-pair.md)の二点での評価を合わせると、非自明な成分が二つ以上あるか互いに交わらない三辺があるときに三角形を復元できる。
+[定理30.70の点検](diagonal-effective.md)では $N=3k\ge15$ の可換実現を仮定し、双対群の作用に核があっても一次式の重みを二座標の反転と零に限る。これは奇数成分に三捩れがあるときにも使える。[定理30.73](diagonal-matching.md)の四点での上界と六点での一意性に、[定理30.80](diagonal-three-edges.md)の有限和と[定理30.81](diagonal-pair.md)の二点での評価を合わせると、非自明な成分が二つ以上あるか互いに交わらない三辺があるときに三角形を復元できる。残る一成分の場合を[命題30.85と定理30.86](diagonal-graph.md)で扱い、系30.90で規格化を一意に決める。
 
 ## 三と互いに素な位数での双対群と実現
 
