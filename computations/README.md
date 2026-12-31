@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v135。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v136。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -65,6 +65,24 @@ build/filtered > build/filtered-cols.txt
 build/filtered-rows > build/filtered-rows.txt
 diff -u build/filtered-cols.txt build/filtered-rows.txt
 ```
+
+[独立稿 §11](../papers/sections/torelli_cubic_low.tex) の法61での二つの検算は次の通り。C++17 で assert を有効にする。三次式による消去は最大で約4 GiB のメモリを必要とし、他の表に比べて時間がかかる。通常の整数演算と、対応する環境での AVX512 VNNI による整数演算の両方を [共通の行消去](verify_torelli_cubic_matrix.hpp) に置く。後者を無効にするには `-DTOR_PORTABLE` を指定する。
+
+```sh
+mkdir -p build
+for n in 15 16
+do
+    g++ -std=c++17 -O3 -march=native -DNV=$n computations/verify_torelli_cubic_local.cpp -o build/ct-local-$n
+    build/ct-local-$n
+    g++ -std=c++17 -O3 -march=native -DNV=$n computations/verify_torelli_cubic_global.cpp -o build/ct-global-$n
+    build/ct-global-$n > build/ct-global-$n.txt
+done
+python3 computations/verify_torelli_cubic_orbits.py build/ct-global-15.txt build/ct-global-16.txt
+```
+
+[三次式による消去](verify_torelli_cubic_global.cpp) は引数 $k$ を渡せばその平行移動の指標の代表だけを扱う。十五変数では $k=0,1,3,5$、十六変数では $k=0,1$。Euler 関係と二つ目の微分を合わせた像は、固定した線型写像との合成で必要な階数の下界を確認する。零次の余核の双対基底を消去前の全ての生成関係に代入し、乗法で引き戻してその階数を取る。第一の微分の行列は像を行に並べる。[指標の検算](verify_torelli_cubic_orbits.py) は標準 Python のみ。引数なしなら各項の指標と交代和だけを計算する。引数があれば各指標ごとに出力と比較する。これだけでは微分と積の階数は検証できない。
+
+[小さい添字集合の検算](verify_torelli_cubic_local.cpp) は各集合での微分、$R_{1,5}$ からの単射、$R_{2,4}$ からの単射と対称性を計算する。対称性については $r=2$ の制限と $r=3,4$ の次数付きの違いに注意する。
 
 [主稿 §§30.15–17](../papers/sections/cubic_veronese_recovery.tex) の [接空間の検算](verify_cubic_veronese.py)。標準 Python で、二つの単項式の積を並べ替えて得る全ての関係を微分し、法1009の疎行列の消去で接空間と部分環の次数零の導分の次元を別々に求める。適用外の六変数、七・九変数の Fermat 型と三変数ごとに Hesse 型を入れた二次完全交叉、五変数の Fermat 四次を含む。法1009での階数が標数零での階数の下界を与える。
 
