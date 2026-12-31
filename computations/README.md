@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v159。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v160。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -62,6 +62,7 @@ python3 computations/verify_torelli_quartic_weights.py
 python3 computations/verify_torelli_higher_weights.py
 python3 computations/verify_torelli_spectrum.py
 python3 computations/verify_torelli_five_variables.py
+python3 computations/verify_torelli_parameters.py
 python3 computations/verify_torelli_residues.py
 python3 computations/verify_torelli_lattice.py
 python3 computations/verify_torelli_rank_one.py
@@ -87,6 +88,8 @@ build/ct-support
 [包含行列と三次七様体](verify_torelli_spectrum.py) は標準 Python で [§6 末尾](../notes/torelli-spectrum.md)の階数評価を点検する。七～十二変数で包含行列の Gram 行列、七～百五十変数で下界の定数を確認し、九変数で乗法の全成分と、非可換多項式で表した二つの次数から一次への等式を検算する。
 
 [五次以上の二つの不等式](verify_torelli_higher_weights.py) は標準 Python で [補題6.17](../papers/sections/torelli_higher_weights.tex) の46組を全ての階数で調べ、単項式を第一指数で分ける再帰と、最後に選ぶ単項式から最後の倍元を決める方法で照合する。二つの比の多項式と八点の評価も確認する。広い範囲では二項係数による本文の不等式で証明する。
+
+[数値不変量の検算](verify_torelli_parameters.py)は標準 Python の整数と有理数で [補題19.2](../papers/sections/torelli_unmarked.tex)の $c<3$ での全ての候補を調べる。次数・変数数がともに32以下では位相的 $K$ 群の総階数を三通りで求める。100以下では単調性と真の約数の不等式を点検する。
 
 [整格子の検算](verify_torelli_lattice.py)は標準 Python の整数と有理数を使う。[独立稿 §16](../papers/sections/torelli_lattice.tex)の Euler 形式を、射影空間への押出し・級数展開と、剰余体の自由分解の二つから検算する。分母を払った行列式、左変異、Serre 作用も確認する。[§18](../papers/sections/torelli_isometries.tex)の無限位数の写像は三種類の式を成分で作り、恒等との差の三乗と Euler 行列との積を計算する。
 

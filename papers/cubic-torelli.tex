@@ -8,7 +8,7 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v159}
+\date{2026年12月31日・研究稿 v160}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
@@ -43,6 +43,9 @@ Fano と Calabi--Yau の場合、同値核の族に対して底変更と合成�
 原始整コホモロジー上ではさらに符号が現れる。
 次数付き行列因子化の位相的 $K$ 群では、内部シフトを保つ同値の作用を
 射影同型、符号、内部シフトの冪により決定する。
+最後に、次数と変数数を指定せずに次数付き行列因子化の圏を比較する。
+内部シフトを忘れても、四次 K3 曲面と三次四様体の圏を除き、
+圏から次数、変数数と超曲面の射影同型類が決まる。
 \end{abstract}
 
 \section{復元の問題}\label{ct:sec:intro}
@@ -146,6 +149,17 @@ $\gcd(N,d)=1$ では全ての同値に適用できる。
 必要十分条件を求める。特に $N\ge4$ で三次曲面を除き、
 $\gcd(N,d)=1$ なら、同値が誘導する部分群の指数は
 $N$ が偶数のとき一、奇数のとき二である。
+
+\paragraph{次数と変数数を指定しない場合}
+定理\ref{ct:thm:unmarked}では、$N\ge2$、$d\ge3$ の範囲で
+内部シフトを指定しない次数付き行列因子化の圏を同値を除いて分類する。
+Serre 関手の冪と位相的 $K$ 群の階数から、
+四次 K3 曲面と三次四様体の一組を除いて $(d,N)$ を復元する。
+この二種類の間では既知の結果から整 Mukai 格子で同値を判定できる。
+その他の全ての場合には圏から射影同型類まで決まる。
+特に $d>N$ でも $d$ と $N$ が互いに素である必要はない。
+二変数の四次、三変数の六次では一変数の二次式を加えた圏を復元し、
+種数一の曲線と二重平面の K3 曲面に帰着する。
 
 \paragraph{変数の数}
 \eqref{ct:eq:full}は $N>4+6/(d-2)$ と同値である。
@@ -325,5 +339,6 @@ $d$ が偶数で $d/2$ の倍数次までしか得られない場合には、
 \input{papers/sections/torelli_lattice.tex}
 \input{papers/sections/torelli_sum.tex}
 \input{papers/sections/torelli_isometries.tex}
+\input{papers/sections/torelli_unmarked.tex}
 \input{papers/common/cubic-torelli-references.tex}
 \end{document}
