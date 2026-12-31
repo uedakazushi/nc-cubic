@@ -121,6 +121,53 @@ def jets(q, e, order=2):
     return order**e
 
 
+def actions():
+    # Integer matrices in the basis v, Jv, including the two different pairs.
+    a, b = sp.Matrix([[1, 1], [0, 1]]), sp.Matrix([[1, 0], [-1, 1]])
+    j = sp.Matrix([[0, -1], [1, -1]])
+    unit = sp.eye(2)
+    pairing = sp.Matrix([[0, -1], [1, 0]])
+    assert j**3 == unit and unit+j+j**2 == sp.zeros(2)
+    for v, m in zip((unit[:, 0], unit[:, 1]), (a, b)):
+        assert m == unit-v*v.T*pairing
+    assert a*b*a == b*a*b and (a*b)**3 == -unit
+    g = b**2*a*b**2
+    assert g == -a.inv() and g*a**16*g.inv() == a**16
+    # Compare the two degree-seven Hilbert polynomials at eight integers.
+    def o(t):
+        return sp.binomial(t+8, 8)-sp.binomial(t+5, 8)
+    for t in range(8):
+        assert 27*sp.binomial(t+7, 7) == (3*sp.binomial(t+2, 3)-3*o(t-3)
+                                         +15*o(t-2)-30*o(t-1)+27*o(t))
+    cartan = (3*j[:, 0]).row_join(3*(j**2)[:, 0])
+    assert cartan.det() == 9 and cartan.T*pairing*cartan == 9*pairing
+    # A rank-one functor z |-> chi(U,z)V acts by the same elementary matrix.
+    p = {(i, k): unit[:, k]*unit[:, i].T*pairing for i in range(2) for k in range(2)}
+    assert abs(sp.Matrix.hstack(*(z.reshape(4, 1) for z in p.values())).det()) == 1
+    for (i, k), u in p.items():
+        for (l, m), v in p.items():
+            assert u*v == pairing[i, m]*p[l, k]
+    print("Cartan index 9; Euler, twists, four independent rank-one functors checked")
+
+
+def growth():
+    samples = []
+    # q is rational, independent of the field used in the homogeneous rank tests.
+    for q in (sp.Rational(1, 2), sp.Integer(1), sp.Integer(2)):
+        for n in (4, 5):
+            c = (n*q+(9-n)*q**2)/(1+q**3)
+            samples.append(c)
+            for sign in (1, -1):
+                assert c >= 2 and q**(-sign)*(c-sp.Rational(1, 2)) > 1
+    assert min(samples) == sp.Rational(26, 9)
+    def factor(m):
+        return sp.Rational(2**m, 1+9*m)
+    # Check the exact lower bound used for a long block and b^2 a b^2.
+    lower = factor(16)*factor(2)**2*factor(1)
+    assert lower > 1 and 2*(1+9*16) > 1+9*17
+    print("weighted minimum", min(samples), "block ratio", lower)
+
+
 def main():
     degree = coeff(4, (3,))
     assert degree[0] == 321489
@@ -140,6 +187,8 @@ def main():
         assert jets(data, e) == 2**e
     assert jets(examples[4], 4, 3) == 81
     print("local lengths 1, 2, 4, 16; triple section 81")
+    actions()
+    growth()
 
 
 if __name__ == "__main__":

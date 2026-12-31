@@ -1,0 +1,186 @@
+% !TEX root = ../cubic-sevenfold.tex
+\section{球面捻りと位相的な整格子}\label{sv:sec:twist}
+
+\subsection{二つの原始類}
+
+$K_0$ は三角圏の Grothendieck 群、$\Knum$ はその Euler 形式の根基による商、
+$\Ktop^i$ は偶奇 $i$ の位相的 $K$ 群とする。
+自己同値は $\C$ 線型な dg 自己同値の同型類を取り、積は右から作用させる。
+
+\begin{proposition}\label{sv:prop:lattice}
+任意の滑らかな $X$ で
+\[
+       \Knum(\cC_F)=\Ktop^0(\cC_F)=\ZZ v\oplus\ZZ w,\qquad
+       v=[E_P],\quad w=Jv,\qquad \chi(v,w)=-1 .
+\]
+$v$ は $P$ によらず、$Jw=-v-w$ である。
+$\Ktop^1(\cC_F)$ は階数 $170$ であり、
+その有理 Hodge 構造は捻りを除き $H^7(X,\Q)$ である。
+\end{proposition}
+\begin{proof}
+位相的 $K$ 群の加法性、Euler 形式と Hodge 構造との両立は
+\cite[Theorem~5.1, Lemma~5.2, Proposition~5.4]{SVPerry}を使う。
+主定理\ref{sv:thm:dt}の証明で見た捩れの消滅と
+\eqref{sv:eq:window} により、偶数部分の階数は $8-6=2$ である。
+奇数部分は $X$ の奇数位相的 $K$ 群全体であり、
+奇数コホモロジーは中間にしかない。
+Jacobian 環は九変数の二次式の正則列による商なので、
+留数表示で Hodge 数は $(1,84,84,1)$ となる。
+$v$ の存在と $P$ によらないことも主定理\ref{sv:thm:dt}の証明による。
+三次元 Calabi--Yau 性から Euler 形式は交代的であり、
+系\ref{sv:cor:ext}より $v,w$ の上での行列は
+$\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ である。
+従って $v,w$ は偶数部分の整基底であり、
+$K_0$ からの写像の核はちょうど Euler 形式の根基である。
+$J$ は三乗が恒等で $v$ を $w$ に送るので、$1+J+J^2=0$ がこの格子で成り立つ。
+\end{proof}
+
+\begin{proposition}\label{sv:prop:cartan}
+Iliev--Manivel \cite[Propositions~3.3, 5.2, Corollary~5.3]{SVIM} の
+Cartan 表示からの階数九の束を $B_X$ と書く。
+$\Ku(X)$ の二つの対象 $B_X(-2),B_X(-1)$ を
+\eqref{sv:eq:window} のために一度捻ると、
+$\Knum(\cC_F)$ で
+\[
+                    [B_X(-1)]=3w,\qquad [B_X]=3J^2v
+\]
+となる。従ってこれらの生成する部分格子は $3\Knum(\cC_F)$ である。
+\end{proposition}
+\begin{proof}
+$o(t)=\binom{t+8}{8}-\binom{t+5}{8}$ は $\OO_X$ の Hilbert 多項式である。
+\cite[Proposition~3.3]{SVIM} の $B_X$ の Hilbert 多項式に
+次の恒等式を適用する。
+\[
+   27\binom{t+7}{7}=3\binom{t+2}{3}
+       -3o(t-3)+15o(t-2)-30o(t-1)+27o(t).
+\]
+$X$ の偶数有理コホモロジーは超平面類の冪で張られるので、
+Riemann--Roch によって Hilbert 多項式は数値類を決める。
+右辺の初項は $3[\OO_P(-1)]$ に対応し、
+残りの項は $t$ を $t-1$ に置き換えても全て $\pi$ で消える。
+$\OO_P(-1),\OO_P(-2)$ の非負次数の切断加群はそれぞれ
+$S_P(-1),S_P(-2)$ であり、高次コホモロジーもない。
+\eqref{sv:eq:orlov}より
+$[B_X]=3J^{-1}v$、$[B_X(-1)]=3J^{-2}v$ となる。
+\end{proof}
+
+従って \cite[Corollary~5.3 の直後]{SVIM} の二つの行列の非対角成分の
+絶対値 $9$ はこの計算と一致する。
+そこでの二つの類を基底とする記述は有理数上の数値群で成立する。
+整係数の数値群では指数は九であり、
+代数的 $K_0$ 自身は有理化しても無限次元である
+\cite[Proposition~7.5]{SVWu}。
+
+\subsection{自己同値の作用}
+
+三次元球面対象 $A$ について、球面捻り $T_A$ を
+\[
+       \RHom(A,C)\otimes A\longrightarrow C\longrightarrow T_A C
+\]
+で定める。これは自己同値であり $T_A A=A[-2]$ である。
+Seidel--Thomas \cite[Proposition~2.10]{SVST} の評価と余評価による証明は、
+ここでも dg 圏の関手の錐を使って適用できる。
+実際、射の全コホモロジーは有限次元で、必要な完全対は Serre 双対性で与えられる。
+逆関手は $C\to\RHom(C,A)^\vee\otimes A$ のファイバーである。
+
+\begin{proposition}\label{sv:prop:sl2}
+$Y_F$ が孤立した被約点 $P$ を持てば、自己同値群から
+$\SL_2(\ZZ)$ への数値作用は全射である。
+奇数位相的 $K$ 群に恒等に作用する自己同値だけを取っても全射である。
+\end{proposition}
+\begin{proof}
+球面捻りの偶数位相的 $K$ 群での作用は
+\[
+                         x\longmapsto x-\chi([A],x)[A]
+\]
+である。奇数部分では補正が一点の奇数位相的 $K$ 群を通るので消える。
+$A=E_P,JE_P$ に対し、順に基底 $(v,w)$ で
+\begin{equation}\label{sv:eq:sl2}
+        \begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+        \begin{pmatrix}1&0\\-1&1\end{pmatrix}
+\end{equation}
+を得る。これらは Euclid の互除法により $\SL_2(\ZZ)$ を生成する。
+\end{proof}
+
+\begin{proof}[主定理\ref{sv:thm:twists}の Hodge 等長群の主張の証明]
+Hodge 等長群は偶奇と Euler 形式を保つ整自己同型を考える。
+偶数部分は全て Hodge 型であり、その等長群は $\SL_2(\ZZ)$ である。
+非常に一般の $X$ で $H^7(X,\Q)$ の Hodge 自己準同型はスカラーのみである。
+実際、分母を払って自己準同型の変動に
+Cattani--Deligne--Kaplan \cite[Theorem~1.1]{SVCDK}を用いる。
+長さの上限を固定した Hodge 類の空間は底の上で有限である。
+底を支配しない成分の像と支配する被約成分の非エタール部分の像を、
+全ての整数の上限について除く。残った点での準同型は
+Hodge 型を保ったまま全方向へ平坦に延びるので、
+無限小 Hodge 変動と可換である。
+
+$R_F=S/(\partial F)$ とすると、留数表示は
+$H^{5,2}, H^{4,3}, H^{3,4}, H^{2,5}$ を
+$(R_F)_0,(R_F)_3,(R_F)_6,(R_F)_9$ と同定する。
+全方向での微分は非零定数倍を除けば $(R_F)_3$ の乗法である
+\cite[式 (4), Theorem~0.5]{SVVoi}。
+最初の一次元空間にこの乗法を反復して各成分を張れるため、
+最初のスカラーは全体のスカラーとなる。従って等長なものは $\pm1$ である。
+
+一般の $X$ では系\ref{sv:cor:spheres}により命題\ref{sv:prop:sl2}を適用できる。
+両方の偶奇で負号を与える $[1]$ を加えると、
+任意の組 $(g,\pm1)$ が実現される。
+\end{proof}
+
+\subsection{二種類の球面捻りの積}
+
+以後、系\ref{sv:cor:spheres}の一般の $X$ を取り、
+$A_i=E_{P_i}$、$B_i=JA_i$ と書く。
+
+\begin{proposition}\label{sv:prop:braid}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $T_{A_i}$ は自由アーベル群 $\ZZ^D$ を生成する。
+この群の中で全位相的 $K$ 群への作用が自明な部分は
+指数の和が零の $\ZZ^{D-1}$ である。
+\item $i\ne j$ とし $A=A_i$、$B'=B_j$、$a=T_A$、$b=T_{B'}$ とする。
+$a,b$ は三本の組紐群
+$B_3=\langle a,b\mid aba=bab\rangle$ を生成する。
+その中で代数的 $K_0$ への作用が自明な部分も、
+全位相的 $K$ 群への作用が自明な部分も、ともに
+$\langle(ab)^6\rangle\simeq\ZZ$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) は直交性から従う。実際、球面捻りの共役は対象を移した球面捻りなので、
+直交すれば可換である。
+$\prod T_{A_i}^{m_i}$ は $A_i$ を $A_i[-2m_i]$ に移す。
+全ての射の全次元が有限であるから、零でない対象は非自明な周期を持たない。
+作用の核は \eqref{sv:eq:sl2} の第一の行列から読める。
+
+(ii) では系\ref{sv:cor:ext}と双対性により
+$\RHom(A,B')=\C[-1]$、$\RHom(B',A)=\C[-2]$ である。
+従って
+\[
+                     aB'\simeq b^{-1}A,\qquad
+                     bA\simeq a^{-1}B'[-1] .
+\]
+第一の式は $A[-1]\to B'$ の零でない射の錐を、
+第二の式は $B'[-2]\to A$ の零でない射の錐を取って得る。
+第一の式より $aba^{-1}=b^{-1}ab$ であり、組紐関係を得る。
+これは \cite[Theorem~2.17]{SVST} の二対象の場合である。
+さらに $\Delta=aba=bab$ とすると
+\[
+    \Delta A=B'[-3],\qquad \Delta B'=A[-2],\qquad
+    \Delta^2 A=A[-5],\qquad \Delta^2 B'=B'[-5] .
+\]
+数値作用は \eqref{sv:eq:sl2} であり、
+$\Delta^2=(ab)^3$ は $-1$ で作用する。
+抽象組紐群を $\Delta^2$ で割ると、生成元 $\Delta,ab$ の位数がそれぞれ
+二、三の自由積になり、これらの行列で $\operatorname{PSL}_2(\ZZ)$ に同型に写る。
+従って数値作用の核は $\Delta^4$ の生成する巡回群である。
+$\Delta^4$ は $A$ を $A[-10]$ に写すので、組紐群の作用は忠実である。
+
+最後に、$\chi(A,B')=-1$ なので
+$K_0(\cC_F)$ は $[A],[B']$ の張る部分とその直交補に整係数で直和分解する。
+$a,b$ は後者を固定し、前者で数値作用と同じ二つの行列を与える。
+奇数位相的 $K$ 群への作用はどちらも自明である。これで両方の核が決まる。
+\end{proof}
+
+添字が同じときには $\dim\Hom(A_i,B_i)=4$ であるから、
+(ii) の議論に $i=j$ を代入できない。二つの数値行列が同じであっても、
+捻り自体の間の関係には射の全次数を調べる必要がある。

@@ -1,0 +1,305 @@
+% !TEX root = ../cubic-sevenfold.tex
+\section{安定性条件の連結成分}\label{sv:sec:stability}
+
+数値的 Bridgeland 安定性条件の空間を $\operatorname{Stab}_{\mathrm{num}}(\cC_F)$ と書く。
+次の二つの入力には Wu \cite[Theorem~1.1, Proposition~7.5]{SVWu} を使う。
+この空間は空でなく、その各連結成分は
+$\widetilde{\GL}_2^+(\mathbb R)$ の一つの軌道である。
+Wu は \cite[Proposition~7.8]{SVWu} で一つの球面捻りの非零冪が
+全ての成分を動かすことも示している。
+ここでは複数の捻りの積を考え、特に $K_0$ に自明に作用する群を調べる。
+
+\subsection{二つの有界性}
+
+$\sigma$ を安定性条件とする。$0\ne C\in\cC_F$ の
+Harder--Narasimhan 因子の最大・最小の位相を $\phi^\pm(C)$ と書く。
+自己同値 $\Phi$ が $\sigma$ の属する成分を保てば、
+狭義単調増加で $f(t+1)=f(t)+1$ を満たす関数 $f$ があって、
+$\Phi$ は位相 $t$ の半安定対象を位相 $f(t)$ の半安定対象に移す。
+従って
+\begin{equation}\label{sv:eq:phases}
+    \phi^\pm(\Phi^n C)=f^n(\phi^\pm(C)),\qquad
+    \phi^+(\Phi^n C)-\phi^-(\Phi^n C)
+                     \le\lceil\phi^+(C)-\phi^-(C)\rceil .
+\end{equation}
+
+\begin{lemma}\label{sv:lem:width}
+$\Phi$ が一つでも成分を保つとする。
+任意の固定した二対象 $U,C$ に対し
+\[
+             \{p\in\ZZ:\Hom(U,\Phi^n C[p])\ne0\}
+\]
+の幅は $n$ によらず有界である。空集合の幅を零とする。
+\end{lemma}
+\begin{proof}
+射があれば、半安定因子の位相の順序と Serre 双対性から
+\[
+       \phi^-(U)-\phi^+(\Phi^n C)
+             \ \le\ p\ \le\
+       \phi^+(U)-\phi^-(\Phi^n C)+3
+\]
+である。\eqref{sv:eq:phases}より結論を得る。
+\end{proof}
+
+\begin{lemma}\label{sv:lem:positive}
+有限個の三次元球面対象の正の捻りの積 $\Phi$ を考える。
+それらが生成する厚い部分圏が真に小さく、
+ある零でない対象 $C$ に対して $\Phi C=C[-m]$、$m\ge1$ ならば、
+$\Phi$ はどの成分も保たない。
+\end{lemma}
+\begin{proof}
+一つの捻りに対する \cite[Proposition~7.8]{SVWu} の議論を用いる。
+成分を保つならば $t=\phi^+(C)$ で $f(t)=t-m$ である。
+従って $[t,t+1)$ で $f(s)<s$ であり、周期性から全ての $s$ でそうなる。
+任意の半安定対象 $D'$ に対し $\Hom(D',\Phi D')=0$ を得る。
+一方、各捻りの自然な射を合成して $D'\to\Phi D'$ を得る。
+各段階の錐は指定した部分圏に属するので、八面体公理から合成の錐もそうである。
+この錐には $D'[1]$ が直和因子として現れるので、
+全ての半安定対象が部分圏に入り、有限の Harder--Narasimhan 濾過により
+全ての対象が入ってしまう。
+\end{proof}
+
+\begin{proposition}\label{sv:prop:abelian}
+命題\ref{sv:prop:braid}(i) の $\ZZ^D$ は連結成分の集合に自由に作用する。
+(ii) の $\langle(ab)^6\rangle$ も自由に作用する。
+\end{proposition}
+\begin{proof}
+$\prod_i T_{A_i}^{m_i}$ が成分を保つなら
+$f(\phi^+(A_i))=\phi^+(A_i)-2m_i$ である。
+二つの位相を整数だけ動かして距離を一未満にすると、
+像の距離も一未満だから全ての $m_i$ は等しい。
+共通の値が零でなければ逆を取って正としてよい。
+(ii) の場合も逆を取ることにより正の冪だけ考えればよい。
+前者では $A_i$ の任意の一つが、後者では $A$ が負に移動する。
+
+いずれの場合も捻りに使った対象の直和の dg 自己準同型環は
+負次数のコホモロジーを持たず、零次は $\C$ の有限直積である。
+従って Keller--Nicolás \cite[Theorem~8.1]{SVKN} を適用できる。
+これらの生成する厚い部分圏は有限個の単純対象を持つ長さ有限の心を備えた
+有界 $t$ 構造を持つので、$K_0$ は有限生成である。
+\cite[Proposition~7.5]{SVWu} により全圏はそうでない。
+補題\ref{sv:lem:positive}から結論を得る。
+\end{proof}
+
+\subsection{同じ線型空間の二つの捻り}
+
+今度は $A=A_i$、$B'=B_i[-1]$ と置く。
+シフトは球面捻りを変えない。
+$a=T_A,\ b=T_{B'}$ として、これらの間の射を
+\[
+    H_q(U,C)=\sum_{p\in\ZZ}\dim\Hom(U,C[p])\,q^p
+                \qquad(q>0)
+\]
+で測る。表 \eqref{sv:eq:table} と双対性から
+\begin{equation}\label{sv:eq:h}
+       H_q(A,B')=4q+5q^2,\qquad H_q(B',A)=5q+4q^2 .
+\end{equation}
+従って二つの捻りが自由群を生成すること自体は
+Volkov \cite[Theorem~2.7]{SVVol} および
+Barbacovi--Kikuta \cite[Theorem~5.2]{SVBK} の結果からも従う。
+連結成分への作用を調べるには、総次元に加えて次数の幅が要る。
+
+\begin{lemma}\label{sv:lem:weighted}
+$(U,V')=(A,B')$ または $(B',A)$ とし、
+$x=H_q(U,C),\ y=H_q(V',C)$ と置く。
+$m\ne0$、$s=\operatorname{sgn}(m)$、$C'=T_{V'}^m C$ とし、
+$x',y'$ は $C'$ に対する同じ量とする。
+$c=H_q(U,V')/(1+q^3)$ とすると
+\begin{equation}\label{sv:eq:ineq}
+       y'=q^{2m}y,\qquad
+       x'\ge c q^{2m}y+ q^{-s}(cy-x) .
+\end{equation}
+また $q=1$ なら $x'\le x+9|m|y$ である。
+\end{lemma}
+\begin{proof}
+第一式は $T_{V'}^{-1}V'=V'[2]$ から従う。
+$P'$ を $\thick(V')$ の任意の対象とする。
+\cite[Theorem~8.1]{SVKN} によるこの圏の有界 $t$ 構造の心は、
+単純対象が $V'$ 一つで、$\Ext^1(V',V')=0$ により半単純である。
+そのコホモロジーが第 $j$ 次で $V'$ の $n_j$ 個の直和であるとし、
+$r(q)=\sum n_j q^j$ と置く。このとき
+\[
+     H_q(U,P')=H_q(U,V')r(q),\qquad
+     H_q(V',P')\le (1+q^3)r(q).
+\]
+実際、切断による濾過の第 $j$ 項に加える商は $V'[-j]^{n_j}$ である。
+$U$ からの射はこの商に対して次数 $j+1,j+2$ にしかない。
+前の段階には次数 $j+1$ 以下の射しかないため、
+長完全列でこの商からの連結写像は零である。第二式は長完全列からの上界である。
+
+$m>0$ とし、捻りの射の合成を使って
+\[
+                      P'\longrightarrow C\longrightarrow C'
+\]
+という三角を作る。$P'\in\thick(V')$ である。
+$V'$ からの射に対して $C\to C'$ は全次数で零を誘導する。
+最初の捻りの評価が全ての射を含むからである。従って
+\[
+      H_q(V',P')=y+q y',\qquad
+      x+q x'\ge H_q(U,P')\ge c(y+qy').
+\]
+これで正の場合の下界が出る。
+負の場合は $C'$ から $C$ へ正の捻りを取って
+$x'+q x\ge c(y'+qy)$ を用いる。
+$q=1$ での上界は各一回の捻りの三角と \eqref{sv:eq:h} による。
+\end{proof}
+
+\begin{proposition}\label{sv:prop:words}
+$a,b$ の交代する非零冪からなる巡回的に簡約した語を $\Phi$ とする。
+両方の文字が現れるとし、各冪の指数を順に $m_1,\ldots,m_l$ と書く。
+\begin{equation}\label{sv:eq:growth}
+                 \prod_{j=1}^l\frac{2^{|m_j|}}{1+9|m_j|}>1
+\end{equation}
+ならば、$\Phi$ はどの連結成分も保たない。
+\end{proposition}
+\begin{proof}
+$q=1,2,1/2$ を同時に扱う。この三つの値では
+\eqref{sv:eq:h} より $c\ge26/9$ である。
+補題\ref{sv:lem:weighted}で $x\le y/2$、$y>0$ なら
+\begin{equation}\label{sv:eq:step}
+         x'\ge 2y',\qquad x'\ge\max(1,q^{2m})y
+\end{equation}
+となる。実際、$q^{-s}(c-1/2)>1$ である。
+最初に作用させる文字の対象が $V'$ のとき、$C=U$ から始めると
+$x=1+q^3$、$y=H_q(V',U)$ なので仮定を満たす。
+次に作用する文字では $U,V'$ が入れ替わるため、
+\eqref{sv:eq:step} の仮定が再び満たされる。
+これを $\Phi^n$ に対して右から一つずつ使う。
+
+ある非零の Laurent 多項式 $H$ の係数が非負なら、
+その零でない項の次数の幅を $d(H)$ として
+\[
+             \frac{H(2)H(1/2)}{H(1)^2}\le 2^{d(H)}
+\]
+である。各段階で、現在の文字の対象 $V'$ からの射の多項式を
+次の文字の対象 $U$ からのものに移すと、左辺の比は
+\eqref{sv:eq:step} と $q=1$ での上界により
+少なくとも $\big(2^{|m|}/(1+9|m|)\big)^2$ 倍になる。
+従って \eqref{sv:eq:growth} の下では
+固定した二対象の間で一方に $\Phi^n$ を施したとき、射の次数の幅は非有界である。
+補題\ref{sv:lem:width}から結論を得る。
+\end{proof}
+
+\begin{theorem}\label{sv:thm:kernel}
+$g=b^2ab^2$、$u=a^{16}$、$v'=g a^{16}g^{-1}$ と置く。
+$\langle u,v'\rangle$ は階数二の自由群であり、
+数値的安定性条件の連結成分の集合に自由に作用する。
+この群の中で代数的 $K_0$ と全位相的 $K$ 群の両方への作用が自明な部分は、
+$u,v'$ の指数の総和が零の部分群である。
+この核は可算無限階数の自由群である。
+\end{theorem}
+\begin{proof}
+抽象自由群の非自明な語を共役して、二つの文字の非零冪が巡回的に交代するか、
+一つの文字の非零冪であるとしてよい。
+後者では命題\ref{sv:prop:abelian}に帰着する。
+前者では $a,b$ に展開すると、$a$ の指数の絶対値が $16$ 以上の各部分の間に、
+ちょうど一つの $g$ または $g^{-1}$ が入る。
+境界に簡約はなく、
+\[
+       \frac{2^{16}}{145}
+          \left(\frac{2^2}{19}\right)^2\frac{2}{10}>1 .
+\]
+$t\ge16$ で $2^t/(1+9t)$ は増加するので、
+命題\ref{sv:prop:words}により成分を保てない。
+空でない集合上のこの作用によって群に非自明な関係がないことも従う。
+
+$K_0$ では $[A],[B_i]$ の張る部分とその直交補に直和分解できる。
+前者での $a,b$ は \eqref{sv:eq:sl2} であり、$g$ の行列は
+$-a^{-1}$ の行列に等しい。後者での作用は全て恒等である。
+従って $u,v'$ は $K_0$ に同じ無限位数の作用を持ち、
+位相的 $K$ 群でも同じである。核は自由群から $\ZZ$ へ二つの生成元を
+ともに $1$ に送る写像の核である。
+$u$ と $v'u^{-1}$ を新しい自由基底に取ると、
+核は $u^n(v'u^{-1})u^{-n}$、$n\in\ZZ$ を自由基底に持つ。
+実際、この表示で生成することは $u$ の冪を右に寄せれば分かり、
+簡約した語では隣り合う異なる添字の間に $u$ の非零冪が残る。
+\end{proof}
+
+
+\subsection{関手の類と圏論的エントロピー}
+
+\begin{proposition}\label{sv:prop:entropy}
+定理\ref{sv:thm:kernel}の可算無限階数の自由群の各元 $\Phi$ は、
+完全自己関手の Grothendieck 群で
+\begin{equation}\label{sv:eq:motive}
+       [\Phi]=[\Id]\quad\text{in}\quad
+       K_0\big(\operatorname{Fun}^{\mathrm{ex}}(\cC_F,\cC_F)\big)
+\end{equation}
+を満たす。従って全ての加法的不変量に恒等に作用する。
+一方、$\Phi\ne\Id$ なら圏論的エントロピーは
+\[
+       h_0(\Phi)>0,\qquad
+       h_{\log 2}(\Phi)+h_{-\log 2}(\Phi)>2h_0(\Phi)
+\]
+を満たす。
+\end{proposition}
+\begin{proof}
+$\cC_F$ は滑らかで固有なので、完全関手を完全双加群で表してよい。
+$U,V'$ をそれぞれ $A,B'$ のどちらかとして
+\[
+                   C\longmapsto \RHom(U,C)\otimes V'
+\]
+の類を $p_{U,V'}$ と書く。これら四つの類の張る群は合成で閉じている。
+実際、二つの積は中間の二対象の Euler 数を係数とする同じ形の類である。
+球面捻りの類は $1-p_{U,U}$ であり、$p_{U,U}^2=0$ だから
+逆の類は $1+p_{U,U}$ である。よって $[\Phi]-1$ はこの群に入る。
+ところが四つの類の数値格子上の作用
+$x\mapsto\chi(U,x)[V']$ は、$[A],[B']$ が整基底で
+Euler 形式が完全であることから独立である。
+従って数値作用が自明なら \eqref{sv:eq:motive} を得る。
+Tabuada \cite[\S6, Théorème~6.1]{SVTab}の普遍性により
+全ての加法的不変量についての主張が従う。
+
+次に $\Phi\ne\Id$ とする。共役してもエントロピーは変わらない。
+定理\ref{sv:thm:kernel}の証明で一つの文字の冪の場合は
+数値作用が自明でないため除かれる。
+従って $\Phi$ は \eqref{sv:eq:growth} を満たす巡回的に簡約した
+$l$ 個の非零冪の積と考えられる。
+$A,B'$ を直和因子に含む古典的生成元 $G'$ を取る。
+Dimitrov--Haiden--Katzarkov--Kontsevich
+\cite[Definition~2.4, Theorem~2.6]{SVDHKK}により
+\[
+               h_t(\Phi)=\lim_{n\to\infty}\frac1n
+                      \log H_{\exp(-t)}(G',\Phi^n G')
+\]
+である。
+$q=1$ で \eqref{sv:eq:ineq} の下界は $9y-x$ なので、
+命題\ref{sv:prop:words}の反復の各段階で
+$x'\ge(17/2)y$ である。従って $h_0(\Phi)\ge l\log(17/2)$ となる。
+また、$q=2,1/2$ の \eqref{sv:eq:step} から
+\[
+             h_{\log 2}(\Phi)+h_{-\log 2}(\Phi)
+                          \ \ge\ 2\sum_j |m_j|\log 2
+\]
+である。
+
+一方、$H_1(A,C)$ と $H_1(B',C)$ の最大値は
+一つの冪を作用させるごとに高々 $1+9|m|$ 倍となる。
+$C$ を $G'$ から始め、$H_1(G',C)$ の増分も同時に調べる。
+各冪による増分は、捻りの三角によって
+\[
+            |m|\,H_1(G',V')\,H_1(V',C)
+\]
+以下である。ここで $V'$ はその段階で捻る対象であり、
+$H_1(V',C)$ はその冪を作用させる間は変わらない。
+これらの上界を加えると、
+$H_1(G',\Phi^nG')$ は $\prod_j(1+9|m_j|)^n$ の定数倍以下となる。
+実際、各段階の $9|m|$ とそれ以前の積を掛けたものは、
+その段階の積と直前の積の差である。
+従って $h_0(\Phi)\le\sum_j\log(1+9|m_j|)$ であり、
+\eqref{sv:eq:growth} から求める狭義不等式を得る。
+\end{proof}
+
+\begin{proof}[主定理\ref{sv:thm:twists}の残りの主張の証明]
+命題\ref{sv:prop:braid}、命題\ref{sv:prop:abelian}と
+定理\ref{sv:thm:kernel}、命題\ref{sv:prop:entropy}を合わせる。
+\end{proof}
+
+\begin{remark}
+同じ $P$ の二つの捻りを用いる定理\ref{sv:thm:kernel}と命題\ref{sv:prop:entropy}には
+$Y_F$ が孤立した被約点を一つ持てば十分である。
+実際、一つの文字の冪については補題\ref{sv:lem:positive}をその一点だけに適用すればよい。
+また、関手の類とエントロピーの計算は安定性条件の存在を使わない。
+両方の文字が現れる巡回的な語が自明でないことは、
+$q=1$ の総次元の増大だけでも従う。
+\end{remark}
