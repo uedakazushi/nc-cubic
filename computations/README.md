@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v169。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v170。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -291,6 +291,8 @@ python3 computations/verify_diagonal_low.py --all-sectors
 `python3 computations/verify_cubic_unitary.py` は [定理6.1](../papers/sections/partners_unitary.tex) の特殊値と有限体上の解、[定理9.1](../papers/sections/partners_twenty.tex) の II で三と互いに素な場合の二重剰余を照合する。SymPy と上記の標識付き質量の計算を使う。関数 unitary_mass は行列式と Eisenstein 整数環上の各素点での最小生成元数を受け取り、符号など定理の入力条件を仮定する。
 
 `python3 computations/verify_cubic_twenty.py` は SymPy を使用し、[補題7.1](../papers/sections/partners_symmetry.tex) の重複度と [定理9.1](../papers/sections/partners_twenty.tex) の二型を調べる。三の部分を分離せず判別群上で直交補を鏡映により移し、二重剰余の軌道と安定群を数える。[主定理 F と定理10.2](../papers/sections/partners_twists.tex) について、限られた範囲で原始等方元の可除性を直接列挙し、捩れのない K3 曲面の表示数は別の二重剰余で検算する。
+
+`python3 computations/verify_cubic_flags.py` は SymPy で整数を素因数分解し、[主定理 G の積公式](../papers/sections/partners_flag_products.tex) と [定理11.1](../papers/sections/partners_flags.tex) の等方元を二回選ぶ方法を比べる。後者は素数ごとに分けず、判別群全体で上格子、二本の半直線の交換、Hodge 等長群による軌道を直接計算する。
 
 ## 三乗根交換型の可換実現
 

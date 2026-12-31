@@ -200,3 +200,24 @@ $\Ku(X)$ はどの捩れ K3 曲面の導来圏とも同値でない。
 特に系\ref{cp:cor:Picardtwo}は Picard 数二の K3 曲面から出発して
 巡回三重被覆が存在するための判定を与える。
 捩れのない表示の個数は、偏極を指定した場合も定理\ref{cp:thm:K3}で求める。
+
+\begin{maintheorem}[位数ごとの表示数]\label{cp:thm:flagproduct}
+主定理\ref{cp:thm:twist}で許される位数 $b$ ごとに、
+$\Ku(X)\simeq D^b(S,\alpha),\ \operatorname{ord}(\alpha)=b$
+となる組 $(S,\alpha)$ の同型類の個数を $F_b(T)$ とする。
+$s=\sqrt d$ とすると
+\[
+        2g_T F_b(T)=
+            \prod_{p\mid s} C_p+\prod_{p\mid s} R_p
+                   +6\mathbf{1}_{s=4}+16\mathbf{1}_{s=9}.
+\]
+二種類の局所因子は $p,v_p(s),v_p(b)$ のみで決まり、
+式\eqref{cp:eq:flag-split}--\eqref{cp:eq:flag-ram}で与えられる。
+\end{maintheorem}
+
+第一の積は有限二次形式で二度等方元を選ぶ個数である。
+第二の積は Néron--Severi 格子に平方 $-2$ の元がある場合の補正である。
+例えば定理\ref{cp:thm:example}の II で $k=3,\ g_T=6$ の場合、
+三つの巡回三次四様体と、位数三の Brauer 類を持つ四つの捩れ K3 曲面とが
+同じ圏を与え、捩れのない K3 曲面の表示はない。
+系\ref{cp:cor:flagasy}では、捩れ K3 曲面の表示数が $d^{3/4+o(1)}$ となる系列を得る。

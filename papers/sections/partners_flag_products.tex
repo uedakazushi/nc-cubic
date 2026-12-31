@@ -1,0 +1,212 @@
+% !TEX root = ../cubic-partners.tex
+\section{捩れの位数ごとの積公式}\label{cp:sec:products}
+定理\ref{cp:thm:example}の同値な条件の下で、
+$b$ は主定理\ref{cp:thm:twist}で現れる位数とする。
+各 $p\mid s$ について
+\[
+       l=v_p(s),\qquad j=v_p(b),\qquad t=l-j,\qquad
+       \phi_i=\varphi(p^i)\quad(\phi_0=1)
+\]
+と置く。$C_p,R_p$ を以下の表で定める。
+
+\textbf{分裂素数、および $p=3,\ l=1$}\enspace
+\begin{equation}\label{cp:eq:flag-split}
+ \begin{array}{c|cc}
+                 & C_p & R_p\\ \hline
+ j=0             & 2\phi_l &0\\
+ t=0             & 2\phi_l &2\phi_l\\
+ j,t>0           & (2P_j-U_j)\phi_t&U_j
+ \end{array}
+ \qquad
+ \begin{array}{c|cc}
+              &P_j&U_j\\ \hline
+ j<t&p^{2j}-p^{2j-2}&0\\
+ j=t&p^{2j}-p^{2j-2}&\phi_j^2\\
+ j>t&2p^t\phi_j&2\phi_t\phi_j
+ \end{array}
+\end{equation}
+
+\textbf{惰性の素数}\enspace $p\equiv2\bmod3$ では $l=2j$ であり、
+\begin{equation}\label{cp:eq:flag-inert}
+            C_p=(p^{2j}-p^{2j-2})\phi_j,\qquad
+            R_p=p^{2j}-p^{2j-2}.
+\end{equation}
+
+\textbf{$p=3,\ l\ge2$}\enspace
+\begin{equation}\label{cp:eq:flag-ram}
+ R_3=0,\qquad
+ C_3=
+ \begin{cases}
+       8\cdot3^{j-1}\phi_j^2 & l=2j,\\
+       2\cdot3^j\phi_j\phi_t & l=2j+1,\\
+       2\cdot3^t\phi_j\phi_t & l=2j-1.
+ \end{cases}
+\end{equation}
+
+\subsection{局所的な数え方}
+$q_T/2$ という規約を維持する。
+最初に $x$ を選んだ後、$Y=A_{x,p}$ の位数は $p^{2t}$ である。
+$t>0$ で $y\in I_{p^t}(Y)$ があるとき、前節の構成により $Y$ は
+$J_{p^t,c}$ の判別形式の符号を変えたものと同型になる。
+
+\begin{lemma}\label{cp:lem:second}
+この場合、第二の等方元の個数は
+\[
+     |I_{p^t}(Y)|=
+       \begin{cases}
+            \phi_t & p\nmid c,\\
+            2\phi_t & p\mid c.
+       \end{cases}
+\]
+$p\nmid c$ の場合は全てが $y$ の単元倍であり、
+$y$ を $a y$ に換えると $c$ は法 $p^t$ で $a^{-2}c$ に変わる。
+\end{lemma}
+\begin{proof}
+位数 $p^t$ の元の代表を $(u e+v f)/p^t$ と書く。
+$u,v$ は法 $p^t$ で取り少なくとも一方は単元とする。
+双対に入り等方的となる条件は
+\[
+          p^t\mid 2cv,\qquad p^{2t}\mid v(p^t u+cv)
+\]
+である。$v=0$ なら $\phi_t$ 通りである。
+$v$ が単元なら $c=0$ のときに限り可能で、そのとき $u=0$ である。
+$0<v_p(v)<t$ なら $u$ は単元で、
+$i=v_p(c)$ に対し $0<i<t,\ v_p(v)=t-i$ が必要である。
+このとき $v$ は $\phi_i$ 通りで、$u\equiv-cv/p^t\bmod p^i$ を満たす
+$u$ は $p^{t-i}$ 通りである。従ってこれも $\phi_t$ を与える。
+最後の主張は式\eqref{cp:eq:ray}で $z$ を単元の逆数倍すればよい。
+\end{proof}
+
+従って $C$ は局所的な二段の選択数の積である。
+$R$ も、各素点で $c\equiv-1\bmod p^t$ を課した個数の積となる。
+実際 $m=p^t m'$ と置けば、局所成分 $y_p$ に対し
+$z$ の局所成分の $m'$ 倍を用いると、対は $-1/p^t$、
+局所的な $c$ は大域的な $c$ の法 $p^t$ での像である。
+特に $t=0$ では第二の選択と合同条件はいずれも自明である。
+以下、$t>0$ で $c$ が単元となる $x$ ごとに $y$ を一つずつ選び、
+その $c$ が単元全体を同じ回数ずつ通るとする。
+このとき、これらの $x$ が $R_p$ に与える寄与はちょうどその $x$ の総数である。
+実際、各単元 $a$ に対して $c=-a^2$ となるものを数えてから $a$ を動かせばよい。
+$p=2$ でも同じ議論が使える。
+
+\subsection{三つの局所計算}
+\begin{proof}[主定理\ref{cp:thm:flagproduct}の証明]
+命題\ref{cp:prop:burnside}によって、三つの表を示せばよい。
+
+\textbf{分裂する場合}\enspace
+$p\equiv1\bmod3$ では $P$ は分裂する。
+$p=3,\ l=1$ でも $k$ がノルムであるから $k\equiv1\bmod3$ であり、
+三の部分は分裂する。従って
+\[
+                     A_p=(\ZZ/p^l)^2,\qquad Q(u,v)=uv/p^l
+\]
+と書ける。$j=0$ または $t=0$ なら、位数 $p^l$ の等方元は
+二本の座標軸の原始元であるから表の最初の二行を得る。
+$j=0$ では $c=0$ である。
+
+$j,t>0$ なら $x=p^t(u,v)$ とし、$u,v$ を法 $p^j$ で取る。
+少なくとも一方が単元で $p^{\max(0,j-t)}\mid uv$ となるのが条件である。
+従ってその個数は表の $P_j$ である。必要なら座標を交換して
+$u$ が単元としてよい。$w=v/u$ と置くと $x$ の生成する部分群は
+$p^t(1,w)$ で生成される。$A_{x,p}$ では
+\[
+      y=[(0,p^j)],\qquad z=[(-1,w)],\qquad c=-p^{t-j}w\bmod p^t
+\]
+と取れる。ここで $y$ は位数 $p^t$ の等方元であり、
+$z$ は式\eqref{cp:eq:ray}の取り直し前の元である。
+$c$ が単元となるのは $j=t$ で $u,v$ がともに単元の場合と、
+$j>t$ で一方の付値がちょうど $j-t$ の場合である。
+その個数は表の $U_j$ となり、$c$ は単元の間で一様である。
+よって補題\ref{cp:lem:second}から式\eqref{cp:eq:flag-split}を得る。
+
+\textbf{惰性の場合}\enspace
+$l=2j$ なので $A_p$ は $(\ZZ/p^{2j})^2$ で
+$Q(v)=a N(v)/p^{2j}$ と書ける。ここで $a$ は単元、
+$N(v)=v_1^2-v_1v_2+v_2^2$ である。
+$x=p^j v$ は $v$ が法 $p^j$ で原始的なら全て使える。
+$\det(v,w)=1$ となる局所基底を取り、$y=[p^j w]$ とする。
+$y$ は位数 $p^j$ の等方元である。
+$N$ の付随する双線型対に関して $v,w$ とそれぞれ $0,-1/a$ で
+対になる元 $z$ を取れば、式\eqref{cp:eq:ray}の取り直し前の元となる。
+この基底での Gram 行列の逆行列から
+\[
+                         c=a N(z)=N(v)/(3a)\bmod p^j
+\]
+となる。$N$ は不分岐二次拡大のノルムであり、これは単元の間で一様である。
+従って式\eqref{cp:eq:flag-inert}を得る。
+
+\textbf{分岐する場合}\enspace
+$p=3,\ l\ge2$ では II であり、$k$ の三以外の部分は法三で一となる。
+従って $A_3$ は指数 $1,l-1,l$ の三つの巡回群の直和で
+\[
+              Q(r,u,v)=-r^2/3+u^2/3^{l-1}+v^2/3^l
+\]
+と書ける。ここで $r$ はこの計算だけの法三の座標である。
+局所格子 $D$ に二次形式 $\operatorname{diag}(-3,3^{l-1},3^l)$ を入れる。
+Gram 行列はその二倍である。
+$x=(r,u,v)$ による上格子 $D_x$ は
+$w=(r/3,u/3^{l-1},v/3^l)$ を加えて得られ、その判別形式が $Y$ である。
+
+$r\ne0$ のときは第一基底元と $w$ が単模な平面を張り、
+二次形式の行列式は法三で $-1$ である。
+$D_x$ の二次形式の行列式は平方単元倍を除き $-3^{2t}$ なので、
+$Y$ は位数 $3^{2t}$ の巡回群で、形式は $z^2/3^{2t}$ と書ける。
+よって第二の元は $\phi_t$ 通りで $c$ は平方単元である。
+ここでは $t\ge1$ に注意する。
+$r=0$ のとき、残る二座標の上格子の二次形式が単元を表せば、
+その行列式から $Y$ の形式は
+\[
+                  -a^2/3+b^2/3^{2t-1}
+\]
+となる。ただしこれは表した単元が平方単元である場合であり、
+以下の計算では常にそうである。$(1,3^{t-1})$ は位数 $3^t$ の等方元で、
+$Y$ は巡回でないため $3\mid c$ となる。従って第二の元は $2\phi_t$ 通りである。
+単元を表さない場合、$Y$ の長さは三となり、第二の元の選択はない。
+以上により $R_3=0$ でもある。
+
+主定理\ref{cp:thm:twist}により次の三場合だけを調べればよい。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $l=2j$ なら $u=3^{j-1}A,\ v=3^j B$ と書き、$A,B$ は法 $3^j$ で取る。
+等方条件は $A^2\equiv r^2\bmod3$ となる。
+$r\ne0$ の場合は $2\phi_j3^j$ 通りである。
+$r=0$ なら $3\mid A$ で $B$ は単元だから $3^{j-1}\phi_j$ 通りで、
+$w$ の二次形式の値は法三で一である。
+\item $l=2j+1$ なら $u=3^j A,\ v=3^{j+1}B$ と書き、$A,B$ は法 $3^j$ で取る。
+$r=0$ が必要であり、$w$ の二次形式の値は $A^2+3B^2$ となる。
+従って $A$ が単元の場合だけが寄与し、$\phi_j3^j$ 通りとなる。
+\item $l=2j-1\ge3$ なら $u=3^{j-2}A,\ v=3^{j-1}B$ と書き、
+$A,B$ は法 $3^j$ で取る。等方条件から $3\mid A$ で、
+位数の条件から $B$ が単元となり、$r\equiv\pm B\bmod3$ となる。
+従って $2\cdot3^{j-1}\phi_j$ 通りである。
+\end{enumerate}
+それぞれに第二の元の個数を掛ければ式\eqref{cp:eq:flag-ram}を得る。
+\end{proof}
+
+例えば II で $g_T=6$ とする。$k=9$ のとき位数三と九にそれぞれ六つの表示がある。
+$k=49$ のとき位数 $1,3,7,21,49,147$ に対して
+それぞれ $28,28,120,132,28,56$ の表示がある。
+
+\begin{corollary}\label{cp:cor:flagasy}
+主定理\ref{cp:thm:twist}で少なくとも一つの位数が現れるとする。
+$u(s)=\prod_p p^{\lfloor v_p(s)/2\rfloor}$ と置く。
+許される全ての $b$ について、$s\to\infty$ のとき一様に
+\[
+        F_b(T)=s^{1+o(1)}\gcd(b,s/b),\qquad
+        \sum_{b\ge1}F_b(T)=s^{1+o(1)}u(s).
+\]
+従って $s$ が平方数なら、全ての位数を合わせた表示数は $d^{3/4+o(1)}$ となる。
+この場合 $b=\sqrt{s}$ だけでも同じ増大率を与える。
+\end{corollary}
+\begin{proof}
+式\eqref{cp:eq:flag-split}--\eqref{cp:eq:flag-ram}の
+$C_p$ は絶対定数倍の範囲で $p^{l+\min(j,t)}$ である。
+また $0\le R_p\le C_p$ であり $g_T$ は有界である。
+従って第一式は $\omega(s)=o(\log s)$ から従う。
+第二式には約数の個数が $s^{o(1)}$ であることと、
+各素点で $\min(j,t)=\lfloor l/2\rfloor$ を達成する位数を同時に取れることを使う。
+後者は主定理\ref{cp:thm:twist}の位数の記述から分かる。
+\end{proof}
+
+例えば定理\ref{cp:thm:example}の I で $k$ を平方数に取ればよい。
+このとき同じ圏の三次四様体による表示は $d^{1/2+o(1)}$ 個である。
+捩れ K3 曲面による表示と三次四様体による表示の個数の比は非有界である。
