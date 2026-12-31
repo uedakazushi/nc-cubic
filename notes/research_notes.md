@@ -1,6 +1,6 @@
 # 現行研究ノート — 入口
 
-2026-12-31 / v180。[研究方針](../00_research_plan.md) を最初に読む。
+2026-12-31 / v181。[研究方針](../00_research_plan.md) を最初に読む。
 
 旧全称予想は否定されている。現在の中心課題は可換実現可能なクラスの特徴付け、実現 locus、実比較核の構成である。第一論文は [veronese-smoothing.tex](../papers/veronese-smoothing.tex) に置く。原稿の主張と、実行した検算・独立読解の範囲は [検証範囲](validation.md) を参照する。
 
@@ -14,7 +14,7 @@
 | [cubic-sevenfold.md](cubic-sevenfold.md) | 三次七様体の単純対象、障害理論と三次元線型空間の変形、球面捻りとエントロピー、超平面切断の有理同値、代数的 K 群と関手の類の中心拡大 |
 | [fano-monodromy.md](fano-monodromy.md) | 有限な Fano 問題のモノドロミーと分岐因子、七型の線型空間の差の Abel–Jacobi 像と代数的同値 |
 | [torelli-calabi-yau.md](torelli-calabi-yau.md) | 五次三様体と五変数の四次完全交叉、長さを制限した Hodge 写像、Calabi–Yau 超曲面での同値の作用 |
-| [torelli-spectrum.md](torelli-spectrum.md) | 三次七様体の復元、包含行列の特異値と等号、Lin–Zhang の問1.6、開条件と全点への移行 |
+| [torelli-spectrum.md](torelli-spectrum.md) | 三次七様体の復元、包含行列の特異値と等号、九変数の導分と濾過、Lin–Zhang の問1.6、開条件と全点への移行 |
 | [torelli-weights.md](torelli-weights.md) | エタール性の範囲全体での完全交叉と同型の復元、一次式を取り戻す線型方程式、表示の半安定な極限、純冪での三元集合、指数に上限のある単項式の倍元、五次以上の二項係数の比と重みの分類 |
 | [torelli-bilinear.md](torelli-bilinear.md) | 十二変数の二つの表示に共通の乗法の核、十三・十四変数での比較、次数ごとの増大、双線型関係の次元の下界、階数二からの持上げ |
 | [torelli-unmarked.md](torelli-unmarked.md) | 次数と変数数を指定しない次数付き行列因子化の分類、一般型での真の約数、二重被覆の対合、四次 K3 曲面と三次四様体 |

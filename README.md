@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v180。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v181。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十三稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -64,13 +64,15 @@
 
 **[Veronese 部分環と超曲面の Torelli 定理](papers/cubic-torelli.tex)**　$d\ge3$、$N(d-2)>4d-2$ とする。$N$ 変数の $d-1$ 次式 $N$ 本による Artin 完全交叉を、$d$ の倍数次の部分環から復元する。[定理1.2・6.18](papers/sections/torelli_higher_weights.tex)で指定した同型を $\mu_d$ を除いて一意に持ち上げ、次数付き可換代数のモジュライへのアフィンな開埋込みを得る。[§6 後半](notes/torelli-weights.md)は乗法を記録する部分空間の半安定な極限を使う。$d\mid N$ なら滑らかな複素 $d$ 次超曲面は無限小 Hodge 変動から決まり、非常に一般のものは原始有理 Hodge 構造から決まる。$N=d\ge6$ の Calabi–Yau 超曲面を含む。さらに[定理6.23](papers/sections/torelli_spectrum.tex)・[定理6.24](papers/sections/torelli_five_variables.tex)では三次七様体と五次三様体を扱う。この二例の無限小変動では一方に Fermat 点を含む開条件を課す。[定理1.4](notes/torelli-calabi-yau.md)では長さを制限した非零の原始整 Hodge 写像が、一方の Zariski 開条件の下で射影同型の整数倍であることを示す。非常に一般の点での有理 Torelli は [Lin–Zhang の問1.6](https://arxiv.org/abs/2611.05915v1) の全範囲で成立する。$3\le d\le N,\ N\ge5$ で三次四様体を除いて、全ての滑らかな点で回転を指定しない Ku（$d=N$ では導来圏）から復元できる。三次の $N=3k\ge9$ では[主稿 §30.18](papers/sections/torelli_boundary.tex)で同値の変形への作用、複数の行列式の境界での一意性と、符号型での無標識実現判定まで得る。[証明の点検](notes/cubic-torelli.md)・[bar 複体](computations/verify_torelli_bar.py)・[判別式](computations/verify_torelli_rank_one.py)・[入射対応](computations/verify_torelli_incidence.py)・[大きい部分空間の積](computations/verify_torelli_lifting.py)・[§6の三次の重み](computations/verify_torelli_weights.py)・[四次の重み](computations/verify_torelli_quartic_weights.py)・[五次以上の比較](computations/verify_torelli_higher_weights.py)・[等号の分類](notes/torelli-spectrum.md)・[包含行列](computations/verify_torelli_spectrum.py)・[五変数の検算](computations/verify_torelli_five_variables.py)・[§7の階数表](computations/verify_torelli_socle.py)・[§8の階数表](computations/verify_torelli_support.py)・[§9の階数表](computations/verify_torelli_filtered.cpp)・[§10の二つの階数表](computations/README.md)・[§11の三次式の消去](computations/verify_torelli_cubic_global.cpp)・[対称性](computations/verify_torelli_cubic_local.cpp)。
 
+**[九変数での連続対称性](papers/sections/torelli_nonscalar.tex)**　二次完全交叉 $A$ の三次 Veronese 部分環 $B$ に次数零の導分が二次元以上あれば、$B$ の任意の表示を $\mu_3$ を除いて一意に復元できる。[定理12.6の証明](notes/torelli-spectrum.md)では、三次の重みから一次の重みと[最小重みによる濾過](papers/sections/torelli_lowest.tex)を復元する。[例12.13](papers/sections/torelli_multiflag.tex)でテンソル積にも滑らかな三次式の勾配にも由来しない105次元の族を得る。[導分と積の検算](computations/verify_torelli_weights_nine.py)。
+
 **[次数と変数数を指定しない同値](papers/sections/torelli_unmarked.tex)**　$N\ge2,\ d\ge3$ の滑らかな複素超曲面について、次数付き行列因子化の圏を内部シフトの指定なしに分類する。四次 K3 曲面と三次四様体の成分の間では、同じ種類どうしも含め、整 Mukai 格子の Hodge 等長同型が同値の必要十分条件となる。その他では圏から次数、変数数、射影同型類まで復元する。$d>N$ でも互いに素の仮定はない。二変数四次と三変数六次では Serre 関手から二重被覆と被覆対合を取り出す。[証明の点検と先行結果](notes/torelli-unmarked.md)・[数値不変量の検算](computations/verify_torelli_parameters.py)。
 
 **[回転と整格子](papers/sections/torelli_lattice.tex)**　$N\ge2,d\ge3$ の滑らかな超曲面の次数付き行列因子化について、原始部分を除いた階数 $d-1$ の Euler 形式を決定した。[内部シフトを保つ同値](papers/sections/torelli_sum.tex)の全位相的 $K$ 群への作用は射影同型、一斉符号、内部シフトの冪の積である。$h=\gcd(N,d)=1$ なら全ての同値に適用できる。$N\ge4$、三次曲面を除き、非常に一般の点では [Hodge 等長群](papers/sections/torelli_isometries.tex) が有限である必要十分条件は $h=1$ または $N/h$ が偶数であること。$h=1$ で同値の誘導する部分群の指数は偶数変数で一、奇数変数で二。[証明と計算の対応](notes/cubic-torelli.md)・[整数係数の検算](computations/verify_torelli_lattice.py)。
 
 **[同値核の族](papers/sections/torelli_equivalence.tex)と[原始整格子](papers/sections/torelli_primitive.tex)**　$3\le d\le N$、$N\ge5$、三次四様体を除く。回転を指定しない成分の同値は、超平面類の部分と原始部分を分け、原始部分に偏極付き整 Hodge 同型を与える。これは射影同型を復元できるかどうかに依存しない。この全範囲で同値の $\mathrm{HH}^2$ 上の作用を実現する射影同型が一意に決まり、原始部分での作用はその符号倍となる。核の同型類から射影同型への写像はエタールで、非被約な底への変更と合成にも両立する。
 
-**[二つの双対と小行列式による復元](papers/sections/torelli_residues.tex)**　$d\nmid 2N$、$N(d-2)\ge2d$ でも全ての同型が持ち上がる。開埋込みにはさらに $N(d-2)>4d-2$ を使う。[§6 後半の重み](papers/sections/torelli_weights.tex)と合わせて三次の $N\ge7$ で任意の二次完全交叉について残るのは $9$。十二変数での[双線型関係](notes/torelli-bilinear.md)の次元は78である。$N\ge4$、$d\nmid N$ で三次曲面を除くと、[無限小 Hodge 変動](papers/sections/torelli_applications.tex)の端の一つまたは二つの乗法で、全ての点で Jacobian 環と接空間の同型を復元する。特に四次の $N=4k+2$ でも一般性・完全対の保存を仮定しない。$d\nmid N$ での非常に一般の有理 Torelli と Fano の場合の圏論的 Torelli は既知である。[既知の結果との比較](notes/cubic-torelli.md)・[剰余次数の検算](computations/verify_torelli_residues.py)。
+**[二つの双対と小行列式による復元](papers/sections/torelli_residues.tex)**　$d\nmid 2N$、$N(d-2)\ge2d$ でも全ての同型が持ち上がる。開埋込みにはさらに $N(d-2)>4d-2$ を使う。[§6 後半の重み](papers/sections/torelli_weights.tex)と合わせて三次の $N\ge7$ で任意の二次完全交叉について残るのは $N=9$ でスカラーを除く自己同型群が有限の場合。十二変数での[双線型関係](notes/torelli-bilinear.md)の次元は78である。$N\ge4$、$d\nmid N$ で三次曲面を除くと、[無限小 Hodge 変動](papers/sections/torelli_applications.tex)の端の一つまたは二つの乗法で、全ての点で Jacobian 環と接空間の同型を復元する。特に四次の $N=4k+2$ でも一般性・完全対の保存を仮定しない。$d\nmid N$ での非常に一般の有理 Torelli と Fano の場合の圏論的 Torelli は既知である。[既知の結果との比較](notes/cubic-torelli.md)・[剰余次数の検算](computations/verify_torelli_residues.py)。
 
 **[Veronese 部分環と回転を忘れた同値](papers/sections/cubic_veronese_recovery.tex)**　$N$ 本の $(d-1)$ 次式の Artin 完全交叉を $d$ 次ごとに残した環について、$N(d-2)\ge2d+1$ ならその多項式構造は無限小剛性を持ち、変数変換を除いて一様に有限。二次完全交叉の三次 Veronese 部分環で $N\ge9$、元の環が非自明なテンソル積なら、全ての表示とその間の同型を復元できる。$N=3k\ge9$ の滑らかな分離和の三次超曲面では、Ku の任意の同値が標識付き変形に与える作用は一意な射影線型同型による。[範囲と文献](notes/veronese-recovery.md)・[接空間の検算](computations/verify_cubic_veronese.py)。
 
@@ -141,7 +143,7 @@
 | [cubic-cycles.tex](papers/cubic-cycles.tex) | 六型での外積の関係、二つの分岐の仕方と無限小不変量、対角の切断と有限被覆。 |
 | [cubic-sevenfold.tex](papers/cubic-sevenfold.tex) | 三次元線型空間と単純対象、対称障害理論、接空間の次元と局所長。球面捻り、安定性条件の連結成分、エントロピーと代数的 K 群、完全関手の類と中心。 |
 | [fano-monodromy.tex](papers/fano-monodromy.tex) | 完全交叉上の線型空間の置換群と分岐因子。一般の鉛筆、Abel–Jacobi 写像と Griffiths 群。 |
-| [cubic-torelli.tex](papers/cubic-torelli.tex) | 完全交叉の Veronese 部分環の同型とモジュライ。超曲面の無限小変動、一般有理 Torelli、圏論的 Torelli。分離和と同値の整格子への作用。 |
+| [cubic-torelli.tex](papers/cubic-torelli.tex) | 完全交叉の Veronese 部分環の同型とモジュライ、九変数での重み。超曲面の無限小変動、一般有理 Torelli、圏論的 Torelli。分離和と同値の整格子への作用。 |
 | [nc-cubic.tex](papers/nc-cubic.tex) | 主原稿。可換実現、三次元・五次元反例、内在的判定、実現 locus |
 | [cubic-moduli-descent.tex](papers/cubic-moduli-descent.tex) | 標識、中心作用、相対積、比較核の降下・モジュライ |
 | [mixed-sklyanin-cubics.tex](papers/mixed-sklyanin-cubics.tex) | 因子別 PBW、混合 Sklyanin / Clifford 族、判別、比較核 |

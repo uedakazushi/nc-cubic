@@ -163,73 +163,11 @@ $\sum_i w_i^2(w_i-1)^2=0$ から固有値は一と零だけになる。
 関係の重みは二と零だけなので混合関係はない。
 こうして $A'=C'\otimes D'$ と書け、与えた同型は二重次数を保つ。
 
-\textbf{テンソル因子の分離。}\enspace
-$E_j=C_j\otimes D_{3-j}$ と書き、$E_j$ から $E'_j$ への同型を $h_j$ とする。
-$1\le j\le\min(a,2)$ として、$E_j$ の自己準同型 $T$ で
-\[
-               T'(yz)=T(y)z \qquad (y\in E_j,\ z\in E_0)
-\]
-となる $E_j E_0$ 上の線型写像 $T'$ を持つものを集める。
-この代数は $\End(C_j)\otimes 1$ に等しい。
-実際、基底を取って行列成分ごとに $l=3-j$ とし、
-$L:D_l\to D_l$ で $L(u)z$ が $uz\in D_{l+3}$ だけで決まるものを調べればよい。
-$D$ の一次式 $x,y$ と $p\in D_{l-1}$、$q\in D_2$ に対し
-\[
-                      (xL(yp)-yL(xp))q=0 .
-\]
-$l+3\le b$ なので括弧は零であり、
-\eqref{cvr:eq:koszul} を $D$ に適用すると $L$ はスカラーである。
-同型 $h_j$ はこれらの全行列代数を移す。
-行列単位の像を基底で揃えれば、その後は行列単位と可換になるので
-$h_j$ は二つの線型同型のテンソル積である。
-
-\textbf{$a\ge2$ の場合。}\enspace
-$h_1=f\otimes\psi$、$h_2=\delta\otimes g$ と書く。
-$f:C_1\to C'_1$、$g:D_1\to D'_1$ である。
-$E_2 E_0$ の積で最後の四因子の一つを交換すると
-\[
-                 g(x)h_0(yzw)=g(y)h_0(xzw)
-                       \qquad(x,y,z,w\in D_1).
-\]
-$3<b-1$ なので、$g(x_i)$ を基底として
-\eqref{cvr:eq:koszul} を三度用いれば
-$h_0(xyz)=c\,g(x)g(y)g(z)$ を得る。$c\ne0$ であり、
-$g$ を定数倍し $\delta$ を逆に調整して $c=1$ とする。
-二次関係は全ての一次式を掛けて三次関係になるものだから、$g$ は
-$D\simeq D'$ を誘導する。以後これで同一視する。
-
-$E_1 E_1=E_2 E_0$ の二通りの積を比べる。
-$u,v\in C_1$、$x,y,z,w\in D_1$ に対し
-\[
-        f(u)f(v)\otimes\psi(xy)\psi(zw)
-                      =\delta(uv)\otimes xyzw .
-\]
-$D_4\ne0$、$C_2\ne0$ だから、非零定数 $\lambda$ があって
-$\delta(uv)=\lambda f(u)f(v)$、
-$\psi(p)\psi(q)=\lambda pq$ となる。
-従って $(x\psi(yz)-y\psi(xz))\psi(q)=0$ が全ての $q\in D_2$ で成り立つ。
-$b\ge5$ なので再び括弧は零であり、$\psi$ はスカラーである。
-これを $f$ に吸収すれば $\delta(uv)=f(u)f(v)$ であり、
-$f$ が $C\simeq C'$ を誘導する。
-残る $h_3$ も $E_3 E_0=E_2 E_1$ の比較からこの同型で決まる。
-実際 $E_3 E_0=C_3\otimes D_3$ であり、$D_3\ne0$ である。
-
-\textbf{$a=1$ の場合。}\enspace
-このとき $b\ge8$ である。両側で $C_1,C'_1$ の基底を取り、
-$h_1$ を $D_2\to D'_2$ と読む。
-$E_1 E_0$ の積から次の空間が得られる。
-\[
- \{L:D_2\longrightarrow D_3:\ pL(q)=qL(p)\text{ for all }p,q\in D_2\}.
-\]
-これは $D_1$ による乗法の空間である。
-実際、$x,y,z\in D_1$ に対し $(xL(yz)-yL(xz))q=0$ が
-全ての $q\in D_2$ について成り立つ。
-$b\ge6$ なので括弧は零となり、\eqref{cvr:eq:koszul} から従う。
-よって $g:D_1\simeq D'_1$ が得られ、
-$h_0(xyz)=g(x)h_1(yz)$ となる。対称性と同じ Koszul 計算で
-$h_1(yz)=c\,g(y)g(z)$、$h_0(xyz)=c\,g(x)g(y)g(z)$ を得る。
-$g$ は二次関係を移す。両組の一次式に $c$ の同じ三乗根を掛ければ
-指定した同型を得る。
+二重次数を保つ同型の持上げは超曲面 Torelli 稿の
+補題\paperref{torelli}{ct:lem:bigraded}による。
+同補題は $1\le a\le b,\ a+b\ge9$ の全てに使える。
+九変数では同稿の定理\paperref{torelli}{ct:thm:nonscalar}により、
+テンソル積でなくても、Euler 導分以外の次数零の導分があれば同じ結論を得る。
 
 \textbf{核。}\enspace
 任意の二次完全交叉で $B$ 上恒等な次数付き自己同型の群は

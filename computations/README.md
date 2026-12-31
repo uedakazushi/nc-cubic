@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v180。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v181。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -61,6 +61,7 @@ python3 computations/verify_torelli_weights.py
 python3 computations/verify_torelli_quartic_weights.py
 python3 computations/verify_torelli_higher_weights.py
 python3 computations/verify_torelli_spectrum.py
+python3 computations/verify_torelli_weights_nine.py
 python3 computations/verify_torelli_five_variables.py
 python3 computations/verify_torelli_parameters.py
 python3 computations/verify_torelli_residues.py
@@ -84,6 +85,8 @@ build/ct-support
 [四次の重みと単項式の積](verify_torelli_quartic_weights.py) は標準 Python で、八～十一変数の四次単項式の全ての積、八次から先頭の四次因子を取り出す方法、指数を一つずつ処理する再帰の三つを照合する。二つの射影に必要な下界と重みの条件を確認し、九～二百変数で折れ線による証明の三つの有理式を検算する。
 
 [五次三様体の検算](verify_torelli_five_variables.py) は標準 Python で [定理6.24](../papers/sections/torelli_five_variables.tex)の十次での倍元を全ての積と先頭因子で別々に数える。九次の指数ごとの四次因子の数と、二つの四次の指数を一つの九次の指数で比較する条件を調べる。
+
+[九変数の重み](verify_torelli_weights_nine.py) は Python 3.10 以上の標準ライブラリで [§12 後半](../notes/torelli-spectrum.md)を検算する。法101で二次・三次・六次を疎行列で計算し、重み零の変数が一～四個の四例で導分と零化空間を調べる。平方の系では八個の正の重みを1～8とし、補集合の二元集合の重複度が足りない三元集合を順次除く。
 
 [包含行列と三次七様体](verify_torelli_spectrum.py) は標準 Python で [§6 末尾](../notes/torelli-spectrum.md)の階数評価を点検する。七～十二変数で包含行列の Gram 行列、七～百五十変数で下界の定数を確認し、九変数で乗法の全成分と、非可換多項式で表した二つの次数から一次への等式を検算する。
 
