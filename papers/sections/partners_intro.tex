@@ -474,3 +474,59 @@ $2\le r<\min_i\rank V_i$ とする。
 一つでもあるという条件に周期像の開条件を課さず、
 全ての $V_i$ に原始的に入る格子を一つ要求するだけでも同値である。
 このときの位数の読み方は式\eqref{cp:eq:actual}で与える。
+
+\subsection{球で周期を動かし直交型の領域で数える場合}
+$\mathcal Y$ と $\mathcal C$ の間で表示を比較するには、
+周期を球の中だけで動かし、巡回被覆に限らず全ての四様体で数える必要がある。
+球の次元は小さいが、ここでもモジュライ全体への等分布が起こる。
+
+\begin{maintheorem}[球からの分布]\label{cp:thm:ball}
+$r$ は $4\le r\le20$ の偶数とし、$T$ に第三円分多項式を満たす
+等長写像 $h$ を与え、$t$ は主定理\ref{cp:thm:equidist}の
+$\mathcal Y$ の場合と同じく球で取る。
+一方、表示を数える $\mathcal A$ は式\eqref{cp:eq:spaces}の
+$\mathcal Y$ 以外のどの因子でもよい。
+$\mathcal M$ では曲面上の位数も指定してよい。
+対応する $V$ に $T$ の原始等長埋込みがあるとし、
+位数の指定があれば式\eqref{cp:eq:actual}も課す。
+$r$ を固定して $d\to\infty$ とする。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $r\le18$ では、ほとんど全ての $t$ で
+$d$ が十分大きければ表示がある。
+その全ての表示の一様分布は $\mu_{\mathcal A}$ に確率収束する。
+\item $r=20$ では $\mathcal A=\mathcal C$ のときだけ
+$d$ を無限大にできる。この場合、$d$ が十分大きければ
+ほとんど全ての $t$ で表示があり、次の三条件は同値である。
+\[
+ \begin{gathered}
+     \text{全ての表示の一様分布が }\mu_{\mathcal C}\text{ に確率収束する},\\
+     \text{その期待値が }\mu_{\mathcal C}\text{ に弱収束する},\qquad
+                 \omega(d)\longrightarrow\infty .
+ \end{gathered}
+\]
+\end{enumerate}
+確率収束する場合は、同じ周期からの任意固定個数の復元抽出についても
+主定理\ref{cp:thm:equidist}と同じ積測度への収束が成り立つ。
+\end{maintheorem}
+
+階数二十の最後の条件は、定理\ref{cp:thm:example}により
+全表示に占める巡回被覆の割合が零に収束することと同値である。
+
+\subsection{分岐三様体を含む同時実現の判定}
+\begin{maintheorem}[分岐を含む有限判定]\label{cp:thm:mixedfinite}
+式\eqref{cp:eq:spaces}の少なくとも一つの因子が $\mathcal Y$ であるとする。
+共通の超越階数 $r$ は偶数である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $2\le r\le18$ では主定理\ref{cp:thm:finite}の三条件が、
+次の変更の下で同値である。各 $\mathcal Y$ に $V_i=F$ を使い、
+式\eqref{cp:eq:finite}には、$\mathcal Y$ への埋込みが
+位数三の作用を保つという式\eqref{cp:eq:eisencong}を加える。
+\item 曲面上の位数を全て指定しても $r\le16$ なら常に可能であり、
+$r=18$ で反例がある。位数を指定しなければ $r=18$ でも常に可能である。
+\item $r=20$ で任意の解析開集合への同時実現が可能なための
+必要十分条件は、因子が $\mathcal C,\mathcal Y$ だけであることである。
+\end{enumerate}
+実現が可能な場合、共通の格子を動かす列を選び、
+全ての因子で同時に不変確率測度への等分布が成り立つようにできる。
+$r\ge4$ では一つの球の周期に関する確率収束である。
+\end{maintheorem}

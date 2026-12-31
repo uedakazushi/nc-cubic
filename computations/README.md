@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v176。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v177。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -303,6 +303,8 @@ python3 computations/verify_diagonal_low.py --all-sectors
 `python3 computations/verify_cubic_limits.py` は [極限測度の重み](../papers/sections/partners_limits.tex) の検算。標準 Python で法三の二本のベクトルについて Gram 行列と非退化部分への射影の核を順に集計し、根基に入る一次結合には法九の条件を加える。三進密度の比から系19.4の重みを確認する。
 
 `python3 computations/verify_cubic_orders.py` は [曲面上の位数](../papers/sections/partners_orders.tex) と [局所条件](../papers/sections/partners_congruences.tex) の検算。標準 Python で $A_2(k)$ の双対格子に入る条件と等方性を全剰余対から復元し、三元格子で Gram 行列の誤差を法の精度を上げながら補正する。階数十九の反例で二つの必要条件を法五で照合する。
+
+`python3 computations/verify_cubic_ball.py` は [回転と標識](../papers/sections/partners_denominators.tex) と [球の周期での同時実現](../papers/sections/partners_ball_glue.tex) の検算。標準 Python で三の倍数でない法ごとに二次形式を保つ行列を全て作り、回転とその逆を使ったときの分母を計算する。惰性素数では位数三の作用を保つ対称形式の行列式を調べる。
 
 ## 三乗根交換型の可換実現
 
