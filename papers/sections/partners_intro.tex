@@ -94,7 +94,7 @@ $\langle6\rangle$ を原始的に含む場合を数える量 $B_H$ を
 式\eqref{cp:eq:bad}で定める。$B_H$ は階数 $n-1$ の $M_{n-1}$ の
 有限和の半分であり、長根については原始コホモロジー全体での可除性を反映する。
 
-\begin{maintheorem}[周期像を除く項]\label{cp:thm:weight}
+\begin{maintheorem}[周期像に入らない項の補正]\label{cp:thm:weight}
 $n\ge3$ とする。任意の $\epsilon>0$ に対し
 \begin{align}
  g_T W(T)&=\sum_{H\in\cH}\bigl(M_n(q_H)-B_H\bigr)
@@ -116,3 +116,50 @@ $n=2$ でも $d>108$ なら誤差項を零にできる。
 \cite[\S 2]{CPBSV} による平方一の場合がある。
 ここでは各貼り合わせでの寄与を含めた式を使い、種の代表の判別式だけを
 大きくしても有効な一様評価を得る。
+
+\subsection{自己同型と巡回三重被覆}
+重みを外した個数には位数三の自己同型による補正が加わる。
+$C_H$ を式\eqref{cp:eq:cyclic}で定める。
+$r$ が奇数なら零で、偶数ならユニタリ群の質量の高々二項の和である。
+定理\ref{cp:thm:umass}はこれを有限個の局所因子で計算する。
+
+\begin{maintheorem}[同型類の個数]\label{cp:thm:ordinary}
+$n\ge3$ とする。任意の $\epsilon>0$ に対し
+\begin{align}
+ g_T N(T)&=\sum_{H\in\cH}\bigl(M_n(q_H)-B_H+C_H\bigr)
+                   +O_\epsilon(d^{(n-3)/2+\epsilon}),\label{cp:eq:ordinary}\\
+ 0\le C_H&\ll_\epsilon d^{n/4+\epsilon}.\notag
+\end{align}
+$n=2$ では $d>625$ なら誤差項を零にできる。
+$n\ge3$ で局所条件\eqref{cp:eq:local}が成り立てば
+$d\to\infty$ のとき $g_T N(T)\sim\sum_H M_n(q_H)$ で、
+非自明な自己同型を持つものの割合は $O_\epsilon(d^{-1/2+\epsilon})$ である。
+\end{maintheorem}
+
+滑らかな三次三様体を分岐とする $\PP^4$ の巡回三重被覆となるものを
+巡回三次四様体と呼ぶ。座標を選べば方程式が
+$x_0^3+f(x_1,\ldots,x_5)=0$ と書けるものである。
+$\cX(T)$ の中の巡回三次四様体の数を $N_3(T)$、
+被覆が $\cX(T)$ に入る分岐三様体の同型類の数を $Y_3(T)$ とする。
+
+\begin{maintheorem}[被覆と分岐の個数]\label{cp:thm:cyclic}
+$n\ge2$ とする。$\sum_H C_H=0$ なら $N_3(T)=Y_3(T)=0$ である。
+和が正なら $n$ は偶数で
+\begin{equation}\label{cp:eq:deck}
+          g_T N_3(T)=\frac32\sum_{H\in\cH} C_H
+                              +O_\epsilon(d^{(n-2)/4+\epsilon})
+\end{equation}
+となる。$Y_3(T)$ にも同じ式が成り立つ。
+$n=2,\ d>625$ なら二式とも誤差項は零である。
+従って和が正で $d\to\infty$ のとき
+\[
+     N_3(T)\sim Y_3(T),\qquad N_3(T)=d^{n/4+o(1)} .
+\]
+$n\ge4$ ならこの場合、巡回三次四様体が全実現に占める割合は
+$d^{-(n-2)/4+o(1)}$ である。
+\end{maintheorem}
+
+特に原始代数格子の階数が四以上の巡回三次四様体では、
+判別式が十分大きければ巡回であることは Fourier--Mukai 同値で保たれない。
+一方 $n=2$ では、巡回の条件を保つ無限系列も保たない無限系列もある。
+定理\ref{cp:thm:example}ではこの違いが相異なる素因子の個数により決まる例を与える。
