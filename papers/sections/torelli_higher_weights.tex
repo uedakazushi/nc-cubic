@@ -1,0 +1,229 @@
+% !TEX root = ../cubic-torelli.tex
+\subsection{五次以上での一様な不等式}\label{ct:sub:higher-shadows}
+
+五次以上では、第一指数を固定した層の数は増えるが、
+高い次数の層をまとめて扱える。
+$d\ge5$、$b=d-2$、$Nb>4d-2$ とする。最後の条件を表にすると
+\[
+ \begin{array}{c|ccc}
+     d & 5 & 6,7,8 & \ge9\\ \hline
+     N\text{ の下限}&7&6&5
+ \end{array}
+\]
+である。補題\ref{ct:lem:bounded}の記号で
+\[
+ \begin{gathered}
+   m=h_N(d-1),\qquad P=h_N(2d-1),\qquad f(s)=f_N(d,2d;s),\\
+   a=N-1,\qquad A_*=\binom N2,\qquad M=m-a,\qquad L=A_*-a
+ \end{gathered}
+\]
+と置く。$x_1$ を含む $d$ 次単項式の数は $M$ であり、
+$x_1^b$ を含むものは $A_*$ 個である。
+$m=\binom{N+d-2}{d-1}-N\ge\binom{N+3}4-N$ より $2(A_*+a)<m$ である。
+
+\begin{lemma}\label{ct:lem:higher-shadow}
+このとき次が成り立つ。
+\begin{align}
+   f(s)+f(m-s)&>P &&(a<s\le m/2),\label{ct:eq:dgap}\\
+   2 f\big(\lceil(m-2a)/2\rceil\big)&>P.\label{ct:eq:dcolors}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\textbf{二つの層の間の直線。}\enspace
+次の数を使う。
+\[
+ \begin{gathered}
+  C=h_a(d+2),\qquad H=h_a(d+1),\qquad D_3=\binom N3=h_{a-1}(3),\\
+  U=M-A_*,\qquad V_*=P-H-C,\qquad T=V_*/U .
+ \end{gathered}
+\]
+$f(A_*)=C$、$f(M)=P-H$ である。後者は $x_1$ を一つ除いた後、
+$x_1$ の指数が $b$ である $2d-1$ 次単項式を除くことによる。
+この二点を結ぶ直線に対し
+\begin{equation}\label{ct:eq:dchord}
+                 f(s)\ge C+T(s-A_*)\qquad (A_*\le s\le M)
+\end{equation}
+が成り立つ。実際、第一指数 $i=b-1,b-2,\ldots,1$ の層ごとの平均増分は
+$h_a(2d-i)/h_a(d-i)$ である。補題\ref{ct:lem:bounded}の証明で使った
+対数凹性から、この順で非増加である。
+各層の中では \eqref{ct:eq:normal-shadow} により両端を結ぶ直線以上になる。
+従って全体でも \eqref{ct:eq:dchord} を得る。
+
+\medskip
+\textbf{端での評価への帰着。}\enspace
+\eqref{ct:eq:dgap} を示すには
+\begin{equation}\label{ct:eq:dends}
+             f(N)-H>T,\qquad C-H>TL
+\end{equation}
+で十分である。実際、$m-s$ には \eqref{ct:eq:dchord} が使えるので、
+$f(s)-H>T(s-a)$ を示せばよい。$s\ge A_*$ なら後者の不等式と
+\eqref{ct:eq:dchord} から従う。$N\le s\le A_*$ では
+$x_1^b$ を除いて $a$ 変数で二次から $d+2$ 次への倍元を数える。
+ここでも補題\ref{ct:lem:quartic-shadow}のように $s=N$ と
+その後の各群の終点を結ぶ凹な折れ線を下界にできる。
+
+詳しくは、$r$ 変数が残るときの群を
+$y_1^2,y_1y_2,\ldots,y_1y_r$ とする。
+第二歩の新しい倍元では $y_1$ の指数が一であり、
+$y_2$ を一つ $y_1$ に替えれば第一歩のものに単射する。
+それ以後も、新たに使う変数と直前の変数を交換すれば直前の歩の新しい倍元に単射する。
+各群の平均増分は
+\[
+         \frac{h_r(d+2)-h_{r-1}(d+2)}r
+             =\frac1r\sum_{i=1}^b h_{r-1}(d+2-i)
+\]
+であり、使う変数の数を固定すれば $r$ に関して非減少である。
+平方を取った直後から群の終りまでの平均増分は $h_{r-1}(d+1)/(r-1)$ で、
+次の群の平均増分以上である。これは、一つの変数を含む $d+2$ 次単項式から
+その変数を一つ除く単射による。
+従って上の折れ線の両端の評価 \eqref{ct:eq:dends} で足りる。
+
+また \eqref{ct:eq:dcolors} のためには \eqref{ct:eq:dchord} より
+\begin{equation}\label{ct:eq:dsufficient}
+                          C-H>T(A_*+a)
+\end{equation}
+で十分である。以下、この強い方の不等式を使わない小さい場合も区別する。
+
+\medskip
+\textbf{二項係数だけによる十分条件。}\enspace
+$Y=h_{a-1}(d+2)$ とする。第一変数の指数を一つずらせば
+$C-H=Y-D_3$ となる。また
+\[
+              f(a)=C-Y=H-D_3,\qquad f(N)-f(a)\ge Y/L
+\]
+である。実際、初めの $a$ 個は $x_1^b x_2$ を含むものであり、
+その次の一個については残りの $a-1$ 変数で
+\eqref{ct:eq:normal-shadow} を二次から $d+2$ 次に使う。
+従って $Y>L D_3+(A_*+a)T$ なら
+\eqref{ct:eq:dends} と \eqref{ct:eq:dsufficient} がともに成立する。
+
+\[
+ B_*=\binom{N+d-1}{d+2},\qquad K_*=\binom{N+d-2}{d-1},\qquad
+ W_*=\binom{N+2d-2}{2d-1},\qquad J=A_*+a
+\]
+と置く。$d+2<2(d-1)$ だから $Y=B_*-(N-2)D_3$ である。
+$U=K_*-N-J$、$V_*\le P\le W_*$ なので、次が十分である。
+\begin{equation}\label{ct:eq:dtest}
+    \frac{(N-2+L)D_3}{B_*}
+    +\frac{J W_*}{B_* K_*}
+                   \left(1-\frac{N+J}{K_*}\right)^{-1}<1 .
+\end{equation}
+左辺は $N,d\ge5$ でどちらの変数についても減少する。
+第一項と $(N+J)/K_*$ では隣り合う値の比を取れば直ちに分かる。
+$JW_* /(B_* K_*)$ では $N$ と $d$ をそれぞれ一増やすと比は
+\[
+ \begin{gathered}
+  \frac{N(N+3)(N+2d-1)(N-2)}{(N-1)(N+2)(N+d-1)(N+d)},\\
+  \frac{(N+2d-1)(N+2d)(d+3)}{2(2d+1)(N+d-1)(N+d)}
+ \end{gathered}
+\]
+であり、どちらも分母から分子を引けば $N-5,d-5$ の非負係数の多項式で
+定数項は順に $840,300$ である。
+
+\medskip
+\textbf{有限範囲。}\enspace
+次の各列の組で \eqref{ct:eq:dtest} の左辺は $99/100$ より小さい。
+\[
+ \begin{array}{c|rrrrrrrr}
+ d &5&6&7&8&9&10&13&21\\ \hline
+ N &22&13&10&9&8&7&6&5
+ \end{array}
+\]
+残るのは下表の $46$ 組である。各行で、次の三つの整数の最小値を記す。
+\[
+  \begin{aligned}
+    I_1&=U(f(N)-H)-V_*,\qquad I_2=U(C-H)-LV_*,\\
+    I_3&=2f\big(\lceil(m-2a)/2\rceil\big)-P .
+  \end{aligned}
+\]
+\[
+ \begin{array}{c|c|rrr}
+ d&N&I_1&I_2&I_3\\ \hline
+ 5&7\text{--}21&5210&4230&666\\
+ 6&6\text{--}12&6121&3580&446\\
+ 7&6\text{--}9&26702&22860&1486\\
+ 8&6\text{--}8&80152&78416&3558\\
+ 9&5\text{--}7&11874&6508&1272\\
+ 10\text{--}12&5,6&24639&16290&2076\\
+ 13\text{--}20&5&131754&109746&6141
+ \end{array}
+\]
+表の作り方は次の通りである。各組について $h_0(0)=1$、他は零から始め、
+$h_n(j)=\sum_{l=0}^b h_{n-1}(j-l)$ を使う。
+$f$ の二値は \eqref{ct:eq:qrec} の和の上限を $b$ とし、
+$(n,j,k)=(N,d,2d)$ から始める。第一指数 $l$ を $b$ から下げ、
+残りの個数が $h_{n-1}(j-l)$ を超える間だけ、
+その数を引いて $h_{n-1}(k-l)$ を答えに足す。
+残りでは $(n,j,k)$ を $(n-1,j-l,k-l)$ に替えて繰り返し、
+$j=0$ で $h_n(k)$ を足して終える。
+$I_1,I_2>0$ から \eqref{ct:eq:dends} を得て、$I_3>0$ も直接確認できる。
+\end{proof}
+
+\subsection{エタール性の範囲全体での開埋込み}\label{ct:sub:higher-weights}
+
+\begin{theorem}\label{ct:thm:higher-weights}
+$d\ge5$、$N(d-2)>4d-2$ なら命題\ref{ct:prop:torus}の仮定が成立する。
+従って任意の $d\ge3$ について、$N(d-2)>4d-2$ なら
+定理\ref{ct:thm:algebra}・\ref{ct:thm:lift}の結論が成り立ち、
+$\eta$ はアフィンな開埋込みである。
+\end{theorem}
+\begin{proof}
+$d\ge5$ とし、命題\ref{ct:prop:torus}の部分空間 $D$ を取る。
+$s$ を非零の行の階数とすれば、$s\ge m/N>a$ である。
+補題\ref{ct:lem:bounded}から $f(s)+f(m-s)\le P$ であり、
+\eqref{ct:eq:dgap}により $s\ge M=m-a$ である。
+二行が同じ重みなら、定理\ref{ct:thm:quartic-weights}と同様に
+射影に現れる $M$ 個の単項式を係数の直線により二群に分ける。
+大きさの差を $a$ 以下にできるので \eqref{ct:eq:dcolors} に反する。
+よって $N$ 行の重みは全て異なる。
+
+任意の二行に共通な重みは少なくとも $m-2a$ 個である。
+二つの $d$ 次単項式から共通因子を除いた次数が二以上なら、
+その差を与える組の数は高々 $\binom{N+d-3}{N-1}$ である。一方、
+\[
+            m-\binom{N+d-3}{N-1}
+               =\binom{N+d-3}{N-2}-N
+               \ \ge\ \binom{N+2}4-N>Na .
+\]
+従って行の重みは、一斉の平行移動と添字の付け替えを除いて
+全て $\varepsilon_i$ または全て $-\varepsilon_i$ となる。
+
+ここで $N$ は $d$ より小さくてもよいので、
+一つの重みが現れる行の数を $d+1$ で抑えるだけでは足りない。
+代わりに、全ての行に現れる重みを数える。
+$D$ の重みの総数は高々 $m$ で、一行で見えないものは
+多くとも総数から $M$ を引いた個数である。
+従って全てに現れるものは少なくとも $m-Na$ 個である。
+正の符号なら共通の重みの各成分は一以上、総和は $d+1$ だから、
+その個数は高々 $\binom d{N-1}$ である。
+これは上の不等式から $m-Na$ より小さい。従って負の符号になる。
+
+第 $i$ 行に現れ得る $d-1$ 次の指数 $T$ は $T_i<b$ のもので $M$ 個である。
+他の重みは一行にしか現れない。
+この他の重みが $c$ 個あれば少なくとも $c$ 個の $T$ が欠ける。
+一つの $T$ について $T_i=b$ となる $i$ は高々一つだから、
+延べ個数は $NM-(N-2)c$ 以下となり、$c=0$ を得る。
+従って全ての $T$ が可能な全ての行に現れ、各重み空間は一次元である。
+
+各 $K\in\mathcal M_N(2d-1)$ に対し $K_i<b$ の行 $i$ を取れる。
+$T\le K$ を取れば、重み $T$ の元に $x^{K-T}$ を掛けることで
+第 $i$ 行が非零の重み $K$ の元を得る。
+$\dim Z^\circ D\le P$ からこれらの空間は一次元である。
+二つの指数 $T,T'$ がともに第 $i,j$ 行に現れるなら、
+成分ごとの最大値の総和は高々 $2d-2$ なので、
+両方以上で $K_i,K_j<b$ となる $K$ を取れる。
+実際、指数の上限の和は $Nb-2\ge2d-1$ である。
+よって第 $i,j$ 行での係数比は $T$ によらない。
+三行に共通な $T$ も同様に取れる。
+これで係数を一斉に規格化でき、$D$ が標準であることが示された。
+
+最後に $d=4$ では定理\ref{ct:thm:quartic-weights}を、
+$d=3$、$N\ge12$ では定理\ref{ct:thm:weights}を用いる。
+残る $d=3$、$N=11$ については \eqref{ct:eq:residue} が使えるので、
+第\ref{ct:sec:residues}節の持上げと系\ref{ct:cor:open}から結論を得る。
+\end{proof}
+
+従って定理\ref{ct:thm:etale}\textup{(iii)}で、
+$p(B)$ は像全体で一である。表示が極限で一部だけ消える可能性を
+初めに除く必要はなかった。

@@ -8,29 +8,31 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v156}
+\date{2026年12月31日・研究稿 v157}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
 \begin{abstract}
 $N$ 変数の $d-1$ 次式 $N$ 本で定義される Artin 完全交叉を考える。
-$d\ge3$、$N(d-2)>d^2+5d-2$ なら、次数が $d$ の倍数の部分だけを
+$d\ge3$、$N(d-2)>4d-2$ なら、次数が $d$ の倍数の部分だけを
 残した環の同型類から、元の環の同型類を復元できることを示す。
-三次から八次にはさらに低い変数数で同じ結果を得る。
-三次の十二変数以上、四次の八変数以上では、一次式による乗法を部分空間で記録し、
-純冪におけるトーラスの重みと単項式の倍元の個数から復元する。
+この操作は次数付き可換代数のモジュライへの開埋込みを与える。
+証明には、一次式による乗法を記録する部分空間の半安定な極限を使う。
+純冪でトーラスの重みと単項式の倍元の個数からこの部分空間を復元する。
 また $d\nmid 2N$ のときは $N(d-2)\ge2d$ で十分である。
 部分環の任意の次数付き同型は、
 $\mu_d$ による一次式の一斉スカラー倍を除いて一意に元の環の同型に持ち上がる。
+また、変数が十分多い場合の別証明として、
 部分環の Hochschild コホモロジーの積から、
 関係式の線型系の特異点と式の入射対応をスキームとして取り出す。
 比較に必要な内部次数は、剰余次数ごとの加群と対角の自由分解で評価する。
 頂次数が残らない場合には剰余次数の加群と二通りの双対を使う。
 $d\mid N$ のとき、上の範囲で滑らかな複素 $d$ 次超曲面は
-原始コホモロジーの無限小 Hodge 変動から、また回転を指定しない
-Kuznetsov 成分から、射影同型を除いて復元できる。
-特に $N=md$、$d\ge4$、$m\ge2$ の全てを含む。
+原始コホモロジーの無限小 Hodge 変動から射影同型を除いて復元できる。
 非常に一般のものは原始有理 Hodge 構造だけで決まる。
+特に $N=d\ge6$ の Calabi--Yau 超曲面を含む。
+$N>d$ なら回転を指定しない Kuznetsov 成分からも復元でき、
+$N=md$、$d\ge4$、$m\ge2$ の全てを含む。
 $d\nmid N$、$N\ge4$ では三次曲面を除き、
 無限小変動の端の一つまたは二つの写像から全ての滑らかな点で復元できる。
 Fano の場合、同値核の族に対して底変更と合成に両立する射影同型を構成する。
@@ -53,15 +55,9 @@ Artin Gorenstein 環である。$B$ は $B_1$ で生成される。
 $B$ のみを与えたとき、$V$ や $Q$ は指定されていない。
 
 \begin{theorem}[完全交叉の復元]\label{ct:thm:algebra}
-次の条件のいずれかを仮定する。表の各列は独立の十分条件である。
-\begin{equation}\label{ct:eq:range}
-                         N(d-2)>d^2+5d-2
-\end{equation}
-\begin{equation}\label{ct:eq:short}
- \begin{array}{c|cccccc}
- d&3&4&5&6&7&8\\ \hline
- N\text{ の下限}&12&8&10&12&13&12
- \end{array}
+次の条件のいずれかを仮定する。
+\begin{equation}\label{ct:eq:full}
+                         N(d-2)>4d-2 .
 \end{equation}
 \begin{equation}\label{ct:eq:residue}
                          d\nmid 2N,\qquad N(d-2)\ge2d .
@@ -78,6 +74,9 @@ $A^{(d)}\simeq (A')^{(d)}$ なら $A\simeq A'$ である。
                    \ \xrightarrow{\ \sim\ }\ \operatorname{Isom}_{\gr}(B,B')
 \]
 を与える。$\mu_d$ は一次式を一斉にスカラー倍する。
+\eqref{ct:eq:full}の下ではさらに、基点を持たない $Q$ の空間を
+$\GL(V)/\mu_d$ で割ったスタックから $B$ の Hilbert 関数を持つ
+次数付き可換代数のスタックへの射はアフィンな開埋込みである。
 \end{theorem}
 
 \begin{theorem}[超曲面の復元]\label{ct:thm:torelli}
@@ -125,12 +124,14 @@ $\gcd(N,d)=1$ なら、同値が誘導する部分群の指数は
 $N$ が偶数のとき一、奇数のとき二である。
 
 \paragraph{変数の数}
-\eqref{ct:eq:range}は $N>d+7+12/(d-2)$ と同値である。
+\eqref{ct:eq:full}は $N>4+6/(d-2)$ と同値である。
+従って四次では八変数以上、五次では七変数以上、六次から八次では六変数以上、
+九次以上では五変数以上の全てが入る。
 超曲面の定理で $N=md$ のときの $m$ の範囲は次の通りである。
 \[
-\begin{array}{c|cc}
- d&3&\ge4\\ \hline
- m\text{ の下限}&4&2
+\begin{array}{c|ccc}
+ d&3&4,5&\ge6\\ \hline
+ m\text{ の下限}&4&2&1
 \end{array}
 \]
 例えば三次では最初の定理は $N\ge7$ のうち $9$ を除く全てを扱う。
@@ -154,8 +155,9 @@ Voisin は十分大きい次数で一般 Torelli を、Lin--Zhang
 十分大きい次数で圏論的 Torelli を示した。
 後者ではまた同値な成分を持つ超曲面の個数の一様有限性を示し、
 低次数での有理一般 Torelli の問題を挙げている。
-本稿の変数数の条件は明示的で、次数を三以上に固定したとき
-十分多変数の全ての滑らかな点を扱える。
+同問で挙げられた四次六様体には本稿の定理が適用できる。
+三次四様体を除く Fano の範囲で、ここまでで残るのは三次七様体である。
+$N=d\ge6$ の場合には、同値の比較を使わずに無限小変動からの復元を得る。
 
 $d\nmid N$ のとき、定理\ref{ct:thm:torelli}の (ii), (iii) は
 \cite[Theorem~1.2, Corollary~4.20]{CTLZ}で既に知られている。
@@ -171,7 +173,15 @@ Jacobian 環の偶数次からの復元を使う。
 無限小変動では最初の二つまでの乗法を用い、指定された接空間の同型も復元する。
 
 \paragraph{方法}
-$B$ を通常の結合代数としてもう一度 Hochschild コホモロジーを取る。
+まず、部分環の Hochschild コホモロジーを完全交叉のものと比較する。
+この比較は \eqref{ct:eq:full} の下で、標識付きの一次変形が両側で
+一致することを与える。一方、次の強い仮定の下ではこのコホモロジーの
+積から直接、部分環だけを使って線型系を構成できる。
+\begin{equation}\label{ct:eq:range}
+                         N(d-2)>d^2+5d-2 .
+\end{equation}
+これは $N>d+7+12/(d-2)$ と同値である。
+$B$ を通常の結合代数として Hochschild コホモロジーを取る。
 内部次数は $A$ のものに揃え、$B_j$ の元には $dj$ を与える。
 \eqref{ct:eq:range} の下で同型類の復元に用いるのは次の一つのカップ積である。
 \begin{equation}\label{ct:eq:maincup}
@@ -197,7 +207,10 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 これらの部分環が次数付き可換代数のモジュライの
 滑らかな開部分をなすことを示す。
 
-\eqref{ct:eq:short} の三次・四次は \S\ref{ct:sub:torus}から始まる方法で一様に証明する。
+\eqref{ct:eq:full} は三次の十一変数を除き、
+\S\ref{ct:sub:torus}から始まる方法で一様に証明する。
+この証明は比較のうち低次の部分と、第\ref{ct:sec:lift}節での
+モジュライの議論を使い、入射対応の復元には依存しない。
 一次式と $d-1$ 次式の積を記録する部分空間の極限を、簡約群による商を使って取る。
 純冪での標準的な表示を一つ調べるだけでは、他の表示が極限で消える可能性を
 除けない。そこで半安定な極限に残る射影の階数と積の次元の不等式を使う。
@@ -207,7 +220,17 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 四次式を掛けた後の次元が $1016$ を超える。
 これらの評価で異なる重みを区別し、最後は各単項式の係数まで復元する。
 
-\eqref{ct:eq:short} の五次以上、四次の十二変数以上と三次の十五変数以上には、
+五次以上でも、辞書式順序で段階的に単項式を増やしたときの個数を
+二つの点での評価に帰着し、同じ方法を使う。
+
+以下の範囲には入射対応による別証明も与える。
+\[
+ \begin{array}{c|cccccc}
+ d&3&4&5&6&7&8\\ \hline
+ N\text{ の下限}&15&12&10&12&13&12
+ \end{array}
+\]
+ここでは、
 低い余鎖次数で得られる関係から
 入射対応を定める積の核を復元する。
 二因子の積に第三の因子を加え、因子の交換を済ませてから第三の因子を消去する。
@@ -221,7 +244,8 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 \ref{ct:lem:blocks}、\ref{ct:lem:fil-ranks}、
 \ref{ct:lem:five-first}、\ref{ct:lem:five-socle}、
 \ref{ct:lem:cubic-global}、\ref{ct:lem:cubic-local}の有限体上の階数計算を含む。
-\eqref{ct:eq:range} だけの場合の証明はこの計算を使わない。
+\eqref{ct:eq:full} に対する重みの議論と、
+\eqref{ct:eq:range} の直接の証明はこの計算を使わない。
 
 \eqref{ct:eq:residue} の証明は \S\ref{ct:sec:residues} に与える。
 $B$ の双対加群と $B$ への準同型を交互に使って、
@@ -241,6 +265,7 @@ $d$ が偶数で $d/2$ の倍数次までしか得られない場合には、
 \input{papers/sections/torelli_shadows.tex}
 \input{papers/sections/torelli_weights.tex}
 \input{papers/sections/torelli_quartic_weights.tex}
+\input{papers/sections/torelli_higher_weights.tex}
 \input{papers/sections/torelli_short_products.tex}
 \input{papers/sections/torelli_cubic_support.tex}
 \input{papers/sections/torelli_filtered.tex}

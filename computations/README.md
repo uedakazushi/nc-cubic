@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v156。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v157。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -59,6 +59,7 @@ python3 computations/verify_cubic_veronese.py
 python3 computations/verify_torelli_bar.py
 python3 computations/verify_torelli_weights.py
 python3 computations/verify_torelli_quartic_weights.py
+python3 computations/verify_torelli_higher_weights.py
 python3 computations/verify_torelli_residues.py
 python3 computations/verify_torelli_lattice.py
 python3 computations/verify_torelli_rank_one.py
@@ -78,6 +79,8 @@ build/ct-support
 [部分空間の制限と重み](verify_torelli_weights.py) は標準 Python で [§6 後半](../notes/torelli-weights.md) の三元集合から六元集合への増大と、積の重みを検算する。十二～十四変数で直接数える方法と一点を区別した再帰を比較し、十二～百五十変数で不等式と多項式の展開を確認する。一般の変数数での証明は本文の凹な折れ線による。
 
 [四次の重みと単項式の積](verify_torelli_quartic_weights.py) は標準 Python で、八～十一変数の四次単項式の全ての積、八次から先頭の四次因子を取り出す方法、指数を一つずつ処理する再帰の三つを照合する。二つの射影に必要な下界と重みの条件を確認し、九～二百変数で折れ線による証明の三つの有理式を検算する。
+
+[五次以上の二つの不等式](verify_torelli_higher_weights.py) は標準 Python で [補題6.17](../papers/sections/torelli_higher_weights.tex) の46組を全ての階数で調べ、単項式を第一指数で分ける再帰と、最後に選ぶ単項式から最後の倍元を決める方法で照合する。二つの比の多項式と八点の評価も確認する。広い範囲では二項係数による本文の不等式で証明する。
 
 [整格子の検算](verify_torelli_lattice.py)は標準 Python の整数と有理数を使う。[独立稿 §16](../papers/sections/torelli_lattice.tex)の Euler 形式を、射影空間への押出し・級数展開と、剰余体の自由分解の二つから検算する。分母を払った行列式、左変異、Serre 作用も確認する。[§18](../papers/sections/torelli_isometries.tex)の無限位数の写像は三種類の式を成分で作り、恒等との差の三乗と Euler 行列との積を計算する。
 

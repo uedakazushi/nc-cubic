@@ -110,7 +110,7 @@ $h_j=[z^{jd}](1+z+\cdots+z^b)^N$ とし、$\mathcal H$ を、
 すなわち $(Q', (S/(Q'))^{(d)}\simeq B)$ の組を一次式の変数変換で割って数える。
 
 \begin{theorem}\label{ct:thm:etale}
-次の主張に定理\ref{ct:thm:algebra}の数値条件は仮定しない。
+まずアフィン性、不分岐性、エタール性をこの順に調べる。
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $e>d$ なら $\eta$ はアフィンである。特に表現可能かつ分離的である。
 \item $e>3d-2$ なら $\eta$ は不分岐かつ準有限である。
@@ -221,9 +221,8 @@ $e>4d-2$ とする。
 $\mathcal U$ のある空でない開部分の任意の二点について、
 部分環の任意の次数付き同型が完全交叉の同型に持ち上がるとする。
 このとき $\eta$ は開埋込みである。
-特に $e>4d-2$ と定理\ref{ct:thm:algebra}の数値条件の下で
-$\eta$ は開埋込みであり、
-その像は滑らかである。
+特に \eqref{ct:eq:range} の下で
+$\eta$ は開埋込みであり、その像は滑らかである。
 \end{corollary}
 \begin{proof}
 $\mathcal Z\times_{\mathcal Y}\mathcal Z$ の両射影は滑らかなので、
@@ -231,8 +230,9 @@ $\mathcal Z\times_{\mathcal Y}\mathcal Z$ の両射影は滑らかなので、
 この軌跡は仮定より作用の閉埋込みの像に含まれる。
 ファイバー積自体も滑らかであるから、この閉埋込みは同型である。
 従って $f$ は像の上で $G_0$ トーサーとなり、開埋込みを得る。
-最後の主張の仮定は \eqref{ct:eq:range} では補題\ref{ct:lem:generic}から、
-残る範囲では以下の各節で得られる。
+最後の主張の仮定は補題\ref{ct:lem:generic}から得られる。
+以下では定理\ref{ct:thm:higher-weights}に至るまでに、
+$e>4d-2$ だけで同じ結論を示す。
 \end{proof}
 
 \begin{proof}[定理\ref{ct:thm:lift}の \eqref{ct:eq:range} の下での証明]
