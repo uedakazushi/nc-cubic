@@ -1,0 +1,84 @@
+% !TEX root = ../complete-intersection-monodromy.tex
+\section{交換子による平行移動}
+
+ここでは持ち上げた消滅サイクルの和が $\eta$ であることを使う。
+$\Gamma\to\Gamma_H$ の核を $K$ とし、
+\[
+              K\subset\Hom(H,\ZZ/d),\qquad
+              f\colon x\longmapsto x+f(\partial x)\eta
+\]
+と同一視する。$K$ は $\Gamma_H$ による前合成で保たれる。
+
+\begin{lemma}\label{hmo:lem:comm}
+$v\in\cV$、$g\in\Gamma$ とする。
+$g$ の $H$ への作用が $v$ を固定し、
+$g\widetilde v=\widetilde v+c\eta$ なら
+$c\Hom(H,\ZZ/d)\subset K$ である。
+ここで $\widetilde v$ は $v$ の任意の持上げでよい。
+\end{lemma}
+\begin{proof}
+$c$ は持上げの選択によらない。消滅球に対応する持上げを選んで
+\eqref{hmo:eq:pl} を使うと
+\[
+   gT_{\widetilde v}g^{-1}T_{\widetilde v}^{-1}(x)
+       =T_{\widetilde v+c\eta}T_{\widetilde v}^{-1}(x)
+       =x+c\lambda(\partial x,v)\eta .
+\]
+共役で他の消滅サイクルへ移せる。これらは $H$ を生成し、
+$\lambda$ は完全なので結論が従う。
+\end{proof}
+
+\begin{proof}[主定理\ref{hmo:thm:pi}の証明]
+命題\ref{hmo:prop:quadratic}と系\ref{hmo:cor:pure}により、
+残るのは $K$ の下界である。$\epsilon=1$ なら
+$\mu$ の保存から $K\subset\Hom(H,2\ZZ/d)$ が必要である。
+
+\medskip
+\textbf{$r$ が偶数のとき}\enspace
+半数ずつ $a_i=1,-1$ とする。
+$\lambda(v,\delta_i)=a_i$ を満たす $v$ は
+命題\ref{hmo:prop:relation}によって存在し、自動的に原始的である。
+さらに $q(v)=1$ とできる。
+実際、$\delta_i$ の張る原始等方部分格子を $I$ とする。
+補題\ref{hmo:lem:rank}により $I^\perp/I$ は正の階数の完全交代格子である。
+$u\in I^\perp$ に対する
+$q(v+u)-q(v)=q(u)+\lambda(v,u)$ は、
+その偏極が恒等的に零でないため、零と一の両方を取る。
+従って $v$ を調整して系\ref{hmo:cor:pure}により $v\in\cV$ とできる。
+\[
+            g=\prod_{i=1}^r T_{\widetilde\delta_i}^{a_i}
+\]
+とすれば、互いの直交性と \eqref{hmo:eq:relation} から
+$g\widetilde v=\widetilde v+\sum_i a_i^2\widetilde\delta_i
+               =\widetilde v+\eta$ である。
+補題\ref{hmo:lem:comm}で $K=\Hom(H,\ZZ/d)$ を得る。
+
+\medskip
+\textbf{$r$ が奇数のとき}\enspace
+$r\ge3$ である。最初の三つを $a_1=1,a_2=1,a_3=-2$ とし、
+残りは半数ずつ $1,-1$ とする。
+同じく交点数 $a_i$ を持つ原始的な $v$ があり、
+今度は全ての原始的な $v$ が消滅サイクルである。
+\[
+               g=\prod_{i=1}^r T_{\widetilde\delta_i}^{\,2/a_i}
+\]
+によって $g\widetilde v=\widetilde v+2\eta$ となる。
+再び補題\ref{hmo:lem:comm}から $K=\Hom(H,2\ZZ/d)$ を得る。
+
+どちらの場合も、$\Autrad(\Pi,\lambda,\mu)$ から $H$ への像は
+表の部分群に含まれ、その核も表のものに含まれる。
+$\Gamma$ は両方の上界を実現したので等号が従う。
+\end{proof}
+
+\begin{corollary}\label{hmo:cor:orbit}
+主定理\ref{hmo:thm:pi}の下で、$\Pi$ の元がある消滅球の相対類として
+実現するための必要十分条件は、$H$ での像が原始的であり、
+$\mu$ の値が一であることである。
+\end{corollary}
+\begin{proof}
+必要性は命題\ref{hmo:prop:quadratic}による。
+十分性については、まず系\ref{hmo:cor:pure}で同じ境界を持つ消滅球を取る。
+二つの持上げの差は $\eta$ の倍数で、
+$\epsilon=1$ のときには偶数倍である。
+原始的な元における評価は全射なので、この差は表の核で自由に調整できる。
+\end{proof}

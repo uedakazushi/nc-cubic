@@ -1,0 +1,174 @@
+% !TEX root = ../complete-intersection-monodromy.tex
+\section{線型空間を含むファイバーと節点}\label{hmo:sec:nodes}
+
+\subsection{節点の個数}
+
+$x_a=d_a-1$ と書き、$h_j(x_1,\ldots,x_s)$ を $j$ 次完全対称式とする。
+以下、一つの二次式だけの場合を除く。これは奇数次元の二次超曲面の
+中間ホモロジーが零であることから \eqref{hmo:eq:pi} で既に決まっている。
+
+\begin{lemma}\label{hmo:lem:number}
+$P=\PP^k\subset\PP$ を固定する。
+$P$ を含む一般の最初の $s-1$ 本の交叉を $Y$、
+最後の一本も含めた交叉を $X_0$ とする。
+$Y$ は滑らかで、$X_0$ は $P$ 上の
+\begin{equation}\label{hmo:eq:number}
+              r=h_k(x_1,\ldots,x_s)
+\end{equation}
+個の通常二重点以外では滑らかである。さらに $r\equiv\epsilon\bmod2$ である。
+\end{lemma}
+\begin{proof}
+$P$ 上の一点で最初の $s-1$ 本の法微分が全射でない条件は、
+$s>1$ なら余次元 $k+1$ である。
+実際、法座標の個数は $k+s-1$ で、この一点での法微分は任意に取れる。
+従って $Y$ は $P$ に沿って滑らかであり、$P$ の外では Bertini の定理を使う。
+最後の式の法微分は階数 $k$ の束
+$N_{P/Y}^\vee(d_s)$ の切断である。
+$\bigoplus_{i=1}^{k+s-1}\OO_P(d_s-1)$ から来るので、
+この線型系は各点で生成する。従って一般の切断は横断的に消える。
+零点では $Y$ 上で $P$ の局所方程式を $z_1,\ldots,z_k$ とし、
+最後の式を $\sum_i z_i f_i$ と書く。
+$f_i|_P$ の微分が独立なので $(z_i,f_i)$ は局所座標である。
+よって特異点は通常二重点である。
+
+法束列により個数は
+\[
+ [t^k]\frac{(1+x_s t)^{k+s-1}}{\prod_{a<s}(1+(x_s-x_a)t)}
+       =[t^k](1+x_s t)^k
+            \sum_{j\ge0} h_j(x_1,\ldots,x_{s-1})
+                          \left(\frac{t}{1+x_s t}\right)^j .
+\]
+従って $r=\sum_{j=0}^k x_s^{k-j}h_j(x_1,\ldots,x_{s-1})$ である。
+法二では $x_a$ が一となるのは $d_a$ が偶数のときだけなので、
+$\nu$ 変数の $k$ 次単項式の個数が偶奇を決める。
+\end{proof}
+
+\subsection{消滅サイクルの唯一の関係}
+
+$X_0$ の小さな一般の平滑化を $X$ とし、
+節点の互いに交わらない Milnor 球を $B_i$ とする。
+$F_i=X\cap B_i$ は $S^n$ と同じホモトピー型を持つ。
+この球内での相対類の生成元を取り、
+\[
+      \widetilde\delta_i\in\Pi,\qquad\delta_i=\partial\widetilde\delta_i\in H
+\]
+をそれぞれ
+$H_{n+1}(B_i,F_i;\ZZ)\simeq H_n(F_i,\ZZ)$ からの像とする。
+以下、係数を省略したホモロジーとコホモロジーは整係数で取る。
+
+\begin{proposition}\label{hmo:prop:relation}
+生成元の符号を選べば
+\begin{equation}\label{hmo:eq:relation}
+         \sum_i\widetilde\delta_i=\eta,\qquad
+         \sum_i\delta_i=0,\qquad
+         \lambda(\delta_i,\delta_j)=0
+\end{equation}
+となる。さらに $\ZZ^r/\ZZ(1,\ldots,1)\to H$、
+$e_i\mapsto\delta_i$ は単射で、その像は原始的である。
+とくに $\sum_i a_i=0$ ならば
+$\lambda(v,\delta_i)=a_i$ を満たす $v\in H$ がある。
+\end{proposition}
+\begin{proof}
+\textbf{周囲での相対類}\enspace
+$P$ のうち Milnor 球の外にある部分を平滑化に沿って動かし、
+$X$ の中に入れる。境界での横断性と外部での局所自明性により、
+この移動は球の境界を保つ周囲のイソトピーで実現できる。
+従って $P$ の相対類は各球の中の部分の相対類の和となる。
+各部分が生成元を与えることを確認する。
+節点の局所形を $\sum_{j=1}^{2k}w_j^2=0$ と見ると、
+$P$ は極大等方部分空間である。
+リンクから実部をその長さで割って得る $S^{2k-1}$ への射影は、
+この部分空間のリンク上で微分同相である。
+実際、座標を取れば $P$ は $(z,\sqrt{-1}z)$ の形である。
+正の小さな実数を右辺とした Milnor ファイバーでは、
+実部の同じ射影は零切断への変形収縮を与える。
+境界の同一視を通した次数は変わらない。
+一般の平滑化も各球内でパラメータと座標を取り直して同じ計算になる。
+従って向きを決めれば第一の等式を得る。第二はその境界であり、
+交点数の消滅は球が交わらないことによる。
+
+\medskip
+\textbf{特異ファイバーのホモロジー}\enspace
+$\widehat Y=\operatorname{Bl}_P Y$、$\widehat X\subset\widehat Y$ を
+$X_0$ の狭義変換とする。
+$E_Y$ を例外因子、$E=\widehat X\cap E_Y$ と書く。
+超平面類を $h$ とすると $\widehat X$ は $d_s h-E_Y$ の滑らかな豊富因子である。
+実際、$h$ と $h-E_Y$ の二つの射は線型射影のグラフとして閉埋込みを与え、
+$d_s\ge2$ である。滑らかさは基点のない線型系への Bertini の定理から従う。
+$E$ も $E_Y$ 上の滑らかな豊富因子である。
+
+以下の議論は係数を任意の体にしても成り立つ。
+$\widehat X$ と $E$ に Lefschetz の切断定理と Poincaré 双対性を使うと、
+\[
+ \begin{split}
+ H_{2k}(\widehat X)&\simeq H^{2k-2}(\widehat Y),\\
+ H_{2k}(E)&\simeq H^{2k-4}(E_Y),\qquad
+ H_{2k-1}(E)\simeq H^{2k-3}(E_Y)=0 .
+ \end{split}
+\]
+最初の二つの間で $E\hookrightarrow\widehat X$ の押出しは
+$E_Y\hookrightarrow\widehat Y$ の Gysin 写像に対応する。
+$\xi=c_1(\OO_{\PP(N_{P/Y})}(1))$ とすると、
+$H^{2k-4}(E_Y)$ の基底は $h^{k-2-j}\xi^j$、$0\le j\le k-2$ である。
+これらの Gysin 像は爆発の公式に現れる追加の直和因子の基底である。
+残る因子は $H^{2k-2}(Y)=\ZZ h^{k-1}$ である。
+
+$\widehat X/E\simeq X_0/P$ に伴う完全列
+\[
+       H_{2k}(E)\longrightarrow H_{2k}(\widehat X)\oplus H_{2k}(P)
+          \longrightarrow H_{2k}(X_0)\longrightarrow H_{2k-1}(E)
+\]
+を使うと、$H_{2k}(X_0)$ は階数二であり、$[P]$ と
+$h^{k-1}\cap[X_0]$ が基底になる。後者は $\widehat X$ 上の同じ切断の像である。
+
+\medskip
+\textbf{整数での原始性}\enspace
+平滑化の消滅サイクルの列は
+\[
+    H_{2k}(X)\longrightarrow H_{2k}(X_0)
+        \longrightarrow \bigoplus_i H_n(F_i)
+        \longrightarrow H_n(X)
+\]
+である。これは各 $F_i$ を一点につぶすことから得られる。
+第一の写像は超平面切断の類を同じ切断の類に移すので階数一である。
+従って $\ZZ$ 上でも全ての $\F_p$ 上でも、
+最後の写像の核は既に得た一つの関係で生成される。
+これで単射と原始性が従う。最後の主張には $\lambda$ の完全性を使う。
+\end{proof}
+
+\subsection{交点数を保ったまま使える方向}
+
+\begin{lemma}\label{hmo:lem:rank}
+$\rank H=2g$ と書くと $g\ge r-1$ である。
+等号は二つの二次式の場合に限られ、そのとき $g=k$ である。
+\end{lemma}
+\begin{proof}
+同じ多重次数で次元を $l$ としたときの原始中間 Betti 数を $b_l$ とする。
+接束の Chern 類から
+\[
+  b_l=(-1)^l\left(
+      d[t^l]\frac{(1+t)^{l+s+1}}{\prod_a(1+d_a t)}-(l+1)\right),
+ \quad
+  \sum_{l\ge0}b_l t^l=
+      \frac{1}{(1+t)^2}\left(\frac{d}{\prod_a(1-x_a t)}-1\right).
+\]
+第二式は第一式の係数で $z=t/(1+t)$ と置換しても得られる。
+$s=1$ なら $x=x_1$ として
+\[
+                b_{2k-1}=\frac{x(x^{2k}-1)}{x+1}\ge 2(x^k-1).
+\]
+$x\ge2$ なら $x(x^k+1)>2(x+1)$ である。
+
+式を一本増やし $s\ge2$ とすると、
+$h_j=h_j(x_1,\ldots,x_s)$、$h_{-1}=0$ として、
+$b_{2k-1}$ の増分と $r$ の増分はそれぞれ
+\[
+       x_s\left(\prod_{a<s}d_a\right)
+                   \sum_{i=1}^k(h_{2i-1}-h_{2i-2}),\qquad x_s h_{k-1}
+\]
+である。$h_j-h_{j-1}$ は非減少である。
+実際、$(1-t)^2/\prod_a(1-x_a t)$ は非負係数を持つ。
+従って左の和は $\sum_{i=1}^k(h_{i-1}-h_{i-2})=h_{k-1}$ 以上で、
+$s>2$ またはある $x_a>1$ なら真に大きい。
+$s=2$ で二つとも二次式なら $h_j=j+1$ である。以上から結論を得る。
+\end{proof}

@@ -2,11 +2,13 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v150。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v151。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
+[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十一稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
 ## 現在の問題と到達点
+
+**[奇数次元完全交叉の中間ホモトピー群](papers/complete-intersection-monodromy.tex)**　複素次元三以上で中間ホモトピー群のモノドロミーを決定し、ホモロジーへの射影が群として分裂する条件を求めた。線型空間を含む退化で消滅サイクルの唯一の関係を持ち上げ、根基での二次形式の値と平行移動を計算する。二つの二次式では偶数部分集合への置換が現れる。[証明の要点と先行研究](notes/homotopy.md)・[計算](computations/verify_homotopy.py)。
 
 **[線型空間の差の外積](papers/cubic-cycles.tex)**　三次七様体と五種類の完全交叉 Calabi–Yau 三様体について、非常に一般の点で線型空間の差の外積の間の有理同値関係を、置換群の不変直線に絞った。対称部分では代数的同値でも同じ結論を得る。超曲面の二型ではちょうどこの直線が核となる。三次七様体の二乗で有理 Griffiths 群の Abel–Jacobi 核に次元51,677,427,815の部分空間を得た。有限被覆への底変更を許した Franchetta 性に関する予想への例も与える。[証明の要点と先行研究](notes/cubic-cycles.md)・[計算](computations/verify_cycles.py)。
 
@@ -117,6 +119,7 @@
 | [veronese-smoothing.tex](papers/veronese-smoothing.tex) | 第一論文。次数一 del Pezzo 三様体から三次五様体への同時平滑化、接触次数と形式同型類の分類、代数性、一般ファイバー。 |
 | [veronese-periods.tex](papers/veronese-periods.tex) | 極限の整 Hodge 構造、主偏極中間 Jacobian、周期の法微分と持上げの比較。単独で読める。 |
 | [diagonal-cubics.tex](papers/diagonal-cubics.tex) | 三乗根交換型の Hochschild 数による判定、奇数長の巡回からの同値の構成、回転付き可換実現、四次元の反例と格子障害。単独で読める。 |
+| [complete-intersection-monodromy.tex](papers/complete-intersection-monodromy.tex) | 奇数次元の中間ホモトピー群、節点の整関係、二次形式、平行移動と群拡大の分裂。 |
 | [cubic-cycles.tex](papers/cubic-cycles.tex) | 六型での外積の関係、二つの分岐の仕方と無限小不変量、対角の切断と有限被覆。 |
 | [cubic-sevenfold.tex](papers/cubic-sevenfold.tex) | 三次元線型空間と単純対象、対称障害理論、接空間の次元と局所長。球面捻り、安定性条件の連結成分、エントロピーと代数的 K 群、完全関手の類と中心。 |
 | [fano-monodromy.tex](papers/fano-monodromy.tex) | 完全交叉上の線型空間の置換群と分岐因子。一般の鉛筆、Abel–Jacobi 写像と Griffiths 群。 |
@@ -141,6 +144,7 @@ latexmk papers/cubic-torelli.tex
 latexmk papers/fano-monodromy.tex
 latexmk papers/cubic-sevenfold.tex
 latexmk papers/cubic-cycles.tex
+latexmk papers/complete-intersection-monodromy.tex
 python3 scripts/build_papers.py
 ```
 
@@ -152,10 +156,12 @@ python3 scripts/build_papers.py
 
 超曲面 Torelli 稿は `latexmk papers/cubic-torelli.tex` で単独組版できる。主稿からは T の略号で参照する。
 
+中間ホモトピー稿は `latexmk papers/complete-intersection-monodromy.tex` で単独組版できる。分割ソースは `papers/sections/homotopy_*.tex`、文献は `papers/common/homotopy-references.tex` である。
+
 外積稿は `latexmk papers/cubic-cycles.tex` で単独組版できる。分割ソースは `papers/sections/cycles_*.tex`、文献は `papers/common/cycles-references.tex` である。
 
 三次七様体稿は `latexmk papers/cubic-sevenfold.tex` で単独組版できる。分割ソースは `papers/sections/sevenfold_*.tex`、文献は `papers/common/sevenfold-references.tex` である。
 
 Fano モノドロミー稿は `latexmk papers/fano-monodromy.tex` で単独組版できる。
 
-十稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む十稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は十稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。
+十一稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む十一稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は十一稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。

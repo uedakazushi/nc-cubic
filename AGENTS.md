@@ -1,11 +1,12 @@
 # Research instructions — nc-cubic
 
-2026-12-31 / v150。
+2026-12-31 / v151。
 
 ## 再開と研究の現在地
 
 - 大川新之介・植田一石の共同研究。README 冒頭の共同研究表示を維持し、共同研究者による確認、著者決定、公開・投稿の合意を推測しない。共同研究の範囲・アクセス権を維持する。開始時と保存直前に main を確認する。
 - 第一論文の正本は `papers/veronese-smoothing.tex` とそこから読む `papers/sections/determinant_*.tex`。独立に `latexmk papers/veronese-smoothing.tex` で組版できる。相対対角 `dsm:prop:smooth`、相対比較 `dsm:lem:window`、対角計算 `dsm:lem:sectors` と重複度 `dsm:thm:transversality`、同時平滑化 `dsm:thm:global`、標識付き比較 `dsm:prop:coordinates`・`dsm:thm:versal`、法線束と分類 `dsm:prop:normal`・`dsm:thm:contact`、標識の変更と同時平滑化の比較 `dsm:thm:unmarked`・`dsm:thm:many`、零切断に沿う形式分類 `dsm:thm:relative`・`dsm:thm:formal-classification`、代数族での実現 `dsm:thm:algebraization`・`dsm:thm:etale-degree` の順に依存を追う。§§12–13 の `dsm:thm:degree`・`dsm:thm:pencil` は方程式から直接示す。§14 の `dsm:lem:critical-orbit`・`dsm:lem:six-configurations`・`dsm:thm:critical` では、一般次数の Euler 数による記述、配置空間での符号商と節点の補正、四乗底変更後の単純解を分けて追う。§15 では `dsm:lem:frame-euler` の符号と三倍、`dsm:lem:euler-incidence` の七条件、`dsm:lem:double-line` の二中心、`dsm:lem:local-fourfold` の例外因子から `dsm:thm:exact-six` を追う。Fermat 上の枠数、一般次数、各束の特異値数を区別する。§16 は下三角の商の重みと交代和 `dsm:prop:seven-flag`、第三対角成分を戻す操作、`dsm:lem:seven-cube`・`dsm:lem:seven-zero` と二段の消去 `dsm:lem:seven-nilpotent`・`dsm:lem:seven-weighted` の順で確認する。§17 で `dsm:lem:seven-rules` の二単項式と境界変数、階数一の重み付き直線とその一点の差、`dsm:lem:seven-fixed` の被覆次数、`dsm:thm:exact-seven` の四倍した表を確認する。`notes/polar-flag.md` に二・三次元の別計算を置く。七変数の次数の別の二つの分解は `notes/polar-fivefold.md`・`notes/polar-ranks.md`。後者の三次元の項は二点の衝突と二本の直線の順序の係数を確認する。二つの分解の途中の数を足さない。`notes/polar-localization.md` の個別の Euler 数と積の積分を分け、二重直線での二つの例外点、局所公式1と3の無限遠点を確認する。`notes/fivefold-audit.md` を参照。`notes/contact-cubic.md` は全モジュライでの別証明。半安定モデル上の指定核の延長と高次自己同型の分類を含めない。
+- [中間ホモトピー稿](papers/complete-intersection-monodromy.tex) は単独組版。節点のリンクにおける次数、二つの豊富因子での Gysin 写像、全ての素数での原始性を追う。安定法束からの二次形式と消滅格子の分類を使う段階を分ける。二つの二次式では半捻りの共通直交補、符号変更、法二の表現の忠実性を確認し、分裂の判定では二捩れが偶数倍になる条件を確認する。[点検箇所](notes/homotopy.md) を参照。
 - [外積稿](papers/cubic-cycles.tex) は単独組版。Voisin の二次の不変量について、有理同値と代数的同値の不定性、最後の二列の交代化、余小行列式を用いる場所を確認する。一点と二点での余階数二、相対対応を二度施す理由、対角の切断に残る係数、有限被覆の分割と推移性を追う。[点検箇所](notes/cubic-cycles.md) に従い、対称部分と交代部分を区別する。
 - [三次七様体稿](papers/cubic-sevenfold.tex) は単独組版。射影の窓、第四シジジー、二つの外積次数、法方向の一次の変化、変形した切断加群からの行列因子化の構成により主定理 A を確認する。主定理 B は相対余接複体と特殊ファイバーの障害理論の違い、主定理 C は階数一の排除、階数二の関係式の次元、三重の切断を確認する。主定理 A–C は安定性を仮定しない。主定理 D では数値格子の整基底、Cartan 束の指数、添字の異なる二点の組紐関係と同じ一点の自由群を区別する。定理 sv:thm:kernel の正負の冪の重み、両方の文字が現れる語の下界、一つの文字の場合の真の部分圏、命題 sv:prop:entropy の完全関手の類と全生成元での上界を確認する。成分への作用には Wu の定理1.1・命題7.5を使う。主定理 E では二次曲線の二直線の対応の自己交叉、奇数位数の捩れの除去、交わる対への特殊化、三で割らずに得る整係数の関係と Fano モノドロミー稿主定理 C の使用箇所を分けて点検する。主定理 F では対角の係数の整除性、第一因子の双対を直線束で実現する箇所、外積稿主定理 A による関係の排除、法二の偶奇条件、交換子の像を追う。[点検箇所](notes/cubic-sevenfold.md) を参照。
 - [Fano モノドロミー稿](papers/fano-monodromy.tex) は単独組版。他稿の aux に依存させない。主定理 A・B では同じ $c_i$ を使う二度の次元計算、一次の係数の共有、三つの二次式での Segre 多様体、標数二での完備化による互換と次数二の区別を追う。主定理 C では法束の外積による全射、二つの線型空間の速度差、順序を入れた被覆上での零点集合、三つの二次式だけの例外を分ける。[点検箇所](notes/fano-monodromy.md) に従い、三次五様体の表示数の問題と分ける。
@@ -29,9 +30,9 @@
 
 ## 構成・再現
 
-- 正本は main。本文を持つ主原稿は `papers/nc-cubic.tex`、独立稿は `papers/veronese-smoothing.tex`（第一論文）、`papers/veronese-periods.tex`（周期稿）、`papers/diagonal-cubics.tex`（三乗根交換稿）、`papers/cubic-torelli.tex`（超曲面 Torelli 稿）、`papers/fano-monodromy.tex`（Fano モノドロミー稿）、`papers/cubic-sevenfold.tex`（三次七様体稿）、`papers/cubic-cycles.tex`（外積稿）、`papers/cubic-moduli-descent.tex` と `papers/mixed-sklyanin-cubics.tex`。日本語 LuaLaTeX・著者欄空欄。役割を保ち、証明を重複しない。
+- 正本は main。本文を持つ主原稿は `papers/nc-cubic.tex`、独立稿は `papers/veronese-smoothing.tex`（第一論文）、`papers/veronese-periods.tex`（周期稿）、`papers/diagonal-cubics.tex`（三乗根交換稿）、`papers/cubic-torelli.tex`（超曲面 Torelli 稿）、`papers/fano-monodromy.tex`（Fano モノドロミー稿）、`papers/cubic-sevenfold.tex`（三次七様体稿）、`papers/cubic-cycles.tex`（外積稿）、`papers/complete-intersection-monodromy.tex`（中間ホモトピー稿）、`papers/cubic-moduli-descent.tex` と `papers/mixed-sklyanin-cubics.tex`。日本語 LuaLaTeX・著者欄空欄。役割を保ち、証明を重複しない。
 - 方針は目標・優先順位、README は入口・再生成、`notes/research_notes.md` は主題別ノートの入口、`notes/validation.md` は実施した検証範囲、`computations/README.md` は実行手順。詳細な数学は論文と主題別ノートに保持する。旧稿、旧版 ZIP、会話、作業ログ、重複記述、バックアップ、中間生成物を現行一式に入れない。必要な証明・反例・計算入力・証明書は削らない。
-- `python3 scripts/check_sources.py`、必要な検算、`python3 scripts/build_papers.py` を repo ルートで実行する。証明環境内では節見出しコマンドを使わず `\textbf{...}\enspace` 等の通常の文字組版を用いる（ソース検査で確認）。十稿の相互参照を検査し、既存 latexmk / VS Code 設定を維持し PDF・SyncTeX を `build/` に出す。新規原稿・組版環境は research-hub-okawa のテンプレート・設定を参照。改名・移動時は input・root 指定・文献・相互参照・README・方針・ビルド設定を整合させる。
+- `python3 scripts/check_sources.py`、必要な検算、`python3 scripts/build_papers.py` を repo ルートで実行する。証明環境内では節見出しコマンドを使わず `\textbf{...}\enspace` 等の通常の文字組版を用いる（ソース検査で確認）。十一稿の相互参照を検査し、既存 latexmk / VS Code 設定を維持し PDF・SyncTeX を `build/` に出す。新規原稿・組版環境は research-hub-okawa のテンプレート・設定を参照。改名・移動時は input・root 指定・文献・相互参照・README・方針・ビルド設定を整合させる。
 - 参照切れ、必要な計算・組版を確認する。実施不能な確認は理由を記す。資料整理を数学的証明の再検証とは扱わない。
 
 ## 保存と hub 更新（許可済み）

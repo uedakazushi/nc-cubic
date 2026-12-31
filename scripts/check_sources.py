@@ -18,6 +18,7 @@ PAPERS = {
     "fano": "fano-monodromy",
     "seven": "cubic-sevenfold",
     "cycles": "cubic-cycles",
+    "homotopy": "complete-intersection-monodromy",
     "main": "nc-cubic",
     "moduli": "cubic-moduli-descent",
     "mixed": "mixed-sklyanin-cubics",
@@ -102,7 +103,7 @@ def audit(only=None):
         assert refs <= labels[tag].keys(), \
             f"{name}: use explicit paperref for external/missing labels: {sorted(refs-labels[tag].keys())}"
         external = re.findall(r"\\paper(?:ref|eqref|pageref)\{([^}]+)\}\{([^}]+)\}", text)
-        if tag in {"smoothing", "periods", "diagonal", "torelli", "fano", "seven", "cycles"}:
+        if tag in {"smoothing", "periods", "diagonal", "torelli", "fano", "seven", "cycles", "homotopy"}:
             assert not external, f"{tag} must not depend on other papers"
         for target, key in external:
             if "#" in target + key:

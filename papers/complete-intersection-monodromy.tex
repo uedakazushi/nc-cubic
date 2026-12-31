@@ -1,0 +1,148 @@
+% !TEX root = complete-intersection-monodromy.tex
+\input{papers/common/preamble.tex}
+\SetPaper{homotopy}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Autrad}{\operatorname{Aut}_{\eta}}
+\title{奇数次元完全交叉の中間ホモトピー群の\\モノドロミー}
+\author{}
+\date{2026年12月31日・研究稿 v151}
+\hypersetup{pdftitle={奇数次元完全交叉の中間ホモトピー群のモノドロミー}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+奇数次元の滑らかな複素完全交叉について、
+中間ホモトピー群への普遍族のモノドロミーの像を決定する。
+次元は三以上とする。二つの二次式の交叉を除き、
+交叉形式、その根基の生成元と標準的な二次形式を保つ群全体になる。
+根基における二次形式の値は、多重次数のうち偶数の個数と次元だけで決まる。
+二つの二次式では法二の作用を偶数個の点からなる部分集合への置換で記述する。
+証明では中間次元より一つ大きい線型空間を含む完全交叉を作り、
+節点の消滅サイクルの唯一の関係を相対ホモロジーに持ち上げる。
+この関係を用いて、通常のホモロジーには見えない平行移動を構成し、
+ホモロジーへの射影が群として分裂する条件も求める。
+\end{abstract}
+
+\section{中間ホモトピー群に残る有限巡回群}
+
+$n=2k-1\ge3$、$s\ge1$、$d_a\ge2$ とする。
+$X$ を $\mathbb P=\PP^{n+s}$ の多重次数 $(d_1,\ldots,d_s)$ の滑らかな完全交叉とし、
+$d=\prod_a d_a$ と置く。係数のベクトル空間の積の中で
+滑らかな完全交叉を定める開集合を $\cB$ とし、$\Gamma$ を
+$\pi_1(\cB,X)$ の $\pi_n(X)$ 上の像とする。
+方程式ごとに射影化しても像は変わらない。
+$X$ は単連結なので、ホモトピー群に作用させるための基点の選択は問題にならない。
+
+$\Pi=\pi_n(X)$、$H=H_n(X,\ZZ)$ と置く。Lefschetz の切断定理と
+相対 Hurewicz 同型によって
+\begin{equation}\label{hmo:eq:pi}
+  \Pi\simeq\pi_{n+1}(\PP,X)\simeq H_{n+1}(\PP,X;\ZZ),\qquad
+  0\longrightarrow \ZZ/d\{\eta\}\longrightarrow\Pi
+                     \xrightarrow{\partial}H\longrightarrow0
+\end{equation}
+である。実際、$\pi_n(\PP)=\pi_{n+1}(\PP)=0$ であり、対は $n$ 連結である。
+$H_{n+1}(X,\ZZ)$ は超平面類の $k-1$ 乗の双対で生成され、
+その周囲での次数は $d$ である。$\eta$ は周囲の $\PP^k$ の類の像である。
+$H$ は自由で、その交叉形式 $\lambda$ は完全交代形式である。
+$\Pi$ への引戻しも $\lambda$ と書く。$\partial$ は Hurewicz 写像である。
+
+$\Autrad(\Pi,\lambda)$ は $\lambda$ を保ち $\eta$ を固定する自己同型群とする。
+次の二次形式を用いる。
+\[
+        \mu\colon\Pi\longrightarrow\F_2,\qquad
+        \mu(x+y)=\mu(x)+\mu(y)+\lambda(x,y)\pmod2 .
+\]
+これは完全交叉の安定法束の表示から得られる。
+$\nu$ を偶数の $d_a$ の個数と置き、
+\[
+          \epsilon=\binom{k+\nu-1}{k}\bmod2
+\]
+とする。$\nu=0$ なら零である。
+
+\begin{maintheorem}\label{hmo:thm:pi}
+一つまたは二つの二次式だけで定まる場合を除く。
+$\Pi$ に $\Gamma$ 不変の二次形式 $\mu$ が一意に存在し、
+\[
+            \mu(\eta)=\epsilon,\qquad
+            \Gamma=\Autrad(\Pi,\lambda,\mu)
+\]
+である。より詳しく、$H$ への像を $\Gamma_H$ とすると
+\[
+\begin{array}{c|cc}
+   &\Gamma_H& \ker(\Gamma\to\Gamma_H)\\ \hline
+ \epsilon=0 & \Sp(H,q)&\Hom(H,\ZZ/d)\\
+ \epsilon=1 & \Sp(H)&\Hom(H,2\ZZ/d)
+\end{array}
+\]
+となる。ここで $q$ は $\mu$ が $H/2H$ に誘導する二次形式で、
+$\Sp(H,q)$ はそれを保つ整シンプレクティック群である。
+表の核の作用は $x\mapsto x+f(\partial x)\eta$ である。
+\end{maintheorem}
+
+\begin{maintheorem}\label{hmo:thm:exception}
+二つの二次式の場合に $m=2k+2$ とする。同型
+\[
+     \Pi/2\Pi\simeq V_m=\{v\in\F_2^m\mid\textstyle\sum_i v_i=0\},
+     \qquad \eta\longleftrightarrow(1,\ldots,1)
+\]
+があり、交叉形式は標準内積に対応する。このとき
+\[
+  \Gamma=\{g\in\Autrad(\Pi,\lambda)\mid
+                     g\bmod2\in\mathfrak S_m\subset\GL(V_m)\}.
+\]
+従って $\Gamma_H$ は $V_m/\F_2(1,\ldots,1)$ での
+$\mathfrak S_m$ の像の $\Sp(H)$ における逆像であり、
+$\ker(\Gamma\to\Gamma_H)=\Hom(H,2\ZZ/4)$ である。
+一つの二次式だけの場合には $\Pi=\ZZ/2$ であり、作用は自明である。
+\end{maintheorem}
+
+\begin{example}\label{hmo:ex}
+三次七様体では $H$ の階数は $170$、$d=3$ であり、
+核は $(\ZZ/3)^{170}$ である。
+三次元では $\nu=1,2\bmod4$ のときに限り $\epsilon=1$ である。
+従って完全交叉 Calabi--Yau 三様体の五型では、核を $\Hom(H,C)$ と書くと
+\[
+\begin{array}{c|r|r|c}
+ (d_a)&\rank H&\epsilon&C\\ \hline
+ (5)&204&0&\ZZ/5\\
+ (2,4)&180&1&2\ZZ/8\\
+ (3,3)&148&0&\ZZ/9\\
+ (2,2,3)&148&1&2\ZZ/12\\
+ (2,2,2,2)&132&0&\ZZ/16
+\end{array}
+\]
+となる。$2\ZZ/d$ は $\ZZ/d$ の中で二の倍数のなす部分群である。
+\end{example}
+
+$H$ への作用は Beauville \cite{HMOBeauville} の問題である。
+本稿では消滅格子の分類 \cite{HMOJanssen} を使ってこの部分も導出する。
+三次元の超曲面については Randal-Williams
+\cite[Theorem~A (i)]{HMORW} が $\Pi$ への像を決定した。
+同論文の Remark~5.10 では、完全交叉への拡張において
+二次形式の根基への制限と、Fermat 超曲面の計算に代わる議論が課題とされている。
+ここでは両方を同じ節点の配置で扱う。
+写像類群への像そのものを求める問題は区別する。
+
+証明の鍵は、$X$ を $\PP^k$ を含む節点完全交叉に退化させることにある。
+$r$ 個の節点から得る消滅サイクルとその持上げを $\delta_i,\widetilde\delta_i$ とすると
+\[
+             \sum_{i=1}^r\delta_i=0\quad\text{in }H,\qquad
+             \sum_{i=1}^r\widetilde\delta_i=\eta\quad\text{in }\Pi .
+\]
+$r$ は $d_a-1$ の $k$ 次完全対称式である。
+この関係を保ったまま消滅サイクルへの交点数を整数で指定し、
+Picard--Lefschetz 変換の交換子により所要の核を得る。
+
+\input{papers/sections/homotopy_nodes.tex}
+\input{papers/sections/homotopy_vanishing.tex}
+\input{papers/sections/homotopy_image.tex}
+\input{papers/sections/homotopy_quadrics.tex}
+\input{papers/common/homotopy-references.tex}
+\end{document}

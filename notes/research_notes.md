@@ -1,11 +1,12 @@
 # 現行研究ノート — 入口
 
-2026-12-31 / v150。[研究方針](../00_research_plan.md) を最初に読む。
+2026-12-31 / v151。[研究方針](../00_research_plan.md) を最初に読む。
 
 旧全称予想は否定されている。現在の中心課題は可換実現可能なクラスの特徴付け、実現 locus、実比較核の構成である。第一論文は [veronese-smoothing.tex](../papers/veronese-smoothing.tex) に置く。原稿の主張と、実行した検算・独立読解の範囲は [検証範囲](validation.md) を参照する。
 
 | ノート | 内容 |
 |---|---|
+| [homotopy.md](homotopy.md) | 奇数次元完全交叉の中間ホモトピー群、節点の関係と二次形式、二つの二次式と分裂の条件 |
 | [cubic-cycles.md](cubic-cycles.md) | 線型空間の外積と二次の無限小不変量、対角の切断と有限被覆上の Franchetta 性 |
 | [cubic-sevenfold.md](cubic-sevenfold.md) | 三次七様体の単純対象、障害理論と三次元線型空間の変形、球面捻りとエントロピー、超平面切断の有理同値、代数的 K 群と関手の類の中心拡大 |
 | [fano-monodromy.md](fano-monodromy.md) | 有限な Fano 問題のモノドロミーと分岐因子、七型の線型空間の差の Abel–Jacobi 像と代数的同値 |
