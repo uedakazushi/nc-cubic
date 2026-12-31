@@ -132,16 +132,13 @@ def main():
     weights = ([(0, 0)]*4+[(a, 0) for a in (1, 3, 4, 2)]
                +[(0, a) for a in (1, 3, 4, 2)])
     print('order 10', check(plane(weights, 5), 10, tri, tri, False))
-    # No twist makes this product central. Keep this case out of the test.
+    # No twist makes this product central. The stronger theorem applies.
     c = plane([(1, 0), (1, 0), (0, 1)]*3+[(0, 0)]*3, 3)
     raw = sign(c, 6, tri)
     assert not mixed_triangles(raw, 6)
-    try:
-        normalize(raw, 6, False)
-    except ValueError as exc:
-        assert 'mixed' in str(exc)
-    else:
-        raise AssertionError('The example lies outside the proved range.')
+    assert normalize(raw, 6, False) is None
+    assert not criterion(raw, 6, False, [])['deformation_connected_if_proper']
+    assert hh(raw, 6, 2) < comb(12, 3)
     print('OK: equality of positive counts and the two different criteria.')
 
 

@@ -87,18 +87,24 @@ def top_matches(c, m):
     return len(sums) == 1 and not 3*next(iter(sums)) % m
 
 
-def mixed_triangles(c, m):
-    """Use the matrix test for simultaneous centrality, assuming properness."""
+def sign_triangles(c, m):
+    """Return the triangles for a nonzero binary part of the prescribed shape."""
     power_of_two = m & -m
     if any(2*x % power_of_two for row in c for x in row):
-        return False
+        return []
     signs = [[(m//2 if x % power_of_two else 0) for x in row] for row in c]
     shape = blocks(signs, m)
-    if not shape or not shape['sign_triangles']:
+    return shape['sign_triangles'] if shape else []
+
+
+def mixed_triangles(c, m):
+    """Use the matrix test for simultaneous centrality, assuming properness."""
+    triangles = sign_triangles(c, m)
+    if not triangles:
         return False
     # For these triangles the column sum in the sign matrix is already zero.
     return all(len({sum(row[j] for j in triple) % m for row in c}) == 1
-               for triple in shape['sign_triangles'])
+               for triple in triangles)
 
 
 def normalize(numerator, denominator, marked):
@@ -123,7 +129,7 @@ def normalize(numerator, denominator, marked):
             if any(sum(row) % m for row in c):
                 return None
             return c
-        if n == 6 and not top_matches(c, m):
+        if not top_matches(c, m):
             return None
         if odd_orders(c, m):
             if any(3*x % m for row in c for x in row):
@@ -131,8 +137,10 @@ def normalize(numerator, denominator, marked):
             if n >= 9:
                 return ternary_lift(c, m)
             raise ValueError('No general unmarked test for the six-variable ternary case.')
-        if n >= 12 and not mixed_triangles(c, m):
+        if n >= 12 and not sign_triangles(c, m):
             raise ValueError('No general unmarked test for these mixed coefficients.')
+        if n >= 12 and not mixed_triangles(c, m):
+            return None
         if any(6*x % m for row in c for x in row):
             return None
         # A nonzero binary row would have to be in a pure sign triangle.
@@ -216,7 +224,9 @@ def criterion(numerator, denominator, marked, triples):
             extra['deformation_connected_if_proper'] = blocks(unmarked, denominator) is not None
     elif n == 6:
         extra['deformation_connected_if_proper'] = top_matches(raw, denominator)
-    elif n == 9 or mixed_triangles(raw, denominator):
+    elif n % 3 == 0 and not top_matches(raw, denominator):
+        extra['deformation_connected_if_proper'] = False
+    elif n == 9 or sign_triangles(raw, denominator):
         unmarked = normalize(raw, denominator, False) if marked else c
         extra['deformation_connected_if_proper'] = blocks(unmarked, denominator) is not None
     data = blocks(c, denominator)
