@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v172。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v173。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -297,6 +297,8 @@ python3 computations/verify_diagonal_low.py --all-sectors
 `python3 computations/verify_cubic_bounds.py` は [主定理 H の証明](../papers/sections/partners_bounds.tex) の検算。標準 Python で二進の二種類の偶平面と巡回群を含む有限二次形式の値を直接列挙し、位数を制限して補題13.3の上界と比較する。下界の系列では階数二の部分格子の Gauss 簡約、有限体上の平方和、階数二十一の合同式を確認する。
 
 `python3 computations/verify_cubic_divisors.py` は [Hassett 因子](../papers/sections/partners_divisors.tex)・[捩れ K3 曲面の成分](../papers/sections/partners_cover.tex) の検算。標準 Python で判別群の生成元の像から等長群を列挙し、三点の置換、二つの安定群、核から得られる各位数の表示数と標識を忘れる次数を計算する。
+
+`python3 computations/verify_cubic_density.py` は [同時実現](../papers/sections/partners_density.tex) の補助格子と鏡映の検算。標準 Python で逆行列から判別群の基底を取り、二つの四次元格子からの $E_8$ の構成を検査する。低階数の例では中国剰余定理でベクトルを選び、通常とエルミートの両方の鏡映による像について、内積と二次の小行列式の最大公約数を求める。
 
 ## 三乗根交換型の可換実現
 

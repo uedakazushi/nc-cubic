@@ -321,3 +321,53 @@ $K_d$ は $G_d$ の正規巡回部分群であり、Brakkee の標識を忘れ�
 $\mathcal V_d\dashrightarrow\mathcal C_d$ の次数は一または二である。
 第\ref{cp:sec:cover}節では成分数と二種類の表示数を決め、
 四様体と捩れ K3 曲面の一方から他方を有理的に選べる条件を与える。
+
+\subsection{同じ圏を与える点の分布}
+$\mathcal C$ を滑らかな三次四様体、$\mathcal Y$ を滑らかな三次三様体、
+$\mathcal F_D$ を次数 $D$ の原始偏極 K3 曲面の複素モジュライ空間とする。
+$D$ は正の偶数である。これらに加えて、Hassett 因子 $\mathcal C_c$ と
+主定理\ref{cp:thm:degree}の成分 $\mathcal M$ も考える。
+添字 $c$ は固定しておく判別式であり、点の超越格子の判別式の絶対値 $d$ と区別する。
+各点には次の圏と格子 $V_i$ を対応させる。
+\begin{equation}\label{cp:eq:spaces}
+\begin{array}{c|ccccc}
+ \text{空間}&\mathcal C&\mathcal Y&\mathcal F_D&\mathcal C_c&\mathcal M\\ \hline
+ \text{圏}&\Ku(X)&\Ku(X_Y)&D^b(S)&\Ku(X)&D^b(S,\alpha|_{T(S)})\\
+ V_i& F&F&L_D&T_c&T_c
+\end{array}
+\end{equation}
+ここで $X_Y$ は $Y$ を分岐とする巡回三重被覆である。
+$F$ は四様体の原始格子、$L_D$ は偏極に直交する K3 格子、
+$T_c$ は $\mathcal C_c$ の非常に一般の超越格子であり、
+$\mathcal M$ では準同型 $\alpha$ の核が $T_c$ と等長である。
+超越格子は対応する圏のものを使い、$\mathcal M$ では
+$T(S)\cap\ker\alpha$ である。
+
+\begin{maintheorem}[同時実現]\label{cp:thm:density}
+式\eqref{cp:eq:spaces}の空間の有限個の積を取り、
+各因子に空でない解析開集合を一つずつ指定する。
+同じ因子を繰り返してよく、$D,c$ や捩れの位数は因子ごとに異なってよい。
+次の表のいずれかにより $2\le r\le R$ を指定する。
+$\mathcal Y$ があればさらに $r$ は偶数とする。
+\[
+\begin{array}{l|c}
+ \text{因子の選び方}&R\\ \hline
+ \mathcal C,\mathcal Y\text{ だけ}&21\\
+ \text{同じ次数の }\mathcal F_D\text{ だけ}&20\\
+ \mathcal C\text{ と、同じ }c\text{ に属する }\mathcal C_c,\mathcal M\text{ の中から}&20\\
+ \mathcal C,\mathcal Y,\mathcal F_D\text{ の中から}&19\\
+ \mathcal Y\text{ を含まない任意の組}&18\\
+ \text{任意の組}&16
+\end{array}
+\]
+このとき各開集合から一点ずつ取り、対応する圏を全て同値に、
+超越格子を全て同じ階数 $r$ の整 Hodge 格子にできる。
+その判別式の絶対値は任意に大きく取れる。
+第三行では $\alpha|_{T(S)}$ の位数も各因子で $\alpha$ の位数と等しくできる。
+\end{maintheorem}
+
+特に、同じ圏を与える三次四様体の組は、個数をいくつ指定しても
+モジュライ空間の積において解析的に稠密である。
+一方、非常に一般の四様体は自分自身以外にパートナーを持たない。
+$\mathcal Y$ と階数二十一の $V_i$ を持つ因子を同時に含めると、
+$r=20$ では $\sqrt d$ が $|\det V_i|$ を割るという障害がある。
