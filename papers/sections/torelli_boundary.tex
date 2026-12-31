@@ -7,11 +7,16 @@ $N=3k\ge9$ とする。次の性質を $\mathsf T_N$ と呼ぶ。
 ここで二つの点が同じ埋込みで定まることは要求しない。
 定理\paperref{torelli}{ct:thm:algebra}と補題\paperref{torelli}{ct:lem:gradient}により
 $N\ge12$ なら $\mathsf T_N$ が成立する。
-実際、同稿定理\paperref{torelli}{ct:thm:weights}の開埋込みを底変更でき、
-勾配からの復元は標数零の代数閉体上で成立する。
+$N=9$ では同稿定理\paperref{torelli}{ct:thm:nine}からこれを得る。
+実際、勾配の系を取る射は Fermat 点を平方の系に写すので、
+一般点は同定理の開集合の逆像に入る。座標変換で不変な開集合を取れる。
+同稿の補題\paperref{torelli}{ct:lem:record}の閉包に入る
+持ち上がらない表示の条件は有限型の射の像で表せる。
+従ってこの開集合上での非存在は代数閉拡大体への底変更でも保たれる。
+勾配からの復元も標数零の代数閉体上で成立する。
 
 \begin{theorem}[回転を忘れた境界の復元]\label{ctb:thm:unmarked}
-$\mathsf T_N$ を仮定する。特に $N=3k\ge12$ なら以下が成り立つ。
+全ての $N=3k\ge9$ で以下が成り立つ。
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item 滑らかな三次超曲面の成分の任意の dg Morita 同値は、
 標識付き変形の同型類と $\HH^2$ に、唯一の射影線型同型と同じ作用を誘導する。

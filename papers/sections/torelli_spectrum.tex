@@ -1,0 +1,249 @@
+% !TEX root = ../cubic-torelli.tex
+\subsection{三次七様体に必要な階数評価}\label{ct:sub:spectrum}
+
+ここから $d=3$ とする。九変数では $e=9$ なので
+定理\ref{ct:thm:etale}\textup{(ii)}の不分岐性はあるが、
+同定理のエタール性の範囲からは外れる。
+また、$18$ 個の三元集合を含む六元集合は最小で $55$ 個であり、
+$55+55<\binom95$ である。従って射影の像と核を別々に数えても、
+$36$ 次元の空間の階数がちょうど半分になる可能性すら除けない。
+ここでは全ての乗法を一つの作用素にまとめる。
+積の階数の下界が正確に $\binom95$ となり、さらに等号を分類できる。
+
+$\Omega=\{1,\ldots,N\}$ とし、$N\ge7$ とする。
+$W_k$ を $\Omega$ の $k$ 元部分集合を正規直交基底に持つ複素内積空間とする。
+各 $W_k$ を平方で割った商 $A^\circ$ の $k$ 次部分と同一視する。
+$|I|=3$ に対し $x_I$ を掛ける写像 $W_3\to W_6$ を $M_I$ とする。
+$E$ にも内積を取り、次の線型写像を考える。
+\[
+ \mathcal R:\End(E\otimes W_3)\longrightarrow \End(E\otimes W_6),
+ \qquad \mathcal R(P)=\sum_{|I|=3}(1\otimes M_I)P(1\otimes M_I)^* .
+\]
+行列の内積は Hilbert--Schmidt 内積、すなわち
+$\|P\|^2=\operatorname{tr}(P^*P)$ となるものを使う。
+$P$ の $X,Y$ 成分 $P_{X,Y}$ は $\End(E)$ の元とする。
+
+$H=(H_{ij})_{1\le i,j\le N}$、$H_{ij}\in\End(E)$ に対し
+$\mathcal L_k(H)\in\End(E\otimes W_k)$ を次で定める。
+\begin{equation}\label{ct:eq:level}
+ \mathcal L_k(H)_{X,Y}=
+ \begin{cases}
+     \sum_{i\in X}H_{ii} & X=Y,\\
+     H_{ij} & X\setminus Y=\{i\},\quad Y\setminus X=\{j\},\\
+     0 & |X\setminus Y|\ge2 .
+ \end{cases}
+\end{equation}
+特に $\mathcal L_1(H)=H$ である。直接数えると
+\begin{equation}\label{ct:eq:level-six}
+             \mathcal R(\mathcal L_3(H))=10\mathcal L_6(H)
+\end{equation}
+となる。対角成分では指定した一点を残して三点を除き、
+第二の場合は共通な五点から三点を除くからである。
+
+\begin{lemma}\label{ct:lem:spectral}
+$P_0$ を $\End(E)\otimes\C\Id_{W_3}$ への $P$ の直交射影とする。このとき
+\begin{equation}\label{ct:eq:spectral}
+ \|\mathcal R(P)\|^2\ \le\
+       20\binom{N-3}3\|P_0\|^2+
+       10\binom{N-4}3\|P-P_0\|^2 .
+\end{equation}
+等号が成り立つのは $P=\mathcal L_3(H)$ の形のときに限り、このとき $H$ は一意である。
+\end{lemma}
+\begin{proof}
+$E$ に関して成分ごとに証明できる。
+行列単位を順序付きの二つの差集合
+$X\setminus Y,\ Y\setminus X$ によって分ける。各々の大きさを $r$ とする。
+$\mathcal R$ はこの二つの差を保つ。
+従ってその行列は、$N-2r$ 点の $3-r$ 元集合と $6-r$ 元集合の
+包含行列の直和になる。実際、共通部分に同じ三元集合を追加する操作である。
+
+この包含行列の特異値を確認する。$n$ 点で一つずつ元を加える作用素を $U$、
+その随伴を $D_-$ とすると、$j$ 元集合の空間で
+\[
+             D_- U-U D_-=(n-2j)\Id
+\]
+である。従って $j<n/2$ では $U$ は単射であり、
+$D_- v=0$ となる $j$ 元集合の空間のベクトル $v$ について
+\[
+ D_- U^t v=t(n-2j-t+1)U^{t-1}v
+\]
+となる。$l\le n/2$ のとき $l$ 元集合の空間は、
+$j=0,\ldots,l$ のこのような $v$ から作る $U^{l-j}v$ の空間の直交直和である。
+実際、$U$ の像の直交補が $D_-$ の核であり、上式を繰り返せば直交性も分かる。
+よって $l$ 元集合から $l+3$ 元集合への包含行列 $U^3/3!$ の特異値の二乗は、
+各部分で
+\[
+                     \binom{l+3-j}3\binom{n-l-j}3
+\]
+となる。上の数が三より小さいときの二項係数は零とする。
+
+$n=N-2r,\ l=3-r$ を代入すると
+$\binom{6-r-j}3\binom{N-3-r-j}3$ である。
+$r+j=0$ は対角上の定数であり、残りで最大なのは $r+j=1$ だけである。
+$r=0,j=1$ の部分は対角上で添字に属する各点の係数の和を取るもののうち
+定数に直交するもの、$r=1,j=0$ は二つの差を固定して共通部分によらないものである。
+従って等号では \eqref{ct:eq:level} の形になり、逆も成立する。
+対角上で三点の和が全て零なら一点の係数は全て等しく、従って零なので一意性も従う。
+\end{proof}
+
+\begin{lemma}\label{ct:lem:two-levels}
+$k=3,6$ で
+\[
+             \mathcal L_k(H)^2=(N-k+1)\mathcal L_k(H)
+\]
+であるとする。すると $H^2=NH$ となる。
+\end{lemma}
+\begin{proof}
+$X\subset\Omega$ に対し $S_X=\sum_{i\in X}H_{ii}$ とし、
+上の等式の左辺から右辺を引いた対角成分を、任意の大きさの $X$ について書くと
+\[
+ F(X)=S_X^2+\sum_{i\in X,j\notin X}H_{ij}H_{ji}-(N+1-|X|)S_X
+\]
+となる。これは所属の指示関数に関する定数項のない二次以下の式だから
+\[
+                F(X)=\sum_{i\in X}A_i+\sum_{\{i,j\}\subset X}B_{ij}
+\]
+と書ける。異なる二点 $i,j$ を避けた $k-1$ 元集合 $W$ について
+$F(W\cup\{i\})-F(W\cup\{j\})$ を平均すると
+\[
+             A_i-A_j+\frac{k-1}{N-2}\sum_{l\ne i,j}(B_{il}-B_{jl})=0
+                    \qquad(k=3,6)
+\]
+となり、$A_i$ は全て等しい。
+さらに $F$ の $k$ 元集合全体での平均は
+$k$ と $\binom k2$ の線型結合であり、$k=3,6$ で零である。
+従ってその一次の項の係数である $A_i$ の平均も零となる。
+
+次に $W\cup\{i\},W\cup\{j\}$ に対応する成分は
+\[
+ \begin{aligned}
+ &(S_W+H_{ii})H_{ij}+H_{ij}(S_W+H_{jj})-(N-|W|)H_{ij}\\
+ &\hspace{10mm}{}+\sum_{l\notin W\cup\{i,j\}}H_{il}H_{lj}
+                   +\sum_{l\in W}H_{lj}H_{il}
+ \end{aligned}
+\]
+である。これは $W$ の指示関数の一次以下の式であり、
+$|W|=2,5$ で零なので、それぞれで平均すれば定数項も零である。
+いずれの平均も $N\ge7$ で取れる。
+以上より一元集合での対角成分と非対角成分が全て零であり、結論を得る。
+\end{proof}
+
+\begin{theorem}\label{ct:thm:minimum}
+$\dim E=N\ge7$、$\dim D=m=\binom N2$ とし、
+$D\subset E\otimes W_3$ への直交射影 $P$ が
+\begin{equation}\label{ct:eq:balanced}
+                 \sum_{|X|=3}P_{X,X}=\frac mN\Id_E
+\end{equation}
+を満たすとする。このとき
+\[
+                    \dim W_3D\ \ge\ \binom N5 .
+\]
+等号が成り立つための必要十分条件は、ある正規直交基底 $v_1,\ldots,v_N$ により
+\[
+            D=\left\{\sum_i v_i\otimes x_i u : u\in W_2\right\}
+\]
+と書けることである。
+\end{theorem}
+\begin{proof}
+$\mathcal R(P)$ は半正定値で、その像は $W_3D$ である。
+$\sum_I M_I^* M_I=\binom{N-3}3\Id$ より
+$\operatorname{tr}\mathcal R(P)=\binom{N-3}3m$ である。
+また $\|P\|^2=m$ であり、\eqref{ct:eq:balanced} から
+$P_0=m\Id/(N\binom N3)$ なので、\eqref{ct:eq:spectral} の右辺も固定される。
+この右辺を $C_*$ と書くと
+\begin{equation}\label{ct:eq:trace-rank}
+ \left(\binom{N-3}3m\right)^2
+ \ \le\ (\dim W_3D)\|\mathcal R(P)\|^2
+ \ \le\ (\dim W_3D)C_*
+\end{equation}
+である。第一は非零固有値に対する Cauchy--Schwarz の不等式である。
+
+表示した形の $D$ で両方の等号を確認する。
+$H_{ij}=v_i v_j^*$ とし、$1\le k\le N$ で
+$W_{k-1}\to E\otimes W_k$、$u\mapsto\sum_i v_i\otimes x_i u$ を $J_k$ とすると、
+$J_k^*J_k=(N-k+1)\Id$ であり、$J_kJ_k^*=\mathcal L_k(H)$ である。
+従って $P=\mathcal L_3(H)/(N-2)$ で、
+$\sum_{|X|=3}P_{X,X}=\binom{N-1}2\Id_E/(N-2)$ となり
+\eqref{ct:eq:balanced} が成立する。
+補題\ref{ct:lem:spectral}と \eqref{ct:eq:level-six} により、
+第二の不等式は等号であり、
+$\mathcal R(P)=10\mathcal L_6(H)/(N-2)$ は階数 $\binom N5$、
+非零固有値は $10(N-5)/(N-2)$ の一種類である。
+従って第一の不等式も等号である。
+これで \eqref{ct:eq:trace-rank} の定数が決まり、全ての $D$ で下界を得る。
+
+逆に下界に達すると、両方が等号である。
+よってある $H$ について $P=\mathcal L_3(H)/(N-2)$ であり、
+$\mathcal R(P)=10\mathcal L_6(H)/(N-2)$ の非零固有値も上と同じである。
+$H$ は一意性から自己随伴で、
+\eqref{ct:eq:balanced} は $\sum_i H_{ii}=\Id_E$ となる。
+$P$ が射影であることと、$\mathcal R(P)$ の固有値から
+補題\ref{ct:lem:two-levels}の仮定を得るので $H^2=NH$ である。
+一方 $\operatorname{tr}H=N$ であり、$H$ は階数一の半正定値行列となる。
+従って $H_{ij}=v_i v_j^*$ と書け、$\sum_i v_i v_i^*=\Id_E$ である。
+$v_i$ は正規直交基底をなし、$P$ の表示から結論を得る。
+\end{proof}
+
+例えば $N=9$ では、$m=36$、$\dim W_3=\dim W_6=84$ である。
+$\mathcal R(P)$ の跡は $720$ であり、$C_*$ は
+\[
+               400\cdot\frac{12}7+100\left(36-\frac{12}7\right)
+                            =\frac{28800}7 .
+\]
+従って階数は少なくとも $720^2/(28800/7)=126$ である。
+
+\subsection{平方の系を含む開集合}\label{ct:sub:fermat}
+
+\begin{proposition}\label{ct:prop:near-powers}
+$d\ge3$、$e>3d-2$ とする。
+純冪の系の上で、$m=h(d-1)$ 次元の部分空間 $D\subset E\otimes Z^\circ$ が
+\eqref{ct:eq:balanced} と $\dim Z^\circ D\le h(2d-1)$ を満たせば
+常に標準であるとする。
+ここで \eqref{ct:eq:balanced} の左辺では $Z^\circ$ の正規直交基底を用いて和を取る。
+このとき $\mathcal U$ において純冪の系を含む Zariski 開集合 $\mathcal U_0$ があり、
+$Q\in\mathcal U_0$、$Q'\in\mathcal U$ の間で部分環の任意の次数付き同型は
+$\mu_d$ を除いて一意に持ち上がる。
+\end{proposition}
+\begin{proof}
+補題\ref{ct:lem:record}の閉包 $Y$ と命題\ref{ct:prop:torus}の証明における
+相対射影商 $\operatorname{Proj}(R^{\mathrm{SL}(E)})$ を取る。
+その像は閉であり、持ち上がらない同型のある全ての $Q$ を含む。
+ここまでは定理\ref{ct:thm:etale}\textup{(iii)}のエタール性を使わない。
+像が純冪の系を含めば、その上で Pl\"ucker 錐の非零の点 $v$ があり、
+正次数の斉次不変式の一つが $v$ で非零となる。
+この点の軌道閉包でノルムが最小の点を取り直す。閉集合上で最小値は達成され、
+不変式が同じ値を取ることから最小値は正である。
+
+対応する部分空間を $D$ とし、その直交射影を $P$ とする。
+任意の跡零の自己随伴行列 $A\in\End(E)$ に対し、実数 $t$ で
+$\exp(tA)$ を最小点に作用させ、ノルムの二乗の対数を $t=0$ で微分する。
+$D$ の正規直交基底で Gram 行列の行列式を微分すれば
+\[
+      0=2\operatorname{tr}\big((A\otimes 1)P\big)
+         =2\operatorname{tr}\left(A\sum_X P_{X,X}\right)
+\]
+となる。従って和はスカラーであり、跡が $m$ なので
+\eqref{ct:eq:balanced} を得る。積の階数の上界も閉条件である。
+よって仮定から $D$ が標準になり、補題\ref{ct:lem:record}に反する。
+閉じた像の補集合と命題\ref{ct:prop:separated}により結論を得る。
+\end{proof}
+
+\begin{theorem}\label{ct:thm:nine}
+$d=3$、$N=9$ とする。平方の系を含む Zariski 開集合に属する九変数の
+二次完全交叉に対し、三次 Veronese 部分環の表示は一つである。
+他方の二次完全交叉には一般性を仮定しない。
+特に Fermat 三次七様体を含む Zariski 開集合の任意の点で、
+滑らかな三次七様体を無限小 Hodge 変動から復元できる。
+\end{theorem}
+\begin{proof}
+$9>3\cdot3-2$ であり、$h(5)=126$ である。
+従って定理\ref{ct:thm:minimum}から命題\ref{ct:prop:near-powers}を適用できる。
+最後の主張には滑らかな三次式の空間から勾配の張る空間を取る射で
+この開集合を引き戻し、第\ref{ct:sec:applications}節の留数表示と
+補題\ref{ct:lem:gradient}を用いる。
+\end{proof}
+
+定理\ref{ct:thm:minimum}と命題\ref{ct:prop:near-powers}は、
+$N\ge11$ でも系\ref{ct:cor:open}と合わせて全ての二次完全交叉に対する
+持上げの別証明を与える。九変数で得た開集合での主張からも、
+以下で圏同値については全ての滑らかな点で結論を得る。

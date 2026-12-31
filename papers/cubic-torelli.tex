@@ -8,7 +8,7 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v157}
+\date{2026年12月31日・研究稿 v158}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
@@ -31,8 +31,12 @@ $d\mid N$ のとき、上の範囲で滑らかな複素 $d$ 次超曲面は
 原始コホモロジーの無限小 Hodge 変動から射影同型を除いて復元できる。
 非常に一般のものは原始有理 Hodge 構造だけで決まる。
 特に $N=d\ge6$ の Calabi--Yau 超曲面を含む。
-$N>d$ なら回転を指定しない Kuznetsov 成分からも復元でき、
-$N=md$、$d\ge4$、$m\ge2$ の全てを含む。
+三次七様体では、三元集合と六元集合の包含行列の特異値を用い、
+Fermat 点を含む開集合で無限小変動から復元する。
+これで $N=md$、$m\ge2$ では三次四様体を除き、
+非常に一般の点を原始有理 Hodge 構造から復元できる。
+さらに $3\le d<N$、$N\ge5$ では三次四様体を除き、
+全ての滑らかな点で回転を指定しない Kuznetsov 成分から復元する。
 $d\nmid N$、$N\ge4$ では三次曲面を除き、
 無限小変動の端の一つまたは二つの写像から全ての滑らかな点で復元できる。
 Fano の場合、同値核の族に対して底変更と合成に両立する射影同型を構成する。
@@ -80,18 +84,21 @@ $\GL(V)/\mu_d$ で割ったスタックから $B$ の Hilbert 関数を持つ
 \end{theorem}
 
 \begin{theorem}[超曲面の復元]\label{ct:thm:torelli}
-$N\ge4$、$(d,N)\ne(3,4)$ とする。
-$d\mid N$ のときだけ定理\ref{ct:thm:algebra}の数値条件を仮定する。
+$N\ge4$、$d\ge3$ とし、
+$(d,N)=(3,4),(3,6),(4,4),(5,5)$ を除く。
 $X,Y\subset\PP^{N-1}$ を滑らかな複素 $d$ 次超曲面とする。
 次の各条件の下で $X$ と $Y$ は射影同型である。
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item 原始中間コホモロジーの無限小 Hodge 変動が同型である。
+三次七様体の場合に限り、$X$ は Fermat 点を含むある固定した Zariski 開集合に
+属すると仮定する。
 \item $X$ は非常に一般であり、$X,Y$ の原始中間コホモロジーが
 有理 Hodge 構造として同型である。
 \item $d<N$ であり、$\Ku(X)$ と $\Ku(Y)$ が dg Morita 同値である。
 \end{enumerate}
 (i), (ii) の同型には偏極を保つ条件を課さない。
-(iii) の同値には回転を保つ条件を課さない。
+(iii) の同値には回転を保つ条件を課さず、三次七様体でも $X,Y$ に
+一般性を仮定しない。
 \end{theorem}
 
 \paragraph{同値の作用}
@@ -131,13 +138,15 @@ $N$ が偶数のとき一、奇数のとき二である。
 \[
 \begin{array}{c|ccc}
  d&3&4,5&\ge6\\ \hline
- m\text{ の下限}&4&2&1
+ m\text{ の下限}&3&2&1
 \end{array}
 \]
 例えば三次では最初の定理は $N\ge7$ のうち $9$ を除く全てを扱う。
-超曲面の定理はこの範囲のほかに $N=5$ も含む。ここでの下限の最適性は主張しない。
-特に $B$ の多項式構造、すなわちこの型の $Q$ と
+超曲面の定理はこの範囲のほかに $N=5,9$ も含む。
+定理\ref{ct:thm:lift}の範囲では $B$ の多項式構造、すなわちこの型の $Q$ と
 $(S/(Q))^{(d)}\simeq B$ の組は変数変換を除いて一意である。
+九変数の三次では、定理\ref{ct:thm:nine}により一方の系を
+平方の系の近くに取れば同じ結論を得る。
 $d\mid N$ では Voisin \cite[Definition~1.2]{CTVoisin} の定義で
 零次の同型が単位元を保つように規格化した場合に当たる。
 
@@ -155,8 +164,9 @@ Voisin は十分大きい次数で一般 Torelli を、Lin--Zhang
 十分大きい次数で圏論的 Torelli を示した。
 後者ではまた同値な成分を持つ超曲面の個数の一様有限性を示し、
 低次数での有理一般 Torelli の問題を挙げている。
-同問で挙げられた四次六様体には本稿の定理が適用できる。
-三次四様体を除く Fano の範囲で、ここまでで残るのは三次七様体である。
+定理\ref{ct:thm:torelli}\textup{(ii)}は、
+同問で挙げられた四次六様体と三次七様体を含めて、
+\cite[Question~1.6]{CTLZ}の全ての場合に肯定的な答えを与える。
 $N=d\ge6$ の場合には、同値の比較を使わずに無限小変動からの復元を得る。
 
 $d\nmid N$ のとき、定理\ref{ct:thm:torelli}の (ii), (iii) は
@@ -223,6 +233,16 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 五次以上でも、辞書式順序で段階的に単項式を増やしたときの個数を
 二つの点での評価に帰着し、同じ方法を使う。
 
+三次の九変数では、射影ごとに個数を数えると精度を失う。
+\S\ref{ct:sub:spectrum}では極限で各行の寄与が等しくなる内積を取り、
+直交射影に全ての三次単項式の乗法を作用させる。
+得られる行列の跡は $720$、ノルムの二乗は $28800/7$ 以下である。
+従って階数は少なくとも $126$ となり、持上げの問題では等号が成立する。
+三元集合と六元集合上の二つの行列恒等式から、一元集合上の階数一の行列を復元する。
+これが一次式の空間の同一視を与える。
+ここでは不分岐性までを使い、平方の系を含む開集合を得る。
+圏論的な結論を全点に移す段階で同値核の変形を使う。
+
 以下の範囲には入射対応による別証明も与える。
 \[
  \begin{array}{c|cccccc}
@@ -266,6 +286,7 @@ $d$ が偶数で $d/2$ の倍数次までしか得られない場合には、
 \input{papers/sections/torelli_weights.tex}
 \input{papers/sections/torelli_quartic_weights.tex}
 \input{papers/sections/torelli_higher_weights.tex}
+\input{papers/sections/torelli_spectrum.tex}
 \input{papers/sections/torelli_short_products.tex}
 \input{papers/sections/torelli_cubic_support.tex}
 \input{papers/sections/torelli_filtered.tex}
