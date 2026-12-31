@@ -1,12 +1,14 @@
 # 研究方針：非可換三次超曲面の可換実現と障害
 
-2026-12-31 / v143。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+2026-12-31 / v144。正本：本リポジトリ main。まず本書と [AGENTS.md](AGENTS.md) を読み、詳細は [主題別研究ノート](notes/research_notes.md) に進む。
+
+[完全交叉の Fano 問題](papers/fano-monodromy.tex) では、三次七様体の三次元線型空間を含む全ての非例外型で、任意標数の全対称群と分岐因子の多重次数を示した。次は三次七様体の線型空間が定める対象の変形、数値作用と置換群を調べる。平滑化稿にある別の表示の置換群には二点での微分を取り直す必要がある。
 
 **第一論文と並行し、超曲面 Torelli の証明を監査する。** [超曲面 Torelli 稿](papers/cubic-torelli.tex) の比較定理、入射対応の復元、指定した同型の持上げと開埋込みを点検し、適用範囲を広げる。独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) を [係数とモジュライ](papers/sections/determinant_base.tex) → [対角](papers/sections/determinant_smoothing.tex) → [相対比較](papers/sections/determinant_window.tex) → [重み付き対角](papers/sections/determinant_sectors.tex) → [三重積](papers/sections/determinant_transversality.tex) → [同時平滑化](papers/sections/determinant_moduli.tex) の順に読む。この原稿は `latexmk papers/veronese-smoothing.tex` で直接組版する。[同値の持上げ](papers/sections/determinant_lifting.tex)と[形式変形と接触次数](papers/sections/determinant_deformations.tex)に続き、[標識の変更](papers/sections/determinant_unmarked.tex)と[平滑化の補間](papers/sections/determinant_variation.tex)、[零切断全体での形式分類](papers/sections/determinant_relative.tex)、[エタール近傍での実現](papers/sections/determinant_algebraic.tex)まで同じ原稿で読める。[穿孔側の一般次数](papers/sections/determinant_degree.tex)と[三次式の束](papers/sections/determinant_pencil.tex)は §4 と命題7.1 の判別式の計算から読める。§14 の[軌道上の臨界点](papers/sections/determinant_critical.tex)で一般次数の下界を改良し、§15 で[三次四様体の表示の一般次数](papers/sections/determinant_fourfold_degree.tex)を求めた。§16 では[七変数での完全旗](papers/sections/determinant_fivefold_degree.tex)から二つの非消滅条件を一緒に扱う局所方程式を得て、§17 で[三次五様体の表示の一般次数](papers/sections/determinant_fivefold_localization.tex)を決定した。[証明監査](notes/fivefold-audit.md)を参照。
 
 同じ行列式族の [周期稿](papers/veronese-periods.tex) は [整サイクル](papers/sections/periods_cycles.tex) → [規格化した留数](papers/sections/periods_residues.tex) → [平坦極限と法微分](papers/sections/periods_differential.tex) → [主偏極の族](papers/sections/periods_moduli.tex) → [持上げの比較](papers/sections/periods_lifts.tex) → [接空間の一次延長](papers/sections/periods_prolongation.tex) → [三様体の復元](papers/sections/periods_torelli.tex) → [同種写像](papers/sections/periods_isogenies.tex) の順に独立に読める。次は [検証の要点](notes/periods.md) に沿って一般 Torelli と像の境界を照合し、特殊点での両像の重なりを調べる。
 
-[研究と公表の計画案](notes/publication-plan.md)に、候補ごとの中心定理・判定条件・周辺研究との分担・着手順を置く。現行七稿の本文と証明の所在を保つ。第一論文は独立した原稿として管理し、公表・著者・投稿は両者で決める。
+[研究と公表の計画案](notes/publication-plan.md)に、候補ごとの中心定理・判定条件・周辺研究との分担・着手順を置く。現行八稿の本文と証明の所在を保つ。第一論文は独立した原稿として管理し、公表・著者・投稿は両者で決める。
 
 ## 1. 研究目標・達成基準（研究固有）
 
@@ -39,6 +41,7 @@
 | 平面二重被覆と三次四様体 | [主稿 §30.13](papers/sections/double_plane_cubic.tex)。シンプレクティックな Klein 四元群が次数二の偏極を保つ平面二重被覆の導来圏を、判別式14の三次四様体で実現。六変数の符号型の変形連結性と無標識実現が同値。[格子の検算](computations/verify_double_plane_lattice.cpp)・[組合せの検算](computations/verify_double_plane_grid.cpp)。 |
 | 符号型での無標識実現 | [主稿 §30.19](papers/sections/sign_twenty_one.tex)で全ての $N\ge5$ を判定。孤立点と三角形の直和で、六変数以外は各三角形の積の出現が必要十分。二十一変数の変形連結性には最高次の HH と Euler 数を使う。[二つの検算](notes/diagonal-cubics.md) |
 | 符号による交換 | [主稿 §30.11–12](papers/sections/sign_euler.tex)で一般の交換行列から Euler 数を求める。符号なら十九変数まで、また二進階数六までの全変数数で、可換三次の Euler 数との一致が変形連結性を判定。積の有無で実現を判定する部分は六変数を除く。[整数による有限表](computations/verify_sign_euler.cpp)・[固定点公式の検算](computations/verify_diagonal_euler.py)。 |
+| 有限な Fano 問題 | [独立稿](papers/fano-monodromy.tex) で三次曲面の直線と二つの二次式の正次元の問題を除き全対称群を得る。三次七様体では321489個、分岐因子の次数は標数二以外で34169688、標数二で17084844。 |
 | 超曲面 Torelli | [独立稿](papers/cubic-torelli.tex)で $d\ge3$、$N(d-2)>d^2+5d-2$ のとき、さらに $d=3,4,5,6,7,8$ では $N\ge15,12,10,12,13,12$ のとき $d$ 次 Veronese 部分環の同型を $d-1$ 次完全交叉の同型へ $\mu_d$ を除いて一意に持ち上げ、モジュライの開部分を得る。[§6](papers/sections/torelli_separation.tex)では $e=N(d-2)>4d-2$ だけで射がアフィンかつエタールで、像の中で表示数が減る軌跡は空か純余次元一。$d\mid N$ で無限小変動・圏論的 Torelli と非常に一般の点での有理 Torelli。$d\ge5$、$N=md$、$m\ge2$ の全てを含む。三次では $N=3k\ge15$ が対象。[主稿 §30.18](papers/sections/torelli_boundary.tex)で同値の作用、複数の行列式の境界の一意性、符号型の可換実現を回転なしで判定。 |
 | 剰余次数と無限小変動 | [超曲面 Torelli 稿 §12](papers/sections/torelli_residues.tex)で $d\nmid 2N$、$N(d-2)\ge2d$ なら全ての指定同型を持ち上げる。一般の Artin Gorenstein 環に対する二つの双対と、偶数次での小行列式の復元を使う。$N\ge4$、$d\nmid N$ で三次曲面を除き、無限小 Hodge 変動の一つまたは二つの乗法から、完全対の指定なしに全ての点で Jacobian 環と接空間の同型を復元する。既知の一般有理・圏論的 Torelli との比較は[ノート](notes/cubic-torelli.md)。 |
 | 回転と整格子 | [超曲面 Torelli 稿 §§16–18](papers/sections/torelli_lattice.tex)。$N\ge2,d\ge3$ で次数付き行列因子化の位相的 $K$ 群の格子、回転を保つ同値の作用を決定。$h=\gcd(N,d)=1$ なら全ての同値を含む。$N\ge4$、三次曲面を除いた非常に一般の点で、Hodge 等長群が有限となるのは $h=1$ または $N/h$ 偶数のときに限る。$h>1$ で回転を指定しない自己同値の像が残る。 |
@@ -106,11 +109,11 @@
 - [計画案](notes/publication-plan.md)に従い、第一論文の通読稿は後続稿に証明を依存させない。五次元の偶符号比較は必要な長さで掲載先を決める。三次元の反例と肯定例は同じ分類証明に組み込む。
 - point / Poisson スキームの一致・不一致は可換実現から得られる幾何学的情報の限界を示す補助例。成立範囲の検証は [ku-realization.md](notes/ku-realization.md) に置き、独立の最優先予想にしない。
 - 精密算術・中心作用・Picard 障害・周期の課題は [moduli-descent.md](notes/moduli-descent.md) を参照し、実現可能性の特徴付けに必要なら優先度を上げる。
-- 現行七稿から、後続未公表稿に証明を依存しない単位で公表用原稿を整える。先行研究と一次資料・適用範囲・論理依存を確認し、反例と構成結果を適切に関連付ける。新規性の網羅的確認・外部査読・形式証明は未完了。
+- 現行八稿から、後続未公表稿に証明を依存しない単位で公表用原稿を整える。先行研究と一次資料・適用範囲・論理依存を確認し、反例と構成結果を適切に関連付ける。新規性の網羅的確認・外部査読・形式証明は未完了。
 
 ## 4. 正本・依存関係・再現
 
-- 主原稿は [papers/nc-cubic.tex](papers/nc-cubic.tex)。独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) は圏族、[veronese-periods.tex](papers/veronese-periods.tex) は中間 Jacobian、[cubic-torelli.tex](papers/cubic-torelli.tex) は Veronese 部分環からの完全交叉の復元。別論文 [cubic-moduli-descent.tex](papers/cubic-moduli-descent.tex) は標識・降下・モジュライ、[mixed-sklyanin-cubics.tex](papers/mixed-sklyanin-cubics.tex) は具体的 PBW・混合族・判別・比較核。役割を維持し、証明本文を複製しない。
+- 主原稿は [papers/nc-cubic.tex](papers/nc-cubic.tex)。独立稿 [veronese-smoothing.tex](papers/veronese-smoothing.tex) は圏族、[veronese-periods.tex](papers/veronese-periods.tex) は中間 Jacobian、[fano-monodromy.tex](papers/fano-monodromy.tex) は線型空間のモノドロミー、[cubic-torelli.tex](papers/cubic-torelli.tex) は Veronese 部分環からの完全交叉の復元。別論文 [cubic-moduli-descent.tex](papers/cubic-moduli-descent.tex) は標識・降下・モジュライ、[mixed-sklyanin-cubics.tex](papers/mixed-sklyanin-cubics.tex) は具体的 PBW・混合族・判別・比較核。役割を維持し、証明本文を複製しない。
 - 外部研究： [poisson-cubic](https://github.com/uedakazushi/poisson-cubic)、[cubic-quantization](https://github.com/uedakazushi/cubic-quantization)、[nc-cubic-threefold](https://github.com/uedakazushi/nc-cubic-threefold)、[nc-cubic2](https://github.com/uedakazushi/nc-cubic2)。特に `poisson-cubic` の `thm:pg-normal` は commit `9f91efa3465f18219c36c31750f1e66220faeaa7` の `papers/support/papers/sections/poisson_geometry.tex` に固定した未公表入力。適用条件を確認し、公開済み定理と混同しない。本稿では B=ambient、A=中心商、量子化稿では逆。外部 repo は通常読取り専用。詳細は [文献・外部入力](notes/literature.md) と [未解決外部入力](notes/unresolved_external_sources.md)。
 - general な稠密開、very general、全固定幾何点、一般点・形式完備化・有限 Artin jet、Brauer–Severi ambient と split ambient、実 O(1) と偏極類を区別する。
 - [計算再現](computations/README.md)、[検証範囲](notes/validation.md)。`python3 scripts/check_sources.py`、`python3 scripts/build_papers.py`。証明環境内の小見出しは節見出しコマンドでなく通常の太字とし、ソース検査で保証する。LuaLaTeX / latexmk、VS Code の LaTeX Workshop、PDF と SyncTeX の build 出力を保つ。実施不能な検証・認証・環境制約は明記する。

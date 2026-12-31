@@ -1,0 +1,432 @@
+% !TEX root = fano-monodromy.tex
+\input{papers/common/preamble.tex}
+\SetPaper{fano}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Fano}{\operatorname{F}}
+\newcommand{\coker}{\operatorname{coker}}
+\title{完全交叉上の線型空間のモノドロミーと分岐因子}
+\author{}
+\date{2026年12月31日・研究稿 v144}
+\hypersetup{pdftitle={完全交叉上の線型空間のモノドロミーと分岐因子}}
+\begin{document}
+\maketitle
+\begin{abstract}
+一般の完全交叉に含まれる一定次元の線型空間が有限正個ある場合を扱う。
+三次曲面の直線と二つの二次式の交叉の正次元線型空間を除き、
+任意標数で幾何学的モノドロミー群が全対称群であることを示す。
+一点だけが長さ二となり他の点は全て被約である Fano スキームを作る。
+そのために、入射対応の微分の核に入る行列の階数と
+二つの線型空間の交わりの次元を一つの不等式で扱う。
+さらに分岐因子の多重次数を求める。三次七様体上の三次元線型空間の場合、
+群は $\mathfrak S_{321489}$ であり、標数零での分岐因子の次数は $34169688$ である。
+\end{abstract}
+
+\section{有限な Fano 問題}
+
+体 $K$ は代数閉とし、標数は任意とする。
+$V$ を次元 $k+m$ のベクトル空間、$k,m,s\ge1$、$d_1,\ldots,d_s\ge2$ とする。
+$F=(F_1,\ldots,F_s)$、$F_a\in\Sym^{d_a}V^\vee$ で定める
+$\PP(V)$ の閉部分スキームを $X_F$ とする。
+$G=\Gr(k,V)$ の普遍部分束を $\cU$ とし、
+$\PP(L)\subset X_F$ となる $L\in G$ のスキームを
+$\Fano_{k-1}(X_F)$ と書く。これはベクトル束
+\[
+  E=\bigoplus_{a=1}^s E_a,\qquad E_a=\Sym^{d_a}\cU^\vee
+\]
+の切断の零点スキームである。
+$h_d(i)=\binom{i+d-1}{d}$、$h_a'=h_{d_a}(k)$ とする。以下
+\begin{equation}\label{fmo:eq:finite}
+                  km=\sum_a h_a',\qquad m\ge k+s-1
+\end{equation}
+を仮定する。これは期待次元が零で、$2(k-1)\le\dim X_F$ となる条件である。
+モノドロミーは、係数空間の稠密開上の有限エタール被覆の幾何学的ファイバー上で考える。
+係数を式ごとに射影化しても群は同じである。関数体の拡大が純超越だからである。
+
+\begin{maintheorem}\label{fmo:thm:group}
+\eqref{fmo:eq:finite} の下で
+\[
+      (k;d_1,\ldots,d_s)=(2;3),\qquad
+                  k\ge2,\quad (d_1,\ldots,d_s)=(2,2)
+\]
+の二つの場合を除く。一般の $F$ に対して $\Fano_{k-1}(X_F)$ は
+$D=\int_G c_{km}(E)$ 個の相異なる点からなり、$D\ge2$ である。
+この $D$ 点のモノドロミー群は $\mathfrak S_D$ である。
+\end{maintheorem}
+
+\begin{maintheorem}\label{fmo:thm:branch}
+同じ仮定の下で $\Fano_{k-1}(X_F)$ がエタールでない係数の軌跡は、
+式ごとに射影化した係数空間において既約因子である。
+この軌跡に被約構造を入れて $\Delta$ とする。その一般点上で幾何学的ファイバーは
+長さ二の一点と $D-2$ 個の単純点からなる。
+$k\ge2$ なら、ここでの $X_F$ は滑らかな完全交叉である。
+$H=c_1(\cU^\vee)$ とし、
+\[
+    \alpha=\sum_a \binom{k+d_a-1}{d_a-1}-(k+m),\qquad
+    I_a=\int_G H c_{h_a'-1}(E_a)\prod_{b\ne a} c_{h_b'}(E_b)
+\]
+と置く。第 $a$ 式に関する次数は
+\begin{equation}\label{fmo:eq:degree}
+      \deg_a\Delta=\frac{h_a'D+\alpha I_a}{\epsilon},\qquad
+      \epsilon=
+      \begin{cases}
+           1&\operatorname{char}K\ne2,\\
+           2&\operatorname{char}K=2
+      \end{cases}
+\end{equation}
+である。
+\end{maintheorem}
+
+Hashimoto--Kadets \cite[Theorem~1.1]{FMOHK} は例外を除く正次元の問題で
+交代群を含むことを証明し、全対称群になることを予想した。
+Yahl \cite[Theorem~7, Table~2]{FMOY} は複素数体上の十二の例で
+二重点を一つ持つファイバーを計算により確認し、全対称群を得た。
+ここでは局所計算を全ての型に対して行う。
+二重推移性も直接示すので、有限単純群の分類を用いない。
+標数二では、二重点の存在から互換を得る部分と、
+分岐因子を被約構造で数える部分を分ける。
+
+\section{二つの次元計算に共通の不等式}
+
+簡単のため以後、主定理の二つの例外を常に除く。
+$1\le i<k$ について
+\[
+                  c_i=i(m-k+i)-\sum_a h_{d_a}(i)
+\]
+と置き、$c_0=0$ とする。
+
+\begin{lemma}\label{fmo:lem:defect}
+$1\le i<k$ なら $c_i\ge1$ である。
+$i>1$ かつ $c_i=1$ となる場合は
+\[
+                k=3,\quad m=6,\quad i=2,\quad (d_a)=(2,2,2)
+\]
+だけである。特に $k\ge2$ なら $m\ge k+s$ である。
+\end{lemma}
+\begin{proof}
+$k\ge2$ とし、正整数上の関数
+\[
+       p_d(t)=h_d(t)/t=\frac{(t+1)\cdots(t+d-1)}{d!},
+                 \qquad g(t)=\sum_a p_{d_a}(t)-t
+\]
+を用いる。$c_i=i(g(k)-g(i))$ である。
+二次式だけなら一本の場合は \eqref{fmo:eq:finite} に反し、
+三本以上なら $g(t+1)-g(t)=(s-2)/2$ である。
+これから不等式と $i>1$ での等号の場合が従う。
+
+三次以上の式があるとする。
+$p_d(t+1)-p_d(t)$ は $d\ge2$ とともに増え、
+$d=3,4$ ではそれぞれ $(t+2)/3,(t+2)(t+3)/8$ である。
+従って $g$ は増加し、増分が零となるのは三次一本で $t=1$ のときだけである。
+$(2;3)$ は除いたので $c_i$ は正の整数である。
+$i\ge3$ なら $i(g(i+1)-g(i))\ge i(i-1)/3>1$ である。
+$i=2$ では四次以上を含むか、式が二本以上なら既に一を超える。
+三次一本では $k=3$ は $m$ が整数とならず、$k\ge4$ なら
+$2(g(k)-g(2))\ge2$ である。最後に $c_1=m-k+1-s$ を使う。
+\end{proof}
+
+\section{一つの線型空間での分岐}
+
+いったん係数空間をアフィン空間
+$M=\bigoplus_a\Sym^{d_a}V^\vee$ とし、$b=\dim M$ と書く。
+入射対応
+\[
+         \cI=\{(F,L):F|_L=0\}\subset M\times G,\qquad
+                        \pi:\cI\longrightarrow M
+\]
+は $G$ 上のベクトル束の全空間で、滑らか、既約、次元 $b$ である。
+$\pi$ は固有である。
+
+$L$ を固定し、$V=L\oplus U$ と分解する。$x$ を $L$ の変数、
+$z_1,\ldots,z_m$ を $U$ の変数とし、$F|_L=0$ の下で
+\begin{equation}\label{fmo:eq:first}
+                 F_a(x,z)=\sum_{\nu=1}^m z_\nu q_{a\nu}(x)
+                                   +F_a^{\ge2}(x,z)
+\end{equation}
+と書く。$q_{a\nu}$ は任意の $d_a-1$ 次式であり、
+$F_a^{\ge2}$ は $z$ 次数が二以上の項である。
+$L$ の近傍で $k$ 次元部分空間を線型写像のグラフと書くと、
+切断の微分は正方行列
+\begin{equation}\label{fmo:eq:differential}
+       D_q:\Hom(L,U)\longrightarrow\bigoplus_a\Sym^{d_a}L^\vee,\qquad
+                      A\longmapsto\left(\sum_\nu A_\nu q_{a\nu}\right)_a
+\end{equation}
+である。従って $\pi$ の分岐点は $\det D_q=0$ で定義される。
+
+\begin{lemma}\label{fmo:lem:matrix}
+固定した $L$ で $\det D_q$ は零でない既約多項式である。
+その零点の一般点では核は単射 $A:L\hookrightarrow U$ で張られる一次元空間である。
+\end{lemma}
+\begin{proof}
+$q$ の空間を $Q$ とし、$D_q A=0$ となる組 $(q,[A])$ を調べる。
+$\rank A=j>0$ とすると、$A_\nu$ が張る $j$ 本の一次式を含むイデアルの
+$d_a$ 次部分が、第 $a$ 成分で $q$ を動かして得る像である。
+従って $q$ への条件の余次元は $km-\sum_a h_{d_a}(k-j)$ である。
+$[A]$ の空間の次元は $j(k+m-j)-1$ だから、この層は既約で次元は
+\begin{equation}\label{fmo:eq:kernel}
+                      \dim Q-1-c_{k-j}
+\end{equation}
+である。$m\ge k$ に注意する。
+補題\ref{fmo:lem:defect}から $Q$ 全体を覆うことはできない。
+従って行列式は非零で、その零点は空でない純余次元一である。
+これを支配し得る層は $j=k$ だけである。
+よって台は既約で、一般の核の射影空間は零次元になり、
+その一点は階数 $k$ である。
+
+このとき $q$ の変化 $\dot q$ に対し $D_{\dot q} A$ は全空間を動く。
+従って $\ker D_q\to\coker D_q$ が非零となる変化がある。
+余階数一での行列式の微分はそのような変化で非零なので、
+行列式自体が重複度一である。
+\end{proof}
+
+\begin{proposition}\label{fmo:prop:double}
+$\pi$ は全射かつ生成点でエタールである。
+分岐点のスキーム $\cR\subset\cI$ は整な因子であり、
+その一般点でファイバーの局所環は、幾何学的に長さ二である。
+従って $\pi(\cR)$ も既約因子である。
+\end{proposition}
+\begin{proof}
+補題\ref{fmo:lem:matrix}を $G$ 上で局所自明化して用いる。
+$\pi$ は一点でエタールだから支配的で、固有性から全射となる。
+
+核が単射 $A$ で張られるとする。
+グラフの行列を $tA+t^2B$ として $F$ に代入すると、
+$t^2$ の係数は
+\[
+               D_q B+\big(F_a^{=2}(x,Ax)\big)_a
+\]
+である。ここで上付き $=2$ は $z$ 次数二の部分を表す。
+$A_\nu$ が $L^\vee$ 全体を張るので、$q$ を変えずに
+$z_\nu z_\mu$ の係数を変化させれば、第二項は全空間を動く。
+特に一般には余核で非零である。
+これは二階微分を二で割る計算を必要としない。
+
+グラフ座標の完備局所環で、独立な $km-1$ 本の方程式により
+同数の変数を消去する。残りの一変数を $t$ と取ると、
+最後の式は一次の項を持たず、二次の係数は上の余核での値に非零定数を掛けたものである。
+従ってファイバーの局所環は長さ二である。
+特に $\cR$ の一般点で $\pi$ は準有限であり、像の次元は $b-1$ である。
+\end{proof}
+
+\begin{proposition}\label{fmo:prop:smooth}
+$k\ge2$ なら $\cR$ の一般の点で $X_F$ は滑らかな完全交叉である。
+\end{proposition}
+\begin{proof}
+$L$ を固定する。$p\in\PP(L)$ で $s$ 本の勾配が従属する条件は、
+$(q_{a\nu}(p))$ の階数が $s$ 未満となることである。
+固定した $p$ での余次元は $m-s+1$ であり、$p$ を動かしても
+$m-k-s+2\ge2$ 以上である。
+
+$p\in\PP(V)\setminus\PP(L)$ では分解を取り直して
+$p$ を $U$ の第一の基底ベクトルとする。
+$0\ne\lambda\in K^s$ を取り、$F_a(p)=0$ と
+$\sum_a\lambda_a\,dF_a(p)=0$ を課す。
+後者は $p$ における射影空間の接方向で考える。
+固定した $(p,[\lambda])$ について余次元は $s+k+m-1$ である。
+実際、値と $U$ 内の接方向には $z_1^{d_a},z_1^{d_a-1}z_\nu$（$\nu>1$）を使い、
+$L$ 方向には $z_1^{d_a-1}x_j$ を使える。
+
+この線型部分空間で $\det D_q$ は恒等的には零でない。
+$d_a\ge3$ の添字に $\lambda_a\ne0$ があれば、上に用いた項だけで
+$q$ を自由なままにできる。そうでなければ、二次式の基底を変えて
+第一の二次式だけの微分を考える。$q$ への条件は $q_{11}=0$ となる。
+任意の可逆な $D_q$ を与える係数から始めると、
+第一の二次式の $U\to L^\vee$ は $m>k$ より非零の核を持つ。
+その一元を第一基底ベクトルにするよう係数を変換すればよい。
+従って行列式の消滅を加えると余次元はさらに一増す。
+$(p,[\lambda])$ の次元 $k+m-1+s-1$ を引いても余次元は二以上である。
+\end{proof}
+
+\section{二重分岐の除外}
+
+$L\ne L'$ で $F|_L=F|_{L'}=0$ となる三つ組 $(F,L,L')$ を、
+$i=\dim(L\cap L')$ で分けた層を $\cI_i$ と書く。
+$i=0$ では二つの射影空間は交わらない。
+
+\begin{lemma}\label{fmo:lem:pairs}
+$\cI_i$ は既約で次元 $b-c_i$ である。
+$k=m=s=1,\ d_1=2$ の場合を別にすると、
+$L,L'$ の両方で \eqref{fmo:eq:differential} が非可逆な三つ組の次元は
+どの層でも高々 $b-2$ である。
+\end{lemma}
+\begin{proof}
+$L$ を固定し、$L\cap L'$ を $L$ の中で選び、
+さらに $L/(L\cap L')$ と交わらない $L'/(L\cap L')$ を
+$V/(L\cap L')$ の中で選ぶ。二つの部分空間の対は
+$G\times G$ で余次元 $i(m-k+i)$ の既約な層をなす。
+この上で $F$ への条件の余次元は
+$2km-\sum_a h_{d_a}(i)$ である。
+実際、共通部分で一致する二つの制限は、座標を選び、二つの式の和から
+共通部分の式を一回だけ引くことで延ばせる。
+従ってベクトル束を得て、次元の式が分かる。
+
+\textbf{交わらない対。}\enspace
+$i=0$ なら、固定した対で $F$ は依然として $L$ における
+\eqref{fmo:eq:first} の全係数 $q$ を自由に取れる。
+$V=L\oplus L'\oplus U_0$ と書くと、$L$ での一次の項は
+必ず $L$ の変数を含むからである。
+ゆえに二つの行列式はともに既約である。
+共通に用いる係数は、二次式において $L$ と $L'$ の変数を一つずつ取る項だけである。
+$m>k$ なら $U_0$ の一変数を指定し、$L$ の側でその変数に関する
+$q$ を全て零にすれば、$D_q$ は非可逆になる。
+従って $L$ の行列式は $L'$ の計算に現れない係数に依存する。
+$m=k$ があり得るのは $k=m=s=1$ だけで、このとき $d_1>2$ なら
+二つの一次の項は共通の係数を持たない。
+よって両行列式の消滅は合わせて余次元二である。
+
+\textbf{交わる対。}\enspace
+$c_i\ge2$ なら次元の式で十分だから、$c_i=1$ とする。
+ここでは $L$ の側の行列式が恒等的に消えないことを示せばよい。
+$S=L\cap L'$、分解を $L'=S\oplus T,\ T\subset U$ となるように取る。
+$F|_{L'}=0$ が $q$ に要求するのは
+\begin{equation}\label{fmo:eq:restriction}
+       q_a(v)|_S=0\quad (v\in T,\ 1\le a\le s),\qquad
+       q_a(v)=\sum_\nu v_\nu q_{a\nu}
+\end{equation}
+だけである。十分性は $F^{\ge2}=0$ と取れば分かる。
+対の層は $\GL(V)$ に関して等質なので、一つの対で構成すればよい。
+
+$i=1$ なら任意の可逆な $D_q$ から出発し、$S$ を一つ選ぶ。
+$q_a(v)|_S$ は合わせて $s$ 個の線型条件なので、
+共通の核の次元は $m-s\ge k-1$ であり、$T$ を選べる。
+
+$i>1$ なら補題\ref{fmo:lem:defect}により $k=3$、$m=6$、$i=2$ で三つの二次式である。
+可逆な $D_q$ に対して
+\[
+                    U\longrightarrow K^3\otimes L^\vee,\qquad
+                          v\longmapsto(q_a(v))_a
+\]
+は単射である。実際、核に $v\ne0$ があれば、像が $Kv$ に入る
+線型写像は $D_q$ で消える。この六次元の像の射影化は
+$\PP^8$ の $\PP^5$ であり、階数一行列のなす
+$\PP^2\times\PP^2$ と交わる。
+その交点に対応する $v$ で $T=Kv$ とし、
+三つの一次式 $q_a(v)$ の共通の核を $S$ と取れば
+\eqref{fmo:eq:restriction} を満たす。
+\end{proof}
+
+\section{互換と分岐因子}
+
+\begin{proof}[主定理\ref{fmo:thm:group}と主定理\ref{fmo:thm:branch}のファイバーの主張の証明]
+命題\ref{fmo:prop:double}により、$\pi(\cR)$ は既約因子である。
+補題\ref{fmo:lem:pairs}により、その一般の幾何学的点の上に
+異なる二つの分岐点はない。補題で別にした二次式一本の $\PP^1$ の場合も、
+零でない二次式は二つの異なる重根を持たないので同じ結論である。
+いずれも、ある式が恒等的に零となる条件の余次元は二以上だから、
+各式を射影化した空間に移れる。
+正次元のファイバーがあればその正次元成分の全ての閉点で接空間が非零になる。
+従って一般の分岐値上ではファイバーは有限である。
+固有性からその近傍で有限であり、両空間が滑らかで同次元なので平坦である。
+例えば底の局所パラメータが上でもパラメータ系をなし、正則列となることを用いればよい。
+一般のファイバーの長さはベクトル束の正則切断の零点数 $D$ である。
+命題\ref{fmo:prop:double}により一般の分岐値上ではちょうど一点が長さ二であり、
+特に $D\ge2$ である。滑らかさは命題\ref{fmo:prop:smooth}で示した。
+
+この性質を持つ閉点の上で底の局所環を完備化し $R$ とする。
+有限平坦な代数は特殊ファイバーの点ごとに分解し、
+$D-2$ 個の因子は $R$ そのものである。
+残り一つは階数二の有限自由 $R$ 代数で、入射対応の一点での完備局所環である。
+入射対応は滑らかだからこれは整域である。
+従って $\operatorname{Frac}(R)$ 上では分離二次体と
+$D-2$ 個の自明な因子を得る。分離性は生成点でエタールであることから従う。
+この体上の Galois 作用は元のモノドロミー群の部分群を与え、
+非自明な元はちょうど互換である。この議論は標数二でも成り立つ。
+
+最後に、異なる二点を順序付きで取る被覆を考える。
+補題\ref{fmo:lem:defect}と補題\ref{fmo:lem:pairs}により、
+一般の $F$ ではこの二つの射影空間は交わらず、
+対を取る被覆は既約な $\cI_0$ の空でない開集合である。
+従ってモノドロミー群は二重推移的である。
+先の互換を共役すると全ての互換が得られる。
+\end{proof}
+
+\begin{proof}[主定理\ref{fmo:thm:branch}の次数の証明]
+まず $\cR\to\Delta$ の関数体次数を決める。
+幾何学的一般点上でただ一つの分岐点を取り、命題\ref{fmo:prop:double}の
+消去を行う。ファイバーで $\cR$ を切り出す行列式は、
+単元を除いて、最後の一変数の方程式 $t^2u(t)$（$u(0)\ne0$）の微分である。
+実際、変数の取り替えで消去に使う最初の $km-1$ 本の式を座標にできる。
+従って長さ二の環の中で行列式は $2t u(0)$ の単元倍である。
+ゆえに $\cR$ の幾何学的一般ファイバーの長さは
+\eqref{fmo:eq:degree} の $\epsilon$ であり、
+$\pi_*[\cR]=\epsilon[\Delta]$ を得る。
+
+係数を射影化した空間を $\bar M$ とし、$a$ 番目の超平面類を $Y_a$ とする。
+同じ記号を使えば、$\cI\subset G\times\bar M$ は
+\[
+                      \widetilde E=\bigoplus_a E_a\otimes\OO(Y_a)
+\]
+の正則切断の零点である。
+$\cR$ は $\cI$ 上で $T_G\to\widetilde E$ の行列式の零点であり、重複度一である。
+従ってその類は $\cI$ 上で
+\[
+            c_1(\widetilde E)-c_1(T_G)=\alpha H+\sum_a h_a'Y_a
+\]
+となる。実際、$c_1(T_G)=(k+m)H$ であり、
+$E_a$ の各 Chern 根での係数を足せば $d_a h_a'/k$ を得る。
+これに $c_{km}(\widetilde E)$ を掛けて $G$ 上で積分する。
+$Y_a$ について一次の部分を取れば $h_a'D+\alpha I_a$ が得られる。
+\end{proof}
+
+\section{三次七様体}
+
+\begin{corollary}\label{fmo:cor:seven}
+滑らかな三次七様体の三次元線型空間は一般に $321489$ 個あり、
+互いに交わらない。モノドロミー群は $\mathfrak S_{321489}$ である。
+係数空間の分岐因子の次数は、標数二以外で $34169688$、
+標数二で $17084844$ である。
+\end{corollary}
+\begin{proof}
+$k=4$、$m=5$、$s=1$、$d_1=3$ を取る。
+点の個数は \cite[Lemma~5.4]{FMOHK} にもある。
+$c_i$ は順に $1,2,2$ である。
+次数計算を記す。$x_1,\ldots,x_4$ を $\cU^\vee$ の Chern 根とし、
+\[
+   P(t)=\prod_{1\le i\le j\le l\le4}(t+x_i+x_j+x_l),\qquad
+   V(x)=\prod_{i<j}(x_i-x_j)
+\]
+と置く。Grassmann 多様体の積分の係数表示により
+\begin{align*}
+ D&=[x_1^8 x_2^7 x_3^6 x_4^5]\,V(x) P(0)=321489,\\
+ I_1&=[t x_1^8 x_2^7 x_3^6 x_4^5]\,V(x)(x_1+x_2+x_3+x_4) P(t)=4623318 .
+\end{align*}
+この係数表示は Schur 多項式の交代式で、
+長方形 $(5,5,5,5)$ の係数を取り出すことに対応する。
+数値は $P(t)$ の因子を順に掛け、$t^2$ と
+$x_1^9,x_2^8,x_3^7,x_4^6$ の倍数をその都度捨てても得られる。
+$h_1'=20$、$\alpha=6$ なので主定理\ref{fmo:thm:branch}を適用すればよい。
+\end{proof}
+
+\begin{corollary}\label{fmo:cor:pencil}
+複素数体上、三次七様体の一般の鉛筆に含まれる三次元線型空間のなす曲線は
+滑らかで既約、種数 $16763356$ である。
+鉛筆への射は単純分岐だけを持ち、モノドロミー群はやはり $\mathfrak S_{321489}$ である。
+\end{corollary}
+\begin{proof}
+射影化した入射対応に、係数空間の超平面の引戻しを順に取る。
+像の次元が二以上の間は、基点がなく像が曲線に含まれないので
+Bertini の定理により一般の切断は滑らかで既約である。
+従って一般の直線の逆像は滑らかで既約な曲線である。
+直線は主定理\ref{fmo:thm:branch}の一般点の性質を満たさない部分を避け、
+被約な分岐因子と滑らかな点で横断的に交わる。
+各分岐値では超曲面も滑らかであり、ファイバーの長さ二の一点だけで分岐する。
+よって Riemann--Hurwitz の公式から種数は
+$1-321489+34169688/2$ である。
+群は推移的であり、穴を開けた射影直線の基本群の生成元が互換を与えるから、
+全対称群となる。
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{FMOHK}
+S.~Hashimoto and B.~Kadets,
+\emph{38406501359372282063949 and All That: Monodromy of Fano Problems},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022} (2022), 3349--3370,
+\href{https://doi.org/10.1093/imrn/rnaa275}{doi:10.1093/imrn/rnaa275},
+\href{https://arxiv.org/abs/2002.04580v2}{arXiv:2002.04580v2}.
+\bibitem{FMOY}
+T.~Yahl, \emph{Computing Galois groups of Fano problems},
+\href{https://doi.org/10.1016/j.jsc.2023.02.004}{doi:10.1016/j.jsc.2023.02.004},
+\href{https://arxiv.org/abs/2209.07010v2}{arXiv:2209.07010v2}.
+\end{thebibliography}
+\end{document}

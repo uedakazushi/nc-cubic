@@ -2,11 +2,13 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v143。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v144。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の七稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
+[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の八稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
 ## 現在の問題と到達点
+
+**[完全交叉の有限な Fano 問題](papers/fano-monodromy.tex)**　一般の完全交叉上の線型空間が有限正個のとき、三次曲面の直線と二つの二次式の正次元線型空間を除き、任意標数で幾何学的モノドロミー群は全対称群になる。分岐因子の多重次数も計算した。三次七様体上の三次元線型空間では $\mathfrak S_{321489}$ であり、標数零での分岐因子の次数は34,169,688である。[証明の要点と先行研究](notes/fano-monodromy.md)・[計算](computations/verify_fano_monodromy.py)。
 
 **[第一論文（veronese-smoothing.tex）](papers/veronese-smoothing.tex)**　任意の滑らかな複素次数一 del Pezzo 三様体の Ku を滑らかな三次五様体の Ku へ平滑化する。全モジュライスタックの行列式直線束 λ の零切断の近傍で構成し、零切断上では普遍三様体の相対成分、穿孔側では三次五様体のモジュライへの表現可能なエタール射を得る。Serre 三重積の余核は零切断上の λ⁴ であり、普遍特殊圏を保つ直積上の同時平滑化は存在しない。[相対対角](papers/sections/determinant_smoothing.tex)・[相対比較](papers/sections/determinant_window.tex)・[重み付き対角](papers/sections/determinant_sectors.tex)・[同時平滑化](papers/sections/determinant_moduli.tex)・[独立検証と先行研究](notes/fivefold-audit.md)。
 
@@ -111,6 +113,7 @@
 | [veronese-smoothing.tex](papers/veronese-smoothing.tex) | 第一論文。次数一 del Pezzo 三様体から三次五様体への同時平滑化、接触次数と形式同型類の分類、代数性、一般ファイバー。 |
 | [veronese-periods.tex](papers/veronese-periods.tex) | 極限の整 Hodge 構造、主偏極中間 Jacobian、周期の法微分と持上げの比較。単独で読める。 |
 | [diagonal-cubics.tex](papers/diagonal-cubics.tex) | 三乗根交換型の Hochschild 数による判定、奇数長の巡回からの同値の構成、回転付き可換実現、四次元の反例と格子障害。単独で読める。 |
+| [fano-monodromy.tex](papers/fano-monodromy.tex) | 完全交叉上の線型空間の置換群と分岐因子。一般の鉛筆と三次七様体。 |
 | [cubic-torelli.tex](papers/cubic-torelli.tex) | 完全交叉の Veronese 部分環の同型とモジュライ。超曲面の無限小変動、一般有理 Torelli、圏論的 Torelli。分離和と同値の整格子への作用。 |
 | [nc-cubic.tex](papers/nc-cubic.tex) | 主原稿。可換実現、三次元・五次元反例、内在的判定、実現 locus |
 | [cubic-moduli-descent.tex](papers/cubic-moduli-descent.tex) | 標識、中心作用、相対積、比較核の降下・モジュライ |
@@ -129,6 +132,7 @@ python3 scripts/build_smoothing.py
 latexmk papers/veronese-periods.tex
 latexmk papers/diagonal-cubics.tex
 latexmk papers/cubic-torelli.tex
+latexmk papers/fano-monodromy.tex
 python3 scripts/build_papers.py
 ```
 
@@ -140,4 +144,6 @@ python3 scripts/build_papers.py
 
 超曲面 Torelli 稿は `latexmk papers/cubic-torelli.tex` で単独組版できる。主稿からは T の略号で参照する。
 
-七稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む七稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は七稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。
+Fano モノドロミー稿は `latexmk papers/fano-monodromy.tex` で単独組版できる。
+
+八稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む八稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は八稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。
