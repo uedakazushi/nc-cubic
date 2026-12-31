@@ -1,0 +1,118 @@
+% !TEX root = ../cubic-partners.tex
+\section{実現数と判別式}\label{cp:sec:intro}
+射影 K3 曲面の導来圏が滑らかな三次四様体の Kuznetsov 成分として現れるか、
+現れるならそのような四様体はいくつあるか。この問題を、まず四様体も
+曲面も指定せず、超越部分を固定して考える。
+
+格子は非退化で、特記しない限り偶格子とする。
+$T$ は符号 $(2,r-2)$ で、正の実二平面を定める K3 型 Hodge 構造を持ち、
+非零有理 $(1,1)$ 類を持たないとする。
+正の二平面には $(2,0)$ 型の直線から定まる向きを入れる。
+以下の記号を使う。
+\[
+ d=|\det T|,\qquad n=22-r,\qquad G_T=O_{\Hdg}(T),\qquad g_T=|G_T|.
+\]
+三次四様体 $X$ では Mukai 格子の符号を用い、
+中間原始コホモロジーの形式の符号を変え、型を一つずつ下げる。
+その中の整 $(1,1)$ 類の直交補を $T(X)$ とする。
+$\cX(T)$ を $T(X)\simeq T$ が整 Hodge 等長の意味で成り立つ
+滑らかな複素三次四様体の同型類の集合とし、
+\[
+       N(T)=|\cX(T)|,\qquad
+       W(T)=\sum_{X\in\cX(T)}\frac1{|\Aut(X)|}
+\]
+と置く。同型類の数には、出発点として四様体を一つ与える場合、それ自身を含める。
+
+\subsection{局所条件}
+$A_J=J^\vee/J$ と書き、$q_J(x)=x^2\bmod 2\ZZ$ とする。
+有限二次形式 $q$ の台の群も必要に応じて $q$ と書き、
+位数を $|q|$、等長群を $O(q)$ と書く。
+正定値の根格子 $P=A_2$ を固定する。
+$A_P$ は位数三で、生成元の平方は $2/3$ である。
+$A_P\oplus A_T$ の等方部分群のうち両因子への射影が単射のものを全て取り、
+その集合を $\cH$ とする。$H\in\cH$ ごとに
+\begin{equation}\label{cp:eq:qH}
+  Q_H/(P\oplus T)=H,\qquad q_H=q_{Q_H}=H^\perp/H,\qquad
+  D_H=|q_H|=\frac{3d}{|H|^2}
+\end{equation}
+で上格子とその判別形式を定める。$H=0$ のほかには、$A_P$ の生成元を
+$A_T$ の平方 $-2/3$ の位数三の元に送る写像のグラフだけがある。
+
+$k$ を非負整数とし、$\cG_k(q)$ を階数 $k$、判別形式 $q$ の
+正定値偶格子の等長類の集合とする。これは空集合か一つの種である。
+非空性は Nikulin の定理 \cite[VI, Theorems~5.2, 6.1]{CPMM} の
+長さ、Gauss 和および各素点での行列式の条件で決まる。
+本稿で用いる局所条件は
+\begin{equation}\label{cp:eq:local}
+          \text{ある }H\in\cH\text{ に対して }\cG_n(q_H)\ne\varnothing
+\end{equation}
+である。実際に種の等長類を列挙する必要はない。
+特に $q_H$ の各素数での最小生成元数が $n$ 未満なら
+$\cG_n(q_H)$ は空でない。Gauss 和の条件は $Q_H$ の符号差
+$6-r\equiv n\bmod 8$ により満たされる。
+
+\begin{maintheorem}[個数の増大率]\label{cp:thm:growth}
+$2\le r\le20$ とする。
+\eqref{cp:eq:local}を満たさなければ $N(T)=0$ である。
+満たす場合、$d\to\infty$ のとき一様に
+\[
+                    N(T)=d^{(n-1)/2+o(1)}
+\]
+である。特に、有限個の格子の等長類を除いて
+\eqref{cp:eq:local}が実現の必要十分条件となる。
+$r\le10$ なら常に局所条件を満たし、さらに $r\le9$ なら
+$N(T)\asymp d^{(n-1)/2}$ である。
+一方、$r=11$ では射影 K3 曲面の超越格子に限っても
+局所条件を満たさない判別式非有界の系列が存在する。
+\end{maintheorem}
+
+\begin{maintheorem}[導来圏による数え上げ]\label{cp:thm:derived}
+$2\le r\le20$ とする。射影的な捩れ K3 曲面 $(S,\alpha)$ の
+Mukai 格子の超越部分が $T$ なら
+\[
+ \cX(T)=\{X:\Ku(X)\simeq D^b(S,\alpha)\}/\text{同型}
+\]
+である。三次四様体 $X_0$ から $T=T(X_0)$ を取れば、
+$\cX(T)$ は $X_0$ の Fourier--Mukai パートナーの全体である。
+後者は $r\le19$ では捩れ K3 曲面の場合だけで従う。
+$r=20$ で代数部分に非零等方元がない場合の後者には
+Guo--Zhang \cite[Theorem~1.1]{CPGZ} を用いる。
+\end{maintheorem}
+
+同値は標準の強化に対する $\C$ 線型 dg Morita 同値とする。
+この範囲では $N(T)$ に対する有限和も全ての $d$ で与える。
+第\ref{cp:sec:glue}節の式\eqref{cp:eq:count}では、
+$3\mid d$ の場合にも長根を貼り合わせごとに判定する。
+
+\subsection{重みを付けた個数と根}
+質量に判別形式の標識の数を掛けた量を
+\begin{equation}\label{cp:eq:mass}
+            M_k(q)=\sum_{L\in\cG_k(q)}\frac{|O(q)|}{|O(L)|}
+\end{equation}
+と置く。空の和は零である。各 $H$ について、$R=\langle 2\rangle$ または
+$\langle6\rangle$ を原始的に含む場合を数える量 $B_H$ を
+式\eqref{cp:eq:bad}で定める。$B_H$ は階数 $n-1$ の $M_{n-1}$ の
+有限和の半分であり、長根については原始コホモロジー全体での可除性を反映する。
+
+\begin{maintheorem}[周期像を除く項]\label{cp:thm:weight}
+$n\ge3$ とする。任意の $\epsilon>0$ に対し
+\begin{align}
+ g_T W(T)&=\sum_{H\in\cH}\bigl(M_n(q_H)-B_H\bigr)
+                    +O_\epsilon(d^{(n-3)/2+\epsilon}),\label{cp:eq:weighted}\\
+ 0\le B_H&\ll_\epsilon d^{(n-2)/2+\epsilon}.\notag
+\end{align}
+左辺から右辺の有限和を引いた差は非負である。
+$n=2$ でも $d>108$ なら誤差項を零にできる。
+\end{maintheorem}
+
+三次四様体のパートナーについて、Böhning--von Bothmer--Marquand
+\cite[\S\S 3--6]{CPBBM} は原始代数格子と超越周期から貼り合わせを列挙し、
+周期像による補正を扱った。Meinsma--Moschetti
+\cite[Theorem~3.5]{CPMei} は超越格子による導来 Torelli と $3\nmid d$ を
+仮定して二重剰余による公式を与えた。
+本稿では $A_2$ と $T$ の原始閉包を先に動かし、周期像を外れる根を数えるため
+標識付きの質量を一段低い階数に帰着する。
+短い元を持つ種の研究には Brandhorst--Sonel--Veniani
+\cite[\S 2]{CPBSV} による平方一の場合がある。
+ここでは各貼り合わせでの寄与を含めた式を使い、種の代表の判別式だけを
+大きくしても有効な一様評価を得る。

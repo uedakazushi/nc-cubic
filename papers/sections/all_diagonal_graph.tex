@@ -317,3 +317,24 @@ $Cm=0$ によって直ちに従う。
 得られる巡回を確認すればよい。ここで $D'/3$ はその成分の三捩れの行列である。
 最後に三次式の支持を調べることで、定理\ref{adf:thm:unmarked}の条件を判定できる。
 \end{proof}
+
+\subsubsection{六変数での変形の判定}
+定理\ref{adf:thm:unmarked}から外した六変数では、変形連結性について次の結論を得る。
+
+\begin{corollary}\label{adf:cor:six}
+$N=6$ で任意の対角交換係数、非零中心三次式と全 coherent 圏の proper 性を仮定する。
+残余圏が滑らかな可換三次四様体の $\Ku$ と一つの連結な smooth proper 族に入ることと
+\[
+            (\dim\HH_2,\dim\HH_1)=(1,0)
+\]
+は同値である。このとき可換実現がない可能性が残るのは、
+命題\ref{adl:prop:fourfold}の帰着の後に三乗根の負符号となる場合だけである。
+\end{corollary}
+\begin{proof}
+必要性は Hochschild ホモロジーの局所自由性による。
+逆向きでは命題\ref{adl:prop:fourfold}を適用する。
+偶符号なら三変数の積の係数が非零のときは同命題、
+零のときは系\ref{dpl:cor:binary}により可換実現がある。
+三乗根なら主定理\paperref{diagonal}{dpc:thm:six-unmarked}で十分性が従い、
+正符号の場合には命題\paperref{diagonal}{dpc:prop:six}により実現がある。
+\end{proof}

@@ -2,11 +2,13 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v166。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v167。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十二稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
+[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十三稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
 ## 現在の問題と到達点
+
+**[三次四様体の実現数と Fourier–Mukai パートナー](papers/cubic-partners.tex)**　超越 Hodge 格子を指定し、これを持つ滑らかな三次四様体を数える。階数 $2\le r\le20$ で判別式の絶対値 $d$ が十分大きければ、実現性は局所条件で決まり、実現があればその個数は $d^{(21-r)/2+o(1)}$。Picard 数十二以上の捩れ K3 曲面の導来圏は $d$ が十分大きければ必ず実現し、十一には判別式非有界の反例がある。[質量と根の補正](notes/cubic-partners.md)・[検算](computations/verify_cubic_partners.py)。
 
 **[完全交叉三様体の写像類群へのモノドロミー](papers/sections/homotopy_mapping.tex)**　全ての多重次数で向きを保つ写像類群への像を決定した。中間ホモトピー群に自明に作用する部分を円板に台を持つ元で割ると、位数が十二を割る巡回群となり、全ての約数が現れる。円板に台を持つ元はちょうど全ての有限商で消える元である。[関係式の判定](papers/sections/homotopy_thimbles.tex)・[可換化と分裂](papers/sections/homotopy_abelian.tex)・[証明の要点と先行研究](notes/mapping-class.md)・[計算](computations/verify_mapping.py)。
 
@@ -82,7 +84,7 @@
 
 **[超越格子から三次四様体を数える](papers/sections/diagonal_discriminant.tex)**　符号 $(2,4)$、判別群 $(\mathbb Z/3)^3\oplus\mathbb Z/9$ の超越 Hodge 格子で、位数九の元の平方の九倍が法三で二なら可換実現なし、一ならちょうど三つの滑らかな三次四様体がある。三つは有理的で、残余圏が互いに同値である。[自己同型群と個数](papers/sections/diagonal_partners.tex)では特殊な周期も含め、超越階数は六に固定する。位数三の Hodge 等長写像があると、三つの実現で巡回三重被覆の被覆群の個数は1・1・2であり、二つの一変数三次式の同時分離は残余圏の同値で保たれない。
 
-**[四係数の族での可換実現](papers/sections/diagonal_family.tex)**　六変数の負符号の型 $(4,2)$ で、滑らかな被覆の全ての点が射影 K3 曲面の導来圏を与える。非常に一般の点は可換実現を持たず、実現を三つ以上持つ点も解析的に稠密である。実現領域は構成可能でない。[素数位数の同変化](papers/sections/diagonal_prime.tex)・[周期超平面](papers/sections/diagonal_special.tex)・[整格子の検算](computations/verify_diagonal_family.py)。三乗根交換稿主定理 E と主稿命題28.5を合わせると、六変数の全ての対角係数で、変形連結性は $(\dim HH_2,\dim HH_1)=(1,0)$ と同値になる。
+**[四係数の族での可換実現](papers/sections/diagonal_family.tex)**　六変数の負符号の型 $(4,2)$ で、滑らかな被覆の全ての点が射影 K3 曲面の導来圏を与える。非常に一般の点は可換実現を持たず、実現を三つ以上持つ点も解析的に稠密である。実現領域は構成可能でない。[素数位数の同変化](papers/sections/diagonal_prime.tex)・[周期超平面](papers/sections/diagonal_special.tex)・[整格子の検算](computations/verify_diagonal_family.py)。[主稿系30.91](papers/sections/all_diagonal_graph.tex) により、六変数の全ての対角係数で、変形連結性は $(\dim HH_2,\dim HH_1)=(1,0)$ と同値になる。
 
 **[三次四様体の反例](papers/sections/diagonal_k3.tex)**　$r=e_1-e_3,\ s=e_2-e_4,\ D=rs^t-sr^t$ と六変数 Fermat 式から判別式3の K3 曲面の導来圏を得た。この圏は可換三次四様体の Ku と連結な smooth proper 族に入るが、どの滑らかな可換三次四様体の Ku とも同値でない。数値格子のどの $A_2$ の直交補にも平方 $-2$ の元が残る。[六変数の分類](papers/sections/diagonal_six.tex)・[二つの格子計算と参照箇所](notes/diagonal-cubics.md)・[有限検算](computations/verify_diagonal_k3.py)。
 
@@ -133,6 +135,7 @@
 | [veronese-smoothing.tex](papers/veronese-smoothing.tex) | 第一論文。次数一 del Pezzo 三様体から三次五様体への同時平滑化、接触次数と形式同型類の分類、代数性、一般ファイバー。 |
 | [veronese-periods.tex](papers/veronese-periods.tex) | 極限の整 Hodge 構造、主偏極中間 Jacobian、周期の法微分と持上げの比較。単独で読める。 |
 | [diagonal-cubics.tex](papers/diagonal-cubics.tex) | 三乗根交換型の Hochschild 数による判定、奇数長の巡回からの同値の構成、回転付き可換実現、四次元の反例、実現数、実現領域が構成可能でない族。単独で読める。 |
+| [cubic-partners.tex](papers/cubic-partners.tex) | 超越格子による三次四様体の実現数、標識付きの質量、局所障害と階数の境界。 |
 | [marked-complete-intersections.tex](papers/marked-complete-intersections.tex) | 七型の普遍族での Chow 群、許容正規関数、中間 Jacobian の有理点。 |
 | [complete-intersection-monodromy.tex](papers/complete-intersection-monodromy.tex) | 奇数次元の中間ホモトピー群、節点の整関係、二次形式、平行移動と群拡大の分裂、相対ホモロジーと Abel–Jacobi 像の割り算、三様体の写像類群への像・有限剰余・可換化。 |
 | [cubic-cycles.tex](papers/cubic-cycles.tex) | 六型での外積の関係、二つの分岐の仕方と無限小不変量、対角の切断と有限被覆。 |
@@ -172,6 +175,8 @@ python3 scripts/build_papers.py
 
 超曲面 Torelli 稿は `latexmk papers/cubic-torelli.tex` で単独組版できる。主稿からは T の略号で参照する。
 
+三次四様体の実現数稿は `latexmk papers/cubic-partners.tex` で単独組版できる。分割ソースは `papers/sections/partners_*.tex`、文献は `papers/common/partners-references.tex` である。
+
 線型空間指定稿は `latexmk papers/marked-complete-intersections.tex` で単独組版できる。分割ソースは `papers/sections/marked_*.tex`、文献は `papers/common/marked-references.tex` である。
 
 中間ホモトピー稿は `latexmk papers/complete-intersection-monodromy.tex` で単独組版できる。分割ソースは `papers/sections/homotopy_*.tex`、文献は `papers/common/homotopy-references.tex` である。
@@ -182,4 +187,4 @@ python3 scripts/build_papers.py
 
 Fano モノドロミー稿は `latexmk papers/fano-monodromy.tex` で単独組版できる。
 
-十二稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む十二稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は十二稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。
+十三稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む十三稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は十二稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。

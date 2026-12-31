@@ -1,0 +1,170 @@
+% !TEX root = ../cubic-partners.tex
+\section{判別形式に標識を付けた質量}\label{cp:sec:mass}
+
+$L$ を階数 $k\ge2$ の正定値偶格子、$S$ をその Gram 行列、$D=\det S$ とする。
+各素数 $p$ について、法 $p$ の二次形式を $x^t Sx/2$ の還元で定める。
+特に $p=2$ でも割り算を還元の前に行う。
+双線型形式の根基を $R_p$、その補空間を $U_p$ とし、
+\[
+        a_p=\dim U_p=k-\ell_p(q_L)
+\]
+と書く。$\ell_p$ は $p$ 部分の最小生成元数である。
+$R_p$ 上で二次形式が零なら $U_p$ の形式は商の形式である。
+次の数を定める。
+\begin{equation}\label{cp:eq:beta}
+ \beta_p=
+ \begin{cases}
+ |O(U_p)|\,p^{-\binom{a_p}2}
+                  & \text{$R_p$ 上で二次形式が零のとき},\\
+ 2|\Sp_{a_p}(\mathbb F_2)|\,2^{-a_p(a_p+1)/2}
+                  & \text{それ以外}.
+ \end{cases}
+\end{equation}
+二行目は $p=2$ に限る。零次元の群の位数は一とする。
+
+\begin{theorem}\label{cp:thm:markedmass}
+式\eqref{cp:eq:mass}の量は
+\begin{equation}\label{cp:eq:orthmass}
+ M_k(q_L)=
+       2^{1-k}\pi^{-k(k+1)/4}\prod_{j=1}^k\Gamma(j/2)
+       \cdot D^{(k-1)/2}\prod_p\frac2{\beta_p} .
+\end{equation}
+$k=2$ では素数を昇順に取る。特に、素点ごとの $D$ の冪を除いた因子は
+高い Jordan 成分を個々に必要としない。
+\end{theorem}
+
+\subsection{判別群で自明な部分}
+\begin{proof}
+$d_k=k(k-1)/2$ と置く。Smith--Minkowski--Siegel の質量公式を
+次の規約で用いる
+\cite[Theorem~10.20]{CPGY}, \cite[\S 2.2]{CPBSV}。
+\begin{align}
+ \alpha_p(S)&=\frac12\lim_{t\to\infty} p^{-td_k}
+  \#\{X\bmod p^t:X^tSX\equiv S\bmod p^t\},\label{cp:eq:alpha}\\
+ \sum_{L'\in\cG_k(q_L)}\frac1{|O(L')|}
+     &=2\pi^{-k(k+1)/4}\prod_{j=1}^k\Gamma(j/2)
+                      \cdot D^{(k+1)/2}\prod_p\alpha_p(S)^{-1}.\notag
+\end{align}
+ここで $X$ は $k$ 次正方行列で、最初の式の対角成分も同じ法を使う。
+局所密度は判別群の等長群を含む。正確には
+\begin{equation}\label{cp:eq:localmass}
+        2\alpha_p(S)=|O(q_{L,p})|\,p^{v_p(D)}|2|_p^{-k}\,\beta_p .
+\end{equation}
+これを示せば定理が従う。
+
+$O(L\otimes\Zp)\to O(q_{L,p})$ は全射である
+\cite[IV, Corollaries~2.14, 5.9]{CPMM}。
+核に入る条件は $(X-I)S^{-1}$ が整係数となることである。
+十分大きい $t$ では式\eqref{cp:eq:alpha}の解は全て
+$O(L\otimes\Zp)$ の各元 $X_0$ を使った
+\[
+                 X_0(I+\operatorname{Mat}_k(\Zp)S)
+\]
+の合併に入る。実際、$\operatorname{Mat}_k(\Zp)$ はコンパクトで、
+この合併の外で精度をいくらでも上げられれば真の解が外に存在する。
+二つの集合は $X_0$ の判別群への作用が一致すれば同じで、異なれば交わらない。
+どの集合でも左から $X_0^{-1}$ を掛ければよい。
+
+従って $X=I+YS$ と置く。$X$ の空間の加法的体積要素は
+$|D|_p^k\,dY$ で、方程式は
+\[
+ X^tSX-S=S E(Y) S,\qquad E(Y)=Y+Y^t+Y^t S Y
+\]
+となる。$E$ は対角成分を二で割った座標と上三角の非対角成分で見る。
+この座標で $E(Y)=0\bmod p$ の各解において微分は全射である。
+実際、微分を対称行列に直すと
+\[
+        (I+SY)^t\dot Y+\dot Y^t(I+SY)
+\]
+であり、$I+SY$ は可逆である。
+後者は $(I+Y^t S)(I+YS)=I$ と $\det(I+SY)=\det(I+YS)$ から従う。
+対角成分の微分は初めから半分を取るので二進でもよい。
+
+従って $e_k=k(k+1)/2$ とし、$Z$ をこの座標での法 $p$ の零点集合とすると、
+十分小さい原点の開近傍 $B$ について
+\[
+             \operatorname{vol}\{Y:E(Y)\in B\}
+                       =|Z|\,p^{-d_k}\operatorname{vol}(B).
+\]
+ここでは全ての整数座標の体積を一としている。
+実際、各零点の上で一桁持ち上げるごとに、指定された右辺に対して
+$p^{d_k}$ 通りの選択がある。
+$S E S\equiv0\bmod p^t$ の要求する $B$ の体積は
+\[
+              p^{-te_k}|D|_p^{-(k+1)}|2|_p^{-k}
+\]
+である。対称行列上の合同変換の行列式が $D^{k+1}$ であり、
+対角の半分から戻す際の行列式が $2^k$ だからである。
+$X$ の空間での体積に $p^{te_k}$ を掛けると式\eqref{cp:eq:alpha}の
+正規化になる。よって \eqref{cp:eq:localmass}のためには
+$|Z|\,p^{-d_k}=\beta_p$ を確かめればよい。
+
+\textbf{法 $p$ の個数}\enspace
+$\Zp$ 上で単模部分とその直交補に分けて
+$S=S_0\oplus S_1$、$p\mid S_1$ とする。
+$a=a_p,\ b=k-a$ とし、法 $p$ の $S_0$ を $J$、
+$U_p$ 上の二次形式を $Q$ と書く。
+$Y=\left(\begin{smallmatrix} A&B\\ C&D' \end{smallmatrix}\right)$
+と分け、$x=I+AJ$ と置く。
+まず根基上で二次形式が零の場合、左上の条件は $x\in O(U_p)$ に等しい。
+$C$ は任意に選べ、右上では
+\[
+                      (I+A^tJ)B+C^t=0
+\]
+が $B$ を決める。右下では $D'$ の対角と下三角が上三角から一意に決まる。
+従って $|Z|=|O(U_p)|\,p^{ab+\binom b2}$ である。
+
+根基上の二次形式が非零なら $p=2$ であり、根基上の値を第一座標に取れる。
+このとき $x\in\Sp(J)$ で、$C$ の第一行 $c$ は
+\[
+                     cJv=Q(xv)+Q(v)
+\]
+により一意に決まる。他の行は自由である。$B$ は先と同じ式で決まり、
+その第一列は $w=(I+A^tJ)^{-1}c^t=xc^t$ である。
+ここで $J$ は交代的であり、
+\[
+        Q(w)=Q(c^t),\qquad Q(v+c^t)=Q(xv)+Q(c^t).
+\]
+$(-1)^{Q(v)}$ の総和は非零なので、二番目の式から $Q(c^t)=0$ である。
+非消滅は総和の平方を取り非退化性を使えば従う。
+右下の非対角成分は $D'_{ij}+D'_{ji}$ を指定し、
+対角成分は $D'_{jj}+D'_{1j}=Q(B_j)$ を指定する。$B_j$ は第 $j$ 列である。
+$j=1$ の条件は $Q(w)=0$ により自動的なので
+$D'_{11}$ だけがさらに自由である。
+従って $|Z|=|\Sp(J)|2^{a(b-1)+\binom b2+1}$ となる。
+これは式\eqref{cp:eq:beta}の第二の場合を与える。
+\end{proof}
+
+\subsection{一様評価}
+\begin{corollary}\label{cp:cor:growth}
+$k\ge2$ を固定し、$\cG_k(q)$ が空でないとき、$D=|q|$ として
+\[
+                       M_k(q)=D^{(k-1)/2+o(1)}
+\]
+である。$k\ge3$ で $p>3$ の全てに対し $a_p\ge3$ なら
+$M_k(q)\asymp_k D^{(k-1)/2}$ である。
+$k=1$ では $M_1(q)\ll_\epsilon D^\epsilon$ である。
+\end{corollary}
+\begin{proof}
+奇素数 $p$ では有限直交群の位数
+\cite[Theorem~2.6]{CPBBM} より
+\[
+ \frac2{\beta_p}=
+ \begin{cases}
+ 2&a_p=0,\\
+ 1&a_p=1,\\
+ (1-\eta_p/p)^{-1}&a_p=2,\\
+ 1+O_k(p^{-2})&a_p\ge3.
+ \end{cases}
+\]
+$\eta_p$ は分裂するとき一、それ以外で負一である。
+$a_p<k$ なら $p\mid D$ なので、$k\ge3$ では積は上下から
+定数の $\omega(D)+1$ 乗で抑えられる。$\omega(D)$ は異なる素因子の個数で、
+任意の固定した $C>1$ に対し $C^{\omega(D)}\ll_{C,\epsilon} D^\epsilon$ である。
+$k=2$ では $p\nmid 2D$ の因子は虚二次体 $\Q(\sqrt{-D})$ の
+原始二次指標 $\chi$ の $L(1,\chi)$ の因子である。
+導手は高々 $4D$ なので、上からは対数評価、下からは Siegel の定理
+\cite{CPSiegel} を用いればよい。この下界は非有効である。
+$k=1$ では格子は一つであり、巡回判別群の等長写像は法 $D$ で
+平方一の単元であるから高々 $2^{\omega(D)+1}$ 通りである。
+\end{proof}

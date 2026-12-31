@@ -1,0 +1,40 @@
+% !TEX root = cubic-partners.tex
+\input{papers/common/preamble.tex}
+\SetPaper{partners}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\dd}{\operatorname{disc}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cA}{\mathcal A}
+\title{超越格子を指定した三次四様体の個数と\\Fourier--Mukai パートナー}
+\author{}
+\date{2026年12月31日・研究稿 v167}
+\hypersetup{pdftitle={超越格子を指定した三次四様体の個数と Fourier–Mukai パートナー}}
+\begin{document}
+\maketitle
+\begin{abstract}
+階数 $r$、判別式の絶対値 $d$ の超越 Hodge 格子を指定し、
+これを持つ滑らかな複素三次四様体を同型を除いて数える。
+$2\le r\le20$ では、有限個の例外格子を除いて実現の有無は局所条件だけで決まり、
+実現数は存在する場合 $d^{(21-r)/2+o(1)}$ である。
+$r\le10$ なら局所条件は常に成り立ち、
+$r=11$ では K3 曲面から来る格子に限っても無限個の局所障害がある。
+証明では正定値格子の種の質量に判別形式の等長群の位数を掛ける。
+この積について、二進素点も含めて局所因子を有限体上の群で表し、
+周期像から除く二種類の根の寄与を一つ低い階数で求める。
+三次四様体だけでなく、指定した射影的な捩れ K3 曲面の導来圏を
+Kuznetsov 成分として持つ三次四様体の数にも適用する。
+\end{abstract}
+\input{papers/sections/partners_intro.tex}
+\input{papers/sections/partners_glue.tex}
+\input{papers/sections/partners_mass.tex}
+\input{papers/sections/partners_roots.tex}
+\input{papers/sections/partners_applications.tex}
+\input{papers/common/partners-references.tex}
+\end{document}

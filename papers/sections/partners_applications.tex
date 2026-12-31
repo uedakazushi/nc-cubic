@@ -1,0 +1,60 @@
+% !TEX root = ../cubic-partners.tex
+\section{存在と階数の境界}\label{cp:sec:use}
+\begin{proof}[主定理\ref{cp:thm:growth}の証明]
+\eqref{cp:eq:local}の必要性は命題\ref{cp:prop:count}による。
+満たされれば、系\ref{cp:cor:growth}により
+\[
+          \sum_{H\in\cH}M_n(q_H)=d^{(n-1)/2+o(1)}
+\]
+となる。主定理\ref{cp:thm:weight}の補正はこれより真に小さい。
+$g_T$ と自己同型群の位数は一様有界なので $N(T)$ の増大率も従う。
+符号と判別式の絶対値が一定の整格子の等長類は有限であるから
+\cite[\S 2.1.3]{CPBBM}、例外格子についても分かる。
+$r\le10$ なら $\ell_p(q_H)\le r+1<n$ が全ての $H,p$ で成り立つ。
+$r\le9$ なら $p>3$ で $n-\ell_p(q_H)\ge n-r\ge4$ だから
+系\ref{cp:cor:growth}の定数倍の評価も使える。
+
+最後に双曲平面を $U$ とし、正定値の根格子の符号を変えて
+\[
+       J=U^{\oplus2}\oplus E_7(-1),\qquad
+       J'=U\oplus E_8(-1)\oplus A_1(-1)
+\]
+と置く。$a\ge1$ に対し $T_a=J(3^{2a})$ と $J'(3^{2a})$ は
+符号 $(2,9),(1,10)$ で判別形式が互いに負である。
+実際、二進では $E_7$ と $A_1$ の判別形式が互いに負で、尺度の変更は単元の平方倍である。
+三進では $J(-1)$ と $J'$ は階数十一、行列式二の単模格子なので等長である。
+従って両格子を貼ると K3 格子への原始埋込みを得る。
+周期を $T_a$ に取り、可算個の真の超平面を避ければ、
+K3 曲面の周期写像の全射性により超越格子が $T_a$ の K3 曲面を得る。
+直交補に正の平方の元があるから射影的である。
+
+一方、$A_{T_a,3}=(\ZZ/3^{2a})^{11}$ の位数三の元は全て等方的である。
+従って $H=0$ しかなく、$\ell_3(q_0)=12>n=11$ である。
+この K3 曲面の導来圏の可換三次四様体による実現はない。
+\end{proof}
+
+\begin{corollary}\label{cp:cor:picard}
+Picard 数が十二以上の射影的な捩れ K3 曲面で、
+超越格子の判別式の絶対値が十分大きければ、その導来圏は滑らかな
+三次四様体の Kuznetsov 成分として実現する。
+特に、射影 K3 曲面 $S$ の Picard 数 $\rho$ が十二以上なら、
+位数 $b$ の Brauer 類 $\alpha$ に対して
+\[
+ \left|\{X:\Ku(X)\simeq D^b(S,\alpha)\}/\text{同型}\right|
+                       = b^{\rho-1+o(1)}\qquad(b\to\infty)
+\]
+である。$\rho\ge13$ ならこの個数は $b^{\rho-1}$ の定数倍の範囲にある。
+\end{corollary}
+\begin{proof}
+$\alpha$ は超越格子から $\Q/\ZZ$ への準同型に対応し、
+捩れた超越格子はその核である \cite[Lemma~2.13 の証明]{CPHuy}。
+従って階数 $r=22-\rho$ は変わらず判別式は $b^2$ 倍となる。
+主定理\ref{cp:thm:growth}と主定理\ref{cp:thm:derived}を適用する。
+\end{proof}
+
+\begin{remark}
+一般の点の超越階数が六の族で階数が一つ落ちる場合、
+階数五で判別式が十分大きい点には $d^8$ の定数倍の範囲で実現がある。
+系\ref{cp:cor:avoid}より、原始代数格子の最小平方を事前に指定した定数より
+大きくしても、除かれる割合は $O_\epsilon(d^{-1/2+\epsilon})$ である。
+\end{remark}

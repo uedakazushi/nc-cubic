@@ -1,11 +1,12 @@
 # 現行研究ノート — 入口
 
-2026-12-31 / v166。[研究方針](../00_research_plan.md) を最初に読む。
+2026-12-31 / v167。[研究方針](../00_research_plan.md) を最初に読む。
 
 旧全称予想は否定されている。現在の中心課題は可換実現可能なクラスの特徴付け、実現 locus、実比較核の構成である。第一論文は [veronese-smoothing.tex](../papers/veronese-smoothing.tex) に置く。原稿の主張と、実行した検算・独立読解の範囲は [検証範囲](validation.md) を参照する。
 
 | ノート | 内容 |
 |---|---|
+| [cubic-partners.md](cubic-partners.md) | 超越格子の局所障害、三次四様体の実現数の増大率、標識付き質量と根 |
 | [marked.md](marked.md) | 線型空間を指定した完全交叉の一般点の Chow 群、許容正規関数、三つの二次式の五様体の中間 Jacobian の有理点 |
 | [mapping-class.md](mapping-class.md) | 三様体の写像類群へのモノドロミー、円板に台を持つ部分による商、関係式の判定、有限剰余と可換化 |
 | [homotopy.md](homotopy.md) | 奇数次元完全交叉の中間ホモトピー群、節点の関係と二次形式、二つの二次式と分裂の条件、七型の相対ホモロジーと割り算の被覆 |
@@ -45,4 +46,4 @@
 
 補助資料：[回復の基礎](recovery_foundations.md)、[相対構成の障害](relative_construction_obstacles.tex)、[中心三次の generic smoothness](central_cubic_generic_smoothness.tex)、[未解決外部入力](unresolved_external_sources.md)。
 
-公表用本文は [平滑化稿](../papers/veronese-smoothing.tex)、[周期稿](../papers/veronese-periods.tex)、[三乗根交換稿](../papers/diagonal-cubics.tex)、[外積稿](../papers/cubic-cycles.tex)、[三次七様体稿](../papers/cubic-sevenfold.tex)、[Fano モノドロミー稿](../papers/fano-monodromy.tex)、[超曲面 Torelli 稿](../papers/cubic-torelli.tex)、[主稿](../papers/nc-cubic.tex)、[moduli 稿](../papers/cubic-moduli-descent.tex)、[混合稿](../papers/mixed-sklyanin-cubics.tex) が正本。ノートは本文以外の研究上有用な情報と証明所在を担う。[計算再現](../computations/README.md) に実行手順をまとめた。ノートに検証の記載があっても、この版での再実行・独立監査を意味しない。代数的量子化の現行知識は [量子化ノート](https://github.com/uedakazushi/cubic-quantization/blob/main/notes/cubic_quantization.md)、[量子化原稿](https://github.com/uedakazushi/cubic-quantization/blob/main/papers/cubic-quantization.tex) を参照する。
+公表用本文は [平滑化稿](../papers/veronese-smoothing.tex)、[周期稿](../papers/veronese-periods.tex)、[三乗根交換稿](../papers/diagonal-cubics.tex)、[三次四様体の実現数稿](../papers/cubic-partners.tex)、[外積稿](../papers/cubic-cycles.tex)、[三次七様体稿](../papers/cubic-sevenfold.tex)、[Fano モノドロミー稿](../papers/fano-monodromy.tex)、[超曲面 Torelli 稿](../papers/cubic-torelli.tex)、[主稿](../papers/nc-cubic.tex)、[moduli 稿](../papers/cubic-moduli-descent.tex)、[混合稿](../papers/mixed-sklyanin-cubics.tex) が正本。ノートは本文以外の研究上有用な情報と証明所在を担う。[計算再現](../computations/README.md) に実行手順をまとめた。ノートに検証の記載があっても、この版での再実行・独立監査を意味しない。代数的量子化の現行知識は [量子化ノート](https://github.com/uedakazushi/cubic-quantization/blob/main/notes/cubic_quantization.md)、[量子化原稿](https://github.com/uedakazushi/cubic-quantization/blob/main/papers/cubic-quantization.tex) を参照する。

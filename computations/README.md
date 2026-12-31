@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v166。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v167。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -283,6 +283,10 @@ PY
 ```bash
 python3 computations/verify_diagonal_low.py --all-sectors
 ```
+
+## 三次四様体の実現数
+
+`python3 computations/verify_cubic_partners.py` で [標識付き質量](cubic_marked_mass.py)の検算を行う。SymPy を使う。[定理3.1](../papers/sections/partners_mass.tex) の二進と三進の局所式、根格子の質量、階数二の簡約形式の全列挙と [根の補正](../papers/sections/partners_roots.tex) を照合する。入力の例は [検算](verify_cubic_partners.py) の check_binary と check_boundary にある。weighted_bounds の上下界は自己同型群の位数の逆数で重みを付けた個数に超越 Hodge 等長群の位数を掛けた量に対するものである。指標の導手、二・三進の長さが小さい例を想定する。[点検箇所](../notes/cubic-partners.md)。
 
 ## 三乗根交換型の可換実現
 

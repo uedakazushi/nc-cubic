@@ -1,0 +1,104 @@
+% !TEX root = ../cubic-partners.tex
+\section{短いベクトルと二種類の根}\label{cp:sec:roots}
+
+\subsection{原始埋込み一つの寄与}
+$q$ がある偶格子の判別形式であるとし、$R$ を正定値偶格子、
+$s=\rank R\le k$ とする。
+$\operatorname{Emb}(R,L)$ は原始等長埋込み全体とする。
+各部分群 $B\subset A_R$ と二次形式を保つ単射 $j:B\to q$ について
+\[
+  \Gamma_j=\{(j(b),b):b\in B\}\subset q\oplus(-q_R),\qquad
+  q(j)=\Gamma_j^\perp/\Gamma_j
+\]
+と置く。部分群への形式の制限は退化してもよい。
+
+\begin{lemma}\label{cp:lem:emb}
+次の等式が成り立つ。
+\begin{equation}\label{cp:eq:massrec}
+ \sum_{L\in\cG_k(q)}
+       \frac{|O(q)|\cdot|\operatorname{Emb}(R,L)|}{|O(L)|}
+        =\sum_{B,j} M_{k-s}(q(j)),\qquad
+                |q(j)|=\frac{|q|\det R}{|B|^2}.
+\end{equation}
+右辺では $B$ と $j$ を自己同型で割らない。
+\end{lemma}
+\begin{proof}
+$q_J=q$ となる格子 $J$ を一つ取る。
+左辺は $\gamma:q\to q_L$ と埋込み $R\to L$ を備えた格子の同型類に、
+その両方を保つ自己同型群の位数の逆数を掛けた和である。
+$\gamma$ のグラフで $J\oplus L(-1)$ を拡大した単模格子を考える。
+$J\oplus R(-1)$ の原始閉包は $R$ の判別群の部分群 $B$ と
+単射 $j$ から定まり、その判別形式は $q(j)$ である。
+直交補の符号を変えると $q(j)$ からの標識を持つ階数 $k-s$ の格子になる。
+
+逆に原始閉包とこの直交補を標識で貼り合わせると、
+$J$ の直交補として $L(-1)$、単模拡大から $\gamma$ が戻る。
+$R(-1)$ の原始性はグラフの両射影が単射なことによる。
+両方向とも単模格子で $J$ と $R(-1)$ を点ごとに固定する等長群を取るので
+各項の重みも一致する。行列式の式は指数が $|B|$ であることによる。
+\end{proof}
+
+特に $R$ を固定し $k>s$ とすれば
+\begin{equation}\label{cp:eq:short}
+ \sum_{L\in\cG_k(q)}
+       \frac{|O(q)|\cdot|\operatorname{Emb}(R,L)|}{|O(L)|}
+       \ll_{k,R,\epsilon} |q|^{(k-s-1)/2+\epsilon} .
+\end{equation}
+実際、左辺に寄与があれば $q$ の最小生成元数は $k$ 以下なので、
+位数が指定された元の個数は一様有界である。
+右辺の各項に系\ref{cp:cor:growth}を適用すればよい。
+
+\subsection{長根の判定を含めた補正}
+$R_u=\ZZ v$、$v^2=u$ として
+\begin{equation}\label{cp:eq:bad}
+ B_H=\frac12\left(
+        \sum_{B,j\ (u=2)} M_{n-1}(q_H(j))
+       +\sum_{B,j\ (u=6)}^{*} M_{n-1}(q_H(j))
+             \right).
+\end{equation}
+第一の和は補題\ref{cp:lem:emb}の全ての $B,j$ である。
+第二の和は $H\ne0$ では空とし、$H=0$ のとき
+\[
+                [v/3]\in B,\qquad j([v/3])\in A_P\subset q_0
+\]
+を課す。ここで $q_0$ は $H=0$ に対する $q_H$ である。
+従って第二の和では位数三および六の $B$ が可能である。
+
+\begin{proof}[主定理\ref{cp:thm:weight}の証明]
+$L$ と標識 $\gamma$ に対し、補題\ref{cp:lem:long}の二種類の元を
+符号を除いて数え、その数を $b(L,\gamma)$ とする。
+平方二、六の元はいずれも原始的である。長根の条件は
+補題\ref{cp:lem:emb}で原始閉包を取るときにちょうど星印の条件になる。
+実際、$j([v/3])$ は $v/3$ と貼り合わさる $Q_H^\vee$ の元の類である。
+これより
+\[
+          B_H=\sum_{L\in\cG_n(q_H)}
+                       \frac{\sum_{\gamma} b(L,\gamma)}{|O(L)|}
+\]
+であり、和は全ての標識を動く。
+式\eqref{cp:eq:short}により $B_H$ の上界が従う。
+
+非負整数 $b$ に対し
+\[
+           0\le {\bf1}_{b=0}-(1-b)\le\binom b2
+\]
+である。異なる二本の根は独立で、張る格子の原始閉包は
+正定値、階数二、判別式は高々 $36$ である。
+最初の二元の Gram 行列も、そこからの上格子も有限通りである。
+固定した上格子の中にこれらの根を選ぶ方法も有限通りである。
+$n\ge3$ なら式\eqref{cp:eq:short}の $s=2$ の場合で重複を抑えられる。
+$n=2$ なら $D_H>36$ のとき重複はない。
+最後に $|\cH|\le1+3^r$、$d/3\le D_H\le3d$ を使って
+式\eqref{cp:eq:weightcount}に代入すればよい。
+\end{proof}
+
+\begin{corollary}\label{cp:cor:avoid}
+$n\ge2$ で局所条件\eqref{cp:eq:local}が成り立つとする。
+任意の定数 $C>0$ について、$L$ が平方 $C$ 以下の非零の元を持つ
+$X\in\cX(T)$ の個数は $O_{C,\epsilon}(d^{(n-2)/2+\epsilon})$ である。
+\end{corollary}
+\begin{proof}
+原始ベクトルだけを数えればよく、式\eqref{cp:eq:short}を
+$s=1$ に使う。重みを外すには命題\ref{cp:prop:count}の後の
+自己同型群の位数の一様有界性を使う。
+\end{proof}

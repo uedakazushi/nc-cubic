@@ -1,0 +1,123 @@
+% !TEX root = ../cubic-partners.tex
+\section{貼り合わせと二つの Torelli 定理}\label{cp:sec:glue}
+
+\subsection{超越格子から四様体へ}
+$\Lambda$ を符号 $(4,20)$ の偶単模格子とする。
+$P$ の $\Lambda$ への原始埋込みは等長写像を除いて一意である
+\cite[Theorem~A.9]{CPLZ}。
+$F=P^\perp\subset\Lambda$ は符号を変えた三次四様体の原始格子である。
+これは Kuznetsov 成分の Mukai 格子の表示である
+\cite[\S 2]{CPAT}, \cite[Proposition~5.4, Remark~6.6]{CPPerry}。
+
+$H\in\cH$ と $L\in\cG_n(q_H)$、等長写像
+$\gamma:q_H\to q_L$ が与えられたとする。
+$Q_H\oplus L(-1)$ を $\gamma$ のグラフで拡大して $\Lambda$ を得る。
+ここで $L(-1)$ は形式を $-1$ 倍した格子である。
+$P,T$ はそれぞれ原始的で、$T$ の周期を使えば $F$ の整代数部分は
+ちょうど $L(-1)$ となる。実際、$P$ に直交する有理代数類の
+$T_\Q$ 成分は仮定により零であり、$L(-1)$ は原始的である。
+
+\begin{lemma}\label{cp:lem:long}
+この周期が三次四様体の周期像を外れるための必要十分条件は次のいずれかである。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $L$ に平方二の元がある。
+\item $H=0$ で、ある $v\in L$ について
+\[
+        v^2=6,\qquad v/3\in L^\vee,\qquad
+        0\ne[v/3]\in\gamma(A_P)\subset A_L .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+周期像の定理 \cite[Definition~2.1, Theorem~2.3]{CPLZ} により
+二番目の条件だけ確認すればよい。
+$F^\vee$ は単模格子 $\Lambda$ の $F_\Q$ への直交射影の像である。
+従って $v$ が $F$ で三の倍数の内積を持つことは、
+ある $u\in P^\vee$ に対して $u+v/3\in\Lambda$ となることと同値である。
+$[u]=0$ なら $v/3\in L$ となり平方から不可能である。
+$[u]\ne0$ のとき $u\in Q_H^\vee$ であるためには $H=0$ を要する。
+その場合に残る条件は $[v/3]=\gamma([u])$ である。
+平方六の元は原始的で $|A_F|=3$ だから、このとき $F$ での可除性はちょうど三である。
+\end{proof}
+
+両条件を避ける $\gamma$ の集合を $I(H,L)$ とする。
+$G_{T,H}$ は $G_T$ を $P$ に恒等で作用させたときの $H$ の安定群である。
+以下の二重剰余では左から $O(L)$、右から $G_{T,H}$ が判別形式を通じて作用する。
+
+\begin{proposition}\label{cp:prop:count}
+$2\le r\le21$ について
+\begin{align}
+ N(T)&=\sum_{H\in G_T\backslash\cH}\ \sum_{L\in\cG_n(q_H)}
+             |O(L)\backslash I(H,L)/G_{T,H}|,\label{cp:eq:count}\\
+ g_T W(T)&=\sum_{H\in\cH}\ \sum_{L\in\cG_n(q_H)}
+                        \frac{|I(H,L)|}{|O(L)|}.\label{cp:eq:weightcount}
+\end{align}
+\end{proposition}
+\begin{proof}
+逆に $T(X)$ の標識を選ぶと $P\oplus T\subset\Lambda$ の原始閉包と
+その直交補から上のデータを得る。原始閉包は両射影が単射の等方部分群で決まり、
+その後の単模拡大は $\gamma$ で決まる
+\cite[Proposition~1.4.1, Corollary~1.6.2]{CPNik}。
+補題\ref{cp:lem:long}により $I(H,L)$ の全てが実現する。
+周期領域の成分の選択は標識の変更で合わせられる。
+例えば $F$ の平方二の元による鏡映は判別群で自明で成分を交換する。
+ここで符号を変えた原始格子 $F$ は双曲平面を含む。
+
+二つの表示を比較するときは $P$ を点ごとに固定する。
+このような $\Lambda$ の等長写像はちょうど、$F$ 上で判別群に自明に作用する
+等長写像に対応する。後者は元の中間コホモロジーへ超平面類の平方を
+固定して延長できるための必要十分条件である。
+従って Hodge 構造も保てば強 Torelli 定理
+\cite[Proposition~2.4]{CPLZ} により一意に四様体の同型を与える。
+同型は逆にこの形であり、$P$ を固定する延長は一意である。
+よって二重剰余が同型類を、積群による安定群が自己同型群そのものを与える。
+軌道ごとに安定群の位数で割って足し、$H$ の軌道を展開すると
+\eqref{cp:eq:weightcount}を得る。
+\end{proof}
+
+ここで $G_T$ は有限である。正二平面を保つ実等長群はコンパクトであり
+整数点は離散的だからである。また $G_T$ と $\Aut(X)$ の位数は
+それぞれ階数だけで有界である。有限部分群を法三で還元すると単射になる。
+実際、核に素数位数 $\ell$ の元 $1+3^a B$ があるとして
+$a\ge1,\ B\not\equiv0\bmod3$ とすると、$\ell$ 乗の一次項の三進付値は
+$\ell=3$ のときを含めて他の全ての正次数の項の付値より小さい。
+
+\subsection{向きと超越部分の延長}
+\begin{lemma}\label{cp:lem:extension}
+$T$ が二つの符号 $(4,20)$ の偶単模格子の超越部分として与えられ、
+一方の代数部分が $P$ を含むとする。$n\ge1$ なら
+超越部分の任意の整 Hodge 等長写像は、正四平面の向きを保つ
+Mukai 格子全体の Hodge 等長写像に延びる。
+\end{lemma}
+\begin{proof}
+代数部分をそれぞれ $M,M'$ とする。両者の符号は $(2,n)$ で、
+単模性によりどちらの判別形式も $-q_T$ に同一視される。
+$P\subset M$ として、$M$ の Gram 行列の小さい方から二つの単因子は
+$1$ と $1$ または $3$ である。実際、$P$ の Gram 行列には成分 $-1$ があり、
+行列式は三である。ここで Guo--Zhang
+\cite[Proposition~6.1 の証明]{CPGZ} の観察を使う。
+Miranda--Morrison \cite[VIII, Corollary~7.8\textup{(1)}]{CPMM}
+を素数三で適用すると、$M$ は符号と判別形式で決まり、
+$O(M)\to O(q_M)$ は全射である。
+従って超越側の写像が指定する判別形式の等長写像を誘導する
+$M\to M'$ を選べる。両者を貼り合わせればよい。
+必要なら $P$ の単純根による鏡映を合成する。
+これは超越部分を固定して正四平面の向きを逆転する。
+\end{proof}
+
+\begin{proof}[主定理\ref{cp:thm:derived}の証明]
+同値から超越部分の等長性は Mukai 格子の関手性により従う。
+逆に一方が捩れ K3 曲面であれば、その代数部分には非零等方元がある。
+他方にも補題\ref{cp:lem:extension}で同じことがいえるから、
+\cite[Proposition~33.1]{CPBL} によって他方の圏も
+捩れ K3 曲面の導来圏である。
+両者の整 Mukai 格子の Hodge 等長写像の向きを補題の鏡映で合わせれば、
+捩れ K3 曲面の導来 Torelli 定理 \cite[Theorem~2.12]{CPBM} から同値が得られる。
+二つとも三次四様体で $n\ge3$ なら、代数部分の符号が $(2,n)$ なので
+Meyer の定理により非零等方元があり、同じ証明が使える。
+残る場合には補題で得た写像に \cite[Theorem~1.1, \S 5]{CPGZ} を適用する。
+ここで使った同値はいずれも Fourier--Mukai 核で与えられる。
+\end{proof}
+
+特に、捩れ K3 曲面の超越格子だけからその導来圏を一般に復元できると
+仮定していない。可換三次四様体との比較で $A_2$ が一方にあることを用いた。
