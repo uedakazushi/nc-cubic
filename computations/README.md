@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v165。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v166。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -285,6 +285,8 @@ python3 computations/verify_diagonal_low.py --all-sectors
 ```
 
 ## 三乗根交換型の可換実現
+
+`python3 computations/verify_diagonal_family.py` は SymPy を用いる。[独立稿 §§12–14](../papers/sections/diagonal_family.tex) の四つの体積下界、Pham の生成元と Mukai 格子の貼り合わせ、各巡回部分群の不変格子と双対の交わりを調べる。四つの群の区別に三進判別形式を使う。[検算の範囲](../notes/diagonal-family.md)。
 
 [判別式243の検算](verify_diagonal_partners.py)は `python3 computations/verify_diagonal_partners.py` で実行する。標準 Python で [独立稿 §§10–11](../papers/sections/diagonal_partners.tex) の定重み符号、符号付き置換と回転の作用、判別形式の等長群の商、被覆群の個数を調べる。
 

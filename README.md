@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v165。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v166。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十二稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -82,6 +82,8 @@
 
 **[超越格子から三次四様体を数える](papers/sections/diagonal_discriminant.tex)**　符号 $(2,4)$、判別群 $(\mathbb Z/3)^3\oplus\mathbb Z/9$ の超越 Hodge 格子で、位数九の元の平方の九倍が法三で二なら可換実現なし、一ならちょうど三つの滑らかな三次四様体がある。三つは有理的で、残余圏が互いに同値である。[自己同型群と個数](papers/sections/diagonal_partners.tex)では特殊な周期も含め、超越階数は六に固定する。位数三の Hodge 等長写像があると、三つの実現で巡回三重被覆の被覆群の個数は1・1・2であり、二つの一変数三次式の同時分離は残余圏の同値で保たれない。
 
+**[四係数の族での可換実現](papers/sections/diagonal_family.tex)**　六変数の負符号の型 $(4,2)$ で、滑らかな被覆の全ての点が射影 K3 曲面の導来圏を与える。非常に一般の点は可換実現を持たず、実現を三つ以上持つ点も解析的に稠密である。実現領域は構成可能でない。[素数位数の同変化](papers/sections/diagonal_prime.tex)・[周期超平面](papers/sections/diagonal_special.tex)・[整格子の検算](computations/verify_diagonal_family.py)。三乗根交換稿主定理 E と主稿命題28.5を合わせると、六変数の全ての対角係数で、変形連結性は $(\dim HH_2,\dim HH_1)=(1,0)$ と同値になる。
+
 **[三次四様体の反例](papers/sections/diagonal_k3.tex)**　$r=e_1-e_3,\ s=e_2-e_4,\ D=rs^t-sr^t$ と六変数 Fermat 式から判別式3の K3 曲面の導来圏を得た。この圏は可換三次四様体の Ku と連結な smooth proper 族に入るが、どの滑らかな可換三次四様体の Ku とも同値でない。数値格子のどの $A_2$ の直交補にも平方 $-2$ の元が残る。[六変数の分類](papers/sections/diagonal_six.tex)・[二つの格子計算と参照箇所](notes/diagonal-cubics.md)・[有限検算](computations/verify_diagonal_k3.py)。
 
 任意の滑らかな非可換三次超曲面が同次元の可換三次超曲面の Ku と同値になるという旧全称予想は、三次元の量子 Fermat 型反例と、smooth proper な圏族で変形連結な各次元 $n\ge4$ の反例によって否定された。現在の目標は **可換実現可能なクラスの内在的特徴付けと実現領域の決定** である。
@@ -130,7 +132,7 @@
 |---|---|
 | [veronese-smoothing.tex](papers/veronese-smoothing.tex) | 第一論文。次数一 del Pezzo 三様体から三次五様体への同時平滑化、接触次数と形式同型類の分類、代数性、一般ファイバー。 |
 | [veronese-periods.tex](papers/veronese-periods.tex) | 極限の整 Hodge 構造、主偏極中間 Jacobian、周期の法微分と持上げの比較。単独で読める。 |
-| [diagonal-cubics.tex](papers/diagonal-cubics.tex) | 三乗根交換型の Hochschild 数による判定、奇数長の巡回からの同値の構成、回転付き可換実現、四次元の反例と格子障害。単独で読める。 |
+| [diagonal-cubics.tex](papers/diagonal-cubics.tex) | 三乗根交換型の Hochschild 数による判定、奇数長の巡回からの同値の構成、回転付き可換実現、四次元の反例、実現数、実現領域が構成可能でない族。単独で読める。 |
 | [marked-complete-intersections.tex](papers/marked-complete-intersections.tex) | 七型の普遍族での Chow 群、許容正規関数、中間 Jacobian の有理点。 |
 | [complete-intersection-monodromy.tex](papers/complete-intersection-monodromy.tex) | 奇数次元の中間ホモトピー群、節点の整関係、二次形式、平行移動と群拡大の分裂、相対ホモロジーと Abel–Jacobi 像の割り算、三様体の写像類群への像・有限剰余・可換化。 |
 | [cubic-cycles.tex](papers/cubic-cycles.tex) | 六型での外積の関係、二つの分岐の仕方と無限小不変量、対角の切断と有限被覆。 |
