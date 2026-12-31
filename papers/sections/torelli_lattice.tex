@@ -1,0 +1,306 @@
+% !TEX root = ../cubic-torelli.tex
+\section{次数付き行列因子化と整格子}\label{ct:sec:lattice}
+
+ここからは次数を変数数より小さいと仮定しない。$N\ge2$、$d\ge3$ とし、
+$F$ は $N$ 変数の滑らかな $d$ 次式とする。$X=(F=0)\subset\PP^{N-1}$、
+$n=N-2$、$a=N-d$、
+\[
+      \mathcal C_F=\MF^\ZZ(F),\qquad J=(1),\qquad J^d=[2]
+\]
+と書く。行列因子化は冪等完備な dg 圏として取り、関手は Morita の意味で扱う。
+$J$ は内部次数のシフトである。
+$a>0$ では $\mathcal C_F$ は $\Ku(X)$、$J$ は回転
+$\rho_X=\mathbb L_{\OO_X}\circ(-\otimes\OO_X(1))$ に対応する。
+$a=0$ では $\mathcal C_F=\operatorname{Perf}(X)$、
+$a<0$ ではこの圏に $-a$ 個の例外対象が加わる。
+
+偶奇二つの位相的 $K$ 群の和を $K_F$、偶数部分を $K_F^0$ とする。
+$X$ の原始整格子 $L_X$ を前節と同じく Chern 指標で $K$ 群に入れ、
+以下に記す Orlov の比較を経て $K_F$ の部分格子とみなす。
+$n=0$ なら $d$ 個の点の上の成分和零の格子を取る。
+$N$ が偶数なら $K_F^0$ での $L_X$ の Euler 形式に関する直交補を
+$\Lambda_F$ とし、奇数なら $\Lambda_F=K_F^0$ とする。
+$a>0$ なら $\Lambda_F$ は前節の $D_X$ に Chern 指標を持つ部分である。
+特別な超曲面ではこの外にも代数的な類があり得る。
+
+\begin{theorem}\label{ct:thm:lattice}
+$k=\lfloor N/2\rfloor$、$S=1+y+\cdots+y^{d-1}$、$R=\ZZ[y]/(S)$、$q=1-y$ と置く。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $J$ の固定格子は $L_X$ である。
+$\Lambda_F\simeq R$ という線型座標変換と両立する同定があり、
+$J$ は $y^{-1}$ の乗法となる。
+\item $\overline f=f(y^{-1})$ とし、
+$\ZZ[y]/(y^d-1)$ での単位元の係数を $[1]$ と書くと、
+Euler 形式は
+\begin{equation}\label{ct:eq:euler}
+    \chi(f,g)=(-1)^{k+1}[1]\, y^{-k-1}q^{2k+2-N}\overline f g
+\end{equation}
+である。右辺は任意の代表元で計算する。
+\item $N$ が偶数のとき、$f\mapsto qf$ で $\Lambda_F$ は
+$\ZZ^d$ の成分和零の格子 $A_{d-1}$ に同型である。標準内積を使うと
+\[
+      \chi(f,g)=(-1)^k\langle q f,y^{-k}q g\rangle .
+\]
+このとき $\Lambda_F\oplus L_X$ は $K_F$ の指数 $d$ の部分群である。
+$N$ が奇数なら $K_F=\Lambda_F\oplus L_X$ で、両者は偶数部分と奇数部分である。
+\end{enumerate}
+\end{theorem}
+
+三次四様体の $A_2$ の格子 \cite[\S\S2.3--2.4, Proposition~2.3]{CTAT}を
+一般の次数と変数数で計算する。例えば $d=3$ で
+$(1,y)$ に関する行列は
+\[
+ \begin{array}{c|cccc}
+ N&5&6&9&12\\[2pt]\hline
+ &\begin{pmatrix}-1&0\\1&-1\end{pmatrix}
+ &\begin{pmatrix}-2&1\\1&-2\end{pmatrix}
+ &\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+ &\begin{pmatrix}2&-1\\-1&2\end{pmatrix}
+ \end{array}
+\]
+となる。特に奇数の変数数では一般に根格子の内積ではない。
+
+\subsection{切断加群と剰余体}
+
+$C=\C[x_1,\ldots,x_N]/(F)$ とし、$\delta$ を次数零の剰余体の
+次数付き特異圏での類とする。次数付き特異圏と行列因子化の同定、
+および $X$ との比較には
+\cite[Lemma~2.4, Theorems~2.5, 3.10]{CTOrlov}
+および \cite[Theorem~3.5]{CTBFK}を使う。特に $\mathcal C_F$ は滑らかで固有である
+\cite[Lemmas~2.11, 2.14, Theorem~2.18]{CTFK}。
+位相的 $K$ 群には Blanc の理論を用い、
+\cite[Theorem~5.1, Lemma~5.2]{CTPerry}の加法性、
+スキームの場合の同定および Euler 形式との両立を使う。
+完全関手の三角は誘導する写像の和の関係を与える。
+これは射の圏の始域と余ファイバーによる半直交分解に加法性を使えば従う。
+スキームの間の核に対しては、外積との両立と押出しの随伴性から
+通常の位相的 $K$ 群の作用である。
+
+\begin{lemma}\label{ct:lem:cut}
+$E$ に $\bigoplus_{j\ge b}\mathbf R\Gamma(X,E(j))$ を対応させ、
+特異圏に移した関手を $U_b$ とする。$u$ を $U_0$ の $K$ 群での作用とし、
+$y=J^{-1}$ と書く。このとき
+\begin{equation}\label{ct:eq:cut}
+                 u(v)-y\,u(v(1))=\chi_X(v)\,\delta .
+\end{equation}
+$u$ は $L_X$ を原始部分として埋め込み、そこでは $y=1$ である。
+$N$ が偶数のとき、$u(D_X)$ と $u(L_X)$ は両順序で直交する。
+ここでは $D_X$ を有理 $K$ 群の中で考える。
+\end{lemma}
+\begin{proof}
+式は切断加群の次数零だけを取り出した三角から従う。
+余りは $U_1(E)=J^{-1}U_0(E(1))$ である。
+これらの関手はいずれも導来切断、次数切断、完全複体による商からなり、
+dg 圏の上で定義される。原始部分では捻りが恒等、Euler 特性は零である。
+
+$a\le0$ なら $U_b$ は Orlov の完全忠実関手である。
+$a>0$ なら窓 $b$ の行列因子化の像の左には
+$\OO_X(1-b-a),\ldots,\OO_X(-b)$ が並ぶ。
+$U_b$ はこの列を消し、窓の像で比較の逆となる。
+実際、これらの線束の切断加群はこの切断では自由であり、
+窓の部分圏 $\mathcal T_b$ は導来切断の像 $\mathcal D_b$ に含まれる。
+$b=1$ ではこの列は通常の例外列の Serre 像をシフトしたものなので、
+比較の像は $\Ku(X)$ である。
+列を通る射影の補正は超平面類の冪の張る部分を保ち、
+原始部分で零となる。従って $U_0,U_1$ は原始部分で同じ原始的な埋込みを与え、
+表示した直交性が従う。
+補題\ref{ct:lem:primitive-lattice}の証明は $a$ によらず、
+$n=0$ では直接成り立つ。
+全ての比較が線型座標変換と可換であることにも注意しておく。
+\end{proof}
+
+$a>0$ のとき $U_1$ による回転の同定も確認する。
+$E\in\Ku(X)$ に対して切断の定義から
+$J U_1(E)=U_0(E(1))$ である。
+次数零での評価の三角を使うと
+\[
+   U_1(E(1))\longrightarrow U_0(E(1))
+                  \longrightarrow\mathbf R\Gamma(E(1))\otimes\delta .
+\]
+また $U_0(\OO_X)=0$ より $U_1(\OO_X)=\delta[-1]$ である。
+評価射 $\mathbf R\Gamma(E(1))\otimes\OO_X\to E(1)$ で
+切断の三角の自然性を使うと、上の三角を回した最初の射が
+$U_1$ による評価射の像である。
+よって $J U_1(E)=U_1(\rho_X E)$ となる。
+
+\begin{lemma}\label{ct:lem:residue-vector}
+$r=N-k-1$ とする。$r>0$ なら $\Lambda_F$ に
+\[
+                              q^r w=\delta
+\]
+を満たす元 $w$ がある。$r=0$ なら $w=\delta$ と取れる。
+また全ての整数 $i$ について
+\begin{equation}\label{ct:eq:residue-vector}
+        \chi(\delta,y^i\delta)
+               =\sum_{0\le p\le N,\ p\equiv i\bmod d}(-1)^p\binom{N}{p}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textbf{可除性。}\enspace
+$r>0$ とする。$H$ は超平面類である。
+$k\le j\le n$ では $H^j/d$ は整生成元である。
+これを先頭項とする位相的 $K$ 類の Hilbert 多項式は
+$s\mapsto\chi_X(v(s))$ であり、次数 $n-j$、最高次係数 $1/(n-j)!$ である。
+従って $j=k$ から始め、より高い $j$ の類を整数倍して加えることで、
+\[
+         \operatorname{ch}(v)\in D_X,\qquad
+         \chi_X(v(s))=\binom{s+r-1}{r-1}
+\]
+とできる。実際、整数値多項式は二項係数多項式の整結合であり、
+$n-k=r-1$ である。
+$Bv=v(1)-v$ と書くと、先頭項から $B^r v=0$ で、
+前進差分により $\chi_X(B^j v)=\binom{r-1}j$ である。
+\eqref{ct:eq:cut}を反復して
+\[
+       q^r u(v)=
+       \sum_{j=0}^{r-1}q^{r-1-j}y^j\binom{r-1}j\,\delta=\delta .
+\]
+$w=u(v)$ は補題\ref{ct:lem:cut}の直交性を満たす。
+$r=0$、すなわち $N=2$ のとき、$a<0$ なので
+$U_0$ の像の左の例外列に $\delta$ があり、$\chi(u(L_X),\delta)=0$ である。
+逆順の直交性は Serre 関手 $J^{-N}[N]$ と $J$ の固定性からも従う。
+
+\textbf{Euler 特性。}\enspace
+$C$ 上の剰余体の自由分解を記す。
+変数の Koszul 複体にホモロジー次数二、内部次数 $d$ の変数を
+分割冪で付け加え、その微分を
+$z=\sum_i(\partial_iF/d)e_i$ とする。$e_i$ は Koszul の生成元である。
+これは分解になる。実際、元の Koszul ホモロジーは多項式環上で
+$C$ と剰余体の $\operatorname{Tor}$ を取れば求まり、次数零の単位と
+一次の $z$ の類だけである。後者は $F$ を持ち上げる境界写像で分かる。
+新変数の次数によるフィルトレーションでこの二つの列が対になって消え、
+単位だけが残る。
+微分の係数は全て正次数なので、
+$p+2j$ 番目には生成次数 $p+dj$ の自由項が $\binom Np$ 個寄与する。
+
+十分大きい $\ell$ では、特異圏の
+$\operatorname{Hom}(\delta,y^b\delta[\ell])$ は
+次数付き加群の $\operatorname{Ext}^\ell_C(\C,\C(-b))$ である。
+実際、十分高い関係加群に移せば \cite[Proposition~1.11]{CTOrlov}により
+自由加群を経由する射で割った射となり、
+さらに一回の次元移動でこの余核は通常の Ext になる。
+実際、$\ell$ 番目の関係加群から自由加群を経由する射は、
+一つ前の関係加群から自由加群への一次の Ext の消滅により直前の自由項を経由する。
+Gorenstein 性によるこの消滅の下限は $b$ によらない。
+任意の $\ell$ についても $b=i+td,\ \ell'=\ell+2t$ として
+$y^b[\ell']=y^i[\ell]$ を使う。十分大きい $t$ を取ると
+$p\equiv i\bmod d$ ごとに $j=t+(i-p)/d$ となり、
+$\ell=p+2(i-p)/d$ のとき一度だけ寄与する。
+従って \eqref{ct:eq:residue-vector}を得る。
+\end{proof}
+
+\begin{proof}[定理\ref{ct:thm:lattice}の証明]
+\textbf{直交補の判別式。}\enspace
+$X$ の偶数次の位相的 $K$ 群は Euler 形式に関して単模である。
+Chern 指標の先頭項についての整基底を次数順に取ると、
+互いに補う次数の間に符号を除いて整 Poincaré 双対性の行列が並ぶからである。
+例外列の Euler 行列は対角が一の上三角なので、
+Orlov の半直交分解から $K_F^0$ も単模である。
+また $D_X$ の次元は $N-1$ だから $\Lambda_F$ の階数は $d-1$ である。
+$N$ が奇数なら $L_X$ は奇数部分の全体である。
+
+$N$ が偶数なら $K_F$ の $L_X$ での形式は
+交叉形式の $(-1)^{n/2}$ 倍である。
+$H^{n/2}$ は原始的である。実際、$n>0$ では
+$H^{n+1}(\PP^{N-1},X;\ZZ)$ は補集合の $H_{N-1}$ と同型で、
+補集合が複素次元 $N-1$ の滑らかなアフィン多様体であることから自由である
+\cite{CTAF}。実次元 $N-1$ 以下の CW 複体のホモトピー型を持つためである。
+従って中間の制限の余核は捩れを持たない。$n=0$ では直接分かる。
+中間の単模格子から $H^{n/2}$ との内積で $\ZZ$ に全射し、
+$\ZZ H^{n/2}\oplus L_X$ の像は $d\ZZ$ となる。
+従って $L_X$ の行列式の絶対値は $d$ である。
+$K_F$ で $L_X$ は飽和し、Serre 関手 $J^{-N}[N]$ はここで恒等なので、
+左右の直交補は一致する。単模性から $K_F\to L_X^\vee$ は全射で、
+$\Lambda_F\oplus L_X$ の指数は $d$、$\Lambda_F$ の行列式の絶対値も $d$ である。
+
+\textbf{巡回基底。}\enspace
+\eqref{ct:eq:residue-vector}より、$\delta,y\delta,\ldots,y^{d-1}\delta$ の
+Euler 行列は $d$ 次の巡回行列であり、階数は $d-1$ である。
+実際その双線型形式は
+\[
+          (f,g)\longmapsto [1]\,\overline q^{\,N}\overline f g
+\]
+であり、$d$ 乗根のうち $1$ でのみ係数が零になる。
+従ってこれらは $\Lambda_F\otimes\mathbb Q$ を張り、
+$S\delta=0$ で、$y$ の固定部分を持たない。
+特に $w$ は $q^r w=\delta$ により一意であり、線型変換との両立も分かる。
+$R\to\Lambda_F,\ f\mapsto fw$ は単射で、Euler 形式は
+$\overline q^{\,N}$ を $(q\overline q)^r$ で割った係数を持つ。
+これは $1$ 以外の $d$ 乗根で計算すればよい。
+$\overline q=-y^{-1}q$、$N-r=k+1$ より \eqref{ct:eq:euler}となり、
+$qS=0$ により代表元に依存しない。
+
+$\ZZ[y]/(y^d-1)=\ZZ^d$ で $q$ の像は成分和零の格子、
+核は $\ZZ S$ である。$N$ が偶数なら $q\overline q=-y^{-1}q^2$ より
+(iii) の内積表示を得る。得られた形式の行列式の絶対値は根格子と同じ $d$ である。
+$N$ が奇数なら $[1]\,q\overline f g$ は $1,y,\ldots,y^{d-2}$ で三角行列となり、
+対角は全て一である。$y^{-k-1}$ は単元だからこの場合は単模となる。
+両方とも直交補の行列式と一致する。従って単射は全射である。
+\end{proof}
+
+\subsection{整格子の自己同型}
+
+\begin{proposition}\label{ct:prop:isometries}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Lambda_F$ の Euler 形式を保つ写像は $y^N$ と可換である。
+$y$ と可換する等長自己同型はちょうど $\pm y^j$ の乗法である。
+\item $N$ が偶数、$h=\gcd(d,N)$ が $k=N/2$ を割るとする。
+$A_{d-1}$ の表示で等長自己同型群は
+\[
+      \{\pm1\}\times Z_{\mathfrak S_d}(y^N)
+\]
+である。右の因子は長さ $d/h$ の $h$ 個の巡回の置換と、
+各巡回内の独立な回転からなる。
+\item $N$ が偶数のとき、原始部分に恒等に作用する $K_F$ の等長自己同型は
+$\Lambda_F$ の判別群に恒等に作用する。特に (ii) の場合は
+置換だけが残る。逆にこれらの置換は、原始部分で恒等とすれば全て
+$K_F$ の等長自己同型に延びる。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textbf{巡回置換との可換性。}\enspace
+Serre 関手の作用、または \eqref{ct:eq:euler} の転置から
+$\chi(f,g)=\chi(g,(-1)^N y^N f)$ であり、非退化性から最初の主張を得る。
+$y$ と可換ならある $u\in R^\times$ の乗法であり、
+非退化性から $\overline u u=1$ である。
+$u$ を整数 $b_i$ を使って $\sum_{i=0}^{d-1} b_i y^i$ と表し、
+$1$ 以外の $d$ 乗根での絶対値の二乗を足すと
+\[
+            d-1=d\sum_i b_i^2-\Bigl(\sum_i b_i\Bigr)^2
+                                        =\sum_{i<j}(b_i-b_j)^2 .
+\]
+非定数の整数列では最小値を取る添字が $s$ 個なら右辺は $s(d-s)$ 以上である。
+等号より一つだけが他と一だけ違う。$S=0$ なので $u=\pm y^j$ である。
+
+\textbf{根の置換。}\enspace
+(ii) の条件なら $y^k$ は $y^N$ の冪なので、
+Euler 形式の保存は標準内積の保存と $y^N$ との可換性に同値である。
+$A_{d-1}$ の最短ベクトルは $e_i-e_j$ である。
+基底 $e_i-e_d$ \ $(1\le i<d)$ の像は相異なり、互いの内積が一であるから、
+全てが一つの正の端または一つの負の端を共有する。
+従って内積を保つのは一斉符号と座標置換に限り、
+$d\ge3$ なので両者の交わりは自明である。
+
+\textbf{貼合せ。}\enspace
+$\Lambda_F^\vee$ を $\chi$ の片側で取った双対格子とする。
+$K_F$ の有理直交和への射影から
+\[
+   K_F/(\Lambda_F\oplus L_X)\ \longrightarrow\
+       (\Lambda_F^\vee/\Lambda_F)\oplus(L_X^\vee/L_X)
+\]
+が得られる。各成分への射影は他方の飽和性から単射であり、
+位数が全て $d$ なので同型である。従って左辺の像は二つの判別群の間の
+同型のグラフである。原始部分に恒等であるとき、直交和上の等長自己同型が
+延びるための必要十分条件は $\Lambda_F$ の判別群で恒等であることである。
+この群は $e_1-\frac1d\sum_i e_i$ の類で生成される位数 $d$ の巡回群である。
+内積を $y^{-k}$ で捻っても双対格子は変わらない。
+置換はこの類を固定し、負号は固定しない。
+\end{proof}
+
+例えば \eqref{ct:eq:fano} と \textup{(G)} の下で、
+$N$ は偶数、$h\mid k$ とする。
+任意の成分の同値を第\ref{ct:sec:equivalence}節の射影同型と
+シフトで補正して、原始部分で恒等にできる。
+残る格子の作用は $Z_{\mathfrak S_d}(y^N)$ の部分群であり、
+回転が与える巡回群を含む。
+ここでの上界に入る全ての置換が圏の自己同値によるとは主張しない。

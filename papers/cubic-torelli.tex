@@ -8,7 +8,7 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v141}
+\date{2026年12月31日・研究稿 v142}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
@@ -33,6 +33,8 @@ $d\nmid N$、$N\ge4$ では三次曲面を除き、
 無限小変動の端の一つまたは二つの写像から全ての滑らかな点で復元できる。
 Fano の場合、同値核の族に対して底変更と合成に両立する射影同型を構成する。
 原始整コホモロジー上ではさらに符号が現れる。
+次数付き行列因子化の位相的 $K$ 群では、内部シフトを保つ同値の作用を
+射影同型、符号、内部シフトの冪により決定する。
 \end{abstract}
 
 \section{復元の問題}\label{ct:sec:intro}
@@ -105,6 +107,20 @@ $3\le d<N$、$N\ge5$ として三次四様体を除く。
 Lin--Zhang \cite[Theorem~1.7, Proposition~2.4]{CTLZ}を使う。
 ここで加えるのは、粗モジュライでの一致から進んで
 各核について射影同型自体を選ぶことと、その整コホモロジーへの作用の決定である。
+
+\paragraph{全格子での作用}
+第\ref{ct:sec:lattice}節と第\ref{ct:sec:sum}節は $N\ge2$、$d\ge3$ の全てを扱う。
+次数付き行列因子化の圏の偶数次の位相的 $K$ 群で
+原始部分を除いた階数 $d-1$ の格子とその Euler 形式を計算する。
+内部シフトを保つ同値の全位相的 $K$ 群への作用は
+射影同型、符号、内部シフトの冪だけである（定理\ref{ct:thm:sum}）。
+$\gcd(N,d)=1$ では全ての同値に適用できる。
+奇数の変数数でも原始部分と残りの部分の符号が一致することは、
+分離和への同値の延長と偶数の変数数での整数係数の貼合せから従う。
+第\ref{ct:sec:isometries}節では非常に一般の点で全 Hodge 等長群が有限となる
+必要十分条件を求める。特に $N\ge4$ で三次曲面を除き、
+$\gcd(N,d)=1$ なら、同値が誘導する部分群の指数は
+$N$ が偶数のとき一、奇数のとき二である。
 
 \paragraph{変数の数}
 \eqref{ct:eq:range}は $N>d+7+12/(d-2)$ と同値である。
@@ -217,5 +233,8 @@ $d$ が偶数で $d/2$ の倍数次までしか得られない場合には、
 \input{papers/sections/torelli_applications.tex}
 \input{papers/sections/torelli_equivalence.tex}
 \input{papers/sections/torelli_primitive.tex}
+\input{papers/sections/torelli_lattice.tex}
+\input{papers/sections/torelli_sum.tex}
+\input{papers/sections/torelli_isometries.tex}
 \input{papers/common/cubic-torelli-references.tex}
 \end{document}

@@ -1,6 +1,12 @@
 # 非可換三次超曲面：検証範囲
 
-2026-12-31 / v141。
+2026-12-31 / v142。
+
+## 回転付き同値と整格子
+
+[超曲面 Torelli 稿 §16](../papers/sections/torelli_lattice.tex) の比較には Orlov 補題2.4、定理2.5, 3.10、命題1.11、Ballard–Favero–Katzarkov 定理3.5、Perry 定理5.1と補題5.2、Favero–Kelly 定理2.18を照合した。三次四様体は Addington–Thomas §§2.3–2.4。[§17](../papers/sections/torelli_sum.tex)は Ballard–Favero–Katzarkov 系2.40・4.6、式 (3.5)、命題4.5で外積と次数の変更を確認し、周期のスカラー補正、負次数の消滅、誘導対象の間の合成、両符号の比較を点検した。[§18](../papers/sections/torelli_isometries.tex)では非常に一般の仮定を使う位置と、格子の等長写像を同値で実現できる範囲を区別した。
+
+[検算](../computations/verify_torelli_lattice.py)は射影空間での級数展開と巡回置換の式を259組、剰余体の自由分解からの式と行列式を946組で照合した。三つの場合の単冪元は順に80, 132, 24組で、恒等との差が非零で三乗が零となることと形式の保存を確認した。これらは異なる検査で、件数は重複する。K 理論の比較や同変構造の降下を計算機で検証したものではない。
 
 ## 同値核と原始整格子
 
