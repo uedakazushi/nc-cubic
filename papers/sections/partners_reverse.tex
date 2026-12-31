@@ -1,0 +1,221 @@
+% !TEX root = ../cubic-partners.tex
+\section{巡回被覆側からのモノドロミー}\label{cp:sec:reverse}
+
+対応の一成分 $\Omega$ とその代表 $\Pi$ を選び、
+$M=M_\Pi$ を固定する。今度は $Z_{\mathbf 1}$ 上での置換群を求める。
+この群はまた関数体の拡大の Galois 閉包の群である。
+第\ref{cp:sec:lagrange}節のように球の全算術商に移り、
+必要なら両側の周期像に入る稠密開集合に制限して考える。
+
+\subsection{二つの最大単因子と合同部分群}
+$p\mid m$ で
+\[
+   \Pi_p\simeq \bigoplus_{i=1}^r\ZZ/p^{a_i},\qquad
+   a=a_1\ge b=a_2\ge\cdots\ge a_r>0,\qquad e=v_p(b_5)
+\]
+と書く。ここでは $r$ は $\Pi_p$ の生成元数とし、$r=1$ なら $b=0$ とする。
+$K_p$ を $M_p$ を保つ特殊ユニタリ群、
+$K_p(s)$ をその $M_p/p^s M_p$ 上で恒等な部分群とする。
+この節と次の二節で使う $K_p$ は、定理\ref{cp:thm:reverse}の証明での
+ユニタリ群の行列式一の部分である。
+
+\begin{theorem}\label{cp:thm:reversemon}
+$a\le e\le a+b$ である。$\Omega$ の第二射影のモノドロミーは
+\begin{equation}\label{cp:eq:reversemon}
+                 \prod_{p\mid m} K_p/N_p
+\end{equation}
+で、$N_p$ は次の通りである。$s=a+b$ とする。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $b=0$ または $p\notin\{3,11\}$ なら $N_p=K_p(s)$ である。
+\item $b>0,\ p=11$ なら、$e=s$ のとき $N_p=K_p(s)$、
+$e<s$ のとき $N_p/K_p(s)$ は法 $p^s$ で
+$I+p^{s-1}\lambda I,\ \lambda+\bar\lambda=0\bmod p$ となる位数十一の群である。
+\item $b>0,\ p=3$ なら $N_p/K_p(s)$ は、式\eqref{cp:eq:block}で
+全ての $b_i$ を一とした $M_p$ の基底に関し
+\begin{equation}\label{cp:eq:deepthree}
+       I+3^{s-1}\theta
+          \begin{pmatrix}cI_{10}&0\\ h&-10c\end{pmatrix}\pmod {3^s}
+\end{equation}
+となる群である。$h$ は任意の十成分の行、$c\in\mathbb F_3$ とし、
+$e=s$ のときだけ $c=0$ を課す。位数はそれぞれ
+$e=s$ なら $3^{10}$、$e<s$ なら $3^{11}$ である。
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cp:cor:independent}
+$\mathbf b=(1,1,1,1,p)$ で $p$ が素数なら、
+第二射影のモノドロミーは
+\[
+   \begin{cases}
+    \operatorname{SL}_{11}(\Fp)&p\equiv1\bmod3,\\
+    \operatorname{SU}_{11}(\Fp)&p\equiv2\bmod3,\\
+    K_3/K_3(1)&p=3
+   \end{cases}
+\]
+となる。最後の群は $\Sp_{10}(\mathbb F_3)$ に全射し、核の位数は $3^{65}$ である。
+ここで $\operatorname{SU}_{11}(\Fp)$ は $\mathbb F_{p^2}/\Fp$ に対する群を表す。
+
+一般に $m$ が互いに素な有限個の対応からそれぞれ一成分ずつ選ぶと、
+これらの第二射影の Galois 閉包の合成体の次数は、
+$\C(Z_{\mathbf 1})$ 上の各 Galois 閉包の次数の積である。
+\end{corollary}
+
+素数指数の場合の置換集合を記す。分裂素数では
+$\Fp^{11}$ の非零元 $x$ と非零線型形式 $l$ で $l(x)=0$ となる組を、
+同時スカラー倍と $(x,l)\mapsto(\zeta x,\zeta^{-1}l)$ で割る。
+惰性素数では十一変数のエルミート形式で等方的な非零元を、
+$\Fp^\times\langle\zeta\rangle$ で割る。
+それぞれ直線とそれを含む超平面の旗、エルミート等方直線への写像の
+各ファイバーは $(p-\chi(p))/3$ 個の元を持つ。
+三進については式\eqref{cp:eq:ramvector}の表示を使う。
+これらは系\ref{cp:cor:neighbors}の直線の解釈そのものである。
+なお、異なる素数を合わせると三乗根で割る操作は対角的に一度だけ行う。
+
+\subsection{置換作用を局所化する}
+$\Gamma_M$ は $\mathcal O^\times$ と行列式一の部分群の積である。
+実際、行列式は $\mathcal O^\times$ に入り、
+この群で十一乗は全単射である。スカラーは球に自明に作用する。
+定理\ref{cp:thm:reverse}の証明により、
+求める群は $\Gamma_M$ の $F$ の軌道を $\langle u\rangle$ で割った集合に
+$\Gamma_M$ が誘導する置換群である。このとき一般の周期で
+同型な四様体を与える二格子の間のスカラーが単元であることは
+補題\ref{cp:lem:balance}で確認した。
+特殊ユニタリ群の強近似により、
+この作用には $\prod_{p\mid m}K_p$ を使ってよい。
+実際、各 $p$ で $F_p$ を保つ条件は開で、
+$m$ を割らない素数では $F_p=M_p$ である。
+従って有限集合の作用の像は同じである。
+
+一つの $p\mid m$ で次の二つの核を考える。
+\begin{align*}
+ N_p^0&=\{g\in K_p:gF'=F'\ \text{for all } F'\in K_p F_p\},\\
+ N_p^1&=\{g\in K_p:gF'\in\{F',uF',u^2F'\}\ \text{for all } F'\in K_p F_p\}.
+\end{align*}
+大域的な置換作用の核は $\prod N_p^0$ を含み $\prod N_p^1$ に含まれる。
+以下で $N_p^0=N_p^1=N_p$ を示す。
+強近似は複数の対応について同時に使える。
+従って定理が示されれば、互いに素な場合の合成体の群は直積となり、
+系\ref{cp:cor:independent}の最後の主張も従う。
+
+\subsection{格子の位置を表すベクトル}
+以下では $p$ を固定し、格子を $\Zp$ 上で考える。
+$A=F_p\cap M_p$ と置くと
+\[
+       F_p/A=B_p/\Pi_p\simeq\Pi_p^\vee,\qquad M_p/A=u\Pi_p
+\]
+であり、内積はこの二群に完全対を与える。
+ここで有限群の双対は $\Q_p/\Zp$ に値を取るものを使う。
+$\Pi_p$ の生成元の持上げ $w_i\in A$ と、
+双対基底の持上げ $z_i\in F_p$ を取り、$v_i=p^{a_i}z_i\in A$ とする。
+従って
+\begin{equation}\label{cp:eq:unitpair}
+    (v_i,uw_j)\equiv\delta_{ij}\pmod {p^{a_i}},\quad
+    (v_i,w_j)\equiv0\pmod {p^{a_i}},\quad
+    (v_i,v_j)\equiv0\pmod {p^{a_i+a_j}}.
+\end{equation}
+また $v_i^2/2$ は $p^{2a_i}$ の倍数である。
+式\eqref{cp:eq:unitpair}により
+\begin{equation}\label{cp:eq:dualflag}
+ \begin{split}
+   A&=\{v\in M_p:(v,v_i)\in p^{a_i}\Zp\ \text{for all }i\},\\
+   W&=(F_p+M_p)/M_p
+            =\bigoplus_i\langle v_i/p^{a_i}\rangle\ \subset M_{p,\Q}/M_p .
+ \end{split}
+\end{equation}
+第一式は包含と指数の一致から従う。第二式では $M_{p,\Q}=M_p\otimes\Q_p$ とした。
+
+$S$ を $M_p$ の歪エルミート形式とする。
+$x,y\in M_p$ に対し
+\[
+               S(x,y)=(x,uy)-\bar\zeta(x,y).
+\]
+これは跡を使って直接確かめられる。
+従って $S(v_i,w_j)\equiv\delta_{ij}\bmod p$ であり、
+$v_i$ は $\mathcal O_p$ 上で直和因子の基底となる。
+三では $S$ の法 $\theta$ での根基を除いても一次独立である。
+特に $r\le10$ である。これは $B_p$ が高々十元で生成され、
+その部分群も同じ上界を持つことからも分かる。
+
+$B_p$ は $z_i,w_i$ の類で生成される。
+完全な交代対の値の最大位数は $p^e$ であり、
+$z_i,z_j$ の対では分母は $p^{a_i+a_j}$ を割り、同じ元の対は零である。
+他の対の分母は $p^a$ を割る。従って $a\le e\le a+b$ で、
+$b>0$ なら
+\begin{equation}\label{cp:eq:largestpair}
+ e=a+b\quad\Longleftrightarrow\quad
+ \text{ある }i<j,\ a_i+a_j=a+b\text{ で }(v_i,uv_j)\not\equiv0\bmod p .
+\end{equation}
+
+\subsection{最初の合同条件からの帰結}
+次の二節ではそれぞれ $p\ne3$ と $p=3$ で
+\begin{equation}\label{cp:eq:firststep}
+                         N_p^1\subset K_p(a)
+\end{equation}
+を示してから残る核を決める。先にこの包含の帰結を述べる。
+$W[p]$ は $M_p/pM_p$ の中で $v_i$ の張る $\Fp$ 上の部分空間である。
+これは $u$ 倍との交わりが零である。
+実際、$v_i$ は $\mathcal O_p/p$ 上で一次独立で、この環で $1,u$ は $\Fp$ 上の基底をなす。
+従って法 $p$ で恒等なら $F_p$ を $uF_p$ または $u^2 F_p$ に移すことはできない。
+共役についても同様なので式\eqref{cp:eq:firststep}より $N_p^0=N_p^1$ となる。
+
+$g\in K_p(a)$ に対して $(g-I)z_i\in M_p$ である。
+$A$ についても $(g-I)A\subset p^a M_p\subset A$ だから、
+$gF_p=F_p$ となる条件は $(g-I)z_i\in A$ である。
+従って全ての共役を保つ条件は
+\begin{equation}\label{cp:eq:allpairs}
+       ((g-I)k v_i,k v_j)\equiv0\bmod p^{a_i+a_j}
+            \qquad(k\in K_p,\quad i<j)
+\end{equation}
+となる。実際、直交性から $g-I$ の対称部分に当たる和は
+$-((g-I)kv_i,(g-I)kv_j)$ で、$p^{2a}$ の倍数である。
+対角では $-((g-I)kv_i)^2/2$ 自体が同じ冪の倍数である。
+これは二進でも成立する。従って $K_p(a+b)\subset N_p^0$ が従う。
+$b=0$ の場合には式\eqref{cp:eq:firststep}だけで十分である。
+
+\subsection{Galois 閉包の包含関係}
+\begin{corollary}\label{cp:cor:tower}
+$\C(Z_{\mathbf 1})$ の代数閉包を固定し、
+全ての型と全ての成分の第二射影から得られる Galois 閉包の合成体を
+$\mathscr K$ とすると
+\[
+           \operatorname{Gal}\bigl(\mathscr K/\C(Z_{\mathbf 1})\bigr)
+                    \simeq\prod_p K_p .
+\]
+$p$ の冪の指数だけを使うとき、これらの Galois 閉包は包含で全順序をなす。
+$K_p(s)$ に対応する体を $L_p(s)$ とし、$L_p(0)=\C(Z_{\mathbf 1})$ とする。
+隣接する $L_p(s-1)$ と $L_p(s)$ の間に、この方法で得る
+両端と異なる体があるのは $s\ge2$ かつ $p=3,11$ の場合だけである。
+そのような体の $L_p(s)$ における指数は、三で $3^{11},3^{10}$、
+十一で $11$ であり、各指数のものは一つずつある。
+
+任意の二つの Galois 閉包の交わりと合成体もこの方法で得られ、
+各素数でそれぞれ小さい方と大きい方を取って決まる。
+\end{corollary}
+\begin{proof}
+同じ球の商を使い、有限個の対応を同時に考える。
+第二射影先を同定する標識は $u$ を固定した整数作用に移すものを使う。
+標識の違いはそのユニタリ群の作用であり、核を変えない。
+置換表現の直積への像を求めると、
+対応する核の交わりによる商を得る。
+実際、共通の稠密開集合で全ての被覆をエタールにして、
+有限個の核の交わりに対応する球の商に移ればよい。
+この商は連結であり、置換表現で割った各商を支配するので、
+その関数体が各 Galois 閉包の合成体になる。
+定理\ref{cp:thm:reversemon}での核は各素数で全順序をなす。
+異なる $s$ の間では $K_p(s)$ が区切りになり、
+同じ $s$ では表示した部分群が包含で並ぶからである。
+
+全ての $s\ge1$ で $B_p=(\ZZ/p^s)^2$ に巡回な $\Pi_p$ を取れば
+核は $K_p(s)$ である。$s\ge2$ のとき、同じ対の一方を $p$ 倍、
+他方を $p^{s-1}$ 倍して生成される $\Pi_p$ では $a=s-1,\ b=1,\ e=s$ となる。
+また位数 $p^{s-1}$ と $p$ の二対を使って各対から一つずつ生成元を選べば
+$a=s-1,\ b=1,\ e<s$ となる。従って全ての核が実現する。
+異なる素数で取った選択も、単因子を素数ごとに小さい順に並べて
+対応するものを掛け合わせ、各部分群の直和を取れば同時に実現する。
+これで交わりと合成体の主張が従う。
+最後に有限個の対応を増やして逆極限を取ると、
+各 $K_p$ はコンパクトで $\bigcap_s K_p(s)=\{I\}$ なので所要の直積を得る。
+\end{proof}
+
+ここで求めた塔は最小指数の対応によるものである。
+球の商の任意の有限被覆がこの塔に入ることは主張しない。

@@ -1,4 +1,4 @@
-"""Finite checks for cubic-partners §§33–36. Python 3.10+, no packages.
+"""Finite checks for cubic-partners §§33–36, 40. Python 3.10+, no packages.
 
 Count isotropic lines by convolution on the local blocks of (30.2).
 Enumerate Lagrange subgroups and count symplectic bases in small groups,
@@ -142,6 +142,20 @@ def enumerate_groups(p, exponents):
         assert len(lag) == sum(d for d in range(1, k+1) if k % d == 0)
     if set(exponents) == {1}:
         assert len(lag) == prod(1+p**i for i in range(1, len(exponents)+1))
+    # Read the two largest exponents from the p-power filtration
+    # without a preferred decomposition of a Lagrange subgroup.
+    f, e = sorted([0]+exponents)[-2:]
+    levels = set()
+    cyclic = set()
+    for group in lag:
+        counts = [sum(p**j % order(vectors[x]) == 0 for x in group)
+                  for j in range(e+1)]
+        a = sum(y > x for x, y in zip(counts, counts[1:]))
+        b = sum(y > p*x for x, y in zip(counts, counts[1:]))
+        levels.add(a+b)
+        cyclic.add(b == 0)
+    assert levels == set(range(e+int(e == f and e % 2 == 1), e+f+1))
+    assert cyclic == ({False} if f else {True, False} if e >= 2 else {True})
     assert (len(lag) * ratio(p, exponents)).denominator == 1
     assert ratio(p, exponents) >= Q(size**11, 36)
     return bases, len(lag), len(fixed)

@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v179。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v180。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -308,7 +308,9 @@ python3 computations/verify_diagonal_low.py --all-sectors
 
 `python3 computations/verify_cubic_denominators.py` は [有理作用の交代対](../papers/sections/partners_rational.tex) と [二つの延長の分母](../papers/sections/partners_splitting.tex) の検算。三進の二つの平方類で有限二次形式の等長埋込みを列挙し、作用の差の像の位数と指数、交代対の値の位数、行列式の式を照合する。自己同型群の重みを外した分布も有理数で求める。Python 3.10 以上の標準ライブラリのみ。
 
-`python3 computations/verify_cubic_neighbors.py` は [最小指数](../papers/sections/partners_nearest.tex)・[モノドロミー](../papers/sections/partners_lagrange.tex)・[逆向きの次数](../papers/sections/partners_neighbors.tex) の検算。有限交代群のシンプレクティック基底の数を直交補に移しながら計算し、全ての Lagrange 部分群を列挙して基本行列による固定点を調べる。素数指数では各平面の二次形式の値の分布を合成し、等方直線の数から得る次数と体積比を比較する。Python 3.10 以上の標準ライブラリのみ。
+`python3 computations/verify_cubic_neighbors.py` は [最小指数](../papers/sections/partners_nearest.tex)・[モノドロミー](../papers/sections/partners_lagrange.tex)・[逆向きの次数](../papers/sections/partners_neighbors.tex) の検算。有限交代群のシンプレクティック基底の数を直交補に移しながら計算し、全ての Lagrange 部分群を列挙して基本行列による固定点と [合同の段階](../papers/sections/partners_tiers.tex) を調べる。素数指数では各平面の二次形式の値の分布を合成し、等方直線の数から得る次数と体積比を比較する。Python 3.10 以上の標準ライブラリのみ。
+
+`python3 computations/verify_cubic_monodromy.py` は [逆向きのモノドロミー](../papers/sections/partners_reverse.tex)・[不分岐](../papers/sections/partners_unramified.tex) と [三進](../papers/sections/partners_ramified.tex) の核の検算。整数環を素数の平方で還元し、二本のベクトルの組を等長変換で動かす。跡零の歪随伴行列に関する内積の条件を作り、単元と素数の一倍の付値のピボットを数える。三進のより小さい階数で、法三の全行列とその置換も列挙する。Python 3.10 以上の標準ライブラリのみ。
 
 ## 三乗根交換型の可換実現
 

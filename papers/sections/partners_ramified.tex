@@ -1,0 +1,168 @@
+% !TEX root = ../cubic-partners.tex
+\section{三進での置換作用の核}\label{cp:sec:ramified}
+
+$M_3$ の歪エルミート行列を $S=\operatorname{diag}(J,-\theta)$ と書く。
+$J$ は五つの標準交代平面の直和である。
+$\epsilon=\theta\bmod3$ と置くと $\epsilon^2=0$ である。
+$M_3/3M_3$ では
+\begin{equation}\label{cp:eq:ramvector}
+ \begin{split}
+     v&=(x+\epsilon y,\ t+\epsilon z),\qquad
+                x,y\in\mathbb F_3^{10},\quad t,z\in\mathbb F_3,\\
+     v^2/2&=2x^tJy-t^2,\qquad
+     uv=(x+\epsilon(y-x),\ t+\epsilon(z-t)).
+ \end{split}
+\end{equation}
+特に素数指数三の置換集合は
+$x\ne0,\ 2x^tJy=t^2$ を満たす元を符号と $u$ の作用で割った集合である。
+この集合から $\mathbb P^9(\mathbb F_3)$ に $[x]$ を取る写像があり、
+その各ファイバーには $3^{10}$ 個の元がある。
+
+\subsection{還元と持上げ}
+\begin{lemma}\label{cp:lem:ramlift}
+$K_3$ の法三での像は、次の形の行列全体である。
+\begin{equation}\label{cp:eq:threegroup}
+    \begin{pmatrix}
+        A+\epsilon B&\epsilon C\\
+        d+\epsilon h&1+\epsilon w
+    \end{pmatrix},\qquad
+    \begin{cases}
+       A^tJA=J,\\
+       A^tJB-B^tJA=d^td,\qquad A^tJC=d^t,\\
+       w=-\operatorname{tr}(A^{-1}B)+dA^{-1}C .
+    \end{cases}
+\end{equation}
+任意の $A\in\Sp_{10}(\mathbb F_3)$ について $d,h$ は任意の行であり、
+$B$ の選択には四十五個の自由な成分がある。
+
+また $t\ge1$ に対し $(g-I)/3^t\bmod3,\ g\in K_3(t)$ の全体は
+\begin{equation}\label{cp:eq:threelie}
+    \begin{pmatrix}
+          A+\epsilon B&\epsilon C\\
+          d+\epsilon h&\epsilon w
+    \end{pmatrix},\qquad
+    \begin{cases}
+       A^tJ+JA=0,\quad JB=B^tJ,\\
+       JC=d^t,\qquad w=-\operatorname{tr} B
+    \end{cases}
+\end{equation}
+で与えられる。
+\end{lemma}
+\begin{proof}
+法 $\theta$ で $S$ の根基を保ち、
+商にシンプレクティック群の元として作用する。
+行列式一より根基には恒等で作用する。
+従って $g^*Sg=S$ と行列式の条件を法三で書けば
+式\eqref{cp:eq:threegroup}を得る。
+$A^tJB$ の対称部分だけが指定され、交代部分は自由である。
+恒等元での一次の条件は式\eqref{cp:eq:threelie}である。
+
+持上げを確認する。どちらの式でも法 $\theta^{2j}$ で
+$g^*Sg=S,\ \det g=1$ を満たす行列を得る。
+第一式では $j=1$、第二式では右辺の行列を $X$ として
+$g=I+3^t X,\ j=t+1$ とする。任意の持上げで $D=g^*Sg-S$ と置く。
+右下成分は歪エルミート性から $\theta^{2j+1}$ で割り切れる。
+右上成分も $\theta^{2j+1}$ で割り切れるように、
+$g$ の右上を $\theta^{2j}$ の倍数だけ動かす。
+実際、一次の係数は法 $\theta$ で可逆な行列 $A^t J$ または $J$ である。
+これで $Z=S^{-1}D$ は全成分が $\theta^{2j}$ で割り切れる。
+$Z$ は $S$ に関して自己随伴なので、右から $(I+Z)^{-1/2}$ を掛ければ
+正確な等長写像となる。二項級数の係数は三進整数である。
+行列式の逆数を最後の成分に掛ければ、元の合同条件を保って行列式一となる。
+\end{proof}
+
+\subsection{最初の合同条件}
+$v_i$ の法三での座標を $(x_i,y_i,t_i,z'_i)$ と書く。
+式\eqref{cp:eq:unitpair}から $x_i$ は一次独立である。
+特に $W[3]$ の $x$ 座標への射影は単射である。
+$k\in K_3$ を動かすと、$kv_i$ の $x$ 座標は
+$\Sp_{10}(\mathbb F_3)$ で動き、これを決めた後の $t$ 座標は全て任意に選べる。
+これは式\eqref{cp:eq:threegroup}の $d$ が自由なためである。
+従って $kW[3]$ での $t$ 座標は、$x$ の張る空間 $U$ 上の
+任意の線型形式 $l$ として指定できる。
+
+$g\in N_3^1$ の法三での行列を式\eqref{cp:eq:threegroup}で書く。
+$kv_1$ の $x$ 座標を $x$ とする。
+$gkv_1$ はある $u^j kW[3]$ に入るので、
+$Ax\in U$ かつ $dx+l(x)=l(Ax)$ である。
+$l$ は任意で $x$ は非零元全てを動くから $A=I,\ d=0$、
+従って $C=0$ を得る。
+同じ $x$ の上には $kW[3]$ でただ一つの元があるので、
+$Bx$ は $x$ のスカラー倍である。
+これが全ての $x$ で成立するから $B=cI$ であり、
+同じ $u^j$ が最後の成分にも作用するので
+$hx+w l(x)=c l(x)$ となる。従って $h=0,\ w=c$ であり、
+行列式の条件 $w=-10c$ から $c=0$ を得る。
+
+$g=I+3^t X,\ 1\le t<a$ とする。
+補題\ref{cp:lem:unramfirst}と同じく $Xkv_1\in kW[3]$ が法三で成立する。
+今度は式\eqref{cp:eq:threelie}を用いると
+$Ax\in U,\ dx=l(Ax)$ となるので $A=0,\ d=0$ となる。
+$x$ 座標への射影が単射だから $Xkv_1=0\bmod3$ であり、
+$Bx=0,\ hx+w l(x)=0$ から $X=0\bmod3$ を得る。
+これで式\eqref{cp:eq:firststep}が示された。
+
+\subsection{対の検出と最後の一段}
+$b>0,\ s=a+b$ として $g=I+3^t X\in N_3^0,\ a\le t<s$ とする。
+法三の $X$ を式\eqref{cp:eq:threelie}で書く。
+$kv_1,kv_2$ の座標も簡単のため $x_i,y_i,t_i,z'_i$ と書き直す。
+式\eqref{cp:eq:allpairs}を法三で使えば
+\begin{equation}\label{cp:eq:ramtest}
+ x_2^t J(Ay_1+Bx_1+Ct_1)+(Ax_1)^tJ y_2-t_2dx_1=0
+\end{equation}
+を得る。$JR=R^tJ$ を満たす任意の行列 $R$ について、
+式\eqref{cp:eq:threegroup}で $y_i$ を $y_i+R x_i$ に換えられる。
+差を取れば
+\[
+                   x_2^t J(AR-RA)x_1=0 .
+\]
+$x_1,x_2$ は一次独立で $x_1^tJx_2$ が固定された全ての対を動く。
+非退化な平面なら直交補を取り、等方平面なら二つの双曲対に延ばせばよい。
+従って $AR-RA$ はスカラーである。
+実際 $x_1$ を固定すると、$x_2$ の張る空間は
+指定の値が零なら $x_1^\perp$、非零なら全体である。
+交換子の跡は零で十は三で割れないから $AR=RA$ である。
+特に全ての非退化な平面への直交射影と可換であり、
+その交わりとして全ての直線を保つので $A$ はスカラーとなる。
+$A^tJ+JA=0$ より $A=0$ である。
+
+式\eqref{cp:eq:ramtest}で $t_1,t_2$ は任意だから $d=0,\ C=0$ となり、
+同じ直線の議論から $B=cI$ となる。
+従って $X$ は式\eqref{cp:eq:deepthree}の一次の項の形になる。
+全ての $i<j,\ a_i+a_j=s$ について調べると、
+$x_i^tJx_j$ がどれか非零であれば、またそのときだけ $c=0$ が必要である。
+式\eqref{cp:eq:largestpair}と $S(v_i,v_j)\bmod\theta$ により、
+この条件は $e=s$ に等しい。
+$h$ は法三の跡形式の根基への写像なのでこの段階では自由である。
+$t=s-1$ ならこれで必要十分であり、持上げは補題\ref{cp:lem:ramlift}による。
+
+最後に $t\le s-2$ なら $t\ge2$ であり、$X$ は法九で歪随伴となる。
+$c,h$ を三進整数に持ち上げ、$w=-10c$ と置いて
+\[
+     X_0=\begin{pmatrix}
+              \theta cI&-\theta^2 J^{-1}h^t\\
+              \theta h&\theta w
+          \end{pmatrix}
+\]
+とする。これは $S$ に関して歪随伴で、$X=X_0+3Y$ と書ける。
+$Y$ は法三で歪随伴なので、跡形式の根基を保つ。
+従って $(Ykv_1,kv_2)\bmod3$ は $z'_1,z'_2$ によらない。
+また $X_0$ のうち $\theta cI_{11}$ の寄与は $k$ によらない。
+
+式\eqref{cp:eq:threegroup}で $h$ に当たる行だけを動かすことにより、
+法三で他の全ての座標を固定して $z'_2$ だけを一増やせる。
+ここで $x_1,x_2$ の一次独立性を使った。
+$X_0-\theta cI_{11}$ の上の行は三の倍数であり、下の行は $\theta$ の倍数である。
+式\eqref{cp:eq:ramvector}の三進での跡形式には
+最後の座標からさらに $-6z'_1z'_2$ が加わる。
+従ってこの変更で $((X_0-\theta cI_{11})kv_1,kv_2)$ は法九で
+\[
+                       -6\big(h x_1+(w-c)t_1\big)
+\]
+だけ変化する。実際、上の行の寄与は三倍した法三の値であり、
+下の行の実部も $-3(h y_1+(w-c)z'_1)$ だから他の桁は影響しない。
+式\eqref{cp:eq:allpairs}からこの差は法九で零である。
+$x_1,t_1$ を動かすと $h=0,\ w=c\bmod3$、従って $c=0\bmod3$ を得る。
+これで $X\equiv0\bmod3$ となり、帰納法で定理\ref{cp:thm:reversemon}が従う。
+補題\ref{cp:lem:ramlift}で $10+45+10=65$ だから
+系\ref{cp:cor:independent}の残る位数も得られた。
