@@ -200,6 +200,74 @@ def translations(number):
     print("translation rank", 2*(number-1), "index", number//3)
 
 
+def kernel_classes(number):
+    # Compute in a larger lattice N + L + L^* to retain both radical factors.
+    # Composition uses only the alternating form on N + L. No quotient yet.
+    p = sp.zeros(8)
+    p[0, 1], p[1, 0] = -1, 1
+    p[2:5, 5:8] = sp.eye(3)
+    p[5:8, 2:5] = -sp.eye(3)
+    unit = sp.eye(8)
+    v, w, d, e, u = (unit[:, i] for i in range(5))
+
+    def twist(x):
+        return unit-x*x.T*p
+
+    def lift(x, l):
+        return twist(x+l)*twist(x).inv()
+
+    samples = [(x, l) for x in (v, w, -v-w, 2*v+w)
+               for l in (d, e, u, d+e, d+u, 2*u)]
+    roots = []
+    for x, l in samples:
+        g = lift(x, l)
+        assert g == unit-(l*x.T+x*l.T+l*l.T)*p
+        assert g.T*p*g == p
+        roots.append((x, l, g))
+    g = unit
+    a = sp.zeros(2, 3)
+    b = sp.zeros(3)
+    form = p[:2, :2]
+    for i, (x, l, h) in enumerate(roots):
+        y, m, k = roots[(5*i+7) % len(roots)]
+        commutator = h*k*h.inv()*k.inv()
+        assert commutator == unit+(x.T*p*y)[0]*(m*l.T+l*m.T)*p
+        assert (commutator-unit)[:, :5].is_zero_matrix
+        # beta(A,B) has row factor m and column factor l.
+        c = x[:2, :]*l[2:5, :].T
+        b = b-l[2:5, :]*l[2:5, :].T-c.T*form*a
+        a = a+c
+        g = g*h
+        assert g[2:5, :2] == -a.T*form and g[2:5, 5:8] == b.T
+        assert b-b.T == -a.T*form*a
+        for j in range(8):
+            z = sp.Matrix([(j >> r) & 1 for r in range(3)])
+            assert (z.T*b*z)[0] % 2 == int(any(int(t) % 2 for t in a*z))
+
+    # Fundamental tensor in the basis (d_1,...,d_{D-2},u_D).
+    assert (number//3)**2-number//9 == number*(number-1)//9
+    assert (number*(number-1)//9) % 2 == 0
+    assert number*(number-1)//2-1 == 51677427815
+    assert number//81 == 3969 and number % 81 == 0
+    s = sp.Symbol("s")
+    diagonal = 3*s**4+3*s**5+2*s**6+s**7
+    assert sp.rem((1-(1-s)**3)*diagonal-9*s**5, s**9, s) == 0
+    dual = sp.series(diagonal.subs(s, 1-1/(1-s)), s, 0, 8).removeO()
+    twisted = sp.series(diagonal/(1-s)**2, s, 0, 8).removeO()
+    assert dual == twisted
+    for n in (9, 27):
+        # Check orthogonal projection and tensor in standard coordinates.
+        tau = sp.eye(n)-sp.ones(n, n)/n
+        diff = sp.eye(n)[:, :n-1]-sp.eye(n)[:, n-1]*sp.ones(1, n-1)
+        last = 3*tau[:, n-1]
+        basis = diff[:, :n-2].row_join(last)
+        rel = sp.Matrix([-1]*(n-2)+[-n//3])
+        gram = sp.diag(*([1]*(n-2)+[-n//9]))+rel*rel.T
+        assert basis*gram*basis.T == tau
+        assert gram[0, 1] == 1 and all(t % 2 == 0 for t in gram.diagonal())
+    print("kernel classes: traces, products, parity, center rank", number*(number-1)//2-1)
+
+
 def main():
     degree = coeff(4, (3,))
     assert degree[0] == 321489
@@ -222,6 +290,7 @@ def main():
     actions()
     growth()
     translations(degree[0])
+    kernel_classes(degree[0])
 
 
 if __name__ == "__main__":

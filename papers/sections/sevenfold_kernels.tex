@@ -1,0 +1,179 @@
+% !TEX root = ../cubic-sevenfold.tex
+\section{外積と完全関手の類の整係数関係}\label{sv:sec:kernels}
+
+\subsection{普遍超曲面の二乗}
+
+次の補題では $X$ の次数と次元を一時的に一般に取る。
+$\operatorname{ch}_{\mathrm{top}}$ は有理コホモロジーに値を取る Chern 指標とする。
+この補題では $K_0$ を有理化しない。
+
+\begin{lemma}\label{sv:lem:franchetta}
+$X\subset\PP^{n+1}$ を次数 $d$ の滑らかな複素超曲面とし、
+中間の原始コホモロジーは零でないとする。
+滑らかな同次数の超曲面の普遍族の相対二乗から $K_0(X^2)$ に来る部分で
+$\operatorname{ch}_{\mathrm{top}}$ は単射である。
+このとき普遍族は係数の射影空間の開集合で取り、さらに $X$ を含む開集合に縮めてもよい。
+\end{lemma}
+\begin{proof}
+$s=1-[\OO_X(-1)]$ とし、二つの因子からの引戻しに添字を付ける。
+普遍族から来る類は全て
+\begin{equation}\label{sv:eq:decomp}
+                P(s_1,s_2)+\Delta_{X*}B(s)
+\end{equation}
+と書ける。ここで $P,B$ は整係数で、各変数の次数は $n$ 以下である。
+実際、全ての超曲面を許して連接層の Grothendieck 群を使う。
+対角の外では相異なる二点における評価が全射なので、
+普遍族の相対二乗は周囲の二乗の対角の補集合上の射影束である。
+また対角は周囲の射影空間上の射影束である。
+射影束公式と局所化完全列を使ってから滑らかな族に制限し、
+さらに $X^2$ に導来引戻しを取ればよい。
+係数空間の直線束は自明になり、$s^{n+1}=0$ である。
+
+$h=c_1(\OO_X(1))$ と置く。
+\eqref{sv:eq:decomp} の Chern 指標が零とする。
+$\operatorname{ch}_{\mathrm{top}}(s)$ の先頭の項は $h$ であり、
+$\operatorname{ch}_{\mathrm{top}}(\Delta_{X*}s^j)$ は
+余次元 $n+j$ から始まり、その項は $\Delta_{X*}h^j$ である。
+従って $P$ の $n$ 次未満の係数は零である。
+余次元 $n$ で中間原始コホモロジーへの作用を取ると、
+$B$ の定数項は零である。よって $P$ の $n$ 次の係数も全て消える。
+
+$j=1,\dots,n$ の順に、残った $B$ の $j$ 次の係数を $b_j$ とする。
+それより低い次数の $B$ の項と、全次数 $n+j$ 未満の $P$ の項は
+消してあるものとする。
+\[
+        \Delta_{X*}h^j=\frac1d\sum_{a=j}^n h_1^a h_2^{n+j-a}
+                       \quad\text{in } H^{2(n+j)}(X^2,\Q)
+\]
+なので、$h_1^n h_2^j$ の係数を比較すれば $d\mid b_j$ である。
+一方、$K_0$ における過剰交叉公式は
+\[
+  \Delta_{X*}(1-(1-s)^d)
+       =[\OO_{\Delta_{\PP^{n+1}}}]|^{\mathbf L}_{X^2}
+\]
+である。右辺は周囲から来る整係数の多項式である。
+従って $B$ から
+$(b_j/d)s^{j-1}(1-(1-s)^d)$ を引き、その対角への像を $P$ に移せる。
+この変更後、再び Chern 指標を取れば、
+$P$ の全次数 $n+j$ 以下の項は全て消える。
+帰納的に全項が消えて補題が従う。
+\end{proof}
+
+\subsection{三次元線型空間の和}
+
+三次七様体に戻り、$o_i=[\OO_{P_i}]$ とする。
+$K_0(X)$ で
+\[
+                a=3s^4+3s^5+2s^6+s^7,\qquad s=1-[\OO_X(-1)]
+\]
+と置く。
+
+\begin{proposition}\label{sv:prop:trace}
+一般の $X$ に対して、整係数で
+\begin{equation}\label{sv:eq:kdiag}
+              \sum_i o_i\boxtimes o_i
+                    =\frac D{81}\,a\boxtimes a
+                              \quad\text{in }K_0(X^2)
+\end{equation}
+が成り立つ。ここで $D/81=3969$ である。
+\end{proposition}
+\begin{proof}
+$P_i$ とその上の二点を指定する入射対応の構造層を
+相対二乗に押し出せば、左辺が普遍族から来ることが分かる。
+一般ファイバーで線型空間の族は有限エタールである。
+$\PP^8$ の $K_0$ でも $s$ を同じ意味に用いると、
+\[
+                (1-(1-s)^3)a=9s^5\pmod {s^9}.
+\]
+従って $a$ と $9o_i$ の周囲への押出しは等しい。
+偶数次の有理コホモロジーの押出しは単射であるから、
+Riemann--Roch により $a$ と $9o_i$ の Chern 指標はコホモロジーで一致する。
+よって補題\ref{sv:lem:franchetta}を適用できる。
+\end{proof}
+
+$N=\ZZ v_D\oplus\ZZ w_D$ と $L$ を前節のとおりに取る。
+$p_i=p(e_i)$ とし、\eqref{sv:eq:lattice} の同一視の下で
+\begin{equation}\label{sv:eq:tau}
+   \tau=\sum_{i=1}^D p_i\otimes p_i
+       =\sum_{i<D}d_i\otimes d_i-\frac D9 u_D\otimes u_D
+       \in L\otimes L
+\end{equation}
+である。個々の $p_i$ は $L$ に入るとは限らないが、この和は整係数である。
+
+$u\colon K_0(X)\to K$ の核は六つの直線束で生成されるので $u(s^4)=0$ である。
+補題\ref{sv:lem:relation}の証明の式から
+\[
+       u(a)=u(3s^5+2s^6+s^7)=9v_D-3u_D .
+\]
+従って \eqref{sv:eq:kdiag} の両因子に射影を施せば、
+$\tau$ に対応する和が零になる。このことを完全関手の類で記述する。
+
+\subsection{階数一の関手}
+
+環
+\[
+            \mathscr E=K_0\big(\operatorname{Fun}^{\mathrm{ex}}(\cC_F,\cC_F)\big)
+\]
+を取る。積は左に書いた関手を後に施す合成である。
+命題\ref{sv:prop:entropy}の証明と同じく、$x,y\in K$ に対して
+$p_{x,y}$ を $\RHom(x,-)\otimes y$ の類を双線型に延長したものとする。
+$\mathsf P(x\otimes y)=p_{x,y}$ と書く。
+\begin{equation}\label{sv:eq:prod}
+             p_{x,y}p_{z,w}=\chi(x,w)p_{z,y}.
+\end{equation}
+
+\begin{proposition}\label{sv:prop:functor}
+非常に一般の $X$ に対し、
+\[
+         \ker\left(\mathsf P\colon
+              (N\oplus L)^{\otimes2}\longrightarrow\mathscr E\right)=\ZZ\tau .
+\]
+像は自由アーベル群である。
+\end{proposition}
+\begin{proof}
+$\cC_F$ の滑らかさと固有性により、完全自己関手の圏を
+$\cC_F^{\mathrm{op}}\otimes\cC_F$ としてよい。
+テンソル積は冪等完備な安定圏で取る。
+$\Perf(X)^{\mathrm{op}}\otimes\Perf(X)\simeq\Perf(X^2)$
+では、第一因子に導来双対を使う。
+この同一視で $p_{x,y}$ は二つの因子からの外積に対応する。
+包含が許容的なので、$\mathscr E$ は $K_0(X^2)$ の直和因子である。
+ここで \eqref{sv:eq:kdiag} の第一因子に $\OO_X(2)$ を掛ける。
+正則埋込みの双対性から
+\[
+                   o_i^\vee=[\OO_{P_i}(2)]=t^{-2}o_i
+\]
+である。実際、余次元は四で法束の行列式は $\OO_{P_i}(2)$ である。
+また $a^\vee=t^{-2}a$ である。
+これは $\operatorname{ch}_{\mathrm{top}}(a)=9\operatorname{ch}_{\mathrm{top}}(o_i)$ と
+$K_{\mathrm{amb}}$ 上の Chern 指標の単射性から従う。
+従って第一因子を双対で同一視した上で $\pi^{\mathrm{op}}\otimes\pi$ を作用させると、
+\eqref{sv:eq:kdiag} は
+\[
+        \sum_i p_{v_i,v_i}=\frac D9\,p_{3v_D-u_D,3v_D-u_D}
+\]
+を与える。$\sum_i d_i=-(D/3)u_D$ を代入すれば $\mathsf P(\tau)=0$ となる。
+
+逆に、関係を $K$ 上の作用として見れば、
+$N$ 上の Euler 形式が完全なので、$N\otimes (N\oplus L)$ の係数は全て零である。
+両因子を交換した関係にも同じ議論を使える。
+実際、随伴関手を取ると $p_{x,y}$ は $-p_{y,x}$ となる。
+ここで $[3]$ が Serre 関手であることを使った。
+従って関係は $L\otimes L$ の中にある。
+
+$\cC_F$ を $\Perf(X)$ に含めて $d_i$ を見ると $o_i-o_D$ である。
+差の射影で除かれる例外列上の係数は Hilbert 多項式だけで決まるからである。
+この類の Chern 指標は余次元四から始まり、その項は $[P_i]-[P_D]$ である。
+導来双対を取っても余次元四の符号は変わらない。
+従って関係の $K_0(X^2)$ への像の有理 Chow 群での Chern 指標で
+余次元八を取れば、線型空間の差の外積の関係となる。
+\cite[主定理 A]{SVCycles}より、これは $\Q\tau$ の中に限られる。
+ここで有理化すると $d_i$ で $L\otimes\Q$ を張ることを使った。
+
+最後に $d_1,\ldots,d_{D-2},u_D$ は $L$ の整基底である。この基底で
+\[
+       d_{D-1}=-\sum_{i=1}^{D-2} d_i-\frac D3 u_D .
+\]
+\eqref{sv:eq:tau} で $d_1\otimes d_2$ の係数が一なので $\tau$ は原始的である。
+これで整係数の核と像の主張を得る。
+\end{proof}

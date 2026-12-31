@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v149。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v150。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -10,7 +10,7 @@
 
 **[線型空間の差の外積](papers/cubic-cycles.tex)**　三次七様体と五種類の完全交叉 Calabi–Yau 三様体について、非常に一般の点で線型空間の差の外積の間の有理同値関係を、置換群の不変直線に絞った。対称部分では代数的同値でも同じ結論を得る。超曲面の二型ではちょうどこの直線が核となる。三次七様体の二乗で有理 Griffiths 群の Abel–Jacobi 核に次元51,677,427,815の部分空間を得た。有限被覆への底変更を許した Franchetta 性に関する予想への例も与える。[証明の要点と先行研究](notes/cubic-cycles.md)・[計算](computations/verify_cycles.py)。
 
-**[三次七様体の圏](papers/cubic-sevenfold.tex)**　滑らかな三次七様体の三次元線型空間を、Kuznetsov 成分の単純対象のモジュライの開部分として実現した。特殊なファイバーも含めて対称障害理論があり、重み付き Euler 数は321,489である。一般の三次七様体では互いに直交する同数の三次元球面対象を得る。数値格子への作用は $\mathrm{SL}_2(\mathbb Z)$ 全体であり、全ての加法的不変量に自明に作用しながら数値的安定性条件の成分に自由に作用する可算無限階数の自由群を構成した。その非自明な元の圏論的エントロピーは全て正である。非常に一般の点で、線型空間の対象とその内部シフトの球面捻りが代数的 K 群に誘導する群は、階数642,976の自由アーベル群と特殊線型群の半直積である。[変形と球面捻り](notes/cubic-sevenfold.md)・[計算](computations/verify_sevenfold.py)。
+**[三次七様体の圏](papers/cubic-sevenfold.tex)**　滑らかな三次七様体の三次元線型空間を、Kuznetsov 成分の単純対象のモジュライの開部分として実現した。特殊なファイバーも含めて対称障害理論があり、重み付き Euler 数は321,489である。一般の三次七様体では互いに直交する同数の三次元球面対象を得る。数値格子への作用は $\mathrm{SL}_2(\mathbb Z)$ 全体であり、全ての加法的不変量に自明に作用しながら数値的安定性条件の成分に自由に作用する可算無限階数の自由群を構成した。その非自明な元の圏論的エントロピーは全て正である。非常に一般の点で、線型空間の対象とその内部シフトの球面捻りが代数的 K 群に誘導する群は、階数642,976の自由アーベル群と特殊線型群の半直積である。完全関手の類を合成すると、対象の K 群への作用で消える階数51,677,427,815の中心を持つ群となる。この中心の非自明な元は、外積の代数的同値類でも検出される。[変形と球面捻り](notes/cubic-sevenfold.md)・[計算](computations/verify_sevenfold.py)。
 
 **[完全交叉の有限な Fano 問題](papers/fano-monodromy.tex)**　一般の完全交叉上の線型空間が有限正個のとき、三次曲面の直線と二つの二次式の正次元線型空間を除き、任意標数で幾何学的モノドロミー群は全対称群になる。分岐因子の多重次数も計算した。三次七様体上の三次元線型空間では $\mathfrak S_{321489}$ であり、標数零での分岐因子の次数は34,169,688である。複素数体上、中間次元の一つ下の七型では、非常に一般の完全交叉で線型空間の差の Abel–Jacobi 像が独立である。三次七様体では321,488個の差が有理 Griffiths 群でも独立になる。[証明の要点と先行研究](notes/fano-monodromy.md)・[計算](computations/verify_fano_monodromy.py)。
 
@@ -118,7 +118,7 @@
 | [veronese-periods.tex](papers/veronese-periods.tex) | 極限の整 Hodge 構造、主偏極中間 Jacobian、周期の法微分と持上げの比較。単独で読める。 |
 | [diagonal-cubics.tex](papers/diagonal-cubics.tex) | 三乗根交換型の Hochschild 数による判定、奇数長の巡回からの同値の構成、回転付き可換実現、四次元の反例と格子障害。単独で読める。 |
 | [cubic-cycles.tex](papers/cubic-cycles.tex) | 六型での外積の関係、二つの分岐の仕方と無限小不変量、対角の切断と有限被覆。 |
-| [cubic-sevenfold.tex](papers/cubic-sevenfold.tex) | 三次元線型空間と単純対象、対称障害理論、接空間の次元と局所長。球面捻り、安定性条件の連結成分、エントロピーと代数的 K 群。 |
+| [cubic-sevenfold.tex](papers/cubic-sevenfold.tex) | 三次元線型空間と単純対象、対称障害理論、接空間の次元と局所長。球面捻り、安定性条件の連結成分、エントロピーと代数的 K 群、完全関手の類と中心。 |
 | [fano-monodromy.tex](papers/fano-monodromy.tex) | 完全交叉上の線型空間の置換群と分岐因子。一般の鉛筆、Abel–Jacobi 写像と Griffiths 群。 |
 | [cubic-torelli.tex](papers/cubic-torelli.tex) | 完全交叉の Veronese 部分環の同型とモジュライ。超曲面の無限小変動、一般有理 Torelli、圏論的 Torelli。分離和と同値の整格子への作用。 |
 | [nc-cubic.tex](papers/nc-cubic.tex) | 主原稿。可換実現、三次元・五次元反例、内在的判定、実現 locus |

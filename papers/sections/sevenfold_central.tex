@@ -1,0 +1,151 @@
+% !TEX root = ../cubic-sevenfold.tex
+\section{球面捻りの類の作る二段冪零群}\label{sv:sec:central}
+
+非常に一般の $X$ に対して、主定理\ref{sv:thm:action}と同じ球面捻りを考える。
+今回は作用を取る前の完全関手の類を合成する。
+テンソルの二因子の交換を $b\mapsto b^{\mathrm t}$ と書き、
+\[
+     R=(L\otimes L)/\ZZ\tau,\qquad
+     Z=\operatorname{im}\big(L\otimes L\xrightarrow{\,1+{\mathrm t}\,}
+                                  L\otimes L\longrightarrow R\big)
+\]
+とする。$Z$ は対称なテンソルのうち、整基底で対角成分が偶数となるものの像である。
+実際、この群は $l\otimes m+m\otimes l$ で生成される。
+\eqref{sv:eq:tau} に $d_{D-1}$ の式を入れると、対角成分は
+$d_i$ について二、$u_D$ について $(D/3)^2-D/9$ であり、
+いずれも偶数である。よって $\tau$ 自身がこの部分群に入る。
+
+\subsection{積と偶奇条件}
+
+$\epsilon\colon N/2N\to\mathbb F_2$ を零で零、それ以外で一とする。
+これは $\chi\bmod2$ を偏極とする二次形式で、$\SL_2(\ZZ)$ で不変である。
+双線型写像
+\[
+      \beta\colon(N\otimes L)^2\longrightarrow R,\qquad
+        \beta(x\otimes l,y\otimes m)=\chi(x,y)m\otimes l
+\]
+を取る。$\beta(B,A)=-\beta(A,B)^{\mathrm t}$ である。
+次の二条件を満たす組 $(A,b)\in(N\otimes L)\times R$ を $U$ と書く。
+\begin{equation}\label{sv:eq:even}
+\begin{split}
+        b-b^{\mathrm t}&=\beta(A,A),\\
+        (\lambda\otimes\lambda)(b)&\equiv
+             \epsilon\big((1\otimes\lambda)(A)\bmod2\big)\pmod2
+                                  \qquad(\lambda\in L^\vee).
+\end{split}
+\end{equation}
+第二式の左辺は持上げを使って計算し、$\tau$ の対角成分が偶数なので選択によらない。
+$U$ 上の積を
+\begin{equation}\label{sv:eq:law}
+            (A,b)(B,c)=(A+B,b+c+\beta(A,B))
+\end{equation}
+とする。$\beta$ の双線型性から結合的であり、第一式は転置との関係から保たれる。
+第二式は $\epsilon$ の偏極が $\chi$ であることから保たれる。
+逆元は $(-A,-b+\beta(A,A))$ である。
+
+\begin{proposition}\label{sv:prop:unipotent}
+$U$ は次の中心拡大である。
+\[
+      0\longrightarrow Z\longrightarrow U\longrightarrow N\otimes L
+                                                          \longrightarrow0 .
+\]
+$Z$ は $U$ の中心であり交換子群でもある。その階数は
+\[
+                      \frac{D(D-1)}2-1=51677427815
+\]
+である。この中心拡大は有限指数の部分群に引き戻しても分裂しない。
+\end{proposition}
+\begin{proof}
+$A=0$ の場合の \eqref{sv:eq:even} はまさに $b\in Z$ である。
+実際、$b-b^{\mathrm t}$ が $\tau$ の倍数なら、交代的でかつ対称なので零である。
+$x\in N$ を原始的、$l\in L$ を任意に取ると
+$(x\otimes l,-l\otimes l)$ は両方の条件を満たす。
+従って $U$ からの射影は全射である。
+交換子を $uvu^{-1}v^{-1}$ と書くと、その第二成分は
+$\beta(A,B)-\beta(B,A)$ であり、とくに単純テンソルでは
+\begin{equation}\label{sv:eq:comm}
+               \chi(x,y)(l\otimes m+m\otimes l)
+\end{equation}
+となる。従って交換子群は $Z$ である。
+この格子の階数は $\rank L=D-1$ と $\tau$ の原始性から従う。
+
+さらに $A\ne0$ ならある $y\in N$ について
+$l=(\chi(-,y)\otimes1)(A)\ne0$ である。
+$B=y\otimes l$ との交換子は $2l\otimes l$ を与え、
+$\tau$ の階数が $D-1$ なのでこれは $R$ で零にならない。
+これで中心も決まる。有限指数の部分群でも $A,B$ の正の倍数を取れるので、
+その上でも可換な切断は存在しない。
+\end{proof}
+
+\subsection{自己同値からの像}
+
+\begin{proof}[主定理\ref{sv:thm:functors}の証明]
+$A\in N\otimes L$ に対して
+\[
+  F(A)=\mathsf P(A+A^{\mathrm t}),\qquad
+  \Phi(A,b)=1-F(A)+\mathsf P(b)
+\]
+と置く。命題\ref{sv:prop:functor}により $\mathsf P$ は $R$ 上でも定まり、
+$\Phi$ は単射である。
+\eqref{sv:eq:prod} と $L\subset K^\circ$ より
+\[
+             F(A)F(B)=\mathsf P(\beta(A,B)).
+\]
+$\mathsf P(b)$ と $F(B)$ や $\mathsf P(c)$ の積はどちらの順でも零である。
+よって $\Phi$ は \eqref{sv:eq:law} を環の積に移す。
+
+$N$ の二つの基底の捻りの類は $\mathscr E^\times$ の中でも
+$\SL_2(\ZZ)$ を生成する。実際、その積は $1+\mathsf P(N\otimes N)$ に入り、
+この部分の元は $N$ への作用で決まる。
+これらの類の共役作用は、$p_{x,y}$ の二変数に同じ変換を施す作用である。
+これは自己同値が射の複体を保つことから直ちに分かる。
+従って $U$ 上では $N$ のみに作用し、$Z$ 上では自明である。
+この $\SL_2(\ZZ)$ と $\Phi(U)$ の交わりは数値作用から自明である。
+
+$x\in N$ が原始的なら $1-p_{x,x}$ はこの $\SL_2(\ZZ)$ に入る。
+$l\in L$ に対して
+\[
+        (1-p_{x+l,x+l})(1+p_{x,x})
+                =\Phi(x\otimes l,-l\otimes l)
+\]
+である。従って \eqref{sv:eq:three} に現れる全ての捻りの類は
+$\Phi(U)\rtimes\SL_2(\ZZ)$ に入る。
+逆に、上式の右辺のうち、\eqref{sv:eq:three} から得られるものとその共役で
+$N\otimes L$ 全体へ全射することは主定理\ref{sv:thm:action}の証明と同じである。
+これらの交換子だけで命題\ref{sv:prop:unipotent}により $Z$ の全体が得られる。
+従って求める群はちょうどこの半直積である。
+
+$K$ 上の作用では $p_{l,x}$ と $\mathsf P(b)$ は消え、
+$p_{x,l}$ は $z\mapsto\chi(x,z)l$ を与える。
+これで主定理\ref{sv:thm:action}の群への核が $Z$ と分かる。
+この群の商 $(N\otimes L)\rtimes\SL_2(\ZZ)$ の中心は自明である。
+実際、全ての平行移動と可換なら線型部分は恒等であり、
+平行移動のうち $\SL_2(\ZZ)$ に固定されるものは零である。
+従って $Z$ は完全関手の類の群全体の中心でもある。
+\end{proof}
+
+\begin{corollary}\label{sv:cor:detect}
+$1+\mathsf P(b)$、$0\ne b\in Z$ によって表される自己同値は、
+$K_0(\cC_F)$ と全位相的 $K$ 群に恒等に作用するが、
+加法的不変量
+\[
+         \mathcal A\longmapsto K_0(\cC_F^{\mathrm{op}}\otimes\mathcal A)
+\]
+には非自明に作用する。
+さらに $K_0(X^2)$ で恒等関手の類との差を取ると、
+その余次元八の Chern 指標は代数的に零と同値ではない。
+\end{corollary}
+\begin{proof}
+代数的 $K_0$ は既に調べた。
+$L$ の位相的 $K$ 群での像は零なので位相的な作用も自明である。
+一方、表示した加法的不変量では恒等関手の類の像が
+$1+\mathsf P(b)$ 自身である。命題\ref{sv:prop:functor}により元の類とは異なる。
+最後に、$b$ を対称テンソルに持ち上げれば、
+同命題の証明での Chern 指標は対称部分での外積である。
+\cite[主定理 A]{SVCycles}の代数的同値に関する主張を使えばよい。
+\end{proof}
+
+従って、主定理\ref{sv:thm:twists} (iii) で得た自由群とは
+加法的不変量に対する挙動が異なる。
+ここでの中心と半直積は完全関手の類の群に関するものであり、
+自己同値自体が同じ交換関係を満たすことは主張しない。

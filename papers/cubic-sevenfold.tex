@@ -14,7 +14,7 @@
 \newcommand{\Q}{\mathbb Q}
 \title{三次七様体上の線型空間と\\三次元 Calabi--Yau 圏の対象}
 \author{}
-\date{2026年12月31日・研究稿 v148}
+\date{2026年12月31日・研究稿 v150}
 \hypersetup{pdftitle={三次七様体上の線型空間と三次元 Calabi--Yau 圏の対象}}
 \begin{document}
 \maketitle
@@ -35,6 +35,8 @@ $321489$ となる。一般の三次七様体ではこの数だけ互いに直�
 この群の非自明な元は全て正の圏論的エントロピーを持つ。
 さらに、線型空間の超平面切断が整係数で有理同値であることを用いて、
 これらの球面対象とその内部シフトによる捻りの代数的 $K_0$ への作用を決定する。
+完全関手の Grothendieck 群で捻りの類を合成すると、
+この作用で消える階数 $51677427815$ の中心が現れる。
 \end{abstract}
 
 \section{線型空間を対象として見る}
@@ -176,9 +178,31 @@ $L$ は Euler 形式の根基に入り、
 $A_{\mathbb Z}$ は $[A_i]-[A_D]$ の張る指数 $107163$ の部分格子である。
 \end{maintheorem}
 
-この最後の主張では、一つを基準にした三次元線型空間の差の独立性を
+主定理\ref{sv:thm:action}の後半では、一つを基準にした三次元線型空間の差の独立性を
 Abel--Jacobi 写像で調べた \cite[主定理 C]{SVFano} を用いる。
 先の主定理 A--D はこの結果を必要としない。
+
+\begin{maintheorem}\label{sv:thm:functors}
+非常に一般の $X$ で主定理\ref{sv:thm:action}の球面捻りを
+完全関手の Grothendieck 環の単元群に写す。
+像は $U\rtimes\SL_2(\ZZ)$ である。ここで $U$ は二段冪零群であり、
+代数的 $K_0$ への作用は中心拡大
+\[
+            0\longrightarrow Z\longrightarrow U
+                   \longrightarrow \Hom(\ZZ^2,L)\longrightarrow0
+\]
+を与える。
+$Z$ は $U$ の交換子群であり、半直積全体の中心でもある。
+これは階数 $51677427815$ の自由アーベル群である。
+この拡大は右辺のどの有限指数部分群上でも分裂しない。
+$Z$ の非自明な元は、ある加法的不変量に非自明に作用する。
+\end{maintheorem}
+
+主定理\ref{sv:thm:functors}の積は
+\eqref{sv:eq:even}・\eqref{sv:eq:law}で整係数で与える。
+証明では普遍族の二乗の $K$ 群における関係を示し、
+他の関係を排除するために線型空間の差の外積についての
+\cite[主定理 A]{SVCycles}を用いる。
 
 \input{papers/sections/sevenfold_factorization.tex}
 \input{papers/sections/sevenfold_moduli.tex}
@@ -187,5 +211,7 @@ Abel--Jacobi 写像で調べた \cite[主定理 C]{SVFano} を用いる。
 \input{papers/sections/sevenfold_stability.tex}
 \input{papers/sections/sevenfold_chow.tex}
 \input{papers/sections/sevenfold_translations.tex}
+\input{papers/sections/sevenfold_kernels.tex}
+\input{papers/sections/sevenfold_central.tex}
 \input{papers/common/sevenfold-references.tex}
 \end{document}
