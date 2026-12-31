@@ -1,0 +1,158 @@
+% !TEX root = marked-complete-intersections.tex
+\input{papers/common/preamble.tex}
+\SetPaper{marked}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\AJ}{\operatorname{AJ}}
+\newcommand{\NF}{\operatorname{NF}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\MW}{\operatorname{MW}}
+\title{線型空間を指定した完全交叉の普遍族の\\Chow 群と正規関数}
+\author{}
+\date{2026年12月31日・研究稿 v153}
+\hypersetup{pdftitle={線型空間を指定した完全交叉の普遍族の Chow 群と正規関数}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+一般の複素完全交叉に中間次元の一つ下の線型空間が有限正個含まれる七型を考える。
+いくつかの線型空間を順序付きで指定し、各次数の方程式に独立な条件を課せる
+最大数まで、普遍族の一般点の Chow 群を中間の余次元まで整数で決定する。
+同じ範囲で、許容正規関数は全て、指定した線型空間と線型切断の整係数の
+組合せの Abel--Jacobi 像として一意に書ける。
+対象には二十本までの直線を指定した五次三様体と、
+八個までの三次元線型空間を指定した三次七様体を含む。
+七個までの平面を指定した三つの二次式の五様体では、
+中間 Jacobian の関数体上の有理点の群も求める。
+証明では方程式の共通の基点を調べ、残る成分の既約性を
+二つの有限体上の切断によって検証する。
+三つの二次式の五様体の場合は、行列の合同変換で等方性の条件を線型化する。
+\end{abstract}
+
+\section{線型空間を指定した族}
+
+$k\ge2$、$s\ge1$、$N=2k+s$ とし、$V=\C^N$ と置く。
+$\PP(V)$ の多重次数 $(d_a)_{a=1}^s$、$d_a\ge2$ の完全交叉 $X$ を考える。
+$n=2k-1$ はその次元、$d=\prod_a d_a$ は次数、$h$ は超平面類である。
+$P_i\subset X$ は射影次元 $k-1$ の線型空間とする。
+一般の $X$ でこのような線型空間が有限正個ある型について、
+個数 $D$ と以下で使う上限 $t_0$ を示す。
+\begin{equation}\label{mar:eq:types}
+\begin{array}{c|c|r|r|r}
+ k&(d_a)&d&D&t_0\\ \hline
+ 2&(5)&5&2875&20\\
+ 2&(2,4)&8&1280&6\\
+ 2&(3,3)&9&1053&13\\
+ 2&(2,2,3)&12&720&8\\
+ 2&(2,2,2,2)&16&512&10\\
+ 3&(2,2,2)&8&1024&7\\
+ 4&(3)&3&321489&8
+\end{array}
+\end{equation}
+型と $D$ は \cite[主定理 C]{MARFano} による。
+$b_j$ を次数 $j$ の式の本数、$s_j(v)=\binom{v+j-1}{j}$ と置く。
+$t_0$ は各 $b_j>0$ について
+\begin{equation}\label{mar:eq:count}
+             s_j(N)-t_0s_j(k)\ \ge\ b_j
+\end{equation}
+となる最大の整数である。
+従って $t_0$ を超える個数の線型空間を含む滑らかな完全交叉では、
+線型空間が各次数で独立な条件を課すことはできない。
+$t_0$ までは一般の $X$ で実際に独立になることも示す。
+
+式の組のアフィン空間で $X$ が滑らかで、
+該当する線型空間が被約な $D$ 点をなし互いに交わらない開集合を $U$ とする。
+このうち $t$ 個に順序を付けて指定する被覆を $U_t$ とし、$U_0=U$ とする。
+$\mathfrak S_D$ がモノドロミー群であるから
+\cite[主定理 A]{MARFano} により各 $U_t$ は連結である。
+$f\colon\cX_t\to U_t$ を普遍族、$K_t=\C(U_t)$、
+$X_{\eta_t}$ を $K_t$ 上の一般ファイバーとする。
+$\CH$ は有理同値による整係数の Chow 群である。
+
+\begin{maintheorem}\label{mar:thm:ch}
+表 \eqref{mar:eq:types} の各型で $0\le t\le t_0$ とする。
+このとき
+\[
+ \CH^j(X_{\eta_t})=
+ \begin{cases}
+     \ZZ h^j & 0\le j<k,\\[1mm]
+     \ZZ h^k\oplus\displaystyle\bigoplus_{i=1}^t\ZZ[P_i] & j=k .
+ \end{cases}
+\]
+特に余次元 $k$ で $h^{k-1}$ との交点数が零になる部分は
+$\sum_i a_i[P_i]+b h^k$、$\sum_i a_i+db=0$ のなす自由群である。
+\end{maintheorem}
+
+この主張では関数体を代数閉包に替えない。
+例えば三次七様体の非常に一般の複素ファイバーには、
+指定しなかった線型空間からも多数の独立なサイクルがある。
+主定理\ref{mar:thm:ch}は指定を保つ族から得られるものを決める。
+
+$\cH=R^nf_*\ZZ(k)$ とする。これは重み $-1$ の偏極可能な整 Hodge 構造の変動である。
+$\NF_{\rm ad}(U_t,\cH)$ は無限遠で許容な整正規関数の群とする。
+すなわち、整局所系を持つ許容混合 Hodge 構造の変動としての
+$\ZZ(0)$ の $\cH$ による拡大の群である。
+中間 Jacobian は $J^k(X)=(F^kH^n(X,\C))^\vee/H_n(X,\ZZ)$ と書く。
+
+\begin{maintheorem}\label{mar:thm:nf}
+同じ範囲で次の二つの写像はともに同型である。
+\begin{equation}\label{mar:eq:nf}
+\begin{split}
+ B_t&=\{(a,b)\in\ZZ^t\oplus\ZZ:\textstyle\sum_i a_i+db=0\},\\
+ B_t&\xrightarrow{\ \AJ\ }\NF_{\rm ad}(U_t,\cH)
+        \xrightarrow{\ \mathrm{cl}\ }W_0 H^1(U_t,\cH).
+\end{split}
+\end{equation}
+第一の写像には $\sum_i a_i[P_i]+b h^k$ を用い、
+第二の写像は局所系の拡大の類を取る。
+最後の群は $H^1(U_t,\cH)$ の中で有理係数で重み零の部分に写る元の群である。
+基底 $U_t$ を任意の非空な Zariski 開集合に替えても同じ結論が成立する。
+\end{maintheorem}
+
+\begin{maintheorem}\label{mar:thm:mw}
+三つの二次式の五様体について $0\le t\le7$ とする。
+中間 Jacobian は次元 $27$ のアーベルスキームをなし、その一般ファイバーを
+$J_{\eta_t}$ とすれば
+\[
+                 J_{\eta_t}(K_t)\ \simeq\ B_t .
+\]
+特に捩れはなく、$t\ge1$ のときは $P_i-P_1$、$2\le i\le t$ と
+$8P_1-h^3$ の Abel--Jacobi 像が整基底である。
+\end{maintheorem}
+
+\subsection{方法}
+
+線型空間を固定した式の族は線型系の積になる。
+基点が指定した線型空間以外に現れなければ、
+入射対応をベクトル束として記述することで Chow 群の生成が分かる。
+同じ議論で全空間のコホモロジーの最小の重みも抑える。
+この二つの計算を、臨界の個数で起こる次の現象に適用できるようにする。
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item 五つの型で最小次数の式の基点にもう一つの部分が現れる。
+       線型切断上の Frobenius の巡回の長さを二通り計算し、
+       残る部分の入射対応が既約であることを示す。
+       従って余分な生成元は一つの完全交叉の関係で整数上消せる。
+ \item 三つの二次式の五様体で七平面を指定すると、
+       二次式の線型系は三次元で、交叉全体が既に基点である。
+       この場合には七つの対称行列の階数で層別化し、
+       ブロック消去により余次元三までを扱う。
+\end{enumerate}
+正規関数の上界には最小の重みと Leray 濾過を使う。
+下界と整数での飽和性には、全ての線型空間を順序付けた被覆での
+分点のモノドロミー \cite[主定理 C・D]{MARHomotopy} を用いる。
+重み一に対応する場合の代数的切断との比較には
+Andr\'e \cite[Theorem~3.2.1]{MARAndre} を使う。
+この比較だけでは切断の具体的な生成元までは決まらない。
+
+\input{papers/sections/marked_families.tex}
+\input{papers/sections/marked_residual.tex}
+\input{papers/sections/marked_quadrics.tex}
+\input{papers/sections/marked_normal.tex}
+\input{papers/sections/marked_certificates.tex}
+\input{papers/common/marked-references.tex}
+\end{document}

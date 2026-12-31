@@ -1,0 +1,135 @@
+% !TEX root = ../marked-complete-intersections.tex
+\section{方程式と一点の入射対応}\label{mar:sec:families}
+
+\subsection{配置から完全交叉への射}
+
+$G=\Gr(k,V)$ とし、$G^t$ の点を $(L_1,\ldots,L_t)$ と書く。
+$P_i=\PP(L_i)$、$Z=\bigcup_i P_i$ とし、
+\[
+        I_j=\ker\left(\Sym^j V^\vee\longrightarrow
+                    \bigoplus_{i=1}^t\Sym^j L_i^\vee\right)
+\]
+と置く。各項の次元が分かるように、以下の補題で一般の配置を使えることを確かめる。
+
+\begin{lemma}\label{mar:lem:inc}
+$t\le t_0$ なら、一般の配置で $P_i$ は互いに交わらず、
+$b_j>0$ である次数の全ての制限写像は全射である。
+さらに $U_t\to G^t$ は支配的である。
+\end{lemma}
+\begin{proof}
+$t=t_0$ で確かめれば十分である。
+\textbf{制限と微分の計算}\enspace
+補題\ref{mar:lem:check-inc}で、制限写像が全射で、
+ある式の組 $(F_a)\in\bigoplus_a I_{d_a}$ について全ての $i$ で
+\begin{equation}\label{mar:eq:derivative}
+  \Hom(L_i,V/L_i)\longrightarrow\bigoplus_a\Sym^{d_a}L_i^\vee,\qquad
+  T\longmapsto\left(\left.\frac{d}{dz}
+               F_a(x+zTx)\right|_{z=0}\right)_a
+\end{equation}
+が同型となる例を与える。ここで $T$ の持上げの違いは消える。
+例は有限体上に作るが、制限が全射な開集合上では $I_j$ はベクトル束である。
+従って配置と式の組を局所的に標数零に持ち上げることができ、
+開条件は標数零でも空でない。
+
+\medskip
+\textbf{支配性}\enspace
+制限が全射な配置の上で、$P_i$ を含む式の組の入射対応は
+$\bigoplus_a I_{d_a}$ の全空間である。
+$k(N-k)=\sum_a s_{d_a}(k)$ なので、この全空間と全ての式の係数空間の次元は同じである。
+射影の微分の核は \eqref{mar:eq:derivative} の核の直和である。
+従って上の例で射影はエタールで、像は稠密である。
+また $N\ge2k$ なので互いに交わらないことも配置の空でない開条件である。
+ゆえにこの入射対応の非空開集合は $U_t$ の開集合と一致する。
+$U_t$ は連結かつ滑らかなので既約であり、結論を得る。
+\end{proof}
+
+\subsection{二つの生成の問題}
+
+滑らかな複素代数多様体 $Y$ について
+\[
+               M^i(Y)=W_iH^i(Y,\Q)
+\]
+と書く。これは最小の重みの部分である。以下の性質を使う。
+\begin{enumerate}[label=\textup{(\arabic*)}]
+ \item 非空開集合への制限は、$\CH^j$ と $M^i$ の双方で全射である。
+       前者には局所化を使い、後者には滑らかな固有のコンパクト化からの
+       像の記述 \cite[Corollaire~3.2.17]{MARDeligne} を使う。
+ \item アフィン束への引戻しはどちらも同型である。
+       特にアフィン空間の開集合の上のアフィン束と、その開集合では、
+       ともに正の次数の群が零である。
+ \item 余次元が $l$ 以上の閉部分集合を取り除いたとき、
+       $\CH^j$ と $M^{2j}$ は $j<l$ なら変わらず、
+       $j=l$ での制限の核は余次元 $l$ の既約成分の基本類で生成される。
+       コホモロジーでは台付きコホモロジーと Borel--Moore ホモロジーの双対性を使う。
+       また取り除く部分が滑らかで純余次元 $l$ のときは、
+       一般の $j$ でも制限の核はそれぞれ
+       $\CH^{j-l}$ と $M^{2j-2l}$ の Gysin 像である。
+       後者には重みの厳密性と Tate 捻りを使う。
+\end{enumerate}
+
+以下の命題では基底を空でない開集合に縮めることを許す。
+配置の各 $L_i$ に枠を加えた底変更も許す。
+この場合、$U_t$ の開集合上で枠束を自明化すれば、
+底変更は $\GL_k^t$ との積への引戻しである。
+
+\begin{proposition}\label{mar:prop:gen}
+上記の意味での基底上の普遍族の全空間を $Y$ とする。
+各型と $0\le t\le t_0$ に対して、そのような $Y$ を選び、
+$\CH^j(Y)$ と $M^{2j}(Y)$ をそれぞれ整数上と有理数上で
+\[
+       h^j \quad(0\le j<k),\qquad
+       h^k,\ [P_1],\ldots,[P_t]\quad(j=k)
+\]
+で生成できる。ここで $P_i$ は対応する部分族も表す。
+\end{proposition}
+
+\subsection{最小次数の基点}
+
+$e=\min d_a$ とし、$T_j\subset\PP(V)$ を $I_j$ の基点スキームとする。
+$j\ge e$ なら $T_j\subset T_e$ である。
+$T_e\setminus Z$ が次元 $k-2$ 以下のときをまず扱う。
+各配置の上で閉部分集合には相対的な意味を持たせる。
+必要な次元の上界が一様に成り立つ配置の開集合を使う。
+
+\begin{lemma}\label{mar:lem:small}
+一般の配置で $\dim(T_e\setminus Z)\le k-2$ なら
+命題\ref{mar:prop:gen}が成立する。
+\end{lemma}
+\begin{proof}
+配置を Grassmann 多様体のアフィン座標の積の開集合 $S$ に限る。
+補題\ref{mar:lem:inc}により、$Y$ は
+\[
+  \{(L_\bullet,F,x):L_\bullet\in S,\ F_a\in I_{d_a},\
+                   x\in\PP(V),\ F_a(x)=0\text{ for all }a\}
+\]
+の開集合に取れる。
+$x\notin T_e$ では $F_a(x)=0$ は各式につき一つの独立な条件なので、
+この部分は $S\times\PP(V)$ の開集合上のベクトル束の開集合である。
+従って両方の群はそれぞれの次数で $h$ の冪で生成される。
+
+配置と式の組を固定したとき、$X$ の次元は $2k-1$ であり、
+$T_e\setminus Z$ に入る点は次元が高々 $k-2$ である。
+よってこの部分は $Y$ で余次元が少なくとも $k+1$ である。
+$P_i$ の部分族は余次元 $k$ である。従って上の性質 (3) で結論を得る。
+\end{proof}
+
+\begin{lemma}\label{mar:lem:cuts}
+五次三様体の $t\le20$ と、他の六型の $t<t_0$ で、
+一般の配置は補題\ref{mar:lem:small}の仮定を満たす。
+また $(2,4)$ の $t=6$ と $(2,2,3)$ の $t=8$ では
+$\dim(T_3\setminus Z)\le k-2$ となる。
+\end{lemma}
+\begin{proof}
+補題\ref{mar:lem:check-cut}で、上記の各範囲の最大の $t$ について、
+余次元 $k-1$ の線型空間との交わりが、$P_i$ との交点の
+$t$ 点だけからなる被約スキームであることを確かめる。
+このような切断を一つ持つ基点スキームについて、
+各交点での接空間の次元は高々 $k-1$ である。
+従って基点スキームはそこで滑らかで、そこを通る成分は $P_i$ だけである。
+次元 $k-1$ 以上の成分はこの切断と必ず交わるので、
+これで指定した $P_i$ 以外のそのような成分がないことが分かる。
+
+$t$ を減らすと基点は小さくなる。制限の全射性から、
+指定を外した各 $P_i$ はもはや基点に含まれない。
+一般の少数の線型空間に一般の残りの線型空間を追加して議論すればよい。
+\end{proof}
