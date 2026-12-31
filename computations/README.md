@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-30 / v120。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v121。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -130,6 +130,8 @@ python3 computations/verify_diagonal_k3.py
 
 [verify_fourfold_degree.py](verify_fourfold_degree.py) は第一論文 §15 の計算。標準ライブラリの有理数演算で、旗と完全二次曲線の2,880固定点について、射影束と例外因子で直接局所化した寄与を二つの留数和を取った式と照合する。別の六重みでも表の各項と一般次数24,555を再計算する。幾何学的な帰着、境界の解消と極限の正当化は原稿にある。`--hyperplanes` を加えると[七変数の超平面切断](../notes/polar-fivefold.md)で用いる追加の20,160固定点と別の七重みによる表の一致も確認する。接超平面での補正を含めた一般次数は求めていない。
 
+[verify_polar_ideals.py](verify_polar_ideals.py) は第一論文 §16 の検算。SymPy で行列式と立方の係数を展開し、跡を消した二次・三次の恒等式、階数一と二、重み付きブローアップ後の局所表示を比較する。
+
 [verify_polar_ranks.py](verify_polar_ranks.py) は[七変数の四項の分解](../notes/polar-ranks.md)に使う計算。標準ライブラリで Aronhold の交代式の係数、長さ三以下の入射の Euler 数を二組の重みで計算し、外側の四条件を外した対照計算も行う。B₃ だけを求める。一般次数そのものの計算は未完。
 
 [verify_polar_marginals.py](verify_polar_marginals.py) は[二つの条件の個別の積分](../notes/polar-localization.md)の計算。標準ライブラリで動き、旗と二次曲線の列挙には `verify_fourfold_degree.py` を使う。二組の七重みと旗の取り方による恒等式を比較する。補正前の値から七変数の一般次数を結論しない。
@@ -163,6 +165,7 @@ python3 computations/verify_polar_degree.py
 python3 computations/verify_polar_pencil.py
 python3 computations/verify_polar_critical.py
 python3 computations/verify_fourfold_degree.py
+python3 computations/verify_polar_ideals.py
 python3 computations/verify_polar_ranks.py
 python3 computations/verify_polar_marginals.py
 python3 computations/verify_cubic_orbit_generator.py

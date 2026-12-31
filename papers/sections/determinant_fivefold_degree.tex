@@ -1,0 +1,235 @@
+% !TEX root = ../veronese-smoothing.tex
+\section{七変数での旗と基点の局所方程式}
+\label{dsm:sec:fivefold-degree}
+
+七変数では二次式 $\Psi$ と立方 $Z^3$ が同じ三次式 $F$ と対をなす。
+それぞれについての Euler 数を求めても、二条件が同時に成り立つ部分の
+Euler 数は得られない。ここでは初めの二行二列を全ての合同変換で割る前に
+一次元の部分空間を指定する。この選択により、二次式の階数を制限せずに
+コンパクトな空間の上で二条件を一つの線型系にまとめられる。
+
+\paragraph{張る条件の使い方}
+七次元空間 $T$ 上の一般の三次式を $F$ とする。$K\subset T$ を
+$k$ 次元部分空間とし、$1\le k\le6$ とする。
+$K$ の六つの元 $A,B,C,U,V,Z$ を次の順で選ぶ。
+\begin{enumerate}
+\item $A\ne0$ とし、その張る直線を取る。
+\item $q=AC-B^2\ne0$ とする。行列
+$\left(\begin{smallmatrix}A&B\\ B&C\end{smallmatrix}\right)$ に
+下三角行列による合同変換を施して同一視する。
+$A$ を固定した後、$B$ の $A$ 成分を零にできる。
+残るのは $B\in K/\langle A\rangle$、$C\in K$ の重み $1,2$ の射影化である。
+\item $(U,V)$ を
+$\mathcal V_K=(K\oplus K)/\langle(A,B),(B,C)\rangle$ で取り、
+$(U,V)$ と $Z\in K$ を合わせて重み $3,2$ で射影化する。
+二つの列は $q\ne0$ により一次独立である。
+\end{enumerate}
+この塔を $\mathcal T_k$ と書き、底 $\Gr(k,T)$ も動かす。
+射影化では有限安定化群を残し、Euler 数を取るときは各点に
+有効な安定化群の位数の逆数を掛ける。これはある重み $d$ の成分を
+一にした座標域で、有限被覆上の Euler 数を $d$ で割る規則である。
+
+実際、三行三列の下三角行列による合同変換で、
+左上のブロックを $g$、第三対角成分を $\alpha$ とする。
+$Z$ の倍率 $\beta$ は $\beta^3=(\alpha\det g)^2$ を満たす。
+従って $\alpha=\delta^3/\det g,\ \beta=\delta^2$ と一意に書ける。
+$A$ の代表を固定したときに残る第一対角成分の符号は、
+全体の核 $\{\pm I\}$ を使って正とする。
+第二対角成分を $l$ とすると
+\[
+ (B,C,U,V,Z)\longmapsto
+ (lB,l^2 C,\delta^3 l^{-1}U,\delta^3V,\delta^2 Z).
+\]
+非対角の三成分に対応する商は上記の $B$ の代表の選択と
+$\mathcal V_K$ への射影である。これで局所表示の間の同一視も定まる。
+ここでいう有効性は全体の核を除いたことを指し、
+個々の層でさらに核を除く操作はしない。
+
+$\Psi=AV^2-2BUV+CU^2$ と置く。
+$\mathcal T_k$ 上の次の部分の重み付き Euler 数を $M_k$ とする。
+\begin{equation}\label{dsm:eq:seven-conditions}
+ F(qK)=0,\qquad F(qT)\ne0,\qquad F(\Psi-Z^3)\ne0.
+\end{equation}
+$\Psi-Z^3\bmod qK$ は尺度を除いて同一視と両立する。
+
+\begin{proposition}\label{dsm:prop:seven-flag}
+\[
+                         6d_7=-\sum_{k=1}^6(-1)^{6-k}M_k .
+\]
+\end{proposition}
+\begin{proof}
+補題\ref{dsm:lem:critical-orbit}の七変数の軌道で完全旗を指定する。
+三行三列の合同変換の群と立方の倍率の組を下三角の部分群で割った
+ファイバーは完全旗多様体であり、Euler 数は六である。
+立方の係数は $Z$ の定数倍で一にしてよい。
+従って $A,B,C,U,V,Z,W$ が基底をなす範囲で
+$F(qW-\Psi+Z^3)\ne0$ を積分すれば $6d_7$ を得る。
+軌道の次元は偶数である。ここでは核を除いた安定化群は自明である。
+
+初めの六成分が張る超平面を $H$ とすると、$W$ についての積分は
+補題\ref{dsm:lem:frame-euler}と同じ二超平面の計算により、
+$H=\ker F(q\cdot)$ かつ $F(\Psi-Z^3)\ne0$ のときだけ $-1$ である。
+そこで $F(qT)\ne0$ の下で、六成分を含み $H$ に含まれる $K$ を動かす。
+六成分が張る空間の次元を $j$ とすると $j\ge1$ であり、各 $k$ での
+選択の Euler 数は $\binom{6-j}{k-j}$ である。
+商の取り方と安定化群は $K$ に依存しない。
+交代和が $j=6$ だけを残すので、$A,B,C$ の独立性を外してもよい。
+この点が二次式の退化に別の境界を設けずに済む理由である。
+\end{proof}
+
+\paragraph{基点で第三対角成分を戻す}
+$\mathcal T_k$ 上で $\Psi-Z^3\bmod qK$ の係数イデアルを考える。
+これを局所的に調べる間だけ $W\in K$ も変数に加え、
+\begin{equation}\label{dsm:eq:symmetric-cube}
+             \det M+Z^3,\qquad M=\begin{pmatrix}A&B&U\\B&C&V\\U&V&W\end{pmatrix}
+\end{equation}
+の全ての係数を取る。$W\mapsto qW$ は単射であるから、
+基点では $W$ は一意であり、加えたイデアルは元のイデアルに
+独立な一次座標 $k$ 個を加えたものになる。
+下三角群で割る前の座標を用いても、滑らかな変数が増えるだけである。
+以下、線型形式や高次の式をイデアルの生成元に書いたときは
+その全係数を取る。特に $Y^2$ は $Y$ の全成分の二次積を表す。
+
+\begin{lemma}\label{dsm:lem:seven-cube}
+$Z\ne0$ のとき $K=\langle Z\rangle\oplus J$ と分ける。
+\eqref{dsm:eq:symmetric-cube} のイデアルは、独立な一次座標 $k$ 個と、
+次の行列の二次式 $Q$ と三次式 $G$ の係数からなる。
+\[
+ X=\begin{pmatrix} h&a&b\\c&-2h&a\\d&c&h\end{pmatrix},\qquad
+ Q=3h^2+2ac+bd,\qquad
+ G=-2h^3-2ach+a^2d+bc^2+2bhd .
+\]
+ここで $h,a,b,c,d\in J$ とする。表示はエタール局所的であり、
+残りの変数は自由である。
+\end{lemma}
+\begin{proof}
+$M=Z M_0+M_1$ と書く。$Z^3$ の係数は $\det M_0+1$ だから
+$M_0$ は可逆で、この一式を座標にできる。$Z^2J$ の係数は
+$M_0^{-1}M_1$ の跡で独立に指定できる。
+跡を消し、$M_0$ の双線型形式を反対角の三成分が一の標準形に取ると、
+自己共役な跡零の行列が上の $X$ になる。
+残る二式は $\operatorname{tr}(X^2)/2$ と $\det X$ である。
+\end{proof}
+
+\begin{lemma}\label{dsm:lem:seven-zero}
+$Z=0$ で、合同変換後の $M$ がある点で
+$\left(\begin{smallmatrix}P&X&U\\ X&0&0\\ U&0&0\end{smallmatrix}\right)$
+となり $X,U$ が一次独立とする。その近くで
+\eqref{dsm:eq:symmetric-cube} のイデアルは $3k-2$ 個の独立な一次座標と
+\[
+                               Y^2(x,u,Y)
+\]
+で与えられる。ここで $x,u$ はスカラーで、$Y$ は $X,U$ の補空間の元である。
+\end{lemma}
+\begin{proof}
+補空間を $J$ とする。第一行に下の二行の倍数を加え、対応する列操作も行い
+$P\in J$ とする。右下の二行二列を
+$\left(\begin{smallmatrix}R&V\\V&W\end{smallmatrix}\right)$ として、
+第二、第三行に第一行の倍数を加える操作で $V\in J$ とする。
+基点で前の二操作は $P$ を $2X,2U$ だけ動かし $V$ を動かさず、
+後の二操作は $V$ を $U,X$ だけ動かす。従って四条件を同時に課せる。
+これらの操作は行列式一である。
+
+$Z=xX+uU+Y$ と置く。$X,U$ を合わせて二個以上含む単項式の係数
+$4+3(k-2)$ 個を消す。$X,U$ だけの項から $R,W$ の各二成分が、
+残りから $R,W,V$ の $J$ 成分が一意に決まり、
+\[
+ \begin{aligned}
+ W&=x^3X+3x^2uU+3x^2Y+3x^4u^2P,\\
+ R&=u^3U+3xu^2X+3u^2Y+3x^2u^4P,\\
+ V&=-3xuY-5x^3u^3P
+ \end{aligned}
+\]
+となる。すると $-\det M-Z^3$ は
+\[
+               (Y+2Pu^2x^2)^2(4Pu^2x^2-3uU-3xX-Y)
+\]
+である。$Y+2Pu^2x^2$ を新しい $Y$ に取り、まず $X,U$ を一個含む
+係数を使えば主張の積イデアルが得られる。
+\end{proof}
+\paragraph{二次と三次の次数差}
+補題\ref{dsm:lem:seven-cube}で $X=0$ をブローアップすると、
+二次の共通因子を除いたイデアルは $(Q,sG)$ となる。$s$ は例外因子の方程式である。
+以下では $s=1$ も許す。$X$ のある係数が冪零で非零の場合、
+その階数は一または二である。両者を次のように扱う。
+
+\begin{lemma}\label{dsm:lem:seven-nilpotent}
+$J$ の一つの基底成分で $X$ の係数が、階数二の場合は $a$ だけが一、
+階数一の場合は $b$ だけが一の行列であるとする。
+この成分を除く補空間を $J'$ とする。
+\begin{enumerate}
+\item 階数二では $(Q,sG)$ は $\dim J$ 個の独立な一次座標と
+\[
+                  (3H^2+BD,\ sD,\ s d_0)
+\]
+からなる。$B,H,D\in J'$、$d_0$ はスカラーである。
+\item 階数一では $\dim J$ 個の独立な一次座標を除くと、
+$A,H,C\in J'$ と二つのスカラー $p,r$ に関する
+\[
+                 (2AC+3H^2,\ sG_0,sG_1,sG_2,sG_3)
+\]
+となる。$G_i$ は次式の $b^{3-i}$ の係数である。
+\begin{equation}\label{dsm:eq:seven-quartic}
+ -8h^3-6ach+a^2d+bc^2,\qquad
+ \begin{cases}
+ a=A,\quad h=p b+H,\quad c=r b+C,\\
+ d=-3p^2 b-6pH-2rA .
+ \end{cases}
+\end{equation}
+$A,H,C,p,r$ に重み $1,2,3,2,3$ を付けると、最初の式は重み四、
+四つの $G_i$ は全て重み六である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+反対角の形式を保つ特殊直交群の共役作用を使う。
+上、下の隣接二成分にそれぞれ $1,-1$ を置いた二つの無限小変換の交換子を
+取れば、$a$ が一のときは $b,h$ の指定成分、$b$ が一のときは $a$ の指定成分
+を消せることが分かる。従ってこれらの条件を課した切片と自由変数に分けられる。
+
+階数二では $a$ 自身を最初の基底ベクトルとし、
+$b=B,h=H,c=c_0a+C,d=d_0a+D$ と書く。
+$Q$ のうち $a$ を含む項から $c_0,C$ を消せる。
+残りは $3H^2+BD$ である。$G$ の $a^3,a^2 J'$ の項から $d_0,D$ を得る。
+これらを零とすると $c=0$ で、残る三次は $H^2$ の倍数である。
+ゆえに $G$ 全体に $s$ を掛けても記載のイデアルになる。
+
+階数一では $b$ 自身を最初の基底ベクトルに取る。
+$Q$ の $b$ を含む部分が $d$ を一意に決め、
+$G-2hQ$ に代入すると \eqref{dsm:eq:seven-quartic} となる。
+\end{proof}
+
+\begin{lemma}\label{dsm:lem:seven-weighted}
+階数一の後者の五組の変数を記載の重みでブローアップする。
+その座標域で例外変数を $v$ とすると、共通の $v^4$ を除いた式では
+$s$ を $t=s v^2$ に置き換えればよい。
+\begin{enumerate}
+\item $A$ の一成分が一の座標域では $\dim J'$ 個の独立な一次座標を除いて
+\[
+                         (Y^2,\ t r',\ t P^2,\ t P Y)
+\]
+となる。$Y$ は $J'$ からもう一成分除いた空間の元、$r',P$ はスカラーである。
+最後の組 $t P Y$ は整閉包を変えずに省ける。
+\item $A=H=C=0$ 上の重み付き射影直線 $[p:r]$ で全ての $G_i$ が
+零になるのは $r^2=8p^3$ の一点である。そこでのイデアルは
+\[
+                         (3Y^2+2AD,\ tD,\ t r')
+\]
+となる。ここで $Y,D\in J'$ である。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+一つ目では $A$ を基底に含めて $H=yA+Y$ と置く。
+二次式のうち $A$ を含む項で $C$ を消すと
+$C=-3y^2A/2-3yY$ であり、残りは $Y^2$ となる。
+三次の $A^3$ の係数を $-2$ で割って $r'=r+3py-y^3/2$ とする。
+$r'=0$ で $P=p-y^2/2$ と書けば、$bA^2$ と $A^2Y$ の項は
+$-3P^2 bA^2,-6P A^2Y$、その他の項も $(P^2,PY,Y^2)$ に入る。
+$(tP Y_j)^2$ は $(tP^2,Y_j^2)^2$ に入る。
+
+二つ目では $G_0=r^2-8p^3$ である。
+$p=1/2$ の座標域で $r=1$ の点を取り、$r'=r-1$ とする。
+$r'=0$ で $Y=H+A,\ D=C-3H-3A/2$ と置けば
+$2AC+3H^2=3Y^2+2AD$ であり、$G_1=2D$ となる。
+さらに $D=0$ で \eqref{dsm:eq:seven-quartic} は
+$-Y^2(-6A+8Y+3b)$ となる。これでイデアルの両包含が従う。
+\end{proof}
