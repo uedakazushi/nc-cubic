@@ -1,0 +1,112 @@
+% !TEX root = ../cubic-torelli.tex
+\subsection{二次式の部分空間での対称性}\label{ct:sub:part-symmetry}
+
+$I_2$ の基底に関する $S$ 上の Koszul ホモロジーを $H_i(I_2;S)$ と書く。
+一次の項は $I_2\otimes S(-2)$ であり、添字に使う次数にはこの二も含める。
+基底の選択にはよらない。
+
+\begin{theorem}\label{ct:thm:seven-syzygies}
+前の小節の仮定で $\dim R_2\le7$ ならば
+\[
+                         H_1(I_2;S)_j=0\qquad(j\ge8).
+\]
+\end{theorem}
+\begin{proof}
+\textbf{三次の積に現れない二次式を除く。}\enspace
+$s<t$ とする。$T$ を消す $q\in S_2$ で $q\notin I_2$ となるものを取る。
+このとき $qV\subset I$ である。実際、全ての $F\in L$ に対して
+$q$ がその一次の微分を消すからである。
+$I'_2=I_2+\C q$ への変更は $R_3$ 以上を変えない。
+この操作で、$j\ge8$ について
+\[
+                   H_1(I_2;S)_j\longrightarrow H_1(I'_2;S)_j
+\]
+が単射であることを示す。
+
+Koszul 複体に一つ生成元を加えたときの完全列より、核は
+$q H_1(I_2;S)_{j-2}$ である。
+$H_1(I_2;S)$ は $R$ 加群であり、生成次数が五以下ならば、
+$j-2\ge6$ と $qV\subset I$ よりこの核は消える。
+必要な生成次数の上界を確かめる。
+第一の Koszul ホモロジーは $I_2$ の関係加群の商であり、
+関係加群の最小生成元の空間は $\Tor^S_2(R,\C)$ である。
+定理\ref{ct:thm:smallquadrics}により $R_5=0$ なので、
+$V$ の Koszul 複体を用いればこの $\Tor_2$ は七次以上で零である。
+六次では
+\[
+      \bigwedge^3 V\otimes R_3\longrightarrow \bigwedge^2 V\otimes R_4
+\]
+の余核に等しい。今は $s<t\le7$ なので $\dim R_4\le1$ である。
+$R_4^\vee=\C H$ なら、双対写像で $\omega\otimes H$ が零になるためには、
+$H$ の三次の微分で得る全ての一次式と $\omega\in\bigwedge^2 V^\vee$
+との外積が零でなければならない。
+この一次式の空間は少なくとも四次元だから $\omega=0$ である。
+従って六次の $\Tor_2$ も零であり、単射性が従う。
+
+\medskip
+\textbf{変数の個数を減らす。}\enspace
+この操作を繰り返し $t=s$ としてよい。
+定理\ref{ct:thm:smallquadrics}により $R_2^\vee=T$ の全ての二次式は
+$m\le7$ 個の共通の変数で書ける。
+従って $V=U_0\oplus W$、$\dim U_0=m$ と分けて
+\[
+                I_2=J_2\oplus WV,\qquad J_2\subset\Sym^2 U_0
+\]
+となる。$J_2$ は $U_0$ の変数で基点を持たない。
+ここでは $WV$ の基底に $W$ の文字を含む二次単項式を取る。
+
+$W$ の文字の個数で次数を付ける。
+全次数 $j\ge8$ の関係で $W$ の次数が正なら、
+$J_2$ の各生成元に掛かる係数の単項式は $WV$ の基底の一つで割り切れる。
+従って二つの生成元の交換である Koszul 境界を引いて
+$WV$ の単項式だけの関係にできる。
+これらの単項式の関係は三次の関係で生成される。
+実際、積が同じ単項式になる項を集めると二項の差に分かれる。
+二つの二次因子に共通の文字がなければ、それぞれから一文字ずつ選び
+$W$ の文字を含む第三の二次因子を作り、これを経由して交換すればよい。
+三次の関係の係数の次数は $j-3\ge5$ で、その次数の $R$ は零である。
+よって $W$ の次数が正の関係は全て境界となる。
+
+\medskip
+\textbf{七変数以下での消滅。}\enspace
+残る $W$ の次数が零の部分では $J_2$ と $\Sym U_0$ だけを考えればよい。
+$J_2$ の中から $m$ 本の正則列を選び、
+その完全交叉を $C$、残りの二次式の張る部分空間を $E\subset C_2$ とする。
+正則列の Koszul 分解を先に取れば、
+$H_1(J_2;\Sym U_0)=H_1(E;C)$ である。
+$m\le5$ なら $C_{j-2}=0$ から従う。
+$m=6,7$ では完全対で双対に移すと、一次のサイクルの条件は
+\[
+           f:E\to C_{m-j+2},\qquad
+                   a f(b)=b f(a)\quad(a,b\in E)
+\]
+となる。ここで $\dim E\ge\binom m2-7$ である。
+行き先が零または零次のときは $\dim E\ge2$ より非零解はない。
+一次になるのは $m=7,\ j=8$ のときだけで、$\dim E\ge14$ である。
+$f(b)\ne0$ とすると、$\ker f$ は少なくとも七次元あり、
+$f(b)$ により消える。しかし一次式 $l\ne0$ を掛けて消える $C_2$ の部分は
+$(C/(l))_5$ の双対で、六変数の完全交叉による上界は六である。
+この矛盾で証明が終わる。
+\end{proof}
+
+\begin{corollary}\label{ct:cor:part-symmetry}
+$A$ を $N$ 変数の二次完全交叉、$E\subset A_2$ を余次元七以下の
+線型部分空間とする。$0\le i\le N-8$ なら乗法による写像
+\[
+ A_i\ \longrightarrow\
+    \{f:E\to A_{i+2}\text{ 線型}:\ a f(b)=b f(a)\quad(a,b\in E)\}
+\]
+は同型である。
+\end{corollary}
+\begin{proof}
+$E$ の $S_2$ での逆像を $I_2$ とする。
+$A$ の定義式の正則列を先に取れば、
+$H_1(E;A)_{N-i}=H_1(I_2;S)_{N-i}=0$ である。
+完全対で双対化すると
+\[
+   A_i\longrightarrow E^\vee\otimes A_{i+2}
+         \longrightarrow\bigwedge^2 E^\vee\otimes A_{i+4}
+\]
+の中央での完全性を得る。左の核は $(A/(E))_{N-i}$ の双対であり、
+これも定理\ref{ct:thm:smallquadrics}で零になる。
+\end{proof}

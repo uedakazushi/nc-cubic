@@ -1,6 +1,6 @@
 # 現行研究ノート — 入口
 
-2026-12-31 / v181。[研究方針](../00_research_plan.md) を最初に読む。
+2026-12-31 / v182。[研究方針](../00_research_plan.md) を最初に読む。
 
 旧全称予想は否定されている。現在の中心課題は可換実現可能なクラスの特徴付け、実現 locus、実比較核の構成である。第一論文は [veronese-smoothing.tex](../papers/veronese-smoothing.tex) に置く。原稿の主張と、実行した検算・独立読解の範囲は [検証範囲](validation.md) を参照する。
 
@@ -16,7 +16,7 @@
 | [torelli-calabi-yau.md](torelli-calabi-yau.md) | 五次三様体と五変数の四次完全交叉、長さを制限した Hodge 写像、Calabi–Yau 超曲面での同値の作用 |
 | [torelli-spectrum.md](torelli-spectrum.md) | 三次七様体の復元、包含行列の特異値と等号、九変数の導分と濾過、Lin–Zhang の問1.6、開条件と全点への移行 |
 | [torelli-weights.md](torelli-weights.md) | エタール性の範囲全体での完全交叉と同型の復元、一次式を取り戻す線型方程式、表示の半安定な極限、純冪での三元集合、指数に上限のある単項式の倍元、五次以上の二項係数の比と重みの分類 |
-| [torelli-bilinear.md](torelli-bilinear.md) | 十二変数の二つの表示に共通の乗法の核、十三・十四変数での比較、次数ごとの増大、双線型関係の次元の下界、階数二からの持上げ |
+| [torelli-bilinear.md](torelli-bilinear.md) | 九変数での二本の一次式と二次式の部分空間の対称性、十二変数の二つの表示に共通の乗法の核、十三・十四変数での比較、次数ごとの増大、双線型関係の次元の下界、階数二からの持上げ |
 | [torelli-unmarked.md](torelli-unmarked.md) | 次数と変数数を指定しない次数付き行列因子化の分類、一般型での真の約数、二重被覆の対合、四次 K3 曲面と三次四様体 |
 | [cubic-torelli.md](cubic-torelli.md) | 回転付き同値の整格子への作用、分離和での符号、Hodge 等長群、同値核の族から得る射影同型、原始整格子と符号、二つの双対での剰余次数の復元、四次の小行列式、無限小 Hodge 変動の端の一つまたは二つの乗法、Veronese 部分環の Hochschild コホモロジー、入射対応、任意の同型の持上げ、完全旗による分離性と表示数の変化、三因子の交換と純冪からの一次の変化、二段の消去、一次式の交換と対称性による下限の改善、十五・十六変数の三次式の消去と群の指標、三次での別証明、Torelli の三条件、行列式の境界への延長 |
 | [publication-plan.md](publication-plan.md) | 第一論文の論理依存、公表前の判定、同時平滑化と極限周期の試案、関連研究との分担 |

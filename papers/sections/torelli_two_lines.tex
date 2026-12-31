@@ -1,0 +1,128 @@
+% !TEX root = ../cubic-torelli.tex
+\subsection{二本の一次式での判定}\label{ct:sub:two-lines}
+
+再び $A,A'$ を九変数の二次完全交叉とし、
+$\phi:A^{(3)}\to(A')^{(3)}$ を次数付き同型とする。
+$V=A_1,\ V'=A'_1$ と書く。
+独立な一次式の列 $x=(x_1,\ldots,x_r)$ と $y=(y_1,\ldots,y_r)$ を
+それぞれ $V,V'$ に取り、次の部分空間を比較する。
+\[
+ \begin{split}
+   G_x&=\{(\phi(x_1u),\ldots,\phi(x_ru)):u\in A_2\},\\
+   G'_y&=\{(y_1v,\ldots,y_rv):v\in A'_2\}
+                         \qquad\subset (A'_3)^{\oplus r}.
+ \end{split}
+\]
+いずれも次元は高々三十六である。
+
+\begin{theorem}\label{ct:thm:two-lines}
+$2\le r\le9$、$(A'/(y_1,\ldots,y_r))_4=0$ とする。
+次の二条件は同値である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\phi$ は $A$ から $A'$ への同型に持ち上がり、
+その持上げは、ある一つの $c\ne0$ により各 $x_j$ を $c y_j$ に移す。
+\item $\dim(G_x\cap G'_y)\ge29$ である。
+\end{enumerate}
+このとき $G_x=G'_y$ は三十六次元である。
+$r=2$ ではさらに次の一つの関係がこれらと同値である。
+\begin{equation}\label{ct:eq:two-lines}
+                y_2\phi(x_1u)=y_1\phi(x_2u)\qquad(u\in A_2).
+\end{equation}
+\end{theorem}
+
+例えば $r\ge6$ では商の四次に関する仮定は自動的である。
+残る変数が高々三個であり、二次の完全交叉の商だからである。
+$r=2$ のとき、式\eqref{ct:eq:two-lines}は
+$V\otimes V'$ 上の線型方程式の核に
+$x_1\otimes y_2-x_2\otimes y_1$ があるという条件である。
+命題\ref{ct:prop:linear-lift}の方程式では初めから
+全ての一次式の対について同時に解くが、ここでは一つの対から出発できる。
+
+\begin{proof}
+商の四次の消滅を完全対で読むと、全ての $y_j$ によって消える元は
+$A'$ の五次以下で零である。
+従って $G'_y$ は三十六次元であり、\textup{(i)} なら $G_x=G'_y$ である。
+
+\textbf{二次式の部分空間での比較。}\enspace
+\textup{(ii)} を仮定する。
+交わりを定める二次式を $E\subset A'_2$ とし、
+線型写像 $p:E\to A_2$ を
+\[
+                  \phi(x_j p(a))=y_j a\qquad(a\in E,\ 1\le j\le r)
+\]
+となるように選ぶ。これは $A_2\to G_x$ の線型切断を使えばよい。
+$p$ は単射である。$z\in V$ に対して $f_z(a)=\phi(zp(a))$ と書く。
+$A$ で積の順序を入れ替えれば
+\[
+             y_j\bigl(a f_z(b)-b f_z(a)\bigr)=0
+                          \qquad(a,b\in E,\ 1\le j\le r)
+\]
+となる。括弧は五次であるから零である。
+$E$ の余次元は七以下なので、系\ref{ct:cor:part-symmetry}より
+線型写像 $g:V\to V'$ が一意に定まり、
+\[
+                 \phi(zp(a))=g(z)a,\qquad g(x_j)=y_j
+\]
+となる。
+
+\textbf{全ての二次式への拡張。}\enspace
+$u\in A_2$ を任意に取って再び交換すれば
+\[
+      a\bigl(y_j\phi(z u)-g(z)\phi(x_j u)\bigr)=0\qquad(a\in E)
+\]
+となる。括弧は四次であり、$E$ による零化空間は
+$(A'/(E))_5$ の双対なので定理\ref{ct:thm:smallquadrics}で零である。
+従って $z,w\in V$ に対し
+\[
+        y_j\bigl(g(w)\phi(zu)-g(z)\phi(wu)\bigr)=0\qquad(1\le j\le r)
+\]
+を得る。今度は $y_j$ を全て使って括弧を消す。
+非零写像 $g$ が命題\ref{ct:prop:linear-lift}の方程式を満たすので、
+その定数倍が $\phi$ の持上げとなる。これで \textup{(i)} が従う。
+
+\textbf{二本の場合。}\enspace
+$r=2$ で式\eqref{ct:eq:two-lines}を仮定する。
+$G_x$ と $G'_y$ はともに
+\[
+           (A'_3)^2\longrightarrow A'_4,\qquad
+                           (a,b)\longmapsto y_2a-y_1b
+\]
+の核に入る。この写像は仮定より全射なので核の次元は
+$2\cdot84-126=42$ である。
+他方、$A_2\to G_x$ の核は $(A/(x_1,x_2))_7$ の双対で、
+七変数の二次完全交叉で評価すれば高々一次元である。
+従って
+\[
+                  \dim(G_x\cap G'_y)\ge35+36-42=29
+\]
+となる。逆に \textup{(i)} なら式\eqref{ct:eq:two-lines}は明らかである。
+\end{proof}
+
+この結果から、持ち上がらない同型については、商の四次が消えるどの二本に対しても
+式\eqref{ct:eq:two-lines}が成り立たない。
+そのような二本の探索は、同型を持ち上げるための十分条件を調べるものである。
+全ての同型についてこの探索が成功するとは主張しない。
+
+\begin{example}\label{ct:ex:plane}
+二本の場合に商の四次が消える開条件は、滑らかな三次式の勾配に限っても空ではない。
+七変数 $z_1,\ldots,z_7$ について $z_i z_j$ を $ij$ と略記し、
+\[
+       p=12+34+56,\qquad q=57+67+47+36
+\]
+とする。$z_i^2=0$ とした環で、$p$ に全ての二元集合を掛け、
+次に $q$ に
+\[
+                        37,\ 45,\ 46,\ 47,\ 56,\ 57,\ 67
+\]
+を除く全ての二元集合を掛けると、四次の基底を得る。
+実際、二元集合・四元集合をともに辞書式順序で並べ、
+行を積、列を四元集合とした零一行列の行列式は $-16$ となる。
+各行の一の位置は、掛ける二元集合と交わらない各項との和集合である。
+従って
+\[
+             \sum_{i=1}^7 z_i^3+y_1^3+y_2^3+\lambda(y_1p+y_2q)
+\]
+の勾配の系について、$\lambda\ne0$ で $y_1,y_2$ を零とすれば
+商の四次が消える。滑らかさは $\lambda=0$ で成り立つので一般の $\lambda$ で成り立つ。
+この例での計算は定理\ref{ct:thm:two-lines}の証明には使わない。
+\end{example}
