@@ -8,21 +8,24 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v128}
+\date{2026年12月31日・研究稿 v129}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
 \begin{abstract}
 $N$ 変数の $d-1$ 次式 $N$ 本で定義される Artin 完全交叉を考える。
 $d\ge3$、$N(d-2)>d^2+5d-2$ なら、次数が $d$ の倍数の部分だけを
-残した環の同型類から、元の環の同型類を復元できることを示す。さらに部分環の任意の次数付き同型は、
+残した環の同型類から、元の環の同型類を復元できることを示す。
+四次から八次にはさらに低い変数数で同じ結果を得る。
+部分環の任意の次数付き同型は、
 $\mu_d$ による一次式の一斉スカラー倍を除いて一意に元の環の同型に持ち上がる。
-部分環の Hochschild コホモロジーの一つの積から、
+部分環の Hochschild コホモロジーの積から、
 関係式の線型系の特異点と式の入射対応をスキームとして取り出す。
 比較に必要な内部次数は、剰余次数ごとの加群と対角の自由分解で評価する。
 $d\mid N$ のとき、この範囲で滑らかな複素 $d$ 次超曲面は
 原始コホモロジーの無限小 Hodge 変動から、また回転を指定しない
 Kuznetsov 成分から、射影同型を除いて復元できる。
+特に $N=md$、$d\ge6$、$m\ge2$ の全てを含む。
 非常に一般のものは原始有理 Hodge 構造だけで決まる。
 \end{abstract}
 
@@ -40,10 +43,17 @@ Artin Gorenstein 環である。$B$ は $B_1$ で生成される。
 $B$ のみを与えたとき、$V$ や $Q$ は指定されていない。
 
 \begin{theorem}[完全交叉の復元]\label{ct:thm:algebra}
+次の条件のいずれかを仮定する。
 \begin{equation}\label{ct:eq:range}
                          N(d-2)>d^2+5d-2
 \end{equation}
-とする。上の形の二つの環 $A,A'$ について
+\begin{equation}\label{ct:eq:short}
+ \begin{array}{c|ccccc}
+ d&4&5&6&7&8\\ \hline
+ N\text{ の下限}&14&13&12&13&12
+ \end{array}
+\end{equation}
+上の形の二つの環 $A,A'$ について
 $A^{(d)}\simeq (A')^{(d)}$ なら $A\simeq A'$ である。
 いずれも次数付き環としての同型を考える。
 \end{theorem}
@@ -58,7 +68,7 @@ $A^{(d)}\simeq (A')^{(d)}$ なら $A\simeq A'$ である。
 \end{theorem}
 
 \begin{theorem}[超曲面の復元]\label{ct:thm:torelli}
-\eqref{ct:eq:range}を仮定し、$N=md$ とする。
+定理\ref{ct:thm:algebra}の数値条件を仮定し、$N=md$ とする。
 $X,Y\subset\PP^{N-1}$ を滑らかな複素 $d$ 次超曲面とする。
 次の各条件の下で $X$ と $Y$ は射影同型である。
 \begin{enumerate}[label=\textup{(\roman*)}]
@@ -75,9 +85,9 @@ $X,Y\subset\PP^{N-1}$ を滑らかな複素 $d$ 次超曲面とする。
 \eqref{ct:eq:range}は $N>d+7+12/(d-2)$ と同値である。
 超曲面の定理での $m$ の範囲は次の通りである。
 \[
-\begin{array}{c|cccccc}
- d&3&4&5&6&7,8&\ge9\\ \hline
- m\text{ の下限}&8&5&4&3&3&2
+\begin{array}{c|cccc}
+ d&3&4&5&\ge6\\ \hline
+ m\text{ の下限}&8&4&3&2
 \end{array}
 \]
 例えば三次では最初の定理は $N\ge23$、超曲面の定理は $3\mid N$ かつ
@@ -107,7 +117,7 @@ Voisin は十分大きい次数で一般 Torelli を、Lin--Zhang
 \paragraph{方法}
 $B$ を通常の結合代数としてもう一度 Hochschild コホモロジーを取る。
 内部次数は $A$ のものに揃え、$B_j$ の元には $dj$ を与える。
-用いるのは次の一つのカップ積である。
+\eqref{ct:eq:range} の下で同型類の復元に用いるのは次の一つのカップ積である。
 \begin{equation}\label{ct:eq:maincup}
  \HH^{2d-2}(B)_{2d-d^2}\otimes\HH^{6}(B)_{-2d}
                 \longrightarrow\HH^{2d+4}(B)_{-d^2}.
@@ -127,11 +137,19 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 系\ref{ct:cor:open}では、これらの部分環が次数付き可換代数のモジュライの
 滑らかな開部分をなすことを示す。
 
+\eqref{ct:eq:short} への拡張では、低い余鎖次数で得られる関係から
+入射対応を定める積の核を復元する。
+二因子の積に第三の因子を加え、因子の交換を済ませてから第三の因子を消去する。
+この消去には、一般の一つの式の Jacobian 環に他の式を加えた商を使う。
+この範囲の証明には補題\ref{ct:lem:small-socle}の有限体上の階数計算を含む。
+\eqref{ct:eq:range} だけの場合の証明はこの計算を使わない。
+
 \input{papers/sections/torelli_koszul.tex}
 \input{papers/sections/torelli_comparison.tex}
 \input{papers/sections/torelli_incidence.tex}
 \input{papers/sections/torelli_reconstruction.tex}
 \input{papers/sections/torelli_lifting.tex}
+\input{papers/sections/torelli_short_products.tex}
 \input{papers/sections/torelli_applications.tex}
 \input{papers/common/cubic-torelli-references.tex}
 \end{document}

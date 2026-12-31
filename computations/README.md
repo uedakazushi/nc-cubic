@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v128。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v129。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -36,13 +36,19 @@ python3 computations/verify_torelli_bar.py
 python3 computations/verify_torelli_rank_one.py
 python3 computations/verify_torelli_incidence.py
 python3 computations/verify_torelli_lifting.py
+python3 computations/verify_torelli_socle.py
+mkdir -p build
+g++ -std=c++17 -Wall -Wextra -pedantic -O3 computations/verify_torelli_socle_direct.cpp -o build/ct-socle
+build/ct-socle
 ```
 
 [超曲面 Torelli 稿](../papers/cubic-torelli.tex) の [二側係数の検算](verify_torelli_bar.py)は、Fermat 型の $HH_2(B,A)$ の内部次数 $N+2$ を正規化 bar 境界の疎行列から法1009で計算する。標準 Python のみ。$N=7,8,9$ を比較する。[判別式の検査](verify_torelli_rank_one.py)では三元体上で三変数の三次式の双対射影空間を列挙し、階数一条件のファイバーを線型方程式から求める。六・七変数では対角判別式の像上の二次式を単項式で検査する。
 
-[入射対応のスキーム構造](verify_torelli_incidence.py)は SymPy を使う。二変数、$4\le d\le9$ で二種類の線型系を取り、積の関係から階数一条件を作り、単元の係数を持つ変数の消去と有理数上の Gröbner 基底で、被約化を取らずに方程式を照合する。比較定理の不等式は $3\le d\le80$、$2\le m\le9$ の範囲でも検算する。
+[入射対応のスキーム構造](verify_torelli_incidence.py)は SymPy を使う。二変数、$4\le d\le9$ で二種類の線型系を取り、§4 と §7 で使う次数の分配について、積の関係から階数一条件を作り、単元の係数を持つ変数の消去と有理数上の Gröbner 基底で、被約化を取らずに方程式を照合する。比較定理の不等式は $3\le d\le80$、$2\le m\le9$ の範囲でも検算する。
 
 [同型の持上げの検算](verify_torelli_lifting.py)は標準 Python で実行する。純冪での微分の全列と余核の基底を別々に列挙する。$3\le d\le100$ では適用範囲の最小変数数から20個多い値まで、階数増加の上界と二つの冪の積に対する不等式を有理数上で確かめる。一般の線型系での開性や特殊化の証明は[独立稿 §6](../papers/sections/torelli_lifting.tex)にある。
+
+[独立稿 §7](../papers/sections/torelli_short_products.tex) の式 (7.3) には標準 [Python](verify_torelli_socle.py) と [C++17](verify_torelli_socle_direct.cpp) の二実装がある。表の五つの入力に対して同じ係数を作る。前者は指数列を $2b$ 進数に詰めて単項式を掛け、二元体の列消去と余核への写像を計算する。後者は有界な指数列を全走査し、成分ごとに足した指数から行を作る。転置した行列を消去し、$b=2$ では行の関係を三次単項式で縮約した双対写像を使う。標数零に戻すときは最大階数と余核の次元を使う。この表は追加範囲の証明の一部である。
 
 [主稿 §§30.15–17](../papers/sections/cubic_veronese_recovery.tex) の [接空間の検算](verify_cubic_veronese.py)。標準 Python で、二つの単項式の積を並べ替えて得る全ての関係を微分し、法1009の疎行列の消去で接空間と部分環の次数零の導分の次元を別々に求める。適用外の六変数、七・九変数の Fermat 型と三変数ごとに Hesse 型を入れた二次完全交叉、五変数の Fermat 四次を含む。法1009での階数が標数零での階数の下界を与える。
 

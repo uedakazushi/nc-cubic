@@ -2,7 +2,8 @@
 
 Use the actual two input spaces and all relations of their mixed product.
 The small binary systems are tests of the scheme computation in section 4,
-not examples in the stable range of the Hochschild comparison.
+not examples in the stable range of the Hochschild comparison. Both the first and the balanced
+splittings of the x-degrees are tested.
 """
 from itertools import product
 
@@ -11,12 +12,13 @@ import sympy as sp
 x, t = sp.symbols("x t")
 
 
-def chart(d, parameter):
+def chart(d, parameter, first=1):
     # Coordinates of [x_0:x_1]=[1:x], [t_0:t_1]=[t:1].
     # q=t_0*x_0^s+t_1*(x_1^s+parameter*x_0^(s-1)*x_1).
     b, s = d-2, d-1
-    akeys = list(product(range(2), range(d)))
-    bkeys = list(product(range(b), range(4)))
+    second = b - first
+    akeys = list(product(range(first+1), range(d-first+1)))
+    bkeys = list(product(range(second+1), range(d-second+1)))
     alpha = {k: sp.Symbol("a_%d_%d" % k) for k in akeys}
     beta = {k: sp.Symbol("b_%d_%d" % k) for k in bkeys}
     alpha[0, 0] = beta[0, 0] = sp.Integer(1)
@@ -67,7 +69,7 @@ def chart(d, parameter):
     G = sp.groebner(gradient, t, x, order="lex", domain=sp.QQ)
     assert list(G) == [t+sp.Rational(parameter*b, s)*x,
                        x**b+sp.Rational(parameter, s)]
-    print(f"d={d}, coefficient {parameter}: {size} equations, "
+    print(f"d={d}, split {first}+{second}, coefficient {parameter}: {size} equations, "
           f"{len(substitutions)} eliminations, ideal {list(G)}")
     if parameter:
         assert sp.gcd(x**b+sp.Rational(parameter, s), b*x**(b-1)) == 1
@@ -86,11 +88,27 @@ def ranges():
             assert a % d == 0
             bounds.append(d*p+a+d-2+d*iso)
         assert bounds == [d*d+2*d-2, 6*d-2, d*d+5*d-2]
+        bound = max(bounds)
+        if 4 <= d <= 8:
+            j0 = d - b//2 + 1
+            bound = d*j0 + 3*d - 2
+            start = bound//b + 1
+            assert start == {4: 14, 5: 13, 6: 12, 7: 13, 8: 12}[d]
+            for n in range(start, max(bounds)//b+1):
+                assert n*b > 4*d-2
+                for j in range(j0+1):
+                    # Single factor needs an isomorphism, pair needs injectivity.
+                    assert n*b > 2*d*j + (d-d*j) + 2*d-2
+                    assert n*b > 2*d*j + (2*d-d*j) + d-2
+                if d == 4:
+                    from math import comb
+                    from fractions import Fraction
+                    loss = Fraction(4*n*n*(n+2), (n-1)*(n-2)) + Fraction(6*n, n-2)
+                    assert loss < 110 < Fraction(comb(4*(n*b//d-1)-1, 3), 16)
         for m in range(2, 10):
-            if m*d*b <= max(bounds) and (m, d) != (2, 3):
+            if m*d*b <= bound and (m, d) != (2, 3):
                 remaining.append((d, m))
-    assert remaining == [(3, m) for m in range(3, 8)]+[(4, 2), (4, 3), (4, 4),
-                        (5, 2), (5, 3), (6, 2), (7, 2), (8, 2)]
+    assert remaining == [(3, m) for m in range(3, 8)]+[(4, 2), (4, 3), (5, 2)]
     print("Uncovered pairs (d,m), excluding (3,2), in this box:", remaining)
 
 
@@ -98,5 +116,7 @@ if __name__ == "__main__":
     for d in range(4, 10):
         for a in (0, 1):
             chart(d, a)
+            if 6 <= d <= 8:
+                chart(d, a, (d-2)//2)
     ranges()
     print("OK: incidence charts and thresholds only.")
