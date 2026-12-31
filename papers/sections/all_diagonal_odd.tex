@@ -1,0 +1,216 @@
+% !TEX root = ../nc-cubic.tex
+\subsection{奇数位数の対角交換型における変形と実現}\label{ado:sec:odd}
+
+第\ref{adl:sec:low}節の $B,f,\mathcal Q,C,W,w_j,b$ に戻り、
+交換係数の位数が全て奇数であると仮定する。
+三乗根の場合に使った三元集合の評価に、重みの和による制限を加える。
+これにより、三乗根以外の固有値から来る寄与を含めても等号が起きないことを示す。
+
+\begin{theorem}\label{ado:thm:odd}
+$N\ge5$, $N\ne6$ とし、次の $i,d$ を取る。
+\[
+\begin{array}{c|ccc}
+ N&3k+2&3k+1&3k\\\hline
+ i&k&k-1&k-2\\
+ d&1&2&3
+\end{array}
+\]
+$3\mid N$ のときだけ $\dim\HH_k(\mathcal Q)=1$ を仮定する。
+このとき
+\[
+ \dim\HH_i(\mathcal Q)\le\binom Nd
+\]
+であり、次の四条件は同値である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 等号が成り立つ。
+\item $\mathcal Q$ は滑らかな可換三次超曲面の残余圏と変形連結である。
+\item $\mathcal Q$ はそのような残余圏と dg Morita 同値である。
+\item $3C=0$ であり、$C=D/3$ と書いた $\mathbb F_3$ 上の行列 $D$ が、
+$3\nmid N$ なら主定理\paperref{diagonal}{dpc:thm:unmarked}、
+$3\mid N$ なら主定理\paperref{diagonal}{dpc:thm:multiple}の
+それぞれ \textup{(ii)} の置換条件を満たす。
+\end{enumerate}
+$N=6$ でも $\dim\HH_2=1$ から $3C=0$ が従う。
+\end{theorem}
+
+$3\mid N$ で最上次数の条件が外れれば \textup{(ii)}, \textup{(iii)}
+はともに不成立である。$N=6$ では主定理\paperref{diagonal}{dpc:thm:exception}
+があるので、三乗根に帰着した後の二条件の同値は主張しない。
+
+\paragraph{閉路と固定空間}
+$W$ は奇数位数である。補題\ref{adl:lem:orders}の証明の重複度の議論により
+$w_{p(j)}=-2w_j$ となる置換 $p$ がある。実際、$-2$ 倍は可逆で、
+その各軌道を一周すれば重複度は一定である。重みが三捩れならその座標を固定し、
+他の軌道でも重みの周期と同じ長さの閉路を取る。
+長さ二なら $4w_j=w_j$ だから、一点以外の閉路は長さ三以上である。
+\[
+       v_j=3w_j,\qquad v(U)=\sum_{j\in U}v_j,\qquad \eta=\sum_j w_j
+\]
+と置く。各閉路で重みの和は $-2$ 倍で不変なので、$v$ の和は零、$3\eta=0$ である。
+
+\begin{lemma}\label{ado:lem:residue}
+$i>0$ とする。互いに素な二集合 $H,J$ と三捩れ値 $\alpha\in\mathbb Q/\ZZ$
+について、$I=J^c$ とし
+\begin{equation}\label{ado:eq:residue}
+ 2|H|+|J|=N-3i,\quad m=\chi_I+\chi_H,\quad
+ \lambda=Cm-\alpha\mathbf1,\qquad I=\{j:\lambda_j=0\}
+\end{equation}
+を課す。これを満たす組の個数が $\dim\HH_i(\mathcal Q)$ である。
+\end{lemma}
+\begin{proof}
+補題\ref{adl:lem:levels}の証明と同じく、ある群元と三乗根固有値を固定し、
+その固有空間の座標を $I$ とする。固有値を加法表示に直した差は
+$j\mapsto p(j)$ で $-2$ 倍されるので、$I$ は閉路の和である。
+制限三次式の Jacobian 環の指標付き Hilbert 級数は、偏微分の正則性から
+\[
+   \prod_{j\in I}\frac{1-z^2[-w_j]}{1-z[w_j]}
+      =\prod_{j\in I}(1+z[w_j]).
+\]
+ここで $[w]$ は群環の基底、等号には $-w_{p(j)}=2w_j$ を使った。
+従って次数 $(|I|-3i)/2$ では、重複度を含め集合 $H\subset I$ で数えられる。
+体積形式の文字を加え、ねじれ指標を相殺する群元を求めると
+\eqref{ado:eq:residue}を得る。$I\ne\varnothing$ なので $\alpha$ は $H,J$ から決まる。
+\end{proof}
+
+特に $N=3k$ で $\dim\HH_k=1$ とは $C\mathbf1=c\mathbf1$, $3c=0$ である。
+このとき、どの組についても
+\begin{equation}\label{ado:eq:sum}
+       \sum_j\lambda_j=-c\sum_j m_j-N\alpha=0
+\end{equation}
+となる。実際 $\sum_jm_j=3(i+|H|)$ である。
+また $N$ を問わず、二組に対する差には交代性から
+\begin{equation}\label{ado:eq:alternating}
+        (m-m')^t(\lambda-\lambda')=0 \qquad\text{in }\mathbb Q/\ZZ
+\end{equation}
+が成り立つ。
+
+\begin{lemma}\label{ado:lem:extra}
+定理の仮定の下で $3\lambda\ne0$ となる組は $d\le2$ では存在せず、
+$d=3$ では高々 $N$ 個である。
+\end{lemma}
+\begin{proof}
+$I$ は閉路の和なので $3\lambda=3C\chi_H$。従って $H$ は空でなく、
+$3\lambda$ の台 $L$ は長さ三以上の閉路の空でない和で $J$ に含まれる。
+$2|H|+|J|=2d$ より $d=3$, $H=\{a\}$, $|J|=4$ に限られる。
+$a$ を固定すると $3\lambda$ が決まり、$|L|=4$ なら $J=L$ である。
+
+$|L|=3$ なら $L$ は一つの三巡回で、$J=L\sqcup\{u\}$。
+$\lambda_{p(j)}=-2\lambda_j$ だから $j\in L$ に対し
+$\sum_{l\in L}\lambda_l=3\lambda_j$ は $a$ で決まる。
+\eqref{ado:eq:sum}より $\lambda_u$ も決まり、非零の三捩れ値である。
+異なる $u,u'$ があれば $m-m'=-e_u+e_{u'}$ なので
+\eqref{ado:eq:alternating}の左辺は $-2\lambda_u\ne0$ となる。よって各 $a$ に高々一組である。
+\end{proof}
+
+\paragraph{三捩れの寄与}
+$3\lambda=0$ の組について $\lambda=\tau/3$ と書き、$\mathbb F_3$ 上の
+$x=m+\tau$, $y=m-\tau$ を取る。どの座標でも $x_j,y_j$ は $1,-1$ のいずれかなので、
+負号の位置をそれぞれ $U,V$ とすれば組が復元できる。
+\begin{equation}\label{ado:eq:subsets}
+ |U|+|V|=2d,\qquad
+ |U\mathbin\triangle U'|\equiv |V\mathbin\triangle V'|\pmod3,\qquad
+ v(U)=v(V)=0 .
+\end{equation}
+第一式は $U\cap V=H$, $U\mathbin\triangle V=J$ による。
+第二式は \eqref{ado:eq:alternating} を差の二乗ノルムの等式に書き直したものである。
+第三式には $3C\chi_H=0$ より $v(H)=0$ であることを使う。
+実際、$w_j$ は $W$ を生成し $b$ は完全である。また $\tau$ は各閉路で一定なので、
+$U,V$ は $H$ にそれぞれ閉路を加えたものである。
+
+$d\le2$ なら、補題\paperref{diagonal}{dpc:lem:extremal}から所要の上界を得る。
+等号なら全ての $d$ 元集合 $U$ で $v(U)=0$ なので、差を取ると $v_j$ は全て等しい。
+$W$ の位数が奇数なので $v_j=0$、すなわち $3C=0$ である。
+
+以下 $d=3$ とする。\eqref{ado:eq:sum}より $|U|,|V|$ は三の倍数である。
+$\mathbb F_3^N\oplus\mathbb F_3^N$ に左右の標準内積の差を入れる。
+出現する $(\chi_U,\chi_V)$ と $(\mathbf1,0),(0,\mathbf1)$ が張る部分空間 $E$ は
+\eqref{ado:eq:subsets}と偏極により全等方である。
+\[
+ A=\{x:(x,0)\in E\},\qquad A'=\{y:(0,y)\in E\}
+\]
+と置く。左側で $\chi_U\in A^\perp$ かつ $v(U)=0$ となる三元集合を有効と呼び、
+$A^\perp/A$ の各類 $z$ でその個数を $n_z$、有効でない三元集合の総数を $M$ とする。
+$b_A$ は $\chi_S\in A$ となる六元集合 $S$ の個数とする。右側も同様に定める。
+二組の左の差が $A$ に入ることと右の差が $A'$ に入ることは同値なので、
+現れる類は一対一に対応する。従って $(3,3)$ 型には $2ab\le a^2+b^2$ を使い、
+$(6,0),(0,6)$ 型を加えると、三捩れの寄与は
+\begin{equation}\label{ado:eq:half}
+   \frac12\bigl(F_A+F_{A'}\bigr),\qquad F_A=\sum_z n_z^2+2b_A
+\end{equation}
+以下である。$E$ の極大性は必要ない。
+
+\begin{lemma}\label{ado:lem:deficit}
+$3C\ne0$ なら $N=3k\ge9$ で
+\[
+                 F_A,\ F_{A'} < \binom N3 - N .
+\]
+\end{lemma}
+\begin{proof}
+左側で示す。まず $3W$ は非零で巡回群ではない。実際、$3W$ に寄与する
+$p$ 準素部分には、補題\ref{adl:lem:orders}の証明により、
+その指数を $p^e$ として $(\ZZ/p^e)^2$ が直和因子として現れる。
+任意の値 $v$ に対して $\langle v\rangle$ に入らない $v_j$ があり、
+その閉路の少なくとも三座標は全て $v$ と異なる。従って各値の重複度は高々 $N-3$。
+相異なる値を持つ座標の非順序対の数を $P$ とすると、
+重複度の二乗和は $(N-3)^2+3^2$ 以下なので $P\ge3(N-3)$ である。
+この各対に外の二点を加えると、対の片方と外の二点とで作る二つの三元集合のうち
+少なくとも一つは $v$ の和が零でない。各結果は高々 $3(N-3)$ 回数えられるから
+\begin{equation}\label{ado:eq:bad}
+ M\ \ge\ \frac{P\binom{N-2}2}{3(N-3)}
+     \ \ge\ \frac{(N-3)(N-2)}2 .
+\end{equation}
+
+補題\paperref{diagonal}{dpc:lem:collisions}の重複の評価は有効な三元集合を
+制限しても成り立つ。すなわち同一類の相異なる三元集合は互いに素で、
+重複する類の各三元集合は、その任意の二点を含む唯一の有効な三元集合である。
+従って $n_z\le N/3$ であり、一点の交換で各々 $3(N-3)$ 個の無効な集合を
+重複度三以下で得るから
+\[
+                  \sum_z n_z(n_z-1)\le M/3 .
+\]
+$N=9$ で $b_A>0$ なら前掲の補題の証明通り、六元集合の補集合により
+$F_A\le 3\cdot21+6=69<84-9$ となる。$b_A=0$ なら
+$\binom N3-F_A\ge2M/3$ で十分である。
+
+$N\ge12$ とする。$b_A$ に数えた各 $S$ と一点または二点で交わる三元集合は
+全て無効であり、その数は
+\[
+      6\binom{N-6}2+15(N-6)=3(N-6)(N-2)
+\]
+である。一点を固定すると、その点を含む相異なる二つの $S$ はちょうど三点で交わる。
+固定点を除いた実指示ベクトルの Gram 行列は対角成分五、非対角成分二で正定値となり、
+個数は高々 $N-1$。従って各無効集合の重複度は高々 $3(N-1)$ である。
+以上から
+\[
+ \binom N3-F_A
+   \ge \left(\frac23-\frac{2(N-1)}{(N-6)(N-2)}\right)M
+   \ge \frac3{10}M>N .
+\]
+最後は \eqref{ado:eq:bad} による。
+\end{proof}
+
+\begin{proof}[定理\ref{ado:thm:odd}の証明]
+$3C\ne0$ なら $d\le2$ での狭義不等式は既に示した。$d=3$ では
+\eqref{ado:eq:half}と補題\ref{ado:lem:deficit}の不足が
+補題\ref{ado:lem:extra}の追加分より大きい。
+$3C=0$ なら \textup{(iv)} に挙げた両定理を使う。
+変形連結なら \cite[Theorem~3.5]{QFOPerryHodge} により可換三次と
+Hochschild 数が一致するので同値性も従う。
+
+最後に $N=6$, $3C\ne0$ なら補題\ref{adl:lem:orders}により
+$W=(\ZZ/9)^2$ で、重みは二つの基底元 $a,a'$ から始まる三巡回二つである。
+$\eta=3(a+a')$ となり、$C\mathbf1$ は各巡回で $3b(a,a')$ とその負を取る。
+この二値は異なるから $\HH_2=0$ である。
+\end{proof}
+
+\begin{remark}
+補題\ref{ado:lem:extra}の $N$ 個は実現する。
+$W$ を $(\ZZ/5)^2$ の $3r$ 個の直交和とし、各平面で標準交代対合を取り、
+各基底元から始まる $-2$ 倍の四巡回二つを重みとする。$N=24r$, $\eta=0$ である。
+各 $a$ について同じ平面の他方の四巡回を $J$ とすれば
+$H=\{a\}$, $\alpha=0$ で \eqref{ado:eq:residue} を満たし、$3\lambda\ne0$ となる。
+可換被覆には $\sum_j x_j^2x_{p(j)}$ を取れる。
+各閉路で全偏微分が消えるなら、零座標がある場合は全て零で、
+全て非零なら式の積から $(-2)^4=1$ を得て矛盾する。
+従って被覆は滑らかであり、行列不変環表示に戻せば仮定を満たす中心三次式を得る。
+\end{remark}

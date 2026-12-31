@@ -1,4 +1,4 @@
-"""Test the two criteria in all_diagonal_rotation.tex using exact residues.
+"""Test the diagonal realization criteria using exact residues.
 
 Input C is numerator / denominator modulo one. Indices are zero-based.
 The theorems assume a nonzero central cubic and properness of the full
@@ -75,6 +75,12 @@ def sign_range(c):
             or (even and sum(any(row) for row in c) <= 11))
 
 
+def odd_orders(c, m):
+    """The least common denominator may be smaller than m."""
+    power_of_two = m & -m
+    return all(x % power_of_two == 0 for row in c for x in row)
+
+
 def normalize(numerator, denominator, marked):
     """Use the row sum correction only when the rotation is not specified."""
     m = denominator
@@ -99,6 +105,8 @@ def normalize(numerator, denominator, marked):
             return c
         if n >= 9 and all(3*x % m == 0 for row in c for x in row):
             return ternary_lift(c, m)
+        if odd_orders(c, m) and any(3*x % m for row in c for x in row):
+            return None
         if n != 9:
             raise ValueError('No general unmarked test for this multiple of 3.')
         if any(6*x % m for row in c for x in row):
@@ -175,6 +183,12 @@ def criterion(numerator, denominator, marked, triples):
         if not (connected or sign_range(raw) or top_excluded):
             connected = None
         extra['deformation_connected_if_proper'] = connected
+    elif odd_orders(raw, denominator):
+        if any(3*x % denominator for row in raw for x in row):
+            extra['deformation_connected_if_proper'] = False
+        elif n != 6:
+            unmarked = normalize(raw, denominator, False) if marked else c
+            extra['deformation_connected_if_proper'] = blocks(unmarked, denominator) is not None
     data = blocks(c, denominator)
     if data is None:
         return dict(matrix_condition=False, realizable_if_proper=False, **extra)

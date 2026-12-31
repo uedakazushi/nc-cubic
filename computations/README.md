@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v130。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v131。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -98,6 +98,10 @@ python3 computations/verify_diagonal_nine.py --all-sectors
 
 三乗根型に対する商の置換の復元は、恒等行列と交換行列の和・差の二行の差をスカラー行を法として比較し、得た巡回から元の行列とのずれを全成分で照合する。九変数で符号成分があるときは、三成分で符号の一頂点の列を零にしてから下の判定を使う。詳しくは [監査ノート](../notes/diagonal-cubics.md) を参照。
 
+## 奇数位数の交換係数
+
+`python3 computations/verify_diagonal_odd.py` は標準 Python と下の判定器を使う。[主稿 §30.20](../papers/sections/all_diagonal_odd.tex) の固定空間の公式を、$(\mathbb Z/q)^2$ の標準交代対合で $q=5,7,9,11,15$ として検算する。一方は群元と三乗根を固定し偏微分の関係を引く。他方は移動座標と平方因子を含まない単項式を選ぶ。三捩れ以外の台が三点・四点の両方が現れること、分母の倍数で入力しても判定が変わらないことも検査する。
+
 ## 任意の対角係数での二次関係の判定
 
 [判定器](verify_diagonal_rotation.py)は標準 Python で動く。入力なしで五変数の三乗根型と七変数の[有限表](../papers/sections/all_diagonal_low.tex)、高次元の行列例を検査する。JSON を与えると[定理29.2・29.3](../papers/sections/all_diagonal_rotation.tex)の表示からの判定を実行する。整数行列 $E$、正の整数 $M$ に対して $q_{ij}=\exp(2\pi\sqrt{-1}\,E_{ij}/M)$ とする。
@@ -126,7 +130,7 @@ python3 computations/verify_diagonal_rotation.py --input case.json
 }
 ```
 
-`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら三乗根のみの場合と符号型の全てで適用できる。`deformation_connected_if_proper` は符号型の変形連結性を示す。実現を否定しただけでは変形非連結は従わず、この欄が `null` の場合もある。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
+`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら奇数位数と符号型の全てで適用できる。`deformation_connected_if_proper` は符号型および奇数位数での変形連結性を示す。六変数で奇数位数なら三乗根以外を含む場合の非実現・変形非連結までを追加した。実現を否定しただけでは変形非連結は従わず、この欄が `null` の場合もある。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
 
 九変数で同じ符号三角形の積の有無を調べる例。ここでは分母を二にして、最初の三座標だけを反交換させる。対応する被覆には $\sum_{i=1}^3(x_i^2 u_i+u_i^3+w_i^3)+a x_1x_2x_3$ で $a=0$ と一般の非零の $a$ を使える。
 
