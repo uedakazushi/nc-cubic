@@ -102,7 +102,7 @@ $n\ge3$ とする。任意の $\epsilon>0$ に対し
  0\le B_H&\ll_\epsilon d^{(n-2)/2+\epsilon}.\notag
 \end{align}
 左辺から右辺の有限和を引いた差は非負である。
-$n=2$ でも $d>108$ なら誤差項を零にできる。
+$n=2$ でも $d>12$ なら誤差項を零にできる。
 \end{maintheorem}
 
 三次四様体のパートナーについて、Böhning--von Bothmer--Marquand
@@ -130,7 +130,7 @@ $n\ge3$ とする。任意の $\epsilon>0$ に対し
                    +O_\epsilon(d^{(n-3)/2+\epsilon}),\label{cp:eq:ordinary}\\
  0\le C_H&\ll_\epsilon d^{n/4+\epsilon}.\notag
 \end{align}
-$n=2$ では $d>625$ なら誤差項を零にできる。
+$n=2$ では $d>12$ なら誤差項を零にできる。
 $n\ge3$ で局所条件\eqref{cp:eq:local}が成り立てば
 $d\to\infty$ のとき $g_T N(T)\sim\sum_H M_n(q_H)$ で、
 非自明な自己同型を持つものの割合は $O_\epsilon(d^{-1/2+\epsilon})$ である。
@@ -150,16 +150,53 @@ $n\ge2$ とする。$\sum_H C_H=0$ なら $N_3(T)=Y_3(T)=0$ である。
                               +O_\epsilon(d^{(n-2)/4+\epsilon})
 \end{equation}
 となる。$Y_3(T)$ にも同じ式が成り立つ。
-$n=2,\ d>625$ なら二式とも誤差項は零である。
+$n=2,\ d>9$ なら二式とも誤差項は零である。
 従って和が正で $d\to\infty$ のとき
 \[
      N_3(T)\sim Y_3(T),\qquad N_3(T)=d^{n/4+o(1)} .
 \]
 $n\ge4$ ならこの場合、巡回三次四様体が全実現に占める割合は
-$d^{-(n-2)/4+o(1)}$ である。
+$d^{-(n-2)/4+o(1)}$ である。さらに
+\begin{align*}
+       0&\le N(T)-W(T)-\tfrac23 N_3(T)\ll_\epsilon d^{(n-7)/2+\epsilon},\\
+       0&\le Y_3(T)-N_3(T)\ll_\epsilon d^{(n-7)/2+\epsilon}.
+\end{align*}
+$n\le5$ ならこの二つの差は常に零である。
 \end{maintheorem}
 
 特に原始代数格子の階数が四以上の巡回三次四様体では、
 判別式が十分大きければ巡回であることは Fourier--Mukai 同値で保たれない。
 一方 $n=2$ では、巡回の条件を保つ無限系列も保たない無限系列もある。
-定理\ref{cp:thm:example}ではこの違いが相異なる素因子の個数により決まる例を与える。
+この違いが相異なる素因子の個数により決まる系列もある。
+
+\subsection{超越階数二十での分類と K3 曲面}
+$r=20$ で $G_T$ が位数三の元を持つ場合、実現が一つでもあることと
+巡回三重被覆による実現があることは同値である。
+定理\ref{cp:thm:example}はその必要十分条件を二型に分けて与え、
+$N(T),N_3(T),Y_3(T)$ を小さい判別式も含めて決定する。
+両型とも原始代数格子は符号を除いて $P(k)$ である。
+同じ残余圏の捩れ K3 曲面による表示についても全ての位数を決められる。
+
+\begin{maintheorem}[捩れの位数]\label{cp:thm:twist}
+超越階数二十の巡回三次四様体 $X$ を取り、
+$k>1$ を定理\ref{cp:thm:example}の整数とする。
+$p\equiv2\bmod3$ のある素数で $v_p(k)$ が奇数なら
+$\Ku(X)$ はどの捩れ K3 曲面の導来圏とも同値でない。
+そうでない場合は
+\[
+ e=v_3(k),\qquad
+ b_0=3^{\lceil e/2\rceil}\prod_{p\equiv2\bmod3}p^{v_p(k)/2},\qquad
+ c=\prod_{p\equiv1\bmod3}p^{v_p(k)}
+\]
+とし、II で $e$ が偶数のときだけ $\delta=3$、他では $\delta=1$ と置く。
+このとき
+\[
+   \{\operatorname{ord}(\alpha):D^b(S,\alpha)\simeq\Ku(X)\}
+                  =\{b_0 z:z\mid \delta c,\ z>0\}.
+\]
+左辺では全ての射影的な捩れ K3 曲面を動かす。
+\end{maintheorem}
+
+特に系\ref{cp:cor:Picardtwo}は Picard 数二の K3 曲面から出発して
+巡回三重被覆が存在するための判定を与える。
+捩れのない表示の個数は、偏極を指定した場合も定理\ref{cp:thm:K3}で求める。
