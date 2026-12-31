@@ -1,0 +1,156 @@
+% !TEX root = ../cubic-partners.tex
+\section{巡回三重被覆への最小指数}\label{cp:sec:nearest}
+
+この節以降では整係数の Hodge 等長写像を有理係数でのものに緩めたときの
+違いを調べる。$F_X$ を $X$ の符号を変えた原始格子とし、
+有理 Hodge 等長写像 $g:F_{X,\Q}\to F_{X',\Q}$ に対して
+\begin{equation}\label{cp:eq:distance}
+     i(g)=[F_X:F_X\cap g^{-1}F_{X'}]
+          =[g^{-1}F_{X'}:F_X\cap g^{-1}F_{X'}]
+\end{equation}
+と置く。両格子の判別式が等しいので二式は一致する。
+特に $i(g)=1$ が可能であることは $X\simeq X'$ と同値である。
+実際、必要なら $-g$ に換えれば判別群に自明に作用するから
+強 Torelli 定理を使える。
+
+\subsection{有理対応と整数作用}
+\begin{proposition}\label{cp:prop:markman}
+任意の $g$ は $X\times X'$ 上の余次元四の有理係数代数サイクルで誘導される。
+\end{proposition}
+\begin{proof}
+直線の Fano 多様体を $J_X$ と書く。
+Beauville--Donagi \cite[Proposition~6]{CPBD} の結果により、
+$J_X$ は $\mathrm{K3}^{[2]}$ 型の射影的な既約正則シンプレクティック多様体で、
+直線の入射対応が $F_X$ から
+$H^2(J_X,\ZZ)$ の Pl\"ucker 類の直交補への Hodge 等長写像を与える。
+ここでは第\ref{cp:sec:intro}節の型の移動と符号を使う。
+両者の Pl\"ucker 類を対応させれば $g$ は
+二つの $H^2$ 全体の有理 Hodge 等長写像を与える。
+従って Markman \cite[Theorem~1.1]{CPMark} によりこれは代数的である。
+
+入射対応の原始部分での逆も代数的である。
+実際、Pl\"ucker 類を $\ell$ とすると、
+その直交補で $\int_{J_X}\alpha\beta\ell^2$ は
+Beauville--Bogomolov 形式の非零定数倍である。
+これは四乗の積の Fujiki 関係式を偏極すれば従う。
+従って $\ell^2$ を掛けて入射対応の転置を施し、
+原始部分へ射影して有理数倍すれば逆になる。
+原始部分への射影は超平面類の平方を使って代数的に書ける。
+以上の合成で主張を得る。
+\end{proof}
+
+以下、$X$ には原始部分に非零有理代数類がないことを課す。
+従って $T(X)=F_X$ である。
+$X$ から巡回三重被覆への有理 Hodge 等長写像があれば、
+被覆変換の生成元を引き戻すことによって $F_{X,\Q}$ 上に
+第三円分多項式を満たす Hodge 等長写像 $u$ を得る。
+周期直線上で $\zeta$ 倍となるように取ると $u$ は一意である。
+実際、同じ固有値を持つ二つの作用の差の核は周期とその共役を含み、
+その直交補は有理代数類からなる。
+従って有理 Hodge 等長写像の存在には
+$X\in Z_{\mathbf b}$ がある $\mathbf b$ で成り立つことが必要であり、
+そのとき $\mathbf b$ は一意である。
+
+$X\in Z_{\mathbf b}$ とし、$F=F_X$ と置く。
+$D,B$ を第\ref{cp:sec:rational}節と同じくし、
+\[
+                    m=\prod_{j=1}^5 b_j=\sqrt{|B|}
+\]
+とする。最小指数の問題は、$F_\Q$ の中に
+$F$ と等長で $u$ を保つ格子 $M$ を探すことに帰着する。
+正確には $uM=M$ を課す。各 $g$ は $M=g^{-1}F_{X'}$ を与える。
+逆にこのような $M$ に同じ周期を入れると、有理代数類がないから
+周期像の条件が満たされる。整数作用となった $u$ は強 Torelli 定理と
+補題\ref{cp:lem:deck}から被覆変換を与える。
+従って $M$ は巡回三重被覆と、それへの有理 Hodge 等長写像を与える。
+$M$ から $F$ への標識を変えても得られる四様体は同型である。
+
+\subsection{最小値を与える格子}
+完全な交代対を持つ有限群 $B$ の部分群 $\Pi$ が
+$\Pi=\Pi^\perp$ を満たすとき Lagrange 部分群と呼ぶ。
+これは等方的で位数が $m$ ということと同値である。
+その全体を $\mathcal L(B)$ とする。
+
+\begin{theorem}\label{cp:thm:minimal}
+$X\in Z_{\mathbf b}$ で $T(X)=F_X$ とする。
+巡回被覆への最小指数は $m$ であり、最小値を与える格子は
+\begin{equation}\label{cp:eq:lagrange}
+          D\subset M_\Pi\subset D^\vee,\qquad
+          M_\Pi/D=\Pi\oplus u\Pi,\qquad \Pi\in\mathcal L(B)
+\end{equation}
+で一対一に指定される。
+\end{theorem}
+\begin{proof}
+$A=F\cap M$ とすると、$x,y\in A$ について $(x,uy)\in\ZZ$ である。
+従って $(A+D)/D$ は $B$ で等方的だから
+\[
+                 [F:A]\ge [F:A+D]\ge m .
+\]
+等号なら $D\subset A$ かつ $A/D=\Pi\in\mathcal L(B)$ である。
+$M$ は $u$ で保たれ、$[M:D]=[F:D]=m^2$ なので
+式\eqref{cp:eq:lagrange}となる。
+
+逆に $\Pi$ を任意に取る。補題\ref{cp:lem:alternating}の証明から
+$\Pi\oplus u\Pi$ は $q_D$ で等方的であり、$u$ で保たれる。
+$C=B\oplus uB$ の中で自身の直交補なので、
+拡大した $M_\Pi$ は判別形式 $-q_P$ を持ち $F$ と等長である。
+$F\cap M_\Pi$ の $D$ による商はちょうど $\Pi$ である。
+交代対の直交分解の各対から一つずつ生成元を取れば
+$\mathcal L(B)$ は空でない。これで十分性と最小値の両方を得る。
+\end{proof}
+
+\subsection{得られた四様体を区別する}
+以下で球の一般の点というときは、球上の可算個の真の解析的閉部分集合を除く。
+このとき
+\begin{equation}\label{cp:eq:fullend}
+      T(X)=F_X,\qquad
+      \operatorname{End}_{\Hdg}(F_{X,\Q})=\Q[u]=E
+\end{equation}
+が成り立つ。実際、各有理行列が Hodge 自己準同型である条件は
+Hodge 濾過を保つことである。球全体で保つ行列は
+周期直線を全て保つので、固有空間と共役固有空間の各々でスカラーであり、
+命題\ref{cp:prop:examples}の証明と同様に $E$ に属する。
+逆に $u$ は各点で Hodge 等長写像である。
+式\eqref{cp:eq:fullend}の下で
+\begin{equation}\label{cp:eq:orderend}
+               \operatorname{End}_{\Hdg}(F_X)=\ZZ+b_5\mathcal O .
+\end{equation}
+実際、整数行列なら代数的整数なので $\mathcal O$ に属し、
+$a+cu,\ a,c\in\ZZ$ が整となる条件は $b_5\mid c$ である。
+
+\begin{lemma}\label{cp:lem:balance}
+$M=M_\Pi$ なら各分裂素数 $p=\mathfrak p\bar{\mathfrak p}$ について、
+$M/D$ の二つの成分はともに位数 $p^{v_p(m)}$ である。
+\end{lemma}
+\begin{proof}
+$M/D$ は $\mathcal O\otimes_\ZZ\Pi$ に同型である。
+実際、$1,u$ を使えば式\eqref{cp:eq:lagrange}での直和に一致する。
+\end{proof}
+
+\begin{corollary}\label{cp:cor:distinct}
+式\eqref{cp:eq:fullend}の下で、最小指数で結ばれる巡回被覆の同型類は
+$\mathcal L(B)$ と一対一に対応する。
+さらに $X$ と同値な Kuznetsov 成分を持つ三次四様体は $X$ と同型である。
+\end{corollary}
+\begin{proof}
+二つの $M_\Pi$ が同型な四様体を与えるなら、
+両者を移し合う有理 Hodge 等長写像がある。
+これは $E$ のノルム一の元 $\alpha$ の乗法である。
+分裂素数の各成分で、両者は補題\ref{cp:lem:balance}により
+同じ $D$ を同じ指数で含む。従って行列式 $\alpha^{11}$ は
+局所単元である。体となる素点ではノルム一だからやはり単元である。
+よって $\alpha\in\mathcal O^\times$ であり、各 $M_\Pi$ 自身を保つ。
+式\eqref{cp:eq:lagrange}から二つの $\Pi$ は等しい。
+最後の主張は、圏同値なら超越格子の整 Hodge 等長性を得て、
+階数二十二ではそれが原始格子全体であることによる。
+\end{proof}
+
+例えば $\mathbf b=(1,1,1,1,b)$ の場合は
+\[
+                  |\mathcal L(B)|=\sum_{a\mid b}a
+\]
+である。実際、$(\ZZ/b)^2$ の位数 $b$ の部分群は
+$\ZZ^2$ の指数 $b$ の部分格子に対応する。
+行列式が $b$ の倍数なのでどれも等方的であり、
+三角基底で数えればよい。一般の $\mathbf b$ でも最後の対の選択から
+$|\mathcal L(B)|\ge b_5$ となる。

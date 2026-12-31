@@ -580,3 +580,49 @@ $\omega(k)\to\infty$ の場合の $\mu_{\mathcal C}$ と合わせて
 極限は $\mu_{\mathcal C}/4+3\eta_1/4$ である。
 一方、II 型で $k=3^e,\ e\to\infty$ なら
 $3\eta_1/5+2\eta_3/5$ となり、全体の体積に関する絶対連続部分はない。
+
+\subsection{巡回被覆との間の有理 Hodge 等長写像}
+ここで整係数という条件を緩める。
+原始格子 $F_X$ の有理 Hodge 等長写像
+$g:F_{X,\Q}\to F_{X',\Q}$ の指数を
+$[F_X:F_X\cap g^{-1}F_{X'}]$ とする。
+これは写像の分母とは区別する。
+
+\begin{maintheorem}[最小指数と有理的な選択]\label{cp:thm:nearest}
+$T(X)=F_X$ とする。ある巡回三重被覆への有理 Hodge 等長写像が
+存在することは $X\in Z_{\mathbf b}$ となることと同値である。
+このとき $\mathbf b$ は一意で、指数の最小値は $m=\prod_i b_i$ である。
+各写像は有理係数の代数的対応で誘導される。
+
+$Z_{\mathbf b}$ は既約閉代数的部分多様体である。
+その一般の点では次が成り立つ。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 最小指数で結ばれる巡回被覆の同型類は、
+$B=\bigoplus_i(\ZZ/b_i)^2$ に完全な交代対を入れたときの
+Lagrange 部分群と一対一に対応する。
+モノドロミーは交代対の等長群の全ての作用を実現する。
+\item そのうち一つを有理的に選べる必要十分条件は、全ての $b_i$ が平方数である。
+そのとき有理的な選択は一意である。
+$\mathbf b\ne\mathbf 1$ なら逆向きに有理的には選べない。
+\end{enumerate}
+\end{maintheorem}
+
+ここで一般の点としては、球上の可算個の真の閉解析的部分集合を除けばよい。
+具体的には式\eqref{cp:eq:fullend}を仮定する。
+例えば $\mathbf b=(1,1,1,1,p)$ で $p$ が素数なら、
+一方からの次数は $p+1$、他方からは
+$(p^{10}-1)(p^{11}-\chi(p))/(3(p-1))$ となる。
+全ての型での二つの次数の比は式\eqref{cp:eq:reversedegree}で与える。
+
+\begin{maintheorem}[一つの巡回被覆からの等分布]\label{cp:thm:onedeck}
+一般の巡回被覆を一つ固定する。
+これを最小指数の相手とする $Z_{\mathbf b}$ 上の四様体を一様に数えると、
+$b_5\to\infty$ で $\mu_{\mathcal C}$ に弱収束する。
+対応の任意の一成分だけに限ってもよい。
+逆に $Z_{\mathbf b}$ 上の点を $\eta_{\mathbf b}$ で動かすと、
+最小指数の全ての相手の一様分布は $\eta_{\mathbf 1}$ に確率収束する。
+\end{maintheorem}
+
+この場合、相異なる四様体の Kuznetsov 成分は同値にならない。
+実際、超越格子が原始格子全体なので、整係数の等長性に戻せば
+強 Torelli 定理を適用できる。
