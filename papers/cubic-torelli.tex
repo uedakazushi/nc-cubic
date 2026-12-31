@@ -8,7 +8,7 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v155}
+\date{2026年12月31日・研究稿 v156}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
@@ -17,8 +17,8 @@ $N$ 変数の $d-1$ 次式 $N$ 本で定義される Artin 完全交叉を考え
 $d\ge3$、$N(d-2)>d^2+5d-2$ なら、次数が $d$ の倍数の部分だけを
 残した環の同型類から、元の環の同型類を復元できることを示す。
 三次から八次にはさらに低い変数数で同じ結果を得る。
-三次の十二変数以上では、一次式による乗法を部分空間で記録し、
-純冪におけるトーラスの重みと三元集合の組合せから復元する。
+三次の十二変数以上、四次の八変数以上では、一次式による乗法を部分空間で記録し、
+純冪におけるトーラスの重みと単項式の倍元の個数から復元する。
 また $d\nmid 2N$ のときは $N(d-2)\ge2d$ で十分である。
 部分環の任意の次数付き同型は、
 $\mu_d$ による一次式の一斉スカラー倍を除いて一意に元の環の同型に持ち上がる。
@@ -29,7 +29,7 @@ $\mu_d$ による一次式の一斉スカラー倍を除いて一意に元の環
 $d\mid N$ のとき、上の範囲で滑らかな複素 $d$ 次超曲面は
 原始コホモロジーの無限小 Hodge 変動から、また回転を指定しない
 Kuznetsov 成分から、射影同型を除いて復元できる。
-特に $N=md$、$d\ge5$、$m\ge2$ の全てを含む。
+特に $N=md$、$d\ge4$、$m\ge2$ の全てを含む。
 非常に一般のものは原始有理 Hodge 構造だけで決まる。
 $d\nmid N$、$N\ge4$ では三次曲面を除き、
 無限小変動の端の一つまたは二つの写像から全ての滑らかな点で復元できる。
@@ -60,7 +60,7 @@ $B$ のみを与えたとき、$V$ や $Q$ は指定されていない。
 \begin{equation}\label{ct:eq:short}
  \begin{array}{c|cccccc}
  d&3&4&5&6&7&8\\ \hline
- N\text{ の下限}&12&12&10&12&13&12
+ N\text{ の下限}&12&8&10&12&13&12
  \end{array}
 \end{equation}
 \begin{equation}\label{ct:eq:residue}
@@ -128,9 +128,9 @@ $N$ が偶数のとき一、奇数のとき二である。
 \eqref{ct:eq:range}は $N>d+7+12/(d-2)$ と同値である。
 超曲面の定理で $N=md$ のときの $m$ の範囲は次の通りである。
 \[
-\begin{array}{c|cccc}
- d&3&4&5&\ge6\\ \hline
- m\text{ の下限}&4&3&2&2
+\begin{array}{c|cc}
+ d&3&\ge4\\ \hline
+ m\text{ の下限}&4&2
 \end{array}
 \]
 例えば三次では最初の定理は $N\ge7$ のうち $9$ を除く全てを扱う。
@@ -197,15 +197,17 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 これらの部分環が次数付き可換代数のモジュライの
 滑らかな開部分をなすことを示す。
 
-\eqref{ct:eq:short} の三次には \S\ref{ct:sub:torus}から始まる別の証明がある。
-一次式と二次式の積を記録する部分空間の極限を、簡約群による商を使って取る。
+\eqref{ct:eq:short} の三次・四次は \S\ref{ct:sub:torus}から始まる方法で一様に証明する。
+一次式と $d-1$ 次式の積を記録する部分空間の極限を、簡約群による商を使って取る。
 純冪での標準的な表示を一つ調べるだけでは、他の表示が極限で消える可能性を
 除けない。そこで半安定な極限に残る射影の階数と積の次元の不等式を使う。
-十二変数では、ある射影の階数が $14$ 以上 $52$ 以下なら
+三次の十二変数では、ある射影の階数が $14$ 以上 $52$ 以下なら
 三次式を掛けた後の次元が少なくとも $793$ となり、上界 $792$ に反する。
-この差から異なる重みを区別し、最後は各単項式の係数まで復元する。
+四次の八変数では、非零の一次式で制限したときの階数が $103$ 以下なら
+四次式を掛けた後の次元が $1016$ を超える。
+これらの評価で異なる重みを区別し、最後は各単項式の係数まで復元する。
 
-\eqref{ct:eq:short} の四次以上と三次の十五変数以上には、
+\eqref{ct:eq:short} の五次以上、四次の十二変数以上と三次の十五変数以上には、
 低い余鎖次数で得られる関係から
 入射対応を定める積の核を復元する。
 二因子の積に第三の因子を加え、因子の交換を済ませてから第三の因子を消去する。
@@ -238,6 +240,7 @@ $d$ が偶数で $d/2$ の倍数次までしか得られない場合には、
 \input{papers/sections/torelli_torus.tex}
 \input{papers/sections/torelli_shadows.tex}
 \input{papers/sections/torelli_weights.tex}
+\input{papers/sections/torelli_quartic_weights.tex}
 \input{papers/sections/torelli_short_products.tex}
 \input{papers/sections/torelli_cubic_support.tex}
 \input{papers/sections/torelli_filtered.tex}
