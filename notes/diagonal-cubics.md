@@ -1,6 +1,6 @@
 # 対角交換型の可換実現と変形連結性
 
-2026-12-31 / v158。[独立稿](../papers/diagonal-cubics.tex)の仮定と証明の点検。全変数数を通じて三乗根の交換係数と非零中心三次式を扱う。一般の対角係数では、主稿の[五変数の系](../papers/sections/narrow_diagonal_clifford.tex)と[七変数の分類・六変数の帰着](../papers/sections/all_diagonal_low.tex)、[全変数数での回転付き判定と三の倍数以外での無標識判定](../papers/sections/all_diagonal_rotation.tex)を使う。
+2026-12-31 / v161。[独立稿](../papers/diagonal-cubics.tex)の仮定と証明の点検。全変数数を通じて三乗根の交換係数と非零中心三次式を扱う。一般の対角係数では、主稿の[五変数の系](../papers/sections/narrow_diagonal_clifford.tex)と[七変数の分類・六変数の帰着](../papers/sections/all_diagonal_low.tex)、[全変数数での回転付き判定と三の倍数以外での無標識判定](../papers/sections/all_diagonal_rotation.tex)を使う。
 
 Euler 数の一般公式と符号型の変形連結性は [主稿 §30.11–12](../papers/sections/sign_euler.tex)、一般の係数に対する無標識判定は九変数で [主稿 §30.9–10](../papers/sections/all_diagonal_nine.tex)、十二変数で [主稿 §30.23](../papers/sections/all_diagonal_twelve.tex) にある。
 
@@ -96,6 +96,10 @@ $N=28$、変数を $x_1,\ldots,x_{11},u_1,\ldots,u_{11},y_1,\ldots,y_6$ とす�
         F=\sum_{i=1}^{11}(u_ix_i^2+u_i^3)+\sum_{j=1}^6 y_j^3 .
 \]
 各二変数の勾配は原点でのみ消える。十一変数の反可換行列の行和は零、三成分の重みの総和も零なので $S^3=[28]$ である。符号辺は $K_{4,7}$、他に寄与がなく $\dim\operatorname{Hom}(\mathrm{Id},S^{-1}[10])=28$ となる。それでも $4\times7$ 行列の一次変換に独立な126個の二次関係があり、三次超曲面では実現されない。[$K_{2,2}$ との比較と計算](../computations/verify_diagonal_rotation.py)を参照。
+
+## 混合型での二準素部分の作用
+
+[定理30.70の点検](diagonal-effective.md)では $N=3k\ge15$ の可換実現を仮定し、双対群の作用に核があっても一次式の重みを二座標の反転と零に限る。これは奇数成分に三捩れがあるときにも使える。
 
 ## 三と互いに素な位数での双対群と実現
 

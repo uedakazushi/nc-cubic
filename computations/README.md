@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v160。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v161。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -152,6 +152,12 @@ build/sign-twenty-one-direct
 ```bash
 python3 computations/verify_diagonal_euler.py
 python3 computations/verify_diagonal_euler.py --input case.json --pairs
+```
+
+[二準素部分の作用](../papers/sections/all_diagonal_effective.tex)の [検算](verify_diagonal_effective.py) は標準 Python で、移動座標の外での二項の条件と、両立する最大個数を別々に計算する。可換側では十五・十八変数、二元体上の階数一～三で跡が非負の重複度を全て列挙し、三次式から自己準同型を引いた結果を下界と比べる。
+
+```bash
+python3 computations/verify_diagonal_effective.py
 ```
 
 [三と互いに素な位数](../papers/sections/all_diagonal_coprime.tex)の検算は [verify_diagonal_coprime.py](verify_diagonal_coprime.py) を使う。標準 Python で動く。円分多項式で文字和を直接簡約した結果と、同じ巡回群ごとにまとめた部分群の式を比較する。非零の全ての文字で最小付値の選択を確認し、最高位の符号の重複度と二次の階数差も検査する。群の式の検査には幾何学的実現を仮定しない。
