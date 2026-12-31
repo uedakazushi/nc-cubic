@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v138。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v139。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -129,6 +129,19 @@ python3 computations/verify_diagonal_nine.py --all-sectors
 
 三乗根型に対する商の置換の復元は、恒等行列と交換行列の和・差の二行の差をスカラー行を法として比較し、得た巡回から元の行列とのずれを全成分で照合する。九変数で符号成分があるときは、三成分で符号の一頂点の列を零にしてから下の判定を使う。詳しくは [監査ノート](../notes/diagonal-cubics.md) を参照。
 
+## 十二変数の一般の対角係数
+
+[主稿 §30.23](../papers/sections/all_diagonal_twelve.tex) のうち、奇数位数および符号三角形の定理で決まる場合を除いた有限表。標準 Python と C++17 で実行する。
+
+```bash
+mkdir -p build
+python3 computations/verify_diagonal_twelve.py >build/twelve-input.txt
+g++ -O3 -std=c++17 -Wall -Wextra computations/verify_diagonal_twelve.cpp -o build/twelve-count
+build/twelve-count --audit <build/twelve-input.txt
+```
+
+最初に二準素部分の行列と三成分のラベルの分割を求め、標準エラー出力に各段階の件数を出す。次に三成分の交代形式を全て取り、9,682項から作る整数値の和を三点の Fourier 変換で求める。`--audit` は共通の関数表を上三角の二分によっても評価し、全14,800,040件で突き合わせる。符号行列だけなら別の母関数でも確認する。適切な圏の同型類の数を求める計算ではない。下の `verify_diagonal_triangles.py` でも二つの三角形、五頂点の完全グラフとその変更、位数四の例で判定器と留数を照合する。
+
 ## 符号三角形と奇数成分
 
 `python3 computations/verify_diagonal_triangles.py` は標準 Python と下の判定器を使う。[主稿 §30.21](../papers/sections/all_diagonal_triangles.tex) に対応し、二成分を消す前後で偏微分の関係を引いた留数を数える。六～十八変数、符号頂点の三成分が相異なる場合、位数十、三変数の積がもとの表示で中心に入らず一列の変更で入る場合を含む。九変数の81件は重みを標識して数え、二つのアフィン直線が一致する場合を含める。
@@ -167,7 +180,7 @@ python3 computations/verify_diagonal_rotation.py --input case.json
 }
 ```
 
-`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら奇数位数、符号型、二準素部分が符号三角形と孤立頂点の直和である混合型および最上次数の条件に反する場合に適用できる。六変数では二成分が非零の場合、三乗根以外を含む場合、最上次数の条件を満たさない場合にも使える。`deformation_connected_if_proper` は判定できる範囲で変形連結性を示す。実現を否定しただけでは変形非連結は従わず、この欄が `null` の場合もある。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
+`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9,12$ なら全係数、$3\mid N,\ N\ge15$ なら奇数位数、符号型、二準素部分が符号三角形と孤立頂点の直和である混合型および最上次数の条件に反する場合に適用できる。六変数では二成分が非零の場合、三乗根以外を含む場合、最上次数の条件を満たさない場合にも使える。`deformation_connected_if_proper` は判定できる範囲で変形連結性を示す。実現を否定しただけでは変形非連結は従わず、この欄が `null` の場合もある。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
 
 九変数で同じ符号三角形の積の有無を調べる例。ここでは分母を二にして、最初の三座標だけを反交換させる。対応する被覆には $\sum_{i=1}^3(x_i^2 u_i+u_i^3+w_i^3)+a x_1x_2x_3$ で $a=0$ と一般の非零の $a$ を使える。
 

@@ -137,7 +137,7 @@ def normalize(numerator, denominator, marked):
             if n >= 9:
                 return ternary_lift(c, m)
             raise ValueError('No general unmarked test for the six-variable ternary case.')
-        if n >= 12 and not sign_triangles(c, m):
+        if n >= 15 and not sign_triangles(c, m):
             raise ValueError('No general unmarked test for these mixed coefficients.')
         if n >= 12 and not mixed_triangles(c, m):
             return None
@@ -226,7 +226,7 @@ def criterion(numerator, denominator, marked, triples):
         extra['deformation_connected_if_proper'] = top_matches(raw, denominator)
     elif n % 3 == 0 and not top_matches(raw, denominator):
         extra['deformation_connected_if_proper'] = False
-    elif n == 9 or sign_triangles(raw, denominator):
+    elif n in (9, 12) or sign_triangles(raw, denominator):
         unmarked = normalize(raw, denominator, False) if marked else c
         extra['deformation_connected_if_proper'] = blocks(unmarked, denominator) is not None
     data = blocks(c, denominator)

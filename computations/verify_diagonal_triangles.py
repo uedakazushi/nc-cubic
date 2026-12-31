@@ -139,6 +139,24 @@ def main():
     assert normalize(raw, 6, False) is None
     assert not criterion(raw, 6, False, [])['deformation_connected_if_proper']
     assert hh(raw, 6, 2) < comb(12, 3)
+    # Twelve variables, including matrices without a signed triangle.
+    for products in ([], two[:1], two):
+        c = twist(cayley(12, 0), [1, 0, 2, 1, 0, 2]*2)
+        assert check(c, 6, two, products, True) == (1, 220)
+    five = sign(cayley(12, 0), 6, [list(range(5))])
+    shifted = twist(five, [0, 1, 2, 0, 1]*2+[0, 0])
+    fourth = plane([(1, 0), (0, 1), (3, 3), (2, 0), (0, 2), (2, 2)]
+                   + [(0, 0)]*6, 4)
+    for raw, m in [(five, 6), (shifted, 6), (fourth, 8)]:
+        assert hh(raw, m, 4) == 1
+        h = hh(raw, m, 2)
+        assert (h == 340 if m == 6 else h < 220)
+        for marked, scale in product((True, False), (1, 6)):
+            x = [[scale*v for v in row] for row in raw]
+            ans = criterion(x, m*scale, marked, [])
+            assert not ans['deformation_connected_if_proper']
+            assert not ans['realizable_if_proper']
+        print('twelve', m, h)
     print('OK: equality of positive counts and the two different criteria.')
 
 
