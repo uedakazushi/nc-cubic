@@ -1,6 +1,6 @@
 # 七変数の一般次数と対称行列の階数
 
-2026-12-30 / v120。[第一論文 §14](../papers/sections/determinant_critical.tex)・[§15](../papers/sections/determinant_fourfold_degree.tex)の補足。[超平面切断による分解](polar-fivefold.md)と別の計算である。以下では $3d_7=B_6-B_5+B_4-B_3$ と書き、**$B_3=217959435$** を求める。一般次数を得るには残りの三項も必要である。各因子を別々に積分した結果は[局所化のノート](polar-localization.md)にある。ここでの $B_k$ は平滑化の係数と関係しない Euler 数である。
+2026-12-31 / v122。[第一論文 §14](../papers/sections/determinant_critical.tex)・[§15](../papers/sections/determinant_fourfold_degree.tex)の補足。[超平面切断による分解](polar-fivefold.md)と別の計算である。以下では $3d_7=B_6-B_5+B_4-B_3$ と書き、**$B_3=217959435$** を求める。[完全旗で求めた一般次数](../papers/sections/determinant_fivefold_localization.tex)から $B_6-B_5+B_4=953448102$ と分かる。残りの三項の各々はこの結論からは決まらない。各因子を別々に積分した結果は[局所化のノート](polar-localization.md)にある。ここでの $B_k$ は平滑化の係数と関係しない Euler 数である。
 
 ## 四項への分解
 

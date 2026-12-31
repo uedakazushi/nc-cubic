@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v121。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v122。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -132,7 +132,11 @@ python3 computations/verify_diagonal_k3.py
 
 [verify_polar_ideals.py](verify_polar_ideals.py) は第一論文 §16 の検算。SymPy で行列式と立方の係数を展開し、跡を消した二次・三次の恒等式、階数一と二、重み付きブローアップ後の局所表示を比較する。
 
-[verify_polar_ranks.py](verify_polar_ranks.py) は[七変数の四項の分解](../notes/polar-ranks.md)に使う計算。標準ライブラリで Aronhold の交代式の係数、長さ三以下の入射の Euler 数を二組の重みで計算し、外側の四条件を外した対照計算も行う。B₃ だけを求める。一般次数そのものの計算は未完。
+[verify_fivefold_degree.py](verify_fivefold_degree.py) は第一論文 §17 の計算。標準ライブラリで二組の七重みについて各 $4M_k$ と補正前後の表を有理数で照合し、一般次数245,162,889を確かめる。カスプの規格化による局所式とも比較する。`--k 1 2 3` で初めの三項だけ、`--weights 5 21 -37 117 -631 2871 9257` で第二組だけを取れる。`--degree -1` は次数負一の係数の消滅検査。
+
+[verify_polar_low_terms.py](verify_polar_low_terms.py) は[二次元・三次元の項の別計算](../notes/polar-flag.md)。三次元の階数三の項には次の二つの計算結果を使う。外側の対の除去に SymPy を用いる。
+
+[verify_polar_ranks.py](verify_polar_ranks.py) は[七変数の四項の分解](../notes/polar-ranks.md)に使う計算。標準ライブラリで Aronhold の交代式の係数、長さ三以下の入射の Euler 数を二組の重みで計算し、外側の四条件を外した対照計算も行う。この分解では B₃ だけを求める。
 
 [verify_polar_marginals.py](verify_polar_marginals.py) は[二つの条件の個別の積分](../notes/polar-localization.md)の計算。標準ライブラリで動き、旗と二次曲線の列挙には `verify_fourfold_degree.py` を使う。二組の七重みと旗の取り方による恒等式を比較する。補正前の値から七変数の一般次数を結論しない。
 
@@ -166,6 +170,8 @@ python3 computations/verify_polar_pencil.py
 python3 computations/verify_polar_critical.py
 python3 computations/verify_fourfold_degree.py
 python3 computations/verify_polar_ideals.py
+python3 computations/verify_fivefold_degree.py
+python3 computations/verify_polar_low_terms.py
 python3 computations/verify_polar_ranks.py
 python3 computations/verify_polar_marginals.py
 python3 computations/verify_cubic_orbit_generator.py

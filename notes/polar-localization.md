@@ -1,6 +1,8 @@
 # 二つの非消滅条件と基点の補正
 
-2026-12-30 / v120。[階数による分解](polar-ranks.md)の $B_k$ は同じ底で二つの Euler 数の積を積分する。このノートでは各々を単独で積分し、積を扱うための局所化の式を与える。数値は[有理数の計算](../computations/verify_polar_marginals.py)で再現できる。
+2026-12-31 / v122。[階数による分解](polar-ranks.md)の $B_k$ は同じ底で二つの Euler 数の積を積分する。このノートでは各々を単独で積分し、積を扱うための局所化の式を与える。数値は[有理数の計算](../computations/verify_polar_marginals.py)で再現できる。
+
+[第一論文 §§16–17](../papers/sections/determinant_fivefold_localization.tex) は階数三に制限する前の完全旗で積をまとめて扱い、一般次数を決定する。以下の $k=3$ は[別計算](polar-flag.md)にも使う。
 
 ## 個別の積分
 

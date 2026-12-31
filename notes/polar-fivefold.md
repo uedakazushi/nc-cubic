@@ -1,6 +1,6 @@
 # 三次五様体の表示の個数と超平面切断
 
-2026-12-30 / v119。第一論文の [補題14.2](../papers/sections/determinant_critical.tex) と [§15](../papers/sections/determinant_fourfold_degree.tex) の補足。七変数での一般次数の**一項**を求める。一般次数の下界は定理14.1にある。[階数による四項への分解](polar-ranks.md)はこれとは別の計算である。以下で $15{,}831{,}360$ は符号付き補正を加える前の数である。
+2026-12-31 / v122。第一論文の [補題14.2](../papers/sections/determinant_critical.tex) と [§15](../papers/sections/determinant_fourfold_degree.tex) の補足。七変数での一般次数の**一項**を求める。一般次数は[定理17.1](../papers/sections/determinant_fivefold_localization.tex)で決定した。[階数による四項への分解](polar-ranks.md)はこれとは別の計算である。以下で $15{,}831{,}360$ は符号付き補正を加える前の数である。
 
 ## 超平面切断への帰着
 
@@ -78,4 +78,4 @@ $$
 a(S)=-\sum_{r=1}^3\chi(C_r(z)).
 $$
 
-特に補正は $X$ 上で $-\mu_z\sum_r\chi(C_r(z))$ を積分すれば得られる。ここで $\mu_z$ は $X$ の $z$ での接超平面切断の Milnor 数である。同じ超平面で複数の接点があるときは各点での重みを足す。この三つの相対 Euler 数の計算が残る。
+特に補正は $X$ 上で $-\mu_z\sum_r\chi(C_r(z))$ を積分すれば得られる。ここで $\mu_z$ は $X$ の $z$ での接超平面切断の Milnor 数である。同じ超平面で複数の接点があるときは各点での重みを足す。定理17.1からこの補正の総和は $245162889-15831360=229331529$。三つの相対 Euler 数の個別の計算は残る。

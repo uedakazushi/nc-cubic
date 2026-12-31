@@ -1,0 +1,433 @@
+% !TEX root = ../veronese-smoothing.tex
+\section{三次五様体の表示の一般次数}
+\label{dsm:sec:fivefold-localization}
+
+\begin{theorem}\label{dsm:thm:exact-seven}
+完全偏極による一般の滑らかな三次五様体の表示はちょうど
+\[
+                               d_7=245162889
+\]
+個ある。これらが与える次数一 del Pezzo 三様体は互いに同型でない。
+\end{theorem}
+
+命題\ref{dsm:prop:seven-flag}の六つの Euler 数を計算する。
+必要な局所化の規則を先に示し、次に固定点ごとの入力と有限和を記す。
+特に係数イデアルの被約零点だけを使う計算ではない。
+
+\paragraph{基点による差}
+$\mathcal T_k$ は滑らかな固有 Deligne--Mumford スタックである。
+重み付きの Euler 数には Gauss--Bonnet 公式
+\cite[Proposition~1.6]{DsmBehrend}を、同変積分には滑らかなスタックに対する
+固定点公式\cite[Appendix~C, Proposition~3 とその直後]{DsmGP}を使う。
+対数解消は標数零の滑らかな射と両立するものを取り、座標域およびその間の
+エタール射に用いればよい。基点集合を $Z_0$ とし、$Z_0$ の外の指示関数の
+計算には、解消上で境界に沿う対数接束の全 Chern 類を用いる。
+これは境界成分の交わりに随伴公式を使った包除である。
+以下で局所的な押し出しを比較するときは、有限商の滑らかな座標域に移り、
+同変 Chern--Schwartz--MacPherson 類の正規化と固有写像での関手性
+\cite[\S 2]{DsmWeber}を使う。
+
+$\Psi-Z^3\bmod qK$ の値の直線の、基点を除く前の同変第一 Chern 類を
+$l$ とする。係数イデアル $I$ を $\pi$ で解消し、
+$I\mathcal O=\mathcal O(-E)$ とすると、値の直線には $E$ を加える。
+$(qK)^\vee$ の最高 Chern 類を全 Chern 類で割ったものと、
+\[
+                 1-\frac{c_{7-k}((q(T/K))^\vee)}{c((q(T/K))^\vee)}
+\]
+を掛け、さらに値の直線から $1/(1-l-E)$ を掛ける。
+実際、$F(qK)=0$ の上で、$F(qT)\ne0$ と値の非消滅はそれぞれ
+階数 $7-k$ と一の切断の零点を除く条件である。
+$\Sym^3 K\cap qT=qK$ より全ての条件が解消上でも独立であるから、
+補題\ref{dsm:lem:euler-incidence}と同じ随伴公式を使える。
+$k=1$ で $I=0$ のときは値の非消滅部分が空である。
+
+局所座標の重みを $u$ とし、
+\[
+ L(l)=\frac1{1-l},\qquad A(u)=1+\frac1u,\qquad
+ D_d(u;l)=1-dL(l+du)
+\]
+と書く。リストを引数にした $A,D_d$ は対応する積とする。
+境界を除いた開を $U$ とし、$U\setminus Z_0$ について
+上の対数接束と $L(l+E)$ の積を押し出した固定点での寄与を
+$\mathcal E_l(I)$ と書く。座標のうち、零を除いた境界変数については
+接重みの逆数が現れるが、当面はこれを取り除いておく。
+すなわち各境界変数の重みを寄与に掛けて規格化する。
+境界以外の座標の重みのリストを $R$ とし、求める差を
+\[
+ \delta_l(I)=\mathcal E_l(I)-L(l)A(R)
+\]
+と置く。自由な通常変数は $A(u)$ を掛ける。特に
+$\delta_l(0)=-L(l)A(R)$、単位イデアルの差は零である。
+
+この差は $Z_0$ を台にして計算できる。実際、規格化と固定点公式の分母を
+入れる前には、$-L(l)c_{\rm SM}(U\cap Z_0)$ に
+\[
+       \pi_*\bigl(E\,L(l)L(l+E)\,c(T_{\log})\bigr)
+\]
+を加えたものである。第二項は $E$ 上への制限とそこからの押し出しで読む。
+さらに解消しても射影公式と開の指示関数の押し出しにより変わらない。
+従って整閉包の等しいイデアルに取り替えられる。
+二つのイデアルがある閉集合の外で等しければ、同時に解消して例外因子の差を使い、
+同様にその閉集合上で比較できる。これは固定部分に次元があるが差の台と
+固定部分の交わりが孤立する場合に有用である。
+局所式に補助トーラスが作用するとき、この台上の寄与を計算してから
+補助指標を零に戻せる。実際、台上の固定点公式ではもとのトーラスに対して
+非零の重みだけを逆にすればよく、押し出しは指標の制限と両立する。
+
+\begin{lemma}\label{dsm:lem:seven-rules}
+$s$ は境界変数の単項式で重みを $\sigma$ とし、$s=1$ も許す。
+\begin{enumerate}
+\item $I$ と独立な通常変数 $y$ の重みが $u$ なら
+\[
+                  \delta_l(I,y^d)=D_d(u;l)\delta_l(I).
+\]
+$s$ に用いる変数が全て $I$ と独立なら
+$\delta_l(I,s)=-\sigma L(l+\sigma)\delta_l(I)$ である。
+\item $I$ が $s$ に用いる変数に依存しても、$J=(I,s)$ として
+\[
+ \delta_l(I,sy)-A(u)\delta_l(J)
+      =D_1(u;l+\sigma)\bigl(\delta_l(I)-\delta_l(J)\bigr).
+\]
+ここで $y$ は $s,I$ と独立である。
+\item 座標 $x_i$ を重み $d_i$ でブローアップする。
+接重み $u_i$ の座標を一にする方向では、例外変数の重みは $v=u_i/d_i$、
+他の座標は $u_j-d_jv$ となる。共通の重み付き位数 $b$ を除いた後の寄与には
+$l+bv$ を用いる。例外変数は境界とし、規格化した値に $1/(d_i v)$ を掛ける。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+まず互いに素な二つの境界単項式の生成するイデアルを考える。
+単項式の重みを $a,b$ とすると、規格化後の値の因子は
+\begin{equation}\label{dsm:eq:two-monomials}
+                 (1-l-a-b)L(l+a)L(l+b)
+\end{equation}
+である。トーリックな解消で対数接束は引戻しであり、二つの単項式を比較して
+小さい方を局所生成元に取る。例外因子の重みは $a,b$ のいずれかである。
+定数一の押し出しは一、例外因子の押し出しは中心の余次元が二以上なので零である。
+従って $L(l+x)$ を $x=a,b$ で一次補間した定数項が答えとなる。
+片方が単元でも同じである。重みが重なる場合は独立な座標の拡大で分けてから
+特殊化する。この議論は単項式が直線束の局所表示の場合も、重みに第一 Chern 類を
+含めれば射影公式により使える。
+
+$I$ が非零の開を解消し、生成元の重みを $a$ とする。
+\eqref{dsm:eq:two-monomials} で $b=\sigma$ とすると
+$L(l+\sigma)(1-\sigma L(l+a))$ である。
+$I$ の零点の上では $s$ だけになり $L(l+\sigma)$ を使う。
+両方を足せば第二の式を得る。$s=y^d$ として $y\ne0$ を取ると
+規格化を戻すため $u$ で割る。さらに $y=0$ の寄与を足すと第一の式になる。
+
+次に $I$ の非零部分で $I,J,s$ を同時に単項式化する。$J$ の局所生成元で割ると
+$I/J$ と $s/J$ は単位イデアルを生成する。
+前者が単元のところでは差がなく、後者が単元のところでは
+$J$ の生成元の重みが $\sigma$ である。後者で $y$ の公式を $I/J$ に使うと
+(2) を得る。$I$ の零点の上では左辺に対応する差は
+$L(l+\sigma+u)/u-A(u)L(l+\sigma)$ であり、これも (2) と一致する。
+ここでの分割は開の指示関数に施す。解消上の計算ではその境界も含めて
+対数接束を取るので、零点の部分を二度数えない。
+
+(3) は座標表示 $x_i=v_0^{d_i},\ x_j=v_0^{d_j}y_j$ による。
+$v_0=0$ を除き、有限被覆の次数 $d_i$ で割る。
+ここでは中心で元のイデアルが零となる場合、または中心を既に除いた場合に使う。
+\end{proof}
+
+特に各 $d_i$ が $b$ を割るとき、基準に
+$(x_i^{b/d_i})_i$ を取ると、その差は
+$-L(l)\prod_i D_{b/d_i}(u_i;l)$ である。ブローアップ後はこれに対し
+残るイデアルの差だけを加える。より一般に共通の位数分を同じに取った
+二つの計算を引き算することができる。
+
+\paragraph{二次式の補正}
+以下、$\mathbf w-v$ は各要素から $v$ を引く記法とする。
+$B,H,D$ の各成分の重みを $\mathbf b,\mathbf w,\mathbf d$ とし、
+$b_i+d_i=2w_i$、$w_i-b_i$ は一定とする。
+$3H^2+BD$ の係数のイデアルの $\delta_l$ を $P$、
+これに $sD$ を加えたときの値を $P_s$ と書く。
+非零定数の倍率は変数に吸収する。
+両者の共通項は
+\[
+                -L(l)A(\mathbf b)D_2(\mathbf w;l)D_1(\mathbf d;l).
+\]
+$P$ ではこれに各 $i$ に対する次の項を加える。
+$v=d_i/2,\ g=l+2v$ とし、添字 $\hat\imath$ は第 $i$ 成分の除去とする。
+\begin{equation}\label{dsm:eq:seven-quad}
+ -\frac{L(g)}{d_i}A(w_i-v) A(\mathbf d_{\hat\imath}-2v)
+      D_1(\mathbf b;g)D_2(\mathbf w_{\hat\imath}-v;g).
+\end{equation}
+$P_s$ では追加項にそれぞれ $-\sigma L(g+\sigma)$ を掛ける。
+実際、$H,D$ のみを重み $1,2$ でブローアップし、$(H^2,D)$ を基準にする。
+$H$ の軸では残る二次式が非零である。
+$D$ の第 $i$ 軸では $D$ 自身を基底に含めて $B$ を全て消去でき、
+$H$ の $D$ 方向は自由で残りは二乗となる。$sD$ があれば $s$ が加わる。
+これで補題\ref{dsm:lem:seven-rules}から式が出る。
+リストが空なら $P=P_s=-L(l)$ である。
+
+\paragraph{跡零行列の補正}
+補題\ref{dsm:lem:seven-cube}の五成分の重みを、各添字 $j$ で
+\[
+ (h,a,b,c,d)\quad\longleftrightarrow\quad
+ (w_j,w_j-\lambda,w_j-2\lambda,w_j+\lambda,w_j+2\lambda)
+\]
+とする。指定成分の添字は $i$、残りの $w_j$ のリストは $\mathbf w$ と書く。
+以下では指定成分で一にした変数を除き、座標変換に使った自由変数の因子も
+別に取る。
+
+\textbf{階数二。}\enspace
+$w_i=\lambda$ である。補題\ref{dsm:lem:seven-nilpotent}(1) の
+$c$ の消去は $D_1((2\lambda)\sqcup(\mathbf w+\lambda);l)$ を与える。
+残りは $(\mathbf b,\mathbf w,\mathbf d)=(\mathbf w-2\lambda,\mathbf w,\mathbf w+2\lambda)$
+とし、$d_0$ の重み $3\lambda$ を用いて
+\[
+ D_1(3\lambda;l+\sigma)P_s+
+ (A(3\lambda)-D_1(3\lambda;l+\sigma))(-\sigma L(l+\sigma))P
+\]
+となる。実際、補題\ref{dsm:lem:seven-rules}(2) で $y=d_0$ とすればよい。
+$s=1$ なら $d$ は全て一次で、$H^2$ だけが残る。
+
+\textbf{階数一。}\enspace
+$w_i=2\lambda$ である。$d$ の消去は
+$D_1((4\lambda)\sqcup(\mathbf w+2\lambda);l)$ を与える。
+残りは $(\mathbf b,\mathbf w,\mathbf d)=(\mathbf w-\lambda,\mathbf w,\mathbf w+\lambda)$
+で $B,D$ を $A,C$ と読み替え、
+まず $2AC+3H^2$ だけの値 $A(2\lambda)A(3\lambda)P$ を取る。
+この系と四組の $sG_i$ も加えた系の差を
+補題\ref{dsm:lem:seven-weighted}のブローアップ上で加算する。
+例外変数の重みを $v$、その方向で
+\[
+ g=l+4v,\quad \theta=\sigma+2v,\quad p'=2\lambda-2v,\quad r'=3\lambda-3v
+\]
+と置く。ここで $t$ の重みが $\theta$ である。
+\begin{enumerate}
+\item $H$ の軸では二次式が非零なので追加はない。
+$C$ の第 $j$ 軸では $v=(w_j+\lambda)/3$ とする。
+$G_2$ に $C^2$ があるため $t$ が加わる。
+$C$ を基底の一つとし、$A$ を消去した二次式だけの値は
+\[
+ R=-L(g)A(p')A(r')D_1(\mathbf b-v;g)D_2(\mathbf w_{\hat\jmath}-2v;g).
+\]
+加えるのは
+\[
+       \frac{A(\mathbf w_{\hat\jmath}-w_j)A(w_j-2v)}{3v}
+                 \bigl(-\theta L(g+\theta)-1\bigr)R .
+\]
+\item $A$ の第 $j$ 軸では $v=w_j-\lambda$ とする。
+補題\ref{dsm:lem:seven-weighted}(1) より、加えるのは
+\[
+ \begin{split}
+ &\frac{A(\mathbf w_{\hat\jmath}-w_j)A(w_j-2v)}{v}
+            D_1(\mathbf d-3v;g)D_2(\mathbf w_{\hat\jmath}-2v;g)\\
+ &\hspace{12mm}{}\cdot L(g+\theta)
+       \bigl(A(p')A(r')-D_1(r';g+\theta)D_2(p';g+\theta)\bigr).
+ \end{split}
+\]
+実際、一次座標と $Y^2$ を両方の系から取り出すと、
+$t(r',P^2)$ と零イデアルの差が残る。ここで式の $r'$ は対応する重みである。
+\item $[p:r]$ の射影直線では、まず全体で $t$ が加わるものとして計算する。
+$P(v)$ を、直線の重み $g$ でリスト
+$(\mathbf b-v,\mathbf w-2v,\mathbf d-3v)$ を用いた $P$ とする。加えるのは
+\[
+  \lim_{\eta\to0}
+  \sum_{(v,m,u)=(\lambda,2,3\eta),\,(\lambda+\eta,3,-2\eta)}
+       \frac{A(u)}{mv}(-\theta L(g+\theta)-1)P(v).
+\]
+これは比較に用いる二つの系がともに $p,r$ に依存しないため、
+$r$ の重みを $3\eta$ だけ動かせることによる。
+\item 最後に $r^2=8p^3$ の一点での差を加える。
+$v=\lambda$ とし、直線の重み $g$、三つのリストを全て $\mathbf w-2v$ とする
+$P,P_t$ を用いて
+\[
+                \frac{D_1(0;g+\theta)}{v}
+                        \bigl(P_t+\theta L(g+\theta)P\bigr)
+\]
+となる。これは補題\ref{dsm:lem:seven-weighted}(2) の $t r'$ に
+補題\ref{dsm:lem:seven-rules}(2) を用いた式である。
+この点の安定化群は自明である。特に射影直線全体の寄与を
+この一点の寄与で置き換えるのではない。
+\end{enumerate}
+
+\textbf{原点。}\enspace
+この場合だけ $\mathbf w$ は指定成分を除く前の全リストとする。
+補助指標 $\lambda$ を入れることは、反対角の形式を保つ対角行列の
+共役作用に対応する。まず全変数を通常の重みでブローアップし、
+全ての二次単項式を基準にして
+\[
+               -L(l)\prod_{j}\prod_{n=-2}^{2}D_2(w_j+n\lambda;l)
+\]
+を取る。各例外方向ではその軸の重みを $v$ とし、$l$ を $l+2v$、
+残りの重みを $w_j-v$、$\sigma$ を $v$ とする。
+$h$ 軸は $Q$ が非零である。$a$ 軸、$b$ 軸では上の階数二、階数一の
+値に、それぞれ次の因子を掛けて加える。
+\[
+ \begin{array}{c|c|l}
+ &v&\text{因子}\\\hline
+ a_i&w_i-\lambda&
+        A(-\lambda)A(\lambda)A(\mathbf w_{\hat\imath}-v-\lambda)/v\\
+ b_i&w_i-2\lambda&
+        A(\lambda)A(\mathbf w_{\hat\imath}-v-2\lambda)/v
+ \end{array}
+\]
+前者では $b_i,h_i$ と $a$ の残り、後者では $a_i$ と $b$ の残りが自由だからである。
+$c,d$ 軸は $\lambda$ の符号を反転して得る。全体で $\lambda$ を零に戻す。
+この操作は原点への固定点公式で、もとの五成分の重みが全て非零の場合に使う。
+
+\paragraph{固定点の表}
+$T$ の七つの軸の重みは独立として計算する。$K$ は $k$ 軸を選び、
+$A$ はその一つ $a$ に取る。次の射影化では
+$C$ の軸 $c\in K$、または $B$ の軸 $b\in K\setminus\{a\}$ を選ぶ。
+後者では $c=2b-a$ と置く。両者で $\mu=a+c$ は $q$ の重みであり、
+座標域の被覆次数 $m$ は順に二、一である。
+最後の射影化の手前までの接重みを、Grassmann 多様体の分を除いて
+\[
+ R=\bigl((j-a)_{j\ne a}\sqcup (j-\mu/2)_{j\ne a}\sqcup(j-c)_{j\in K}\bigr)
+                                                    \setminus\{0\}
+\]
+と書く。ここで $j$ は $K$ の軸を動く。除去は重複度を込めて行う。
+さらに
+\[
+ \begin{split}
+ \Lambda&=\bigl((2j+c)_{j\in K}\sqcup(2j+a)_{j\in K}\bigr)
+                       \setminus\{2a+c,2c+a\},\\
+ E(I)&=\prod_{j\in I}\frac{-\mu-j}{1-\mu-j},\qquad
+ P_K=\frac{A(\Delta(K,T\setminus K))}m(1-E(T\setminus K))
+ \end{split}
+\]
+と置く。$\Delta$ は前の旗の計算と同じ重みの差のリストである。
+$\Lambda$ では二つの平行移動の分を除いた。
+
+基点を補正する前の寄与は
+\begin{equation}\label{dsm:eq:seven-bulk}
+ \frac{P_K A(R) E(K)}6
+ \left(1-\prod_{\lambda'\in\Lambda}(1-2L(\lambda'))
+             \prod_{j\in K}(1-3L(3j))\right).
+\end{equation}
+実際、重み $m_i$ の射影化の第 $i$ 成分の指標を $u_i$ とする。
+ここでは $(m_i,u_i)$ は $(3,\lambda'/2)$ または $(2,j)$ となる。
+最後の射影化の寄与は
+\[
+                 \frac1{1-6x}\prod_i\frac{1+u_i-m_i x}{u_i-m_i x}
+\]
+の $u_i/m_i$ での留数の負の和である。$1/6$ と無限遠での留数から
+\eqref{dsm:eq:seven-bulk}を得る。ここでは形式的な直線束だけを使うので
+重みの一致は極限を取ればよい。
+
+\begin{lemma}\label{dsm:lem:seven-fixed}
+各 $(K,a,c)$ で \eqref{dsm:eq:seven-bulk} に加える量は
+$P_K\sum \gamma\,\delta_l(I_{\rm full})$ である。
+$I_{\rm full}$ は \eqref{dsm:eq:symmetric-cube} の全係数のイデアルとする。
+和の添字は次の表の通りである。$a,c,b,i$ は対応する軸も表す。
+$Z\ne0$ では $(e,i)$ は $Z$ の軸と冪零の指定成分を表し、
+$Z=0$ では補題\ref{dsm:lem:seven-zero}の $X,U$ の軸を表す。
+\[
+\begin{array}{c|c|c|c|c|c|c}
+ \text{選択}&\text{非零成分}& l &(e,i)&\text{型}&\lambda&\gamma\\\hline
+ C,\ c\ne a&V_a,Z_a&3a&(a,c)&\text{階数一}&(c-a)/2&1\\
+             &U_c,Z_c&3c&(c,a)&\text{階数一}&(a-c)/2&1\\
+ C,\ c=a& Z_a&3a&(a,-)&\text{原点}&0&1/2\\
+             &U_i,V_i,\ i\ne a&a+2i&(a,i)& Z=0&-&2/3\\
+ B&V_a,Z_a&3a&(a,b)&\text{階数二}&b-a&1\\
+   &Z_b&3b&(b,a)&\text{階数一}&(a-b)/2&1/2\\
+   &U_i,\ i\ne b&c+2i&(b,i)&Z=0&-&1/3
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+最後の射影化で零になる接重みは、
+$\Lambda$ と $(3j)_{j\in K}$ を合わせて同じ $l$ を持つ位置に限る。
+$C$ を選んで $c\ne a$ なら $U_a,V_c$ を除き
+$\Psi=AV^2+CU^2\bmod AC$ である。立方と混じる二箇所では
+平方と立方の比が決まり、それぞれ一点で安定化群は自明である。
+$c=a$ なら $A=C$ とでき、$\Psi=A(V^2+U^2)$ である。
+$Z_a$ だけの点のほか、$V_i/U_i=\pm\sqrt{-1}$ の二点があり、
+後者は合同変換で補題\ref{dsm:lem:seven-zero}の形になる。
+$B$ の場合は $U_b,V_b$ を除けて、$\Psi=AV^2-2BUV\bmod B^2$ である。
+表の三種類が全てであり、$U_i$ だけの点では $X=B$ を使える。
+純粋な成分の安定化群の位数はそれぞれの射影化の重みである。
+表では最後の射影化の分だけを $\gamma$ に入れた。
+
+$Z\ne0$ では $M$ の三行に対応する指標が
+$a/2,c/2,(l-\mu)/2$ で、順序を除いて
+$e/2+\lambda,e/2,e/2-\lambda$ である。
+$Z$ の係数行列を標準形にした後、残りは $w_j=j-e$ の跡零行列となる。
+$V_a,Z_a$ の場合、$M$ の $a$ 成分は可逆で、残る行列の非零成分は
+$C$ なら対角一つ、$B$ なら対称な非対角の一対である。
+それぞれ可逆な係数行列の逆を掛けると、階数一、二の指定形になる。
+$Z_b$ の場合は $b$ 成分の非対角二成分と第三対角成分が可逆な行列をなし、
+$a$ 成分の対角一つが残る。$A=C$ で $Z_a$ だけのときには
+$J$ の成分が残らない。これで表の型と指標が分かる。
+
+最後に $W$ の各重みは $\mu+j-l$ である。
+この $k$ 変数は基点の近くで、補題\ref{dsm:lem:seven-rules}(1) により差に
+$\prod_{j\in K}D_1(\mu+j-l;l)=E(K)$ を掛ける。
+元の積分で $F(qK)=0$ が与える因子をこのように取り込める。
+\end{proof}
+
+\paragraph{接重みの配分}
+補題\ref{dsm:lem:seven-fixed}の $\delta_l$ で、自由変数を含む接重みは
+\begin{equation}\label{dsm:eq:seven-tangent}
+ R\sqcup
+ \left(\bigl((\lambda'-l)/2\bigr)_{\lambda'\in\Lambda}
+             \sqcup (j-l/3)_{j\in K}\right)\setminus\{0\}
+              \ \sqcup\ (\mu+j-l)_{j\in K}
+\end{equation}
+で、零を一つだけ除く。これは $7k-6$ 個である。
+まず以下の重みを使い、残りの重みのリストに $A$ を掛ける。
+実際、下三角の作用の座標を加えれば前節の座標変換は全行列で行える。
+作用方向はイデアルに対して自由なので、この分を引き戻した接空間から差し引く。
+より詳しくは、イデアルに影響しない変数を含む二つの滑らかな座標表示の間で
+対数解消を滑らかに引き戻すと、押し出す類は相対接束の全 Chern 類を掛けて変わる。
+従って共通の自由方向を接重みのリストで消してから固定点公式を適用できる。
+重み零の自由方向も Euler 類で割る前にこの操作を行う。
+
+\begin{itemize}
+\item $Z\ne0$ のときは $j-e$、$j\in K$ の $k$ 個が
+補題\ref{dsm:lem:seven-cube}の一次座標である。これに $D_1(-;l)$ を用いる。
+原点では $j\ne e$ の各 $w_j$ を五回使う。階数一では
+$(4\lambda,2\lambda,3\lambda)$ と $j\notin\{e,i\}$ の各 $w_j$ に
+$2\lambda,0,-\lambda,\lambda$ を加えた四つを使う。
+階数二では $s=1$ であり、$(2\lambda,3\lambda)$ と同じ各 $w_j$ に
+$\lambda,2\lambda,0$ を加えた三つを使う。
+\item $Z=0$ のときは $e,i$ を合わせて二個以上含む三次単項式の
+重みから $l$ を引いた $3k-2$ 個に $D_1(-;l)$ を使う。
+さらに $(j-l/3)_{j\in K}$ を用いる。$e,i$ の分を $x,u$、
+残りを $\mathbf y$ とすると $Y^2(x,u,Y)$ の差は
+\[
+  -L(l)A(x)A(u)D_2(\mathbf y;l)
+  +\sum_{v\in\mathbf y}L(l+2v)L(l+3v)D_1((x,u);l+2v)
+                                  A((\mathbf y\setminus\{v\})-v).
+\]
+実際、$Y=0$ をブローアップすると $Y^2$ の分を除いて
+$x,u$ と例外変数が残る。$\mathbf y$ が空のときもこの式を使える。
+\end{itemize}
+
+\begin{proof}[定理\ref{dsm:thm:exact-seven}の証明]
+七重みに $144\cdot11^j,\ 0\le j\le6$ を選ぶ。
+各 $k$ で $\binom7k k(2k-1)$ 個の選択に対し
+\eqref{dsm:eq:seven-bulk} と補題\ref{dsm:lem:seven-fixed}を足す。
+全ての重みに共通の変数 $z$ を掛け、次数零を取る。
+有理数での有限計算は次の通りである。表の数は全て四倍してある。
+\[
+\begin{array}{c|r|r|r}
+ k&\text{補正前}&\text{補正}&4M_k\\\hline
+ 1&-405&405&0\\
+ 2&2978406&-3018987&-40581\\
+ 3&-1109514796&-219388248&-1328903044\\
+ 4&-15800505262&2181533700&-13618971562\\
+ 5&-4926841943&-1800829797&-6727671740\\
+ 6&-322379024&907047&-321471977
+\end{array}
+\]
+再現には、各積でまず $z$ の単項式をくくり出す。
+残りの $1+az$ の積と $1-bz$ による除算には
+定理\ref{dsm:thm:exact-six}の証明末尾の係数更新を用いる。
+補助指標が必要なときは原点の $\lambda$ を $72\epsilon$、
+$\eta$ を $72\epsilon\epsilon'$ として $\epsilon',\epsilon$ の順に定数項を取る。
+各一次式から先頭単項式をくくり出した後、分子は次数の高い方から、
+分母は低い方から係数を更新すればよい。独立に七重みを
+$144$ と $(5,21,-37,117,-631,2871,9257)$ の各成分との積にしても
+表は変わらない。
+命題\ref{dsm:prop:seven-flag}から
+\[
+ d_7=\frac{40581-1328903044+13618971562-6727671740+321471977}{24}
+     =245162889 .
+\]
+三様体の区別は定理\ref{dsm:thm:pencil}による。
+\end{proof}
