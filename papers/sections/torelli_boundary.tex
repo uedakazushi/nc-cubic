@@ -1,0 +1,151 @@
+% !TEX root = ../nc-cubic.tex
+\subsection{一般点の復元から交わる境界での復元へ}\label{ctb:sec:extension}
+
+$N=3k\ge9$ とする。次の性質を $\mathsf T_N$ と呼ぶ。
+複素数体の代数閉拡大体上で、モジュライの幾何学的一般点を与える二つの
+滑らかな三次式が、次数付き環として同型な $B_F$ を持てば射影同型である。
+ここで二つの点が同じ埋込みで定まることは要求しない。
+定理\paperref{torelli}{ct:thm:algebra}と補題\paperref{torelli}{ct:lem:gradient}により
+$N\ge27$ なら $\mathsf T_N$ が成立する。
+これらの線型代数と完全交叉の議論は標数零の代数閉体上でそのまま成立する。
+
+\begin{theorem}[回転を忘れた境界の復元]\label{ctb:thm:unmarked}
+$\mathsf T_N$ を仮定する。特に $N=3k\ge27$ なら以下が成り立つ。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 滑らかな三次超曲面の成分の任意の dg Morita 同値は、
+標識付き変形の同型類と $\HH^2$ に、唯一の射影線型同型と同じ作用を誘導する。
+\item $r>0$ に対し、$\mathcal C_H\simeq\mathcal C_{H'}$ なら
+両式は \eqref{mvm:eq:changes} の変換で移り合う。標識付き変形に誘導される作用も
+そのような変換による。特に
+\[
+              \#\mathscr P(H)=1,\qquad
+              \Pi_H=\Pi_H^J=\Lambda_H/\mu_3 .
+\]
+\item 符号型で回転を指定しない可換三次による実現の必要十分条件は、
+グラフが孤立頂点と三角形の直和であり、各三角形の三変数の積が現れることである。
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[平方と三重積]\label{ctb:lem:square}
+定理\ref{mvs:thm:family}の $r>0$ の族を
+定理\ref{mvm:thm:action}の切片で取る。
+形式基底の各 $t_a=0$ の幾何学的一般点で
+\begin{equation}\label{ctb:eq:square}
+       0\ne l\in\mathcal V_1\qquad\Longrightarrow\qquad
+                           l^2\mathcal V_1\ne0\ \text{in }\mathcal V_3
+\end{equation}
+である。
+\end{lemma}
+\begin{proof}
+この条件の失敗は一次式の射影束上の閉条件を射影したものなので閉である。
+従って全ての $t_a$ が零の層の一般点で示せばよい。
+この層の切片は式の空間を $L$ の作用と合わせて支配する。
+局所環から完備化への単射も使うと、一般の $H$ での検証に帰着する。
+
+この層で一次式が生成する環は $A=(\operatorname{Jac}H)^\Gamma$ の重みを半分にしたものである。
+その頂次数は $N$ であり、そこでの積は完全対である。
+実際、偏微分の正則列の Koszul 双対性により頂次の文字は自明である。
+変数と対応する偏微分の符号が同じだからである。
+従って不変部分にも平均で完全対が降りる。$A$ は次数一で生成されるので、
+$l^2\ne0$ であれば \eqref{ctb:eq:square} を得る。
+
+$l$ を $v_a,w$ の不変な重み二の多項式とする。
+$l^2=0$ in $A$ は $l^2=\partial_u H$ となる $w$ 方向 $u$ の存在を意味する。
+実際、$v_a$ による偏微分は重み五である。
+$u=0$ ならば $l=0$ である。従って $b=0$ なら終わる。
+固定した $u\ne0$ に対し、$\partial_u$ は不変な重み六の式から
+不変な重み四の式全体へ全射である。一つの $w$ について積分すればよい。
+値域の次元は
+\[
+               \binom{b+1}2+6rb+15r+36\binom r2 > b+N .
+\]
+右辺は $u,l$ を動かせる次元だから、一般の $H$ には非零の解がない。
+\end{proof}
+
+\begin{proof}[定理\ref{ctb:thm:unmarked}の証明]
+\textbf{一般点での座標変換。}\enspace
+同値で結ばれる二つの標識付き形式基底を同一視し、
+その環を $R$、分数体を $K$ とする。
+$r=0$ では定理\ref{cvr:thm:action}の横断切片を、
+$r>0$ では定理\ref{mvm:thm:action}の切片を使う。
+定理\ref{mvm:thm:bound}の証明の相対部分環の比較により、
+$r$ は共通で、$r>0$ での境界は
+$t'_{\sigma(a)}=h_a t_a$、$h_a\in R^\times$ と対応する。
+分数体上では $B_F\simeq B_{F'}$ であり、いずれも三次式のモジュライの
+一般点を与える。$r=0$ では同じ比較を定理\ref{cvr:thm:action}の
+証明冒頭の相対 Jacobian 環で行う。
+
+$\mathsf T_N$ により、$K$ の代数閉包上で二つの三次式は射影同型である。
+その同型は一意である。実際、補題\paperref{smoothing}{dsm:lem:generic-trivial}の
+証明で固有値の重複度の平方和を $S$ とすれば、
+非自明な共役類の次元と固有空間の次元の和は、三次式全体の次元より
+\[
+                      \frac{(N-6)(N^2-S)+3N}{6}
+\]
+以上小さい。この差は今の範囲でも正である。有限位数の元の固有値は
+スカラーを除いて複素数なので、幾何学的一般点での非自明な安定化群を除外できる。
+従って射影同型は $K$ 上に降りる。引戻しを
+\begin{equation}\label{ctb:eq:field}
+                        F'(Ty)=c F(y)
+\end{equation}
+と書く。$R$ は一意分解整域なので、$T$ は全成分が $R$ にあり
+共通の非単元因子を持たないように取れる。
+
+\textbf{三次部分の格子。}\enspace
+境界でない高さ一の素イデアルにおいては、滑らかな三次の射影同型の
+延長性 \cite[Theorem~1.7, Lemma~2.2]{NFMBenoistSeparation} により
+$T$ はその局所環で可逆である。
+従って $r=0$ では $T\in\GL_N(R)$ である。$r>0$ での残る高さ一の点を調べる。
+
+$K$ 上で \eqref{ctb:eq:field} の変数の引戻しを $T^*$ と書く。
+\[
+                  c^{-1}T^*:(R_{F'})_3\longrightarrow (R_F)_3
+\]
+は $\mathcal V'_3$ を $\mathcal V_3$ へ同型に移す。
+これは $J$ を保つという仮定を使わず、方程式の微分で確認できる。
+実際、$R=\C[[z,t]]$ の各形式偏微分 $\partial$ について
+\eqref{ctb:eq:field} を微分すると、$T$ の微分を含む項は勾配イデアルに入り、
+$c$ の微分の項も Euler 式により同様である。従って
+\[
+                    c^{-1}T^*[\partial F']=[\partial F].
+\]
+定理\ref{mvs:thm:family}の証明末尾の通り、右辺は
+$g_\nu,2P_a$ という $\mathcal V_3$ の $R$ 基底である。
+左辺の引戻し前も、二つの形式座標の間の Jacobian 行列が可逆なので
+$\mathcal V'_3$ の $R$ 基底である。
+
+\textbf{一次部分の格子。}\enspace
+$(t_a)$ で局所化し、その付値を $\nu$ とする。
+一次式の基底 $x'_i,x_i$ を選び
+$T^*x'_i=t_a^{d_i} x_i$、$0=\min_i d_i$、$D=\max_i d_i$ とする。
+$\lambda=c^{-1}$ と置く。
+$d_i=0$ の $i$ に対して、補題\ref{ctb:lem:square}により
+$x_i^2 x_j$ が $\mathcal V_3$ で $t_a$ で割れない $j$ がある。
+$\lambda T^*$ を $(x'_i)^2 x'_j$ に施せば
+$\nu(\lambda)+d_j\ge0$ なので $\nu(\lambda)\ge-D$ となる。
+逆に $d_i=D$ の $i$ を用い、相手側で $(x'_i)^2 x'_j$ が
+$t_a$ で割れない $j$ を選ぶ。逆写像を $x_i^2x_j$ に施すと
+$-\nu(\lambda)-2D-d_j\ge0$、従って $\nu(\lambda)\le-2D$ である。
+これで $D=0$ を得る。全ての高さ一の点で $T$ は可逆なので
+$T\in\GL_N(R)$ である。
+
+\textbf{閉点と形式変形。}\enspace
+$r=0$ では $c$ は単元である。閉点の射影同型の逆を合成し、
+同じ横断切片の恒等変換を特殊化に持つ場合に帰着する。
+切片に $\PGL_N$ を掛けた射のエタール性から、形式基底上の変換は恒等である。
+従って変形への作用は閉点の射影同型によるものに等しく、接作用の忠実性から
+その射影同型も一意である。これで (i) を得る。
+
+$r>0$ では \eqref{ctb:eq:field} の両辺のうち $F'(Ty),F(y)$ の係数の
+最小付値は、各境界で $-2$、他の高さ一の点で零であり、$c$ はやはり単元である。
+$T$ に単元の三乗根を掛ければ \eqref{mvm:eq:fred} を得る。
+定理\ref{mvm:thm:action}の証明の同式以降を二つの式 $H,H'$ に対して使う。
+実際、各 $t_a^2$ を法とした行列式の合同から閉点で
+$D'_{\sigma(a)}=g_aD_ag_a^t$、$\det g_a=h_a(0)$ とでき、
+$D_a=v_av_a^t$ に制限すると行列式が $t_a^4$ で割れるから
+$H'(gv,w')=H(v,w)$ である。得た変数変換による同値の逆を合成すれば、
+同じ $H$ と切片に対する同式の最低次の差の計算が適用でき、
+残りの変換は恒等になる。これで (ii) を得る。
+最後に (i) を各双対文字の作用に適用して定理\ref{sgc:thm:geometric}を使えば
+(iii) となる。
+\end{proof}

@@ -1,11 +1,12 @@
 # 現行研究ノート — 入口
 
-2026-12-31 / v124。[研究方針](../00_research_plan.md) を最初に読む。
+2026-12-31 / v125。[研究方針](../00_research_plan.md) を最初に読む。
 
 旧全称予想は否定されている。現在の中心課題は可換実現可能なクラスの特徴付け、実現 locus、実比較核の構成である。第一論文は [veronese-smoothing.tex](../papers/veronese-smoothing.tex) に置く。原稿の主張と、実行した検算・独立読解の範囲は [検証範囲](validation.md) を参照する。
 
 | ノート | 内容 |
 |---|---|
+| [cubic-torelli.md](cubic-torelli.md) | 三次 Veronese 部分環の Hochschild コホモロジー、二次完全交叉の復元、Torelli の三条件、行列式の境界への延長 |
 | [publication-plan.md](publication-plan.md) | 第一論文の論理依存、公表前の判定、同時平滑化と極限周期の試案、関連研究との分担 |
 | [fivefold-audit.md](fivefold-audit.md) | 第一論文の相対対角、Orlov の窓、固定成分、作用亜群への降下、標識付き同値の小拡大、接触次数の独立検証、自己同値の作用と平滑化の補間、零切断での形式分類・エタール近傍での実現と次数、Fermat 式の変形で現れる表示と六・七変数の一般次数の積分、文献比較 |
 | [polar-flag.md](polar-flag.md) | 七変数の完全旗での二・三次元の項の別計算、階数一のカスプでの検算 |
@@ -26,4 +27,4 @@
 
 補助資料：[回復の基礎](recovery_foundations.md)、[相対構成の障害](relative_construction_obstacles.tex)、[中心三次の generic smoothness](central_cubic_generic_smoothness.tex)、[未解決外部入力](unresolved_external_sources.md)。
 
-公表用本文は [平滑化稿](../papers/veronese-smoothing.tex)、[周期稿](../papers/veronese-periods.tex)、[三乗根交換稿](../papers/diagonal-cubics.tex)、[主稿](../papers/nc-cubic.tex)、[moduli 稿](../papers/cubic-moduli-descent.tex)、[混合稿](../papers/mixed-sklyanin-cubics.tex) が正本。ノートは本文以外の研究上有用な情報と証明所在を担う。[計算再現](../computations/README.md) に実行手順をまとめた。ノートに検証の記載があっても、この版での再実行・独立監査を意味しない。代数的量子化の現行知識は [量子化ノート](https://github.com/uedakazushi/cubic-quantization/blob/main/notes/cubic_quantization.md)、[量子化原稿](https://github.com/uedakazushi/cubic-quantization/blob/main/papers/cubic-quantization.tex) を参照する。
+公表用本文は [平滑化稿](../papers/veronese-smoothing.tex)、[周期稿](../papers/veronese-periods.tex)、[三乗根交換稿](../papers/diagonal-cubics.tex)、[三次 Torelli 稿](../papers/cubic-torelli.tex)、[主稿](../papers/nc-cubic.tex)、[moduli 稿](../papers/cubic-moduli-descent.tex)、[混合稿](../papers/mixed-sklyanin-cubics.tex) が正本。ノートは本文以外の研究上有用な情報と証明所在を担う。[計算再現](../computations/README.md) に実行手順をまとめた。ノートに検証の記載があっても、この版での再実行・独立監査を意味しない。代数的量子化の現行知識は [量子化ノート](https://github.com/uedakazushi/cubic-quantization/blob/main/notes/cubic_quantization.md)、[量子化原稿](https://github.com/uedakazushi/cubic-quantization/blob/main/papers/cubic-quantization.tex) を参照する。

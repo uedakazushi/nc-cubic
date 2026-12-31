@@ -1,0 +1,85 @@
+% !TEX root = ../cubic-torelli.tex
+\section{三次式の空間と余核層}\label{ct:sec:reconstruct}
+
+\begin{proof}[定理\ref{ct:thm:algebra}の証明]
+\textbf{二つの空間と二つの核。}\enspace
+命題\ref{ct:prop:pieces}と定理\ref{ct:thm:comparison}を次の四箇所に適用する。
+表の右端では所要の範囲の最小値を示した。
+\[
+\begin{array}{c|c|r|c|c}
+ (p,a)&\HH^p(A)_a&N-a&\rho\text{ に要る性質}& N\text{ の下限}\\ \hline
+ (6,-6)&P_3&N+6&\text{同型}&17\\
+ (4,-3)&M_2&N+3&\text{同型}&14\\
+ (12,-12)&P_6&N+12&\text{単射}&26\\
+ (10,-9)&M_5&N+9&\text{単射}&23
+\end{array}
+\]
+$\rho$ はカップ積を保つので、第\ref{ct:sec:intro}節の表の対応が得られる。
+特に $P_6$ や $M_5$ 全体を $\HH^*(B)$ の対応次数と同一視する必要はない。
+
+\textbf{基底となる射影空間。}\enspace
+$\Sym^2 P_3\to P_6$ の核は、三次 Veronese 埋込みの像の二次関係である。
+全ての関係はこれらで生成される。
+実際、単項式の全ての因子を三つずつの組に分ける方法は、
+異なる二組の間で一つずつ交換して移り合う。
+同じ単項式を与える二つの分け方の差は従って二次関係の倍の和になる。
+こうして $\PP(P_3^\vee)$ 内に $\PP(Q)$ とその $\OO(3)$ が得られる。
+$\OO(1)$ は Picard 群の正の生成元であり、これで
+$P_1$ および $P$ が得られる。$\OO(1)^{\otimes3}$ との同定に残る
+共通のスカラーは次の関係空間を変えない。
+
+\textbf{余核層。}\enspace
+$K=\ker(P_3\otimes M_2\to M_5)$ とすれば、$\PP(Q)$ 上で
+\begin{equation}\label{ct:eq:sheaf}
+         K\otimes\OO(-3)\longrightarrow M_2\otimes\OO
+                   \longrightarrow\widetilde M(2)\longrightarrow0
+\end{equation}
+が完全である。実際 $P$ 上で $M_{\ge2}$ は $M_2$ で生成され、その間の
+関係は全次数三の関係で生成される。これを確かめるため、
+$V\otimes P$ からの全射を使って関係を持ち上げる。
+$t\ge3$ における
+$P_{t-2}\otimes V\otimes P_2\to V\otimes P_t$
+の核は単項式の一因子の交換で生成され、従って次数三から来る。
+$V\otimes P_t$ で $M_t$ に移して消えるものは一次の列関係の
+$P_{t-1}$ 倍である。$P_{t-1}=P_{t-2}P_1$ より、これらは
+$V\otimes P_2$ から $M_2$ に移る段階で消せる。
+従って次数三での関係の $P_2$ 倍が $K$ を張る。
+$\OO(2)$ は大域生成なので層に移せば \eqref{ct:eq:sheaf} が従う。
+
+$H$ の行列式は非零であり、
+\[
+     0\longrightarrow U\otimes\OO(-1)\xrightarrow{H}V\otimes\OO
+                    \longrightarrow\widetilde M\longrightarrow0
+\]
+は完全である。従って $\widetilde M(2)$ を二つ捩り戻し、
+大域切断を取れば $V=H^0(\widetilde M)$ を得る。
+更に
+\[
+          U=\ker\bigl(P_1\otimes H^0(\widetilde M)
+                       \longrightarrow H^0(\widetilde M(1))\bigr)
+\]
+であり、この包含が一次の行列 $H$ を与える。
+ここでは射影空間上で $H^0(\OO(-1))=H^1(\OO(-1))=0$ を用いた。
+従って $B$ の同型から、普遍行列の行・列およびパラメータの
+独立な線型変換による同値が従う。
+
+\textbf{合同変換。}\enspace
+パラメータを揃え、基底を選んで二つの対称行列を $H,H'$ と書く。
+可逆定数行列 $L,R$ によって $H'=L^t H R$ となる。
+$T=RL^{-1}$ とすれば $HT$ が対称で、$T^t H=HT$ である。
+可逆な複素行列 $T$ はその多項式で書ける平方根 $D$ を持つ。
+各非零固有値で平方根の Taylor 展開を必要な長さだけ取り、
+中国剰余定理を適用すればよい。従って $D^tH=HD$ であり、
+\[
+                    H'= L^t HTL=(DL)^t H (DL)
+\]
+となる。よって二つの二次関係の空間は合同であり、
+元の完全交叉は次数付き環として同型である。
+\end{proof}
+
+\begin{remark}\label{ct:rem:range}
+ここでの変数数の条件は制限写像の評価による十分条件である。
+例えば $p=12$ で $N$ が小さいとき、部分環の正規化 Hochschild 鎖は
+内部次数が少なくとも $36$ である。$N+12<36$ なら
+$\HH^{12}(B)_{-12}=0$ なので、表の第三行をそのまま使うことはできない。
+\end{remark}

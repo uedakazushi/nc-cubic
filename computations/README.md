@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v124。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v125。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -32,7 +32,10 @@ g++ -std=c++17 -Wall -Wextra -pedantic -O3 computations/verify_double_plane_grid
 
 ```sh
 python3 computations/verify_cubic_veronese.py
+python3 computations/verify_torelli_bar.py
 ```
+
+[三次 Torelli 稿](../papers/cubic-torelli.tex) の [二側係数の検算](verify_torelli_bar.py)は、Fermat 型の $HH_2(B,A)$ の内部次数 $N+2$ を正規化 bar 境界の疎行列から法1009で計算する。標準 Python のみ。$N=7,8,9$ を比較する。
 
 [主稿 §§30.15–17](../papers/sections/cubic_veronese_recovery.tex) の [接空間の検算](verify_cubic_veronese.py)。標準 Python で、二つの単項式の積を並べ替えて得る全ての関係を微分し、法1009の疎行列の消去で接空間と部分環の次数零の導分の次元を別々に求める。適用外の六変数、七・九変数の Fermat 型と三変数ごとに Hesse 型を入れた二次完全交叉、五変数の Fermat 四次を含む。法1009での階数が標数零での階数の下界を与える。
 
@@ -96,7 +99,7 @@ python3 computations/verify_diagonal_rotation.py --input case.json
 }
 ```
 
-`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら三乗根のみの場合と符号型の既知の範囲で適用できる。符号型では十九変数まで、また二進階数六までと行和が偶数で非零行が十一以下の場合を含む。`deformation_connected_if_proper` は符号型の変形連結性を示す。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
+`marked` が true なら回転を保つ同値、false なら回転を指定しない同値を判定する。後者は $3\nmid N$ または $N=9$ なら全係数、$3\mid N,\ N\ge12$ なら三乗根のみの場合と符号型の既知の範囲で適用できる。符号型の可換実現は十九変数までと二十七変数以上、また二進階数六までと行和が偶数で非零行が十一以下の場合を含む。`deformation_connected_if_proper` は符号型の変形連結性を示す。実現を否定しただけでは変形非連結は従わず、この欄が `null` の場合もある。六変数の符号型で三角形の積が消える場合のみ、無標識では `realizable_if_proper` が true で `special_cubic_discriminant` が14、回転付きでは `realizable_if_proper` が false となる。一般に `null` や範囲外の例外は未判定を表す。上の例では `realizable_if_proper` は true で、`triples` を空にすれば false。非零中心三次式、全 coherent 圏の proper 性は別途確認する。一部の支持の矛盾は命題29.7で検出する。係数の滑らかさ、実際の核や三次式の同型類を計算する機能は含めない。
 
 九変数で同じ符号三角形の積の有無を調べる例。ここでは分母を二にして、最初の三座標だけを反交換させる。対応する被覆には $\sum_{i=1}^3(x_i^2 u_i+u_i^3+w_i^3)+a x_1x_2x_3$ で $a=0$ と一般の非零の $a$ を使える。
 
@@ -226,7 +229,7 @@ python3 computations/verify_jacobi_rank.py --verify build/jacobi_rank_certificat
 
 通常の混合第五の検算は保存した [harmonic_linear_products.json](data/harmonic_linear_products.json) の必要な73項を使う。原データからの抽出・規約の再検証は同 JSON の出典・SHA-256 を参照し、`star5.txt`、`kontsevich_2_k.txt`、`weights_kontsevich_2_k.txt`（k=1,…,5）を用意して、`python3 computations/verify_mixed_fifth.py --source-directory build/harmonic-source` を実行する。全73項について star5 の係数/2^k=raw weight/|Aut| を照合する。外部の全データを Git に追加しない。
 
-補助ノートの組版：`latexmk -lualatex -outdir=build/notes notes/relative_construction_obstacles.tex`、`latexmk -lualatex -outdir=build/notes notes/central_cubic_generic_smoothness.tex`。六稿の相互参照込み組版は `python3 scripts/build_papers.py`。量子化の再現は [別 repo の再現入口](https://github.com/uedakazushi/cubic-quantization/blob/main/computations/quantization/README.md) を参照する。
+補助ノートの組版：`latexmk -lualatex -outdir=build/notes notes/relative_construction_obstacles.tex`、`latexmk -lualatex -outdir=build/notes notes/central_cubic_generic_smoothness.tex`。七稿の相互参照込み組版は `python3 scripts/build_papers.py`。量子化の再現は [別 repo の再現入口](https://github.com/uedakazushi/cubic-quantization/blob/main/computations/quantization/README.md) を参照する。
 
 ## 計算資産索引
 

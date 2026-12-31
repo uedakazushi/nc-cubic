@@ -1,0 +1,142 @@
+% !TEX root = ../cubic-torelli.tex
+\section{Veronese 部分環への制限}\label{ct:sec:restriction}
+
+$G=\mu_3$ に内部次数によって $A$ に作用させると $B=A^G$ である。
+$G$ 不変な Hochschild 余鎖に $B$ の元を入力すれば値も $B$ に入る。
+不変部分を取る操作は完全なので、内部次数 $a\in3\ZZ$ に対し
+積を保つ制限
+\[
+             \rho:\HH^p(A)_a\longrightarrow\HH^p(B)_a
+\]
+が定まる。以下では $B$ を $A$ の部分環として内部次数を取る。
+特に $B_1$ の元二つに関する二次関係の内部次数は六である。
+
+\begin{theorem}[制限の範囲]\label{ct:thm:comparison}
+$a\in3\ZZ$、$p\ge0$ に対して
+\[
+ \begin{array}{ll}
+     N-a>3p+1 &\Longrightarrow\quad\rho\text{ は単射},\\
+     N-a>3p+4 &\Longrightarrow\quad\rho\text{ は同型}.
+ \end{array}
+\]
+\end{theorem}
+
+\subsection{二側 bar 複体で許す切断位置}
+
+$A^{[r]}=\bigoplus_{j\ge0} A_{3j+r}$ とする。$r=0,1,2$ で
+$A^{[0]}=B$ である。
+\begin{lemma}\label{ct:lem:tor}
+$r,s\in\{1,2\}$ とする。$i>0$ のとき
+$\Tor_i^B(A^{[r]},A^{[s]})$ は内部次数 $3i+r+s$ に集中する。
+また $n\equiv r+s\bmod 3$、$n>r+s$ のとき、
+\[
+               (A^{[r]}\otimes_B A^{[s]})_n\longrightarrow A_n
+\]
+は同型である。
+\end{lemma}
+\begin{proof}
+正の整数 $n$ と $I\subset\{1,\ldots,n-1\}$ に対し複体 $C(n,I)$ を作る。
+$J=\{j_1<\cdots<j_l\}\subset I$ に対応する項を次数 $l$ に置き
+\[
+         A_{j_1}\otimes A_{j_2-j_1}\otimes\cdots\otimes A_{n-j_l}
+\]
+とする。空集合の項は $A_n$ である。微分は一つの切断を外して
+隣接する因子を掛ける写像の交代和である。
+
+この複体のホモロジーは $|I|$ 次にしかない。
+実際 $I$ が全体なら、体の両側 bar 複体の内部次数 $n$ の部分を
+一つずらしたもので、補題\ref{ct:lem:dual}の線型性がこれを与える。
+一般の場合は $n$ に関する帰納法と、同じ $n$ で $|I|$ に関する降下帰納法を使う。
+$i\in I$ について $C(n,I\setminus\{i\})$ は $C(n,I)$ の部分複体である。
+商は $i$ で切った左と右の複体のテンソル積を一つ上にずらしたものである。
+すなわち長さは $i,n-i$、切断集合はそれぞれ
+$I\cap[1,i-1]$ と $\{j-i:j\in I,\ j>i\}$ である。
+商のホモロジーも $|I|$ 次にしかなく、長完全列から
+部分複体の $|I|-1$ 未満のホモロジーは零になる。
+
+今 $n=r+s+3m$、$m\ge0$ として
+$I=\{r,r+3,\ldots,r+3m\}$ を用いる。
+空集合以外の項は、$A^{[r]},A^{[s]}$ を両端とする $B$ の
+正規化二側 bar 複体の内部次数 $n$ の部分である。
+切断 $l$ 個が bar 次数 $l-1$ に対応し、空集合への微分が乗法になる。
+ホモロジーは $l=m+1$ にしかないので結論を得る。
+\end{proof}
+
+\subsection{三つのグラフとの比較}
+
+$A^e=A\otimes A^{\mathrm{op}}$ と置き、
+$\gamma\in G$ に対して右作用を $\gamma$ で変えた双加群を $A_\gamma$ とする。
+$B$ の正規化 bar 分解の両側に $A$ を付けて得る自由 $A^e$ 複体を
+$D_\bullet$ とする。これは $A\otimes_B^{\mathbf L} A$ を表す。
+\[
+     \epsilon:D_\bullet\longrightarrow\bigoplus_{\gamma\in G} A_\gamma,
+     \qquad u\otimes v\longmapsto\bigl(u\gamma(v)\bigr)_\gamma
+\]
+を零次における式で定める。
+
+\begin{lemma}\label{ct:lem:cone}
+ホモロジー次数で $L=\Cone(\epsilon)$ とすれば、
+$H_i(L)$ の内部次数は $3i+1$ 以下である。
+\end{lemma}
+\begin{proof}
+$i\ge2$ では $H_i(L)=\Tor_{i-1}^B(A,A)$ であり、
+一方の剰余が零の項は消える。補題\ref{ct:lem:tor}の上限は $3(i-1)+4$ である。
+
+$i=0,1$ には通常のテンソル積からの写像の余核と核が残る。
+右の剰余 $s$ について三つのグラフを Fourier 変換すれば、
+内部次数 $n$ の写像は $0\le r,s\le2$、$r+s\equiv n\bmod3$ ごとの
+乗法 $(A^{[r]}\otimes_B A^{[s]})_n\to A_n$ の直和になる。
+$n\ge2$ なら全てのこのような $r+s$ は $n$ 以下であり、乗法は全射である。
+$n>4$ なら $n>r+s$ なので、前補題と剰余零の場合の自明な同型によって
+単射でもある。
+\end{proof}
+
+\begin{lemma}\label{ct:lem:graph}
+$\gamma\ne1$ のとき $\HH_p(A,A_\gamma)$ の内部次数は $2p$ 以下である。
+\end{lemma}
+\begin{proof}
+\eqref{ct:eq:diagonal} を使う。$K_p$ を Clifford 代数の交代化表示の双対で
+\[
+              \bigoplus_{2j+r=p} P_j^\vee\otimes\bigwedge^r V
+\]
+と書く。左右からの $U$ の乗法は、外積と $h$ による収縮の和であり、
+右乗法の外積部分には外積次数による符号が付く。
+従って鎖の微分は $j$ を保つ部分と一つ下げる部分からなり、
+保つ部分は $x_i-\gamma(x_i)$ の Koszul 微分である
+（両端を入れ替える規約ではその負になる）。
+実際、$j$ を保つのは外積の双対部分で、
+両端の符号の比は $(-1)^p(-1)^{r-1}=-1$ である。
+$j$ による濾過でまずこの微分を取る。
+$\gamma\ne1$ なので $x_i$ の共通の非零定数倍を使う Koszul 複体である。
+外積次数 $r$ のホモロジーの係数次数は $r$ に等しい。
+従って内部次数は $p+r\le2p$ である。
+\end{proof}
+
+\begin{proof}[定理\ref{ct:thm:comparison}の証明]
+$A\otimes_{A^e}^{\mathbf L} L$ の $p$ 次ホモロジーの内部次数は
+$3p+1$ 以下である。実際、\eqref{ct:eq:diagonal} と $L$ の二重複体で
+$L$ のホモロジーから取れば、次数 $p-i$ の自由生成元の内部次数は $p-i$ なので
+\[
+                  (p-i)+(3i+1)\le3p+1
+\]
+となる。$D_\bullet$ は非負の自由複体であり、
+$A\otimes_{A^e} D_\bullet$ は係数を $A$ とした $B$ の Hochschild 鎖複体である。
+よって長完全列と補題\ref{ct:lem:graph}から
+\begin{equation}\label{ct:eq:chains}
+               \HH_p(B,A)_n\longrightarrow\HH_p(A,A)_n
+\end{equation}
+は $n>3p+1$ で全射、$n>3p+4$ で同型となる。
+ここで自明なグラフへの写像は入力を $B$ から $A$ へ含める通常の写像である。
+実際 $D_\bullet$ から $A$ の bar 分解へ、両端はそのままで
+内部の各 $B$ を $A$ に入れる鎖写像が零次の乗法を持ち上げている。
+
+$A_N\simeq\C$ を一つ選び、Gorenstein の積を使うと
+\eqref{ct:eq:chains} の双対は $a=N-n$ に対する
+\[
+                 \HH^p(A)_a\longrightarrow\HH^p(B,A)_a
+\]
+である。これは bar 鎖の先頭の係数と余鎖の値を掛けて頂次数に移す
+完全対から従う。$a$ が三の倍数なら $B$ 上のそのような余鎖の値は
+必ず $B$ に入るので、右辺は $\HH^p(B)_a$ に等しく、写像は $\rho$ である。
+$N$ が三の倍数であることも $B$ が Gorenstein であることも使っていない。
+\end{proof}

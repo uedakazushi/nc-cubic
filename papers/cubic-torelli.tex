@@ -1,0 +1,107 @@
+% !TEX root = cubic-torelli.tex
+\input{papers/common/preamble.tex}
+\SetPaper{torelli}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\gr}{\operatorname{gr}}
+\title{三次 Veronese 部分環からの二次完全交叉の復元と\\三次超曲面の Torelli 定理}
+\author{}
+\date{2026年12月31日・研究稿 v125}
+\hypersetup{pdftitle={三次 Veronese 部分環からの二次完全交叉の復元と三次超曲面の Torelli 定理}}
+\begin{document}
+\maketitle
+\begin{abstract}
+$N$ 変数の二次式 $N$ 本で定義される Artin 完全交叉を考える。
+$N\ge26$ なら三次 Veronese 部分環の次数付き環としての同型類から
+元の環の同型類を復元できることを示す。
+部分環の Hochschild コホモロジーを内部次数で分け、
+二次関係の空間上の三次式と、普遍二次形式の行列の余核を取り出す。
+比較に必要な次数は二側 bar 複体の切断位置から評価する。
+$N$ が三の倍数で $N\ge27$ のとき、滑らかな複素三次超曲面は
+原始 Hodge 構造の無限小変動から、また回転を指定しない
+Kuznetsov 成分から、射影同型を除いて復元できる。
+従って非常に一般のものは原始有理 Hodge 構造だけで決まる。
+\end{abstract}
+
+\section{復元の問題}\label{ct:sec:intro}
+
+有限次元複素ベクトル空間 $V$ を一次式の空間とし、$N=\dim V$ とする。
+二次式の空間 $Q\subset\Sym^2 V$ は次元 $N$ で、
+$\PP(V^\vee)$ に共通零点を持たないとする。
+\[
+   A=\Sym V/(Q),\qquad B=A^{(3)}=\bigoplus_{j\ge0} A_{3j}
+\]
+と置く。$A$ は頂次数 $N$ の Gorenstein 環である。
+$B$ は次数一の部分 $B_1=A_3$ で生成される。
+$B$ のみを与えたとき、元の $V$ や $Q$ は指定されていない。
+
+\begin{theorem}[二次完全交叉の復元]\label{ct:thm:algebra}
+$N\ge26$ とする。この形の二つの環 $A,A'$ について
+$A^{(3)}\simeq (A')^{(3)}$ なら $A\simeq A'$ である。
+いずれも次数付き環としての同型を考える。
+\end{theorem}
+
+\begin{theorem}[三次超曲面の復元]\label{ct:thm:torelli}
+$N=3k\ge27$、$X,Y\subset\PP^{N-1}$ は滑らかな複素三次超曲面とする。
+次の各条件の下で $X$ と $Y$ は射影同型である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 原始中間コホモロジーの無限小 Hodge 変動が同型である。
+\item $X$ は非常に一般であり、$X,Y$ の原始中間コホモロジーが
+有理 Hodge 構造として同型である。
+\item $\Ku(X)$ と $\Ku(Y)$ が dg Morita 同値である。
+\end{enumerate}
+(ii) の同型には偏極を保つ条件を課さない。
+(iii) の同値には回転を保つ条件を課さない。
+\end{theorem}
+
+\paragraph{背景}
+滑らかな三次式 $F$ に対し $Q$ として偏微分の張る空間を取ると
+$A$ は Jacobian 環になる。
+$3\mid N$ の場合、Griffiths の留数記述で原始コホモロジーに現れるのは
+ちょうど三の倍数次である。無限小変動から $B$ の乗法を得るが、
+通常の対称化の操作では剰余の異なる次数に移れない。
+Donagi \cite{CTDonagi}、Voisin \cite[特に \S1]{CTVoisin}を参照。
+またこの場合の Kuznetsov 成分の Serre 関手はシフトであり、
+それだけでは内部次数の一つの移動を取り出せない。
+Lin--Zhang \cite[Theorem~1.3, Remark~1.5, Question~1.6]{CTLZ}は
+同値な成分を持つ超曲面の個数の一様有限性を示し、低次数での有理一般 Torelli
+の問題を挙げている。分離和での圏論的復元については同文献中に
+D.~Wu の指摘がある。本稿は三次の変数数の大きい範囲で、
+全ての滑らかな点に共通な可換代数の問題に帰着して扱う。
+
+\paragraph{方法}
+$B$ を通常の結合代数としてもう一度 Hochschild コホモロジーを取る。
+このときの内部次数は $A$ のものに揃え、$B_j$ の元には $3j$ を与える。
+$P=\Sym Q^\vee$ と置き、$Q$ 上の普遍二次形式を行列にした写像とその余核を
+\[
+    V^\vee\otimes P(-1)\xrightarrow{\ H\ }V\otimes P
+               \longrightarrow M\longrightarrow0
+\]
+と書く。$P$ の多項式次数では $Q^\vee$ が次数一である。
+二つの空間と二つの積の核
+\[
+\begin{array}{c|c}
+ \text{部分環から得る空間} & \text{完全交叉による記述}\\ \hline
+ \HH^6(B)_{-6} & P_3\\
+ \HH^4(B)_{-3} & M_2\\
+ \ker(\Sym^2\HH^6(B)_{-6}\to\HH^{12}(B)_{-12})
+       & \ker(\Sym^2 P_3\to P_6)\\
+ \ker(\HH^6(B)_{-6}\otimes\HH^4(B)_{-3}\to\HH^{10}(B)_{-9})
+       & \ker(P_3\otimes M_2\to M_5)
+\end{array}
+\]
+が復元に十分である。上の二行では比較の同型、下の二行では
+値域への単射だけを要する。$P_3$ の関係から $\PP(Q)$ を、
+$M_2$ の関係からそこでの余核層を得る。
+余核層を一次表示に戻し、行と列の別々の基底変換を合同変換に直す。
+与えた部分環の同型そのものに一次式の同型を被せることは
+定理\ref{ct:thm:algebra}の結論に含めない。
+
+\input{papers/sections/torelli_koszul.tex}
+\input{papers/sections/torelli_comparison.tex}
+\input{papers/sections/torelli_reconstruction.tex}
+\input{papers/sections/torelli_applications.tex}
+\input{papers/common/cubic-torelli-references.tex}
+\end{document}

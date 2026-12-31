@@ -96,7 +96,7 @@ def normalize(numerator, denominator, marked):
         if all(2*x % m == 0 for row in c for x in row):
             if any(sum(row) % m for row in c):
                 return None
-            if sign_range(c) or blocks(c, m) is not None:
+            if n >= 27 or sign_range(c) or blocks(c, m) is not None:
                 return c
             raise ValueError('No general unmarked test in this sign range.')
         if n >= 9 and all(3*x % m == 0 for row in c for x in row):
@@ -316,7 +316,8 @@ def check_other():
 
 
 def check_signs():
-    for n, t in [(6, 1), (12, 2), (15, 3), (18, 4), (21, 3), (24, 6)]:
+    for n, t in [(6, 1), (12, 2), (15, 3), (18, 4), (21, 3), (24, 6),
+                 (27, 6), (30, 7)]:
         c = [[0]*n for _ in range(n)]
         triples = [list(range(3*i, 3*i+3)) for i in range(t)]
         for block in triples:
@@ -336,7 +337,16 @@ def check_signs():
     for n in (12, 15, 18, 21):
         c = [[int(i < 4 and j < 4 and (i-j) % 2) for j in range(n)] for i in range(n)]
         assert not criterion(c, 2, False, [])['realizable_if_proper']
-    print('OK: sign matrices, ranks and missing products in 6 to 24 variables.')
+    # The Torelli argument decides unmarked realizability, without deciding
+    # deformation connectivity for the twelve-cycle in this range.
+    for n in (27, 30):
+        cycle = [[int(i < 12 and j < 12 and (i - j) % 12 in (1, 11))
+                  for j in range(n)] for i in range(n)]
+        assert binary_rank(cycle) == 10 and not sign_range(cycle)
+        result = criterion(cycle, 2, False, [])
+        assert not result['realizable_if_proper']
+        assert result['deformation_connected_if_proper'] is None
+    print('OK: sign matrices, ranks and missing products in 6 to 30 variables.')
 
 
 def main():
