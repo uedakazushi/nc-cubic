@@ -1,0 +1,311 @@
+% !TEX root = ../cubic-torelli.tex
+\section{三次の場合の消去と復元}\label{ct:sec:cubic-support}
+
+$d=3$ とする。一般の二次式の偏微分は一次式の全空間を張るため、
+前節のように一般の $t$ で評価しても $x$ の正次数について情報が得られない。
+ここでは純冪の系でのホモロジーに、関係式の一次の変化による微分を入れる。
+さらに $t$ 単項式に現れる添字の集合で濾過する。
+これにより必要な計算を、変数数によらず四つの有限行列に帰着させる。
+
+\begin{proposition}\label{ct:prop:cubic-test}
+$N\ge16$、$Q$ は一般の二次式の系とし、$R=(S\otimes P)/(Q,W)$ と置く。
+\[
+      \mu=\sum_{\alpha<\beta<\gamma} x_\alpha x_\beta x_\gamma
+\]
+とする。次の二つの写像は単射である。
+\begin{equation}\label{ct:eq:cubic-test}
+   R_{1,5}\ \xrightarrow{\ \mu\ }\ R_{4,5},
+       \qquad A_3\longrightarrow\Hom(P_3,R_{3,3}).
+\end{equation}
+\end{proposition}
+
+\subsection{純冪からの一次の変化}
+
+二次式の系とその方向微分を、一変数 $u$ により
+\[
+   q_i=x_i^2-u p_i,\qquad
+   w_i=x_i t_i-\frac{u}{2}\partial_i p_t,\qquad
+   p_t=\sum_i t_i p_i
+\]
+と動かす。$p_i$ は一般の二次式である。
+$\C[[u]]$ 上で $A(u)=S[[u]]/(q_i)$ とすれば、各次数の加群は自由である。
+$x$ の平方を含まない単項式を基底にできる。
+実際、特殊化で正則列なので Koszul 分解と中山の補題が使える。
+
+$A(u)[t]$ 上の次の複体を考える。
+\begin{equation}\label{ct:eq:euler-complex}
+ K=A(u)[t]\otimes\bigwedge(\theta_i)\otimes\C[y],
+       \qquad \partial\theta_i=w_i,\qquad
+       \partial y=\sum_i x_i\theta_i .
+\end{equation}
+$\theta_i$ のホモロジー次数と二重次数は $1,(1,1)$、
+$y$ では $2,(2,1)$ とする。微分を導分で延ばす。
+$\sum_i x_i w_i=\sum_i t_i q_i=0$ により複体である。
+零次ホモロジーは $R$ のこの族での表示である。
+以下では \eqref{ct:eq:euler-complex} の二重次数 $(4,5)$ を使う。
+
+\begin{lemma}\label{ct:lem:euler-homology}
+$K/uK$ のホモロジー $H_h$ は $h=0,1,2$ にのみ現れる。
+$X$ を添字の部分集合、$x_X=\prod_{i\in X}x_i$ と書く。
+各 $H_h$ は次の空間の直和である。
+\begin{equation}\label{ct:eq:euler-homology}
+ \C x_X t^\alpha\ \otimes\
+ \bigwedge^h\left(
+       \bigoplus_{i\notin X}\C e_i\ \Big/\ \C\sum_{i\notin X}e_i
+             \right),
+ \quad
+ \begin{gathered}
+       |X|=4-2h,\quad |\alpha|=5-h,\\
+       X\cap\operatorname{supp}\alpha=\varnothing .
+ \end{gathered}
+\end{equation}
+$e_i$ の代表元は $x_i\theta_i$ である。
+$u$ の一次の変化による微分 $\delta:H_h\to H_{h-1}$ は
+\begin{equation}\label{ct:eq:delta}
+              \delta e_i=t_i p_i-\tfrac12 x_i\partial_i p_t
+\end{equation}
+で誘導される。積を取った後で $x_i^2=0,\ x_i t_i=0,\ x_i e_i=0$
+を使い、新しい $X$ に対応する商に移す。
+\end{lemma}
+\begin{proof}
+まず $y$ を除いてホモロジーを取る。
+各 $i$ で $x_i^2=0$ の下での $x_i t_i$ の Koszul 複体である。
+零次は $\C[x_i,t_i]/(x_i^2,x_i t_i)$、一次は
+$x_i\theta_i\C[t_i]$ である。
+テンソル積を取ると、$x_X t^\alpha$ ごとに
+$i\notin X$ の $e_i$ の外積空間が現れる。
+
+$y$ の次数による濾過では、次の微分は $y$ の分割冪の指数を一つ下げ、
+$\sum_{i\notin X}e_i$ を外積で掛ける。
+$X$ の大きさは高々四なので、このベクトルは非零である。
+その外積の核と像は一致する。従って $y$ の正の次数は全て消え、
+$y$ 次数零の項として \eqref{ct:eq:euler-homology} が残る。
+一次の微分は代表元を持ち上げて微分し、$u$ で割って特殊化して取る類である。
+$\partial(x_i\theta_i)=x_i w_i=u(t_i p_i-x_i\partial_i p_t/2)$
+なので、積に導分の規則を用いれば \eqref{ct:eq:delta} となる。
+$e_i$ を含む項で $t_i$ を消してはいけない。
+\end{proof}
+
+\subsection{パラメータの添字集合での分解}
+
+$\operatorname{supp}\alpha$ の大きさが $r$ 以上の項を集める減少濾過を取る。
+$\delta$ は $t$ を一つ掛けるから濾過を保ち、
+次数付きに移ると添字集合 $T=\operatorname{supp}\alpha$ ごとに分解する。
+$r=|T|$、$m=N-r$ とし、$T$ の外の $x$ を $x_1,\ldots,x_m$、
+$T$ の中の $t$ を $t_1,\ldots,t_r$ と付け直す。
+\[
+          D=\C[x_1,\ldots,x_m]/(x_i^2),\qquad
+          L=\C[t_1,\ldots,t_r]
+\]
+と置く。$D^{\widehat i}_k$ は $D_k$ のうち $x_i$ を含まない
+単項式の張る空間とする。$L_k=0$ とするのは $k<0$ のときである。
+$T$ に属する $p_i$ をこれらの $x$ に制限して $D$ に移したものを
+$P_1',\ldots,P_r'\in D_2$ とする。各 $T$ を固定すれば一般の $r$ 本の二次式である。
+$\partial_i P_k'$ には平方を含まない代表元を使う。
+
+$t_1\cdots t_r$ を記号上取り除き、外積の商で $T$ の最後の元を消去する。
+残りの $e_i$ のうち $T$ 外のものを $-2$ 倍すれば、
+$\delta$ のこの部分は次の複体を与える。
+\begin{equation}\label{ct:eq:fixed-support}
+ \begin{gathered}
+     L_{3-r}\otimes\bigwedge^2\C^{N-1}
+                  \xrightarrow{\delta_2} F
+                  \xrightarrow{\delta_1} D_4\otimes L_{5-r},\\
+ F=\left(\bigoplus_{i=1}^m D^{\widehat i}_2
+          \oplus D_2^{\oplus(r-1)}\right)\otimes L_{4-r}.
+ \end{gathered}
+\end{equation}
+実際、既に現れている $t$ をもう一つ掛ける項だけが残り、
+$T$ に属する $x$ は係数部分に現れない。
+基底に対応する式は
+\begin{equation}\label{ct:eq:fixed-forms}
+  f_i=x_i\sum_{k=1}^r t_k\partial_i P_k'\quad(1\le i\le m),
+   \qquad f_{m+k}=t_kP_k'\quad(1\le k<r)
+\end{equation}
+となる。$\delta_1$ は各成分に $f_i$ を掛けて足す。
+$\delta_2$ は $e_i\wedge e_j\mapsto f_i e_j-f_j e_i$ で、
+$D^{\widehat j}_2$ に移す成分では $x_j$ を含む項を捨てる。
+
+\begin{lemma}\label{ct:lem:blocks}
+$N\ge16$ とする。各 $1\le r\le5$ で一般の二次式に対して
+\eqref{ct:eq:fixed-support} は左と中央で完全である。
+さらに $\mu_m=\sum_{i<j<k}x_i x_j x_k$ として
+\[
+           D_1\otimes L_{5-r}
+                      \xrightarrow{\ \mu_m\ }\coker\delta_1
+\]
+は単射である。
+\end{lemma}
+\begin{proof}
+\textbf{左の単射。}\enspace
+左辺があるのは $r\le3$ である。
+$L$ の分数体上で、各 $e_j$ への射影を考える。
+$j\le m$ なら $x_j=0$ とし、それ以外は変数を全部使う。
+このとき $i\ne j$ の $f_i$ が一次独立であることを示せばよい。
+$P=\sum t_kP_k'$ と $P'_1,\ldots,P'_{r-1}$ は一般の系と見てよい。
+実際、$t_r\ne0$ なのでこの組への変換は可逆である。
+$P$ の各非対角係数が非零なら、$x_i\partial_iP$ の線型関係の係数
+$a_i$ は全ての相異なる二添字で $a_i+a_h=0$ を満たすので全て零である。
+残る高々二つの二次式は一般にこれらと独立である。
+この議論は $N=15$ でも成立する。
+
+\textbf{十六変数での計算。}\enspace
+$r=5$ のとき中央は零で、単射は $m\ge5$ での $\mu_m$ の乗法による。
+実際、各四元集合で係数の和が零なら全係数は零となる。
+$r=1,\ldots,4$ について $N=16$ で以下の階数を得る。
+$\delta_1^+$ は $\delta_1$ に $\mu_m$ の乗法の列を並べた写像である。
+\begin{equation}\label{ct:eq:cubic-rank-table}
+\begin{array}{c|rrrrr}
+ r&\dim(D_4\otimes L_{5-r})&\dim F&
+       \dim(L_{3-r}\otimes\bigwedge^2\C^{15})&
+       \rank\delta_1&\rank\delta_1^+\\ \hline
+ 1&1365&1365&105&1260&1275\\
+ 2&4004&3549&210&3339&3395\\
+ 3&4290&3042&105&2937&3015\\
+ 4&1980&858 &0  &858 &906
+\end{array}
+\end{equation}
+最後の二列は次の手順で法七で計算した。
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item 各 $r$ で $v=1$ から始め、
+$k=1,\ldots,r$ の順、各 $k$ では $j=2,\ldots,m$ の順、
+その中で $i=1,\ldots,j-1$ の順に
+$v\leftarrow(1664525v+1013904223)\bmod 2^{32}$ とする。
+更新後の $\lfloor v/4096\rfloor\bmod 7$ を
+$P_k'$ の $x_i x_j$ の係数とする。
+\item 行は四元集合 $X$ と次数 $5-r$ の $t$ 単項式で番号付けする。
+$F$ の各基底単項式に \eqref{ct:eq:fixed-forms} の対応する $f_i$ を掛け、
+平方を含む項を捨てて一列とする。追加列には $x_i$ と次数 $5-r$ の
+$t$ 単項式の積に $\mu_m$ を掛けたものを使う。
+\item 各列の最後の非零行について、同じ行に保存してある列の定数倍を
+引いてその成分を消す操作を繰り返す。初出の行ならその成分を一として保存する。
+零になった列は捨てる。追加列の前と後の保存数を取る。
+\end{enumerate}
+\texttt{verify\_torelli\_support.py} はこの列消去を行う。
+\texttt{verify\_torelli\_support\_direct.cpp} は各行の出力単項式から
+可能な因数を全部選んで行を作り、整数の剰余で行消去する。
+
+左の単射と複体であることから、標数零の一般点での $\rank\delta_1$ は
+中央の次元から左の次元を引いた数以下である。
+表の法七の値がそれに等しいので、一般点で等号である。
+また追加による増分は $m\dim L_{5-r}$ に等しいから、
+二つの階数の上界を合わせると一般点で必要な単射を得る。
+
+\textbf{変数数を増す。}\enspace
+$T$ は固定したまま、$m$ 個のうち任意の $16-r$ 変数を残して他を零とする。
+複体には対応する制限があり、残さなかった変数の $e_i$ も零に送る。
+一般の系ではこれら有限個の制限で上の結論が同時に成立する。
+従って $\mu_m$ の積が $\im\delta_1$ に入れば、
+残した変数への制限が常に零となり、もとの入力も零である。
+
+中央で閉じた元の各制限は、左から一意に来る。
+残す変数を一つだけ入れ替えた二集合について、
+共通部分でこれらの原像は一致する。左の単射が $N=15$ でも成立したからである。
+外積の各二添字を含む集合全体は、その二添字を保つ一つずつの入替えでつながる。
+従って左側の各二添字の係数が一意に定まる。
+このように取った元の像は、全ての制限で初めの元に一致する。
+中央の各単項式は $x$ の二添字と高々一つの外積添字だけを用いるので、
+これらの制限が同時に零なら零である。従って中央でも完全である。
+\end{proof}
+
+\subsection{一般点の零次ホモロジー}
+
+\begin{proof}[命題\ref{ct:prop:cubic-test}の証明]
+\textbf{二つの濾過。}\enspace
+各 $T$ に対し、$p_i$ から $P_k'$ を取る写像は全射である。
+従って一般の $p_i$ では全ての $T$ に対し補題\ref{ct:lem:blocks}が適用できる。
+この補題と添字集合による有限濾過から、
+$(H_\bullet,\delta)$ は正次数で完全で、零次ホモロジーの次数付きは
+各 $T$ の \eqref{ct:eq:fixed-support} の余核の直和である。
+実際、濾過のスペクトル系列で零次だけが残る。
+
+これが分数体での $R_{4,5}$ の格子の特殊化になることを確かめる。
+\eqref{ct:eq:euler-complex}の二重次数 $(4,5)$ の有限自由複体で
+単元の行列成分を一つずつ消し、二項の可縮な直和因子を除く。
+残る複体の各項の特殊化は $H_h$、微分は $u$ の倍である。
+残った全ての微分を $u$ で割っても複体であり、
+その特殊化の微分は定義により $\delta$ である。
+従ってこの新しい複体は正次数で完全で、零次の余核は自由である。
+これは再び特殊化で単元となる成分を消去すれば分かる。
+
+ゆえに最初の零次ホモロジーから $u$ 捩れを除いた自由加群を $\mathcal L$ とすれば
+\[
+         \mathcal L/u\mathcal L
+                =H_0/\delta H_1
+\]
+が自然に得られる。実際、上で微分を $u$ で割って得た像は
+元の像の飽和であり、可縮な因子の除去は特殊化したホモロジーを変えない。
+特に零次の多項式の像は、純冪での類を取ってから
+$\delta H_1$ で割ったものである。純冪での余核そのものを
+一般点の余核の特殊化と見なしてはいない。
+
+\textbf{二つの単射。}\enspace
+$R_{1,5}$ の格子はもとの表示で自由である。
+実際、$W P_4$ の表示で使う写像は、純冪では各 $x_i$ の成分に
+$t_i$ を掛けるため単射である。
+その特殊化は $x_i t^\alpha$、$|\alpha|=5$、$\alpha_i=0$ を基底とする。
+$\mu$ を掛けて $\mathcal L$ に移す写像を特殊化し、
+さらに $T$ による次数付きに移れば、
+補題\ref{ct:lem:blocks}の $\mu_m$ を掛ける写像である。
+従ってこれは単射であり、分数体で第一の単射を得る。
+
+次に $A_3$ から $\Hom(S_1\otimes P_5,\mathcal L)$ への乗法を考える。
+特殊化で非零な元の一つの非零項を $x_X$ とし、
+$X$ の外の一添字 $i$ と、更にその外の五元集合 $T$ を選ぶ。
+$x_i\prod_{k\in T}t_k$ を掛けると、
+添字集合 $T$ の成分に $x_{X\cup\{i\}}$ が非零係数で現れる。
+$r=5$ では \eqref{ct:eq:fixed-support} の中央は零なのでこの項は残る。
+従って分数体でこの乗法も単射である。
+$P_3$ の全てで消えれば $S_1 P_5$ でも消えるから、第二の単射を得る。
+
+以上は一般の $p_i$ についての計算であり、
+$u\ne0$ のとき $p_i\mapsto x_i^2-u p_i$ は全ての組を動く。
+より正確には $p_i$ の係数を独立な不定元として同じ計算を行えば、
+$\C(u)$ 上でこの変換は可逆なので幾何学的一般点で二つの単射を得る。
+全て有限個の行列の階数であるから、ある空でない開集合で主張が成立する。
+\end{proof}
+
+\subsection{三次の新しい下限}
+
+\begin{proof}[$d=3$、$17\le N\le22$ での定理\ref{ct:thm:algebra}と定理\ref{ct:thm:lift}の証明]
+$e=N>16$ なので $j_0=3$ として、前節の $\mathcal R$ を作ることができる。
+すなわち
+\[
+    C(0)=P_3,\qquad C(1)=R_{1,2},\qquad
+    C(2)=T^1(B),\qquad C(3)=B_1
+\]
+と、$t$ 次数の和が三以下の二因子の積の間の全ての関係が分かる。
+目標は $C(0)\otimes C(1)\to R_{1,5}$ の核である。
+命題\ref{ct:prop:third}の第二の積と同じく $C(3)$ を掛けると、
+$\mathcal R$ の中での三因子の積の像は $R_{4,5}$ に等しい。
+実際、$t$ 次数を $(3,2,0)$ から $(2,2,1)$ に移して交換し、再び戻す。
+$x$ の文字の交換は第二と第三の間でできる。
+$Q$ の関係は第三に、$W$ の関係は第二に入る。
+従って命題\ref{ct:prop:cubic-test}の第一の単射により、
+一般の系では $C(3)$ の全てを掛けて零となることが、目標の核を定める。
+
+こうして命題\ref{ct:prop:incidence}で使った積の核が得られた。
+同命題のスキームの計算と補題\ref{ct:lem:pic}が適用できる。
+ここでも必要な第二次数は $N-2$ 未満である。
+二つの一般の系の間の部分環の同型については、
+補題\ref{ct:lem:generic}と同じく、完全交叉の同型を合成して
+$I$ に自明に作用する自己同型にできる。
+従って $C(0),C(1)$ での作用はスカラーである。
+前節の「一般点での標識」と同様に、最大階数の開で
+核を取る計算は任意の底変更と可換であり、
+補題\ref{ct:lem:deformations}の入射対応の議論で
+$T^1(B)$ 上の作用は恒等となる。
+$B_1 C(0)=T^1(B) C(1)$ は比較のできる $t$ 次数三の積なので、
+命題\ref{ct:prop:cubic-test}の第二の単射から $B_1$ 上の作用もスカラーとなる。
+これで一般の二つの系について同型が持ち上がる。
+
+任意の系からは前節と同様に二つを同時に動かし、
+分数体で持上げを得る。ここでは $C(0),C(1)$ の両方が
+部分環から格子として得られるので、\S\ref{ct:sec:lift}の
+「分母の除去」と「一意性」をそのまま用いることができる。
+実際に必要な比較は二つの入力での同型と一つ下の次数での同型であり、
+$N>16$ で成立する。系\ref{ct:cor:open}の証明も適用できる。
+\end{proof}
+
+命題\ref{ct:prop:cubic-test}の下限16と、復元に用いた下限17は異なる。
+$N=16$ では $C(0)$ の比較に必要な狭義不等式を満たさない。

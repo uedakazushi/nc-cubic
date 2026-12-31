@@ -89,11 +89,11 @@ def ranges():
             bounds.append(d*p+a+d-2+d*iso)
         assert bounds == [d*d+2*d-2, 6*d-2, d*d+5*d-2]
         bound = max(bounds)
-        if 4 <= d <= 8:
-            j0 = d - b//2 + 1
+        if 3 <= d <= 8:
+            j0 = 3 if d == 3 else d - b//2 + 1
             bound = d*j0 + 3*d - 2
             start = bound//b + 1
-            assert start == {4: 14, 5: 13, 6: 12, 7: 13, 8: 12}[d]
+            assert start == {3: 17, 4: 14, 5: 13, 6: 12, 7: 13, 8: 12}[d]
             for n in range(start, max(bounds)//b+1):
                 assert n*b > 4*d-2
                 for j in range(j0+1):
@@ -108,7 +108,7 @@ def ranges():
         for m in range(2, 10):
             if m*d*b <= bound and (m, d) != (2, 3):
                 remaining.append((d, m))
-    assert remaining == [(3, m) for m in range(3, 8)]+[(4, 2), (4, 3), (5, 2)]
+    assert remaining == [(3, m) for m in range(3, 6)]+[(4, 2), (4, 3), (5, 2)]
     print("Uncovered pairs (d,m), excluding (3,2), in this box:", remaining)
 
 

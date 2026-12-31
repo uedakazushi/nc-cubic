@@ -1,6 +1,6 @@
 # 複数の対称行列式による平滑化
 
-2026-12-31 / v126。[主稿 §30](../papers/sections/multiple_veronese_smoothing.tex) の定理30.1・30.2と命題30.4・30.7、系30.8。[式の復元と標識変更](../papers/sections/multiple_veronese_marking.tex)は定理30.9–30.11。第一論文の [一つの格子](../papers/sections/determinant_smoothing.tex) と [標識付き変形](../papers/sections/determinant_lifting.tex) を入力に使う。主稿の一般化を第一論文の証明の仮定には置かない。
+2026-12-31 / v130。[主稿 §30](../papers/sections/multiple_veronese_smoothing.tex) の定理30.1・30.2と命題30.4・30.7、系30.8。[式の復元と標識変更](../papers/sections/multiple_veronese_marking.tex)は定理30.9–30.11。第一論文の [一つの格子](../papers/sections/determinant_smoothing.tex) と [標識付き変形](../papers/sections/determinant_lifting.tex) を入力に使う。主稿の一般化を第一論文の証明の仮定には置かない。
 
 ## 何を動かすか
 
@@ -62,4 +62,4 @@ $r=1,b=1$ は次数一 del Pezzo 三様体。一般には重み付き射影空�
 
 ## 次に調べる点
 
-[主稿 定理30.43](../papers/sections/torelli_boundary.tex)により $N=3k\ge24$ で一意性と作用の像を回転なしで得る。[一般点からの延長](cubic-torelli.md)は各余次元一での三次式の格子を用いる。$N=9,12,\ldots,21$ での一意性と極限 Hodge 構造の比較は残る。[九変数の対角交換型](../papers/sections/all_diagonal_nine.tex)ではこのブロック表示への帰着を変形連結性の下で証明した。三の倍数で十二変数以上は一般の係数については残る。
+[主稿 定理30.43](../papers/sections/torelli_boundary.tex)により $N=3k\ge18$ で一意性と作用の像を回転なしで得る。[一般点からの延長](cubic-torelli.md)は各余次元一での三次式の格子を用いる。$N=9,12,15$ での一意性と、極限 Hodge 構造の比較は残る。[九変数の対角交換型](../papers/sections/all_diagonal_nine.tex)ではこのブロック表示への帰着を変形連結性の下で証明した。三の倍数で十二変数以上は一般の係数については残る。

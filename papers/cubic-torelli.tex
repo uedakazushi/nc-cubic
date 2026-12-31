@@ -8,7 +8,7 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v129}
+\date{2026年12月31日・研究稿 v130}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
@@ -16,7 +16,7 @@
 $N$ 変数の $d-1$ 次式 $N$ 本で定義される Artin 完全交叉を考える。
 $d\ge3$、$N(d-2)>d^2+5d-2$ なら、次数が $d$ の倍数の部分だけを
 残した環の同型類から、元の環の同型類を復元できることを示す。
-四次から八次にはさらに低い変数数で同じ結果を得る。
+三次から八次にはさらに低い変数数で同じ結果を得る。
 部分環の任意の次数付き同型は、
 $\mu_d$ による一次式の一斉スカラー倍を除いて一意に元の環の同型に持ち上がる。
 部分環の Hochschild コホモロジーの積から、
@@ -48,9 +48,9 @@ $B$ のみを与えたとき、$V$ や $Q$ は指定されていない。
                          N(d-2)>d^2+5d-2
 \end{equation}
 \begin{equation}\label{ct:eq:short}
- \begin{array}{c|ccccc}
- d&4&5&6&7&8\\ \hline
- N\text{ の下限}&14&13&12&13&12
+ \begin{array}{c|cccccc}
+ d&3&4&5&6&7&8\\ \hline
+ N\text{ の下限}&17&14&13&12&13&12
  \end{array}
 \end{equation}
 上の形の二つの環 $A,A'$ について
@@ -87,11 +87,11 @@ $X,Y\subset\PP^{N-1}$ を滑らかな複素 $d$ 次超曲面とする。
 \[
 \begin{array}{c|cccc}
  d&3&4&5&\ge6\\ \hline
- m\text{ の下限}&8&4&3&2
+ m\text{ の下限}&6&4&3&2
 \end{array}
 \]
-例えば三次では最初の定理は $N\ge23$、超曲面の定理は $3\mid N$ かつ
-$N\ge24$ を扱う。ここでの下限の最適性は主張しない。
+例えば三次では最初の定理は $N\ge17$、超曲面の定理は $3\mid N$ かつ
+$N\ge18$ を扱う。ここでの下限の最適性は主張しない。
 特に $B$ の多項式構造、すなわちこの型の $Q$ と
 $(S/(Q))^{(d)}\simeq B$ の組は変数変換を除いて一意である。
 $d\mid N$ では Voisin \cite[Definition~1.2]{CTVoisin} の定義で
@@ -140,8 +140,10 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 \eqref{ct:eq:short} への拡張では、低い余鎖次数で得られる関係から
 入射対応を定める積の核を復元する。
 二因子の積に第三の因子を加え、因子の交換を済ませてから第三の因子を消去する。
-この消去には、一般の一つの式の Jacobian 環に他の式を加えた商を使う。
-この範囲の証明には補題\ref{ct:lem:small-socle}の有限体上の階数計算を含む。
+この消去には、四次以上で一般の一つの式の Jacobian 環に他の式を加えた商を使う。
+三次では純冪からの一次の変化を使い、パラメータの単項式に現れる添字集合で
+複体を分ける。この範囲の証明には補題\ref{ct:lem:small-socle}と
+補題\ref{ct:lem:blocks}の有限体上の階数計算を含む。
 \eqref{ct:eq:range} だけの場合の証明はこの計算を使わない。
 
 \input{papers/sections/torelli_koszul.tex}
@@ -150,6 +152,7 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 \input{papers/sections/torelli_reconstruction.tex}
 \input{papers/sections/torelli_lifting.tex}
 \input{papers/sections/torelli_short_products.tex}
+\input{papers/sections/torelli_cubic_support.tex}
 \input{papers/sections/torelli_applications.tex}
 \input{papers/common/cubic-torelli-references.tex}
 \end{document}
