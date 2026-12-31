@@ -1,0 +1,141 @@
+% !TEX root = ../complete-intersection-monodromy.tex
+\section{核を実現する三つの関係式}\label{hmo:sec:relations}
+
+\subsection{円板に台を持つ部分}
+
+型 $(2)$ では $\MCG(X)$ は自明である
+\cite[Remark~1.1]{HMORW}。
+以下これを除く。$H$ で交点数一の消滅球 $p,q$ を取る。
+補題\ref{hmo:lem:e6}、\ref{hmo:lem:braid}により存在する。
+この二つに対応する持上げを含むように $\Pi$ の分解を選べる。
+$p,q$ の張る格子は単模で直和因子となるからである。
+
+\begin{lemma}\label{hmo:lem:disc}
+$p,q$ の小ループをこの順にたどることを六回繰り返すと、
+$\hmoD$ の生成元が得られる。
+\end{lemma}
+\begin{proof}
+全て $s_i=1$ に取る。
+$\langle p,q\rangle$ での二つの変換の積は三乗が $-1$ であり、
+直交補と根基を固定する。よって十二個の積は $\Pi$ 上で恒等である。
+$h=0$ なので補題\ref{hmo:lem:square}により $l=0$ にできる。
+$\ker D$ の基底 $e_i-e_{i+2}$、$1\le i\le10$ で、
+\eqref{hmo:eq:matrix} の制限の行列は次の対称行列である。
+\[
+ B_{ii}=2,\qquad
+ B_{i,i+1}=(-1)^i,\qquad B_{i,i+2}=-1,\qquad
+ B_{ij}=0\quad(j>i+2).
+\]
+左上から八次までの主小行列式は順に $2,3,4,4,4,3,2,1$ であり、
+八次までを消去した後の二次の行列は零である。
+従って $\sigma(W)=8\kappa$ である。
+\eqref{hmo:eq:alpha}から $S([f])=[(0,0,-8\kappa)]$ となる。
+\end{proof}
+
+この関係は超曲面の場合には \cite[Theorem~4.1]{HMORW} が
+二つの球の配管上で用いた関係に対応する。
+ここでは交点数が一であれば十分であり、
+二つの消滅球の幾何学的交点の個数を仮定しない。
+
+\subsection{二つの二次式の交叉}
+
+型 $(2,2)$ では $g=2$ である。
+主定理\ref{hmo:thm:exception}の $\mathfrak S_6$ は
+$H/2H$ で $\Sp_4(\F_2)$ 全体となる。
+実際、表現が忠実で両者の位数は $720$ である。
+また $\mu(\eta)=1$ なので、$\Pi/2\Pi$ で $\eta$ と $\mu$ を保つ変換は
+$H/2H$ での作用で一意に定まる。
+よってこの場合にも $\Gamma=\Autrad(\Pi,\lambda,\mu)$ である。
+
+全ての小ループは符号を問わず、法二で一つの互換として作用する。
+従って積が $\Pi$ で恒等なら長さは偶数である。
+\eqref{hmo:eq:handles} の構成では $\chi(W)=\chi(X)+r$ であり、
+$\chi(X)=4-2g$ は偶数なので、命題\ref{hmo:prop:null}で $l$ は偶数となる。
+今 $d=4,a=1$ であるから
+補題\ref{hmo:lem:quotient}で $(l,al,0)$ は円板部分で割ると零である。
+さらに $(0,0,8)\in\Lambda$ である。
+実際 $b=-4$ で、\eqref{hmo:eq:lattice}の第二列 $(16,20,24)$ に
+$3(-8,-4,0)+4(2,-2,0)$ を加えると $(0,0,24)$ が得られる。
+$\gcd(224,24)=8$ である。
+従って $Z_X=\hmoD=0$ である。
+
+\subsection{四個と七個の変換}
+
+残りの型で $\Pi$ の分解を選び、
+$\widetilde v_i=v_i+h_i\eta$ となる列を作る。
+以下では $v_i$ が互いに交点数零である。
+従って $A$ は対角行列であり、次の二式が成立すれば積は $\Pi$ で恒等である。
+\begin{equation}\label{hmo:eq:twoSums}
+       \sum_i s_i v_i\otimes v_i=0,\qquad \sum_i s_i h_i v_i=0 .
+\end{equation}
+第二式は整数で満たすようにする。
+これにより補題\ref{hmo:lem:square}から
+$l=\kappa\sum_i s_i h_i^2$ を得る。
+
+\medskip
+\textbf{$a$ が偶数のとき}\enspace
+$q(v)=1$ である原始ベクトル $v$ を取る。四個の列を
+\[
+   (v_i)=(v,v,v,v),\quad
+   (h_i)=(1,-1,0,0),\quad
+   (s_i)=(1,1,-1,-1)
+\]
+とする。$\mu(\eta)=0$ なので四つとも $\mu$ の値は一である。
+従って系\ref{hmo:cor:orbit}により実現できる。
+$D$ の像は原始的であり、\eqref{hmo:eq:twoSums}から $l=2\kappa$ となる。
+
+\medskip
+\textbf{$a$ が奇数のとき}\enspace
+$g\ge3$ なので、シンプレクティック基底の等方的な側から
+三元 $u_1,u_2,u_3$ を取れる。
+$\mu(\eta)=1$ なので、これら三元の持上げで $\mu$ が零になるように
+$\Pi$ の分解を選べる。
+空でない $I\subset\{1,2,3\}$ に対し
+\[
+                v_I=\sum_{j\in I}u_j,\qquad
+                h_I=1,\qquad s_I=(-1)^{|I|+1}
+\]
+とする。全ての $v_I$ は原始的で、
+等方性から全て $\mu(v_I+\eta)=1$ となる。
+再び系\ref{hmo:cor:orbit}で実現できる。
+$D$ の像は原始的である。
+一つまたは二つの指定した添字を含む集合について $s_I$ の和を取ると
+零になるので \eqref{hmo:eq:twoSums} が成立する。
+ところが全体では $\sum_I s_I=3-3+1=1$ であるから $l=\kappa$ となる。
+
+\begin{proof}[主定理\ref{hmo:thm:mapping}の証明]
+全ての幾何学的モノドロミーは \S\ref{hmo:sec:thimbles}の構成で
+主定理\ref{hmo:thm:criterion}の条件を満たす。
+型 $(2,2)$ の符号条件は上で確かめた。
+命題\ref{hmo:prop:null}から $Z_X$ は主張の二元が張る群に含まれる。
+逆に補題\ref{hmo:lem:disc}と上の二つの構成により両方の元が得られる。
+実際、$l=c\kappa$ に対し第三成分は八の倍数なので、
+符号を替え、円板部分の元を掛けて $(c,ac,0)$ を得る。
+別に扱った $(2,2)$ では $c=2$ で第二の元も零である。
+$(2)$ でも格子に両方が入ることは \eqref{hmo:eq:lattice} から直ちに分かる。
+位数の式は補題\ref{hmo:lem:quotient}による。
+$w=0$ なら $(1+a)c$ は偶数なので $m\mid12$ である。
+\end{proof}
+
+\begin{proof}[主定理\ref{hmo:thm:criterion}の証明]
+一つの二次式では恒等写像類のみなので積の充填を取ればよい。
+それ以外では必要性を既に示した。十分性を示す。
+条件を満たす $[f]$ は $\ell_X$ を保つので、$\Pi$ で $\mu$ を保つ。
+また $h^3$ の次数から $h$ を保つので $\eta$ も固定する。
+実際、$\eta$ は $\pi_2(X)$ の正の生成元に Hopf 写像を合成したものに一致する。
+これは対 $(\PP^2,\PP^1)$ の四次元胞体の貼合せから従う。
+主定理\ref{hmo:thm:pi}と上での $(2,2)$ の議論により、
+$\Pi$ 上で同じ作用を持つ $[f_0]\in\hmoG$ がある。
+
+$f_0$ の充填だけ向きを逆にし、これを $f$ の充填に
+基点のファイバーの小近傍 $X\times I$ に沿って貼り合わせる。
+これは $f f_0^{-1}$ の写像トーラスの充填である。
+逆の周回のために底の区間を反転し、安定法束の構造は
+それぞれの $X\times I$ で $\ell_X$ の積と同定して貼る。
+境界上の構造がホモトピーで指定されているので、襟でこの同定を取れる。
+$\chi(X)$ は偶数であり、型 $(2,2)$ のときには
+二つの置換の符号が等しいので、貼り合わせた充填の Euler 数は偶数である。
+従って命題\ref{hmo:prop:null}が使える。
+$S([f f_0^{-1}])$ は主定理\ref{hmo:thm:mapping}の二元で生成される。
+$S$ の単射性から $[f f_0^{-1}]\in Z_X$ なので十分性を得る。
+\end{proof}

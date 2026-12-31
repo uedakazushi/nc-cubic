@@ -2,11 +2,13 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v153。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v154。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十二稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
 ## 現在の問題と到達点
+
+**[完全交叉三様体の写像類群へのモノドロミー](papers/sections/homotopy_mapping.tex)**　全ての多重次数で向きを保つ写像類群への像を決定した。中間ホモトピー群に自明に作用する部分を円板に台を持つ元で割ると、位数が十二を割る巡回群となり、全ての約数が現れる。円板に台を持つ元はちょうど全ての有限商で消える元である。[関係式の判定](papers/sections/homotopy_thimbles.tex)・[可換化と分裂](papers/sections/homotopy_abelian.tex)・[証明の要点と先行研究](notes/mapping-class.md)・[計算](computations/verify_mapping.py)。
 
 **[線型空間を指定した完全交叉の普遍族](papers/marked-complete-intersections.tex)**　七型で各次数に独立な条件を課せる最大数まで、線型空間を順序付きで指定した。関数体上の中間までの整 Chow 群と、許容正規関数の群を求めた。三次七様体では八個、五次三様体では二十本まで扱える。三つの二次式の五様体では七平面まで、中間 Jacobian の関数体上の点の整基底も決定した。[検証の要点](notes/marked.md) を参照。
 
@@ -122,7 +124,7 @@
 | [veronese-periods.tex](papers/veronese-periods.tex) | 極限の整 Hodge 構造、主偏極中間 Jacobian、周期の法微分と持上げの比較。単独で読める。 |
 | [diagonal-cubics.tex](papers/diagonal-cubics.tex) | 三乗根交換型の Hochschild 数による判定、奇数長の巡回からの同値の構成、回転付き可換実現、四次元の反例と格子障害。単独で読める。 |
 | [marked-complete-intersections.tex](papers/marked-complete-intersections.tex) | 七型の普遍族での Chow 群、許容正規関数、中間 Jacobian の有理点。 |
-| [complete-intersection-monodromy.tex](papers/complete-intersection-monodromy.tex) | 奇数次元の中間ホモトピー群、節点の整関係、二次形式、平行移動と群拡大の分裂、相対ホモロジーと Abel–Jacobi 像の割り算。 |
+| [complete-intersection-monodromy.tex](papers/complete-intersection-monodromy.tex) | 奇数次元の中間ホモトピー群、節点の整関係、二次形式、平行移動と群拡大の分裂、相対ホモロジーと Abel–Jacobi 像の割り算、三様体の写像類群への像・有限剰余・可換化。 |
 | [cubic-cycles.tex](papers/cubic-cycles.tex) | 六型での外積の関係、二つの分岐の仕方と無限小不変量、対角の切断と有限被覆。 |
 | [cubic-sevenfold.tex](papers/cubic-sevenfold.tex) | 三次元線型空間と単純対象、対称障害理論、接空間の次元と局所長。球面捻り、安定性条件の連結成分、エントロピーと代数的 K 群、完全関手の類と中心。 |
 | [fano-monodromy.tex](papers/fano-monodromy.tex) | 完全交叉上の線型空間の置換群と分岐因子。一般の鉛筆、Abel–Jacobi 写像と Griffiths 群。 |

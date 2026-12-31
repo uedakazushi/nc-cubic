@@ -9,10 +9,15 @@
 \newcommand{\cX}{\mathcal X}
 \newcommand{\cB}{\mathcal B}
 \newcommand{\im}{\operatorname{im}}
+\newcommand{\hmoG}{\mathcal G}
+\newcommand{\hmoK}{\mathcal K}
+\newcommand{\hmoD}{\mathcal D}
+\newcommand{\MCG}{\operatorname{MCG}}
+\newcommand{\Diff}{\operatorname{Diff}}
 \newcommand{\Autrad}{\operatorname{Aut}_{\eta}}
 \title{奇数次元完全交叉の中間ホモトピー群の\\モノドロミー}
 \author{}
-\date{2026年12月31日・研究稿 v152}
+\date{2026年12月31日・研究稿 v154}
 \hypersetup{pdftitle={奇数次元完全交叉の中間ホモトピー群のモノドロミー}}
 \begin{document}
 \maketitle
@@ -32,6 +37,11 @@
 これらを境界に取る相対ホモロジーの整モノドロミーを決定する。
 線型空間の Abel--Jacobi 像の同時の割り算の被覆に適用し、
 二つの型で二次形式の Arf 不変量による二成分を得る。
+三様体については向きを保つ写像類群への像も決定する。
+中間ホモトピー群に自明に作用する部分を円板に台を持つ写像類で割ると、
+位数が十二を割る巡回群を得る。全ての約数が現れる。
+円板に台を持つ部分はちょうど全ての有限商で消える元からなる。
+消滅球の持上げから写像類の関係式を判定する手順を与え、可換化と分裂条件も求める。
 \end{abstract}
 
 \section{中間ホモトピー群に残る有限巡回群}
@@ -132,7 +142,14 @@ $H$ への作用は Beauville \cite{HMOBeauville} の問題である。
 同論文の Remark~5.10 では、完全交叉への拡張において
 二次形式の根基への制限と、Fermat 超曲面の計算に代わる議論が課題とされている。
 ここでは両方を同じ節点の配置で扱う。
-写像類群への像そのものを求める問題は区別する。
+さらに \S\ref{hmo:sec:mapping} 以降では
+同論文の Theorem~A (ii) と Theorem~B に対応する問題に答える。
+前者の結論は完全交叉にそのまま拡張できない。
+例えば三次式二つの交叉では、中間ホモトピー群に自明に作用する
+モノドロミーの群は位数十二で、そのうち円板に台を持つのは位数四の部分群である。
+証明には Kreck--Su の写像トーラスの不変量を使う。
+その上界を与えるボルディズムと、下界に必要な変換の積を
+同じ交叉形式で扱う。
 
 証明の鍵は、$X$ を $\PP^k$ を含む節点完全交叉に退化させることにある。
 $r$ 個の節点から得る消滅サイクルとその持上げを $\delta_i,\widetilde\delta_i$ とすると
@@ -172,5 +189,11 @@ Abel--Jacobi 像の同時の割り算を分類する。
 \input{papers/sections/homotopy_pencil.tex}
 \input{papers/sections/homotopy_mixed.tex}
 \input{papers/sections/homotopy_division.tex}
+\input{papers/sections/homotopy_mapping.tex}
+\input{papers/sections/homotopy_bordism.tex}
+\input{papers/sections/homotopy_thimbles.tex}
+\input{papers/sections/homotopy_central.tex}
+\input{papers/sections/homotopy_residual.tex}
+\input{papers/sections/homotopy_abelian.tex}
 \input{papers/common/homotopy-references.tex}
 \end{document}

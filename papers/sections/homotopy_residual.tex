@@ -1,0 +1,108 @@
+% !TEX root = ../complete-intersection-monodromy.tex
+\section{有限商で見える部分}\label{hmo:sec:finite}
+
+\subsection{一つの座標を加えた交代加群}
+
+ここでは型 $(2),(2,2)$ を除く。
+補題\ref{hmo:lem:square}の $R=\ZZ/d$ と
+$\widetilde H=H_R\oplus R\eta\oplus Re$ を用いる。
+$\Pi=H\oplus R\eta$ の分解を一つ固定した。
+次の群を考える。
+\[
+  P=\{(g,A)\in\Gamma\times\Sp(\widetilde H)\mid
+                A|_{\eta^\perp}=g\bmod d\}.
+\]
+$u\in R$ に対し、$\eta^\perp$ を固定し $e\mapsto e+u\eta$ とする変換を
+$C(u)$ と書く。$(1,C(u))$ を同じ記号で表す。
+これらは中心にあり、$P\to\Gamma$ の核は $C(R)$ である。
+$d$ が偶数で $a$ が偶数のときには、
+$\mu$ を $\widetilde H/2\widetilde H$ 上の二次形式に延長したものを
+$\widetilde\mu$ とし、$A\bmod2$ が $\widetilde\mu$ を保つという条件を
+$P$ に加えた部分群を $P_0$ とする。
+延長の違いは $\lambda(-,\eta)$ なのでこの群は選択によらない。
+他の場合には $P_0=P$ とする。
+
+\begin{theorem}\label{hmo:thm:central}
+$\Gamma$ 上の群として
+\[
+             \hmoG/\hmoD\simeq P_0/C(cmR).
+\]
+従って $\hmoG/\hmoD\to\Gamma$ の中心拡大は $\Pi$ 上の変換と
+上の有限加群の変換によって計算できる。
+\end{theorem}
+\begin{proof}
+経路を付けた全ての小ループに対する自由群から、
+$\hmoG$ と $P$ のそれぞれに写す。後者の像は
+\[
+       \left(T_{\widetilde v},T_{\widetilde v\bmod d}\right)
+\]
+およびその逆で生成される。第二成分は $\widetilde H$ での変換である。
+$\mu(\widetilde v)=1$ なので、条件があるときには
+$\widetilde\mu$ を保つ。従って像は $P_0$ に含まれる。
+$P_0\to\Gamma$ の核は $C(cR)$ である。
+実際、追加条件がある場合に $C(u)$ が $\widetilde\mu$ を保つことは、
+$\mu(\eta)=0$ なので $u$ が偶数であることと同値である。
+他の場合には $cR=R$ である。
+前節の四個または七個の列は \eqref{hmo:eq:ell} により
+$C(c)$ に写る。第一成分は $\Gamma$ を尽くすので、像は $P_0$ 全体である。
+
+$\Gamma$ 上で恒等となる語を取る。その $P_0$ での像を $C(u)$ とする。
+補題\ref{hmo:lem:square}により $l\equiv\kappa u\bmod d$ となる。
+ここで $D$ の像を原始的にするために加える小ループとその逆は、
+$P_0$ での積にも影響しない。$\hmoG$ での像を $f$ とすると
+\[
+           S(f)\equiv [(l,al,0)]\pmod{S(\hmoD)},\qquad c\mid l .
+\]
+\eqref{hmo:eq:order}によれば $m$ は $d/\gcd(c,d)$ を割る。
+実際、$d$ が偶数なら各成分の法が $d$ を割り、
+$d$ が奇数なら $c=2$ で $\gcd(24,2d)$ の法を用いる。
+従って $cm\mid l$ であることと $u\in cmR$ は同値である。
+前者は $f\in\hmoD$ と同値なので、二つの商への写像の核は一致する。
+\end{proof}
+
+\begin{corollary}\label{hmo:cor:finite}
+$\hmoG$ の有限指数部分群の共通部分は $\hmoD$ に含まれる。
+\end{corollary}
+\begin{proof}
+$\Gamma$ は剰余有限である。
+実際、有限生成アーベル群 $\Pi$ への作用の違いは
+ある有限商 $\Pi/N\Pi$ で検出できる。
+定理\ref{hmo:thm:central}の右辺は
+\[
+  \Gamma\times\big(\Sp(\widetilde H)_\eta/C(cmR)\big)
+\]
+の部分群である。ここで下添字は $\eta$ の固定部分群を表す。
+第二因子は有限群なので結論を得る。
+$(2),(2,2)$ では既に $\hmoG=\Gamma$ である。
+\end{proof}
+
+\subsection{円板に台を持つ元と安定な枠}
+
+\begin{proof}[主定理\ref{hmo:thm:finite}の証明]
+逆の包含を示す。$(2),(2,2)$ では $\hmoD=0$ なのでそれ以外を考える。
+$\ell_X$ のホモトピー類の $\MCG(X)$ での固定部分群を $S_X$ とする。
+この群は $\mu$ を保ち、$\eta$ を固定するので、主定理\ref{hmo:thm:pi}より
+$\Pi$ への像は $\Gamma$ である。
+かつ $\Pi$ に自明に作用する部分は \S\ref{hmo:sec:bordism}により有限群
+$\hmoK$ に含まれる。従って $\hmoG\subset S_X$ は有限指数である。
+
+Wall--Jupp の分類 \cite[\S3.1]{HMOKS} により、
+$W_{g,1}=(\#^g(S^3\times S^3))\setminus\operatorname{int}D^6$ を
+$X$ の中に連結和因子として取れる。
+$\ell_X$ の制限は安定な枠から来る。
+実際 $H^2(W_{g,1},\ZZ)=0$ なので $\PP^\infty$ への写像を定値にでき、
+$\xi$ の同型を安定な枠と見なせる。
+この操作は境界上に零ホモトピーを固定しても可能である。
+$H^2(W_{g,1},\partial W_{g,1};\ZZ)=0$ を使えばよい。
+従って境界を固定しこの安定な枠の相対ホモトピー類を保つ写像類群から、
+恒等による延長で $S_X$ に準同型を得る。
+
+$g\ge3$ なので、Randal-Williams \cite[\S6.1, Corollary~6.3 (ii)]{HMORW} により
+この安定な枠を保つ群の有限指数部分群の共通部分は $\Theta_7$ である。
+同論文では超曲面からの制限で記しているが、Lemma~6.1 の後の議論は
+安定な枠の二つの軌道のどちらについても適用される。
+群準同型による有限指数部分群の逆像は有限指数であるから、
+$\hmoD$ は $S_X$ の全ての有限指数部分群に含まれる。
+$\hmoG$ の有限指数部分群は $S_X$ でも有限指数なので、
+系\ref{hmo:cor:finite}と合わせて結論を得る。
+\end{proof}

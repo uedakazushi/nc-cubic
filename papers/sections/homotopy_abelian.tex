@@ -1,0 +1,138 @@
+% !TEX root = ../complete-intersection-monodromy.tex
+\section{三様体のモノドロミー群の可換化と分裂}\label{hmo:sec:abelian}
+
+円板に台を持つ元は全ての有限商で消えるが、
+$Z_X/\hmoD$ の元が可換な有限商で見えるとは限らない。
+$m_2=\gcd(m,4)$ と置く。
+
+\begin{theorem}\label{hmo:thm:ab}
+型 $(2),(2,2)$ を除くと、
+\[
+     \hmoG^{\mathrm{ab}}\simeq
+       \begin{cases}
+         \ZZ/4 & a\text{ 偶数},\\
+         \ZZ/m_2 & a\text{ 奇数}.
+       \end{cases}
+\]
+いずれも同じ向きの小ループを $1$ に送る同型である。
+さらに、
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $\hmoG/\hmoD\to\Gamma$ が分裂する必要十分条件は、
+  $a$ が偶数なら $m=1$、奇数なら $3\nmid m$ である。
+ \item $\hmoG\to\Gamma$ が分裂する必要十分条件は、
+  \textup{(i)} の条件に加えて $\hmoD=0$ となることである。
+\end{enumerate}
+型 $(2),(2,2)$ では $\hmoG\to\Gamma$ は同型であり、
+可換化はそれぞれ $0,\ZZ/2$ である。
+\end{theorem}
+
+\begin{lemma}\label{hmo:lem:signature}
+\S\ref{hmo:sec:thimbles}の列の作用が $H$ 上で恒等であるとき、
+\[
+               \kappa\sigma(W)\equiv\sum_i s_i\pmod4
+\]
+である。
+\end{lemma}
+\begin{proof}
+$F_{\Q}=F\otimes\Q$ と置き、有理数上で計算する。
+$L=\ker(D\otimes\Q)$、$p=\rank D$ とする。
+$H$ の元 $u$ に変換を順に施すと、$i$ 番目に加わる $v_i$ の係数は
+$A^{-1}(\lambda(u,v_j))_j$ の第 $i$ 成分である。
+積が恒等なので、$A^{-1}$ は $L$ の消滅空間
+$L^0\subset F^\vee_{\Q}$ を $L$ 自身の中へ送る。
+従って $A|_L$ の根基は $N=A^{-1}L^0$ で、次元は $p$ である。
+$A-A^{\mathsf t}$ は $L$ を根基に含むので、
+$N$ と $F_{\Q}/L$ はどちらの順でも同じ完全対をなす。
+$L/N$ の持上げ、$N$、$F_{\Q}/L$ の持上げの順に基底を取ると、
+$A$ は
+\[
+        \begin{pmatrix}
+         B&0&*\\
+         0&0&I_p\\
+         *&I_p&*
+        \end{pmatrix}
+\]
+となる。$B$ は非退化対称である。
+従って $\det A$ の符号は $(-1)^p$ と $\det B$ の符号の積である。
+他方、下三角表示から $\det A=\prod_i s_i$ である。
+$B$ の負の指数を $j$ とすると、$r-2p-2j\equiv\sum s_i\bmod4$ である。
+左辺は補題\ref{hmo:lem:matrix}により $\kappa\sigma(W)$ に等しい。
+\end{proof}
+
+\begin{proof}[定理\ref{hmo:thm:ab}の証明]
+一つの二次式は明らかなので除く。
+小ループが全て共役なので、可換化は一つの元 $t$ で生成される。
+巡回群は剰余有限なので、主定理\ref{hmo:thm:finite}から
+$\hmoD$ は可換化で消える。
+
+\medskip
+\textbf{平行移動の交換子}\enspace
+まず $(2,2)$ を除く。
+定理\ref{hmo:thm:central}の群で、
+$e$ を $e+x+u\eta$ に送り、$v\in H_R$ を
+$v+\lambda(v,x)\eta$ に送る平行移動を考える。
+$x\in (2/c)H_R$ とし、$\widetilde\mu$ の条件があるときには
+$u\equiv q(x)\bmod2$ とすればよい。
+第一成分には $\Pi$ での対応する平行移動を取る。
+$x,y$ に対応する二つの元の交換子は
+$C(2\lambda(y,x))$ である。
+従って $c=2$ なら $C(2)$、$c=1$ なら $C(8)$ が交換子である。
+
+\medskip
+\textbf{$a$ が偶数のとき}\enspace
+$c=2$ なので $C(2)$ は交換子である。
+従って可換化は $\Gamma$ の可換化と同じである。
+補題\ref{hmo:lem:disc}から $12t=0$ である。
+さらに $p,u$ を原始的な階数二の等方直和因子の基底で
+$q(p)=1,q(u)=0$ となるものとする。
+これはシンプレクティック基底の等方的な側で、
+$q$ が零なら一対の中で基底を取り直してから、一次の関数 $q$ の基底を選べばよい。
+$3p\pm u,p\pm u,p$ は全て原始的で $q$ の値が一である。
+$\eta$ 成分を零とした持上げで変換を取ると
+\[
+    T_{3p+u}T_{3p-u}T_{p+u}^{-1}T_{p-u}^{-1}T_p^{-16}=1
+          \quad\text{in }\Gamma .
+\]
+これは平方の差と直交性から従う。従って $16t=0$ である。
+逆に $\Gamma$ でのどの関係でも、命題\ref{hmo:prop:null}の証明から
+$W$ の交叉形式は偶で、符号数は八の倍数である。
+必要なら逆同士の小ループを挿入して $D$ を全射にすればよい。
+補題\ref{hmo:lem:signature}から $\sum_i s_i$ は四の倍数であり、
+$t$ の位数は四となる。
+
+\medskip
+\textbf{$a$ が奇数のとき}\enspace
+七個の変換の積は $C(1)$ に写り、符号の和は一である。
+従って $t$ は $C(1)$ の像に等しい。
+この元の $m$ 倍は零で、八倍も上の交換子によって零である。
+よって $t$ の位数は $\gcd(m,8)=m_2$ を割る。
+逆に $\hmoG/\hmoD$ での関係について、\eqref{hmo:eq:alpha}と
+主定理\ref{hmo:thm:mapping}から $m\mid l$ である。
+$a$ が奇数なので $\sigma(W)\equiv a^2l\equiv l\bmod8$ であり、
+補題\ref{hmo:lem:signature}から $m_2\mid\sum_i s_i$ である。
+従って $t$ の位数は $m_2$ である。
+
+\medskip
+\textbf{分裂}\enspace
+中心拡大が分裂すれば核は直積因子であり、核の可換化への射は単射となる。
+$a$ が偶数なら $C(2)$ は交換子であり、奇数なら $C(1)$ は
+可換化で位数 $m_2$ である。これで \textup{(i)} の必要性が分かる。
+$a$ が奇数で $m=m_2$ なら可換化が核の包含の左逆を与えて直積となる。
+これで十分性を得る。$\hmoG\to\Gamma$ が分裂すれば、
+$\Gamma$ と有限群の直積は剰余有限なので、主定理\ref{hmo:thm:finite}から
+$\hmoD=0$ である。従って \textup{(ii)} も従う。
+
+\medskip
+\textbf{二つの二次式}\enspace
+$\Pi$ の分解で等方直和因子の二元 $p,u$ における $\mu$ を零に取る。
+$p,u,p\pm u$ の持上げで $\eta$ 成分が奇数のものは全て消滅球である。
+実際 $V_6$ で $\mu=1$ かつ $H/2H$ で非零ならば
+台は二元なので系\ref{hmo:cor:two-orbit}が使える。
+\eqref{hmo:eq:twoSums}から
+\[
+         T_{p+u+\eta}T_{p-u+\eta}
+                 T_{p+\eta}^{-2}T_{u+\eta}^{-1}T_{u-\eta}^{-1}=1
+                  \quad\text{in }\Gamma .
+\]
+従って $2t=0$ であり、置換の符号が $t$ を検出する。
+\end{proof}

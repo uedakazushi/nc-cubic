@@ -1,0 +1,185 @@
+% !TEX root = ../complete-intersection-monodromy.tex
+\section{消滅路と八次元の交叉形式}\label{hmo:sec:thimbles}
+
+\subsection{円板上の族と相対交叉数}
+
+一つの二次式を除く。
+$\cB$ 内の任意のループを、係数空間で滑らかな円板で埋める。
+一般の位置に動かせば、判別式とはただ一つの通常二重点を持つ部分だけで
+横断的に交わる。円板上の完全交叉の全空間 $W$ は滑らかな八次元多様体である。
+実際、各臨界点の近くで、写像は複素 Morse 特異点の底に
+実の局所微分同相を合成したものである。
+交点には正と負の両方の符号を許す。
+全空間は $\PP^{3+s}\times D^2$ 上の横断的な切断の零点集合であるから、
+法束列と Euler 列によって $\xi$ 構造を持つ。
+境界の各ファイバーで得られるのは $\ell_X$ である。
+
+臨界値の個数を $r$ とし、境界の基点から互いに内部で交わらない
+消滅路を取る。対応する小ループを、その順にたどると境界の正向きの
+一周になるように並べる。$v_i$ を向きを選んだ消滅球の類、
+$\widetilde v_i\in\Pi$ をその持上げとする。
+$s_i\in\{1,-1\}$ は小ループの作用が
+$T_{\widetilde v_i}^{s_i}$ となるように取る。
+どの小ループも底の円板では同じ向きに回り、係数空間では逆向きを許している。
+逆に、経路の選択を含めて指定した小ループとその逆の任意の列をこのように実現できる。
+実際、それぞれの小円板と基点への道の和集合の細い近傍を取り、
+道の帯の方向には写像を一定にしてから滑らかにすればよい。
+異なる道の係数空間での像が交わることは妨げにならない。
+
+基点のファイバーを $X$ とする。通常の Lefschetz のハンドル分解から
+$W$ はホモトピーの意味で $X$ に $r$ 個の四次元胞体を付けたものである。
+実際、各消滅路の末端では局所モデルの実四次元円板を付け、
+その外では滑らかな束を道に沿って縮めればよい。底の向きの反転はこの記述を変えない。
+$F=H_4(W,X;\ZZ)$ の基底を消滅球を境界とする相対円板 $e_i$ とし、
+$D\colon F\to H$、$D e_i=v_i$ と置く。従って
+\begin{equation}\label{hmo:eq:handles}
+ 0\to H_4(X,\ZZ)\to H_4(W,\ZZ)\to F
+           \xrightarrow{D}H\to H_3(W,\ZZ)\to0
+\end{equation}
+を得る。$\PP^{3+s}$ への射影は $e_i$ を $\widetilde v_i$ に送る。
+これは末端での局所相対類に、道に沿う消滅球の掃く鎖を加えたものだからである。
+
+\begin{lemma}\label{hmo:lem:matrix}
+次の下三角行列を定める。
+\begin{equation}\label{hmo:eq:matrix}
+       A_{ij}=\begin{cases}
+             s_i & i=j,\\
+             \lambda(v_i,v_j)&i>j,\\
+             0&i<j.
+              \end{cases}
+\end{equation}
+$H_4(W,\ZZ)$ の交叉形式は、$F$ への写像で
+$\kappa A|_{\ker D}$ を引き戻したものである。
+$\kappa=\pm1$ は交叉数の規約だけに依存し、列によらない。
+\end{lemma}
+\begin{proof}
+一つ目の相対鎖の境界ファイバーを境界円周の正方向に少し動かし、
+二つ目の相対鎖と交わらせることで $F$ 上の双線型形式 $J$ を作る。
+これは相対交叉数である。詳しくは、境界の短い弧の逆像とその補弧の逆像を
+相対部分とする Poincar\'e--Lefschetz の交叉数を使う。
+両方の弧はファイバーに縮み、それぞれの内部に移した二つのファイバーを取れる。
+絶対類の像に制限すれば通常の交叉数になる。
+
+$u\in H$ の代表を境界に沿って一周させた相対鎖を $\Phi(u)$ とする。
+双線型形式の定義から
+\begin{equation}\label{hmo:eq:sweep}
+                 J(e_i,\Phi(u))=\kappa\lambda(u,v_i)
+\end{equation}
+である。実際、境界の襟の中で $\Phi(u)$ の内部を少し内側へ押し、
+$e_i$ は襟の中で境界のサイクルと半径方向の区間の積に取る。
+交点は移動後の基点のすぐ内側にあり、まだどの臨界値も回っていない
+$u$ と $v_i$ の交点となる。積の向きから来る符号が $\kappa$ である。
+
+この計算は任意の部分列についても、その消滅路と基点の近傍の
+小さい円板の上で成り立つ。近傍はもとの境界の基点付近の弧を共通に取る。
+相対円板はこの近傍の上にあり、交叉数 $J(e_i,e_j)$ は変わらない。
+一つの消滅路だけなら
+$\Phi(u)=s_i\lambda(u,v_i)e_i$ である。
+境界を取ると Picard--Lefschetz 公式であり、
+相対群からの境界写像がこの場合単射だからである。
+従って $J(e_i,e_i)=\kappa s_i$ を得る。
+
+二つの路 $j<i$ について、周回を二つに分け、間のファイバーで鎖をつなぐと
+\[
+ \Phi(u)=s_j\lambda(u,v_j)e_j+
+       s_i\big\{\lambda(u,v_i)+s_j\lambda(u,v_j)\lambda(v_j,v_i)\big\}e_i
+\]
+である。$e_j$ を第一変数にして \eqref{hmo:eq:sweep} を使うと
+$J(e_j,e_i)=0$ を得る。実際 $T_{v_j}^{s_j}u$ は $H$ 全体を動く。
+$e_i$ を第一変数にすると
+$J(e_i,e_j)=-\kappa\lambda(v_j,v_i)$ を得る。
+従って $J=\kappa A$ である。なお $A-A^{\mathsf t}$ は
+$D$ による $\lambda$ の引戻しなので、$\ker D$ 上では確かに対称である。
+\end{proof}
+
+\subsection{平方を求める線型方程式}
+
+$\Pi=H\oplus R\eta$、$R=\ZZ/d$ と分解し、
+$\widetilde v_i=v_i+h_i\eta$ と書く。
+$h=(h_i)$ はこの小節では列ベクトルを表す。
+\eqref{hmo:eq:handles}の $D$ の像が原始的であると仮定する。
+これは必要なら、$H$ を生成する消滅球の小ループとその逆を
+続けて挿入して満たせる。$\Pi$ での積も写像類も変わらない。
+
+\begin{lemma}\label{hmo:lem:square}
+小ループの列の積が $\Pi$ 上で恒等であるとする。
+$W$ 上で $x^2-dy'=\alpha$ とし、\eqref{hmo:eq:alpha}の $l$ を取る。
+このとき
+\begin{equation}\label{hmo:eq:square}
+        l\equiv\kappa h^{\mathsf t}A^{-1}h\pmod d .
+\end{equation}
+さらに、$h$ の整数への持上げ $h'$ で $DA^{-1}h'=0$ となるものが存在する。
+この条件を満たす任意の持上げに対して、
+$y'$ の延長を選んで $l=\kappa (h')^{\mathsf t}A^{-1}h'$ とできる。
+\end{lemma}
+\begin{proof}
+$\widetilde H=H_R\oplus R\eta\oplus Re$、
+$H_R=H\otimes R$ に $\lambda(e,\eta)=1$、$H_R\perp\langle e,\eta\rangle$
+として完全交代形式を入れる。$\Pi/d\Pi=\eta^\perp$ である。
+同じ式の変換 $T_{\widetilde v_i}^{s_i}$ を $\widetilde H$ で順に施す。
+$e$ に施すと、第 $i$ 段階で加わる
+$\widetilde v_i$ の係数 $r_i$ は
+\[
+         r_i=s_i\left(h_i+\sum_{j<i}\lambda(v_j,v_i)r_j\right),
+            \qquad r=A^{-1}h .
+\]
+積は $\eta^\perp$ を点ごとに固定するため $e$ は $e+u\eta$ に移る。
+従って
+\begin{equation}\label{hmo:eq:ell}
+             Dr=0,\qquad u=h^{\mathsf t}A^{-1}h\quad\text{in }R .
+\end{equation}
+
+$H_3(W,\ZZ)$ は自由である。境界の $y'$ を延ばせるのは、
+延長の障害が $H^5(W,T_f;\ZZ)\simeq H_3(W,\ZZ)$ にあり、
+その $d$ 倍が零だからである。
+任意の $z\in H_4(W,\ZZ)$ の $F$ での像を $\bar z$ と書くと
+\begin{equation}\label{hmo:eq:eval-degree}
+               \alpha(z)\equiv x^2(z)\equiv h^{\mathsf t}\bar z\pmod d .
+\end{equation}
+実際、$z$ を周囲の射影空間に移したときの次数の法 $d$ での値は、
+相対類 $\sum_i\bar z_i\widetilde v_i$ の $\eta$ の係数である。
+
+$D$ の像は原始的なので $r$ は整数での $\ker D$ の元に持ち上がる。
+これを像とする $z_0\in H_4(W,\ZZ)$ を取る。
+補題\ref{hmo:lem:matrix}と $Ar=h$ により、$\kappa z_0$ と
+絶対類との交叉数は法 $d$ で \eqref{hmo:eq:eval-degree} に等しい。
+$H_3(W,\ZZ)$ が自由なので、普遍係数定理から $\kappa z_0$ の相対双対は
+法 $d$ で $\alpha$ を持ち上げている。
+従って $l\equiv\kappa\alpha(z_0)=\kappa h^{\mathsf t}r\bmod d$ を得る。
+
+$r$ の $\ker D$ への整数での持上げを $r'$ とすれば、
+$h'=Ar'$ は求める持上げである。逆に条件を満たす $h'$ に対して
+$r'=A^{-1}h'$ を像とする $z_0$ を取る。
+$\kappa z_0$ の相対双対の絶対類 $\alpha_0$ は法 $d$ で $x^2$ に等しい。
+従って $(x^2-\alpha_0)/d$ を $y'$ とできる。
+境界でのこの類は \eqref{hmo:eq:wang}の一意性で所要の類と一致する。
+これで整数での式も従う。
+\end{proof}
+
+\begin{corollary}\label{hmo:cor:relations}
+型 $(2)$ を除く。小ループと逆向きの小ループの列が
+$\MCG(X)$ で恒等となるかどうかは、
+$\Pi$ 上の持上げ $\widetilde v_i$ と符号 $s_i$ の列から次の手順で判定できる。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 変換の積が $\Pi$ 上で恒等でなければ、写像類も恒等でない。
+\item 恒等の場合、必要なら互いに逆の二項を補い、$D$ の像を原始的にする。
+      $A^{-1}h$ を $\ker D$ に持ち上げた整数ベクトル $z$ を取り、
+      $L=z^{\mathsf t}Az$、$J_0=\sigma(A|_{\ker D})$ と置く。
+      写像類が恒等になるための必要十分条件は
+      \[
+                  (L,aL,a^2L-J_0)\in\Lambda
+      \]
+      である。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+追加する持上げの候補も系\ref{hmo:cor:orbit}・\ref{hmo:cor:two-orbit}で分かる。
+積が $\Pi$ 上で恒等の場合には、構造を保つから写像類は $\hmoK$ に入る。
+補題\ref{hmo:lem:square}で $h'=Az$ とし、補題\ref{hmo:lem:matrix}を用いると、
+\eqref{hmo:eq:alpha}は上の三つ組全体に $\kappa$ を掛けたものを与える。
+よって \eqref{hmo:eq:KS}の単射性から結論が従う。
+\end{proof}
+
+特に、持上げが符号を除いて同じ二つの消滅球は、
+同じ向きの小ループに対し同じ写像類を与える。
+実際、一方と他方の逆の列について $\ker D$ 上の形式が零となる。

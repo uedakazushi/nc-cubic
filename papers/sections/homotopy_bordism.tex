@@ -1,0 +1,178 @@
+% !TEX root = ../complete-intersection-monodromy.tex
+\section{安定法束による核の上界}\label{hmo:sec:bordism}
+
+\subsection{Kreck--Su の不変量}
+
+$h=c_1(\OO_X(1))$ とし、$y\in H^4(X,\ZZ)$ を $h^2=dy$ で定める。
+$x$ を $\PP^\infty$ 上の超平面類、$\ell$ をその直線束とする。
+同じ記号を引戻しにも使う。安定法束の計算から
+\begin{equation}\label{hmo:eq:normal}
+ w_2(\xi)=wx\bmod2,\qquad
+ q_1(\xi-w\ell)=a x^2,\qquad q_1=\tfrac12p_1\quad\text{（スピン束）}
+\end{equation}
+である。特に $p_1(TX)+w h^2=2b y$ である。
+
+以下で使う Kreck--Su \cite{HMOKS} の結果を記号を合わせて述べる。
+$X$ は単連結な向き付けられた閉六次元多様体であり、
+$H_2(X,\ZZ)=\ZZ$、$\int_X h^3=d>0$ である。
+従って同論文の仮定を満たす。
+同論文の $2k(M)$ は $b$ であり、
+スピンでない場合には同論文の $d+24l$ が $b$ である。
+
+$[f]$ が $\Pi$ に自明に作用するとする。
+$H$ にも自明に作用するため、Wang 完全列より
+\begin{equation}\label{hmo:eq:wang}
+  H^2(T_f,\ZZ)\simeq H^2(X,\ZZ),\qquad
+  0\longrightarrow H^3(X,\ZZ)\longrightarrow H^4(T_f,\ZZ)
+             \longrightarrow H^4(X,\ZZ)\longrightarrow0
+\end{equation}
+となる。$h$ の持上げを $x$ と書く。
+\cite[Lemma~4.2]{HMOKS} により
+$x^2=d y'$ となる $y'\in H^4(T_f,\ZZ)$ が存在する。
+実際、$y$ の任意の持上げ $y_0$ に対し、$x^2-d y_0$ を
+$H^3(X,\ZZ)$ に戻して法 $d$ に落としたものが
+$\Pi$ における平行移動である。
+\eqref{hmo:eq:wang}の中央の群は自由なので $y'$ は一意である。
+
+この上で
+\[
+                 q_1(\nu_{T_f}-w\ell)+b y'=0
+\]
+を満たす元全体を $\hmoK$ とする。
+これは \cite[Theorems~2.3, 6.1, 11.2]{HMOKS} の
+カップ積と Pontryagin 類の変化が零である群 $K(M)$ であり、
+有限で $\MCG(X)$ の中心である。
+特に $\ell_X$ を保つ写像類で $\Pi$ に自明に作用するものは $\hmoK$ に入る。
+実際、構造を保つホモトピーにより $T_f$ 上に $\xi$ 構造があり、
+\eqref{hmo:eq:normal} と $ad+b=0$ を使える。
+
+$[f]\in\hmoK$ とする。$T_f$ を境界とする八次元多様体 $W$ に
+$x,y'$ を延ばし、$\nu_W-w\ell$ にスピン構造を入れて
+\[
+      \alpha=x^2-dy',\qquad
+      \beta=q_1(\nu_W-w\ell)+b y'
+\]
+と置く。二つの類はともに境界で零である。
+このような類の積の評価には一方を相対類に持ち上げる。
+結果は持上げによらない。$\sigma(W)$ は境界付き多様体の符号数である。
+Kreck--Su の不変量は単射
+\begin{equation}\label{hmo:eq:KS}
+ S\colon\hmoK\lhook\joinrel\longrightarrow\ZZ^3/\Lambda,\quad
+   [f]\longmapsto
+      \big[\big(\alpha^2,\ \alpha\beta,\ \beta^2-\sigma(W)\big)\big]
+\end{equation}
+を与える。ここで三つの積は評価後の整数である。
+使うのは \cite[Propositions~6.2, 10.2, Theorem~9.4, \S10.3]{HMOKS} である。
+記号と境界条件に関して次を補足する。
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item 同論文では符号数を零にする。内部で $\pm\mathbb H\PP^2$ を連結和し、
+       $x,y'$ をその因子で零とすれば第三成分の補正 $-\sigma(W)$ を得る。
+       スピンの場合には同論文の $(s_2-s_3,s_3,s_1)$ の順に取った。
+       これで同論文の式 (6.4), (10.5) は \eqref{hmo:eq:lattice} となる。
+ \item 同論文では円板を固定してその上のスピン構造を指定する。
+       与えられた $W$ に対しては、まず $T_f$ の円周上に滑らかな切断を取り、
+       その上で垂直接束の枠と $\ell$ の自明化を取る。
+       切断はファイバーが連結なので存在する。
+       $H^1(T_f,\F_2)=H^1(S^1,\F_2)$ であり、
+       六次元の枠に $\pi_1\mathrm{SO}(6)$ の生成元を施せば
+       切断上で比較するスピン構造の二つの選択を交換できる。
+       従って $W$ の与える構造に合わせて円板の族の自明化を選べる。
+       これを保つ平行移動により $f$ を円板を固定する代表に取り直す。
+       円板を忘れる写像はこの核で同型であるから、これで元の $[f]$ の不変量を計算できる。
+ \item 円板に台を持つ生成元は $\pm(0,0,8)$ に写る。
+       \cite[\S\S8, 10.4]{HMOKS} の計算であり、
+       境界が Milnor 球となる平行化された $E_8$ の配管を加えると、
+       符号数だけが八だけ変わることにも対応する。
+\end{enumerate}
+
+\subsection{円板に台を持つ部分による商}
+
+\begin{lemma}\label{hmo:lem:quotient}
+$\Lambda$ と $(0,0,8)$ で割った後、第三成分は法八の独立な成分となる。
+最初の二成分 $(A,B)$ の商は次の写像で同型に表される。
+\[
+\begin{array}{c|c|c}
+  &\text{写像}&\text{値域}\\ \hline
+ w=0,\ d\text{ 奇数}& A+B&\ZZ/\gcd(24,2d)\\
+ w=0,\ d\text{ 偶数}& (A+B,B)&\ZZ/\gcd(24,d)\oplus\ZZ/2\\
+ w=1&3A+B&\ZZ/\gcd(12,d).
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+$b$ が偶数なので全ての列の第三成分は八の倍数である。
+$w=0$ の場合、$(2,-2)$ による商を $(A+B,B\bmod2)$ で表す。
+残りの列は
+\[
+ (24,0),\quad (d(d-b+1),d\bmod2),\quad
+ (2d(d-b),0),\quad (b-2d,0)
+\]
+となる。$d$ が偶数なら $d-b+1$ が奇数で
+$\gcd(d-b+1,2(d-b))=1$ である。
+$d$ が奇数なら $d-b$ が奇数なので、
+第二成分が零の三列の第一成分の最大公約数は $\gcd(24,2d)$ である。
+ここで $b=-ad$ を使った。残る列の第一成分もこの数の倍数である。
+$w=1$ なら $(1,-3)$ で割って $3A+B$ を取る。
+残りは $12,d(3d-b+1),2d(3d-b),b-4d$ であり、
+$d,b$ がともに偶数なので最大公約数は $\gcd(12,d)$ となる。
+\end{proof}
+
+\subsection{構造を保つ零ボルディズム}
+
+\begin{proposition}\label{hmo:prop:null}
+型 $(2)$ は除く。$[f]$ は $\Pi$ に自明に作用し、主定理\ref{hmo:thm:criterion}の
+条件 \textup{(i)} を満たすとする。
+このとき $[f]\in\hmoK$ であり、
+ある整数 $l$ について
+\[
+       S([f])=[(l,al,0)]\pmod{S(\hmoD)},\qquad
+       l\in c\ZZ
+\]
+となる。ただし型 $(2,2)$ では $\chi(W)$ が偶数であることも仮定する。
+\end{proposition}
+\begin{proof}
+境界の構造から $\ell_X$ が保たれ、従って $[f]\in\hmoK$ である。
+Kreck \cite[Proposition~4]{HMOKreck} により、
+$W$ の内部で $\xi$ 構造に沿う手術をして $W\to\PP^\infty$ を
+四連結にできる。底は有限な四次骨格を持ち、次元は八なので同命題が適用できる。
+手術で Euler 数の偶奇は変わらない。
+特に $H_3(W,\ZZ)=0$ となり、
+$H^5(W,T_f;\ZZ)=0$ なので $y'$ を延ばせる。
+$x$ は既に延びている。
+\eqref{hmo:eq:normal}により $\beta=a\alpha$ である。従って
+\begin{equation}\label{hmo:eq:alpha}
+           S([f])=[(l,al,a^2l-\sigma(W))],\qquad l=\alpha^2 .
+\end{equation}
+
+ここで $\beta$ は交叉形式の特性元を与える。
+実際、向き付けられた多様体で第四 Wu 類は $w_4(\nu_W)$ である。
+$\nu_W-w\ell$ はスピンなので
+\[
+  w_4(\nu_W)=w_4(\nu_W-w\ell)=q_1(\nu_W-w\ell)\bmod2=\beta\bmod2 .
+\]
+最後に $b$ が偶数であることを使った。
+相対類 $z\in H^4(W,T_f;\ZZ)$ に対し Wu の公式で
+$z^2=z\beta\bmod2$ となる。
+$H^4(T_f,\ZZ)$ は自由であるから、
+$H^4(W,T_f;\ZZ)$ の交叉形式を根基で割った格子は単模である。
+実際、双対性で交叉形式の随伴写像は絶対コホモロジーへの写像であり、
+その像は原始的である。$\beta$ は相対類に持ち上がるので、
+単模格子の特性元の平方に関する van der Blij の合同式 \cite{HMOBlij} から
+$\beta^2\equiv\sigma(W)\bmod8$ である。
+この議論は $H_3(W,\ZZ)$ が自由で $y'$ の延長がある場合にもそのまま使える。
+
+$a$ が偶数なら $\beta=a\alpha$ より交叉形式は偶で、$l$ は偶数である。
+$a$ が奇数なら $l\equiv\sigma(W)\bmod2$ である。
+この場合でも $\chi(W)$ が偶数なら $l$ は偶数であることを確認する。
+境界付き八次元多様体の対の完全列と双対性から
+\[
+        \chi(W)-\sigma(W)\equiv\sum_{j=0}^3 b_j(T_f)\pmod2
+\]
+である。実際、$r_i$ を $H_i(T_f,\Q)\to H_i(W,\Q)$ の階数とすると、
+$i<4$ で $b_i(T_f)=r_i+b_{7-i}(W)-b_{i+1}(W)+r_{i+1}$ となり、
+中間交叉形式の階数は $b_4(W)-r_4$ である。
+和を取れば上の合同式を得る。
+今は $f$ がホモロジーに自明に作用するので、
+右辺は $1+1+1+(1+2g)$ で偶数である。
+これで主張が従う。
+\end{proof}

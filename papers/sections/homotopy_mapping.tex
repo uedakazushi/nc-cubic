@@ -1,0 +1,141 @@
+% !TEX root = ../complete-intersection-monodromy.tex
+\section{三様体の写像類群への像}\label{hmo:sec:mapping}
+
+ここからは $n=3$ に限る。多重次数の個数と大きさには制限を置かない。
+主定理\ref{hmo:thm:pi}・\ref{hmo:thm:exception}と
+系\ref{hmo:cor:orbit}を用いる。
+\S\S\ref{hmo:sec:rel}--\ref{hmo:sec:division}の結果は使わない。
+\[
+ \MCG(X)=\pi_0\Diff^+(X),\qquad
+ \hmoG=\im\{\pi_1(\cB)\longrightarrow\MCG(X)\},\qquad
+ Z_X=\ker(\hmoG\to\Gamma)
+\]
+と置く。$\hmoD$ を六次元円板に台を持つ写像類のなす部分群とする。
+これは $\Theta_7=\ZZ/28$ の像である。
+超曲面では Randal-Williams \cite[Theorem~A]{HMORW} により
+$Z_X=\hmoD$ である。同論文の Remark~5.10 は完全交叉での決定を課題としている。
+以下、$Z_X/\hmoD$ が非自明となる場合を求め、その元を少数の消滅球で実現する。
+
+\subsection{核の二つの生成元}
+
+$\nu$ は偶数次数の式の個数である。次の整数を用いる。
+\begin{equation}\label{hmo:eq:ab}
+ \begin{split}
+  w&=\nu\bmod2\ \in\{0,1\},\qquad
+  a=\frac{\sum_i d_i^2-4-s-w}{2},\qquad b=-ad,\\
+  c&=\begin{cases}
+   1 & a\text{ が奇数であり、型が }(2),(2,2)\text{ のいずれでもないとき},\\
+   2 & \text{それ以外}.
+  \end{cases}
+ \end{split}
+\end{equation}
+$w=0$ は $X$ がスピンであることを表す。
+$2a\equiv-4-\nu-w\bmod4$ より
+$a\equiv\binom{\nu+1}{2}=\epsilon\bmod2$ である。
+また $b$ は偶数である。
+
+$\Lambda\subset\ZZ^3$ を、次の三列と、その下の表で $w$ に応じた三列が張る格子とする。
+\begin{equation}\label{hmo:eq:lattice}
+\begin{gathered}
+ \begin{pmatrix}
+     0& d^2&2d^2\\
+     0&-d(b-1)&-2db\\
+  -224& b^2-2b&2b^2
+ \end{pmatrix},\\[2mm]
+ w=0:\quad
+ \begin{pmatrix}
+  24&2&-2d\\ 0&-2& b\\0&0&0
+ \end{pmatrix},
+ \qquad
+ w=1:\quad
+ \begin{pmatrix}
+  6&1&-2d\\ -6&-3& b+2d\\8&8&-4b
+ \end{pmatrix}.
+\end{gathered}
+\end{equation}
+
+\begin{maintheorem}\label{hmo:thm:mapping}
+$\hmoD\subset Z_X$ であり、$Z_X$ は $\MCG(X)$ の中心に含まれる。
+Kreck--Su の不変量で $\ZZ^3/\Lambda$ の部分群として表すと、
+\[
+         \hmoD=\langle(0,0,8)\rangle,\qquad
+         Z_X=\langle(0,0,8),\ (c,ac,0)\rangle .
+\]
+特に $Z_X/\hmoD$ は位数 $m$ が十二を割る巡回群である。
+$m$ は次の表の右欄の元の位数である。
+\begin{equation}\label{hmo:eq:order}
+\begin{array}{c|c|c}
+ &\text{群}&\text{元}\\ \hline
+ w=0,\ d\text{ 奇数}&\ZZ/\gcd(24,2d)& (1+a)c\\
+ w=0,\ d\text{ 偶数}&\ZZ/\gcd(24,d)\oplus\ZZ/2& ((1+a)c,ac)\\
+ w=1 &\ZZ/\gcd(12,d)& (3+a)c
+\end{array}
+\end{equation}
+\end{maintheorem}
+
+三進部分はさらに簡単に記述できる。
+三の倍数である次数の個数を $\nu_3$ とする。
+$3\mid m$ となる必要十分条件は
+$\nu_3>0$ かつ $\nu_3\not\equiv1\bmod3$ である。
+実際 $a\equiv1+w+\nu_3\bmod3$ である。
+
+\begin{example}\label{hmo:ex:mapping}
+$C_l=\ZZ/l$ と記す。中央の五行が Calabi--Yau 完全交叉三様体である。
+\[
+\begin{array}{c|r|r|r|l}
+  (d_i)&a&|\hmoD|&m&Z_X\\ \hline
+ (2,2)&1&1&1&0\\
+ (2,2,2)&2&2&2&C_4\\ \hline
+ (5)&10&2&1&C_2\\
+ (2,4)&7&14&2&C_2\oplus C_{14}\\
+ (3,3)&6&4&3&C_{12}\\
+ (2,2,3)&5&1&2&C_2\\
+ (2,2,2,2)&4&4&4&C_4\oplus C_4\\ \hline
+ (6,6)&33&1&6&C_6\\
+ (12,12)&141&4&12&C_4\oplus C_{12}
+\end{array}
+\]
+この表には $m$ として十二の正の約数が全て現れる。
+値は \eqref{hmo:eq:lattice} に二つの生成元を一つずつ、または両方加え、
+三次小行列式の最大公約数で指数を求めれば得られる。
+実際、二元の位数の最小公倍数が大きい方の単因子である。
+\end{example}
+
+\subsection{像に属するための条件と有限商}
+
+命題\ref{hmo:prop:quadratic}で用いた $\PP^\infty$ 上の安定法束を $\xi$、
+$X$ のその構造を $\ell_X$ とする。
+ここで多様体 $M$ の $\xi$ 構造は、写像 $u\colon M\to\PP^\infty$ と
+安定法束 $\nu_M$ の $u^*\xi$ との安定な向き付き同型からなる。
+境界に沿っては外向き法線を使う。
+$f$ の写像トーラスを $T_f$ と書く。
+
+\begin{maintheorem}\label{hmo:thm:criterion}
+$[f]\in\MCG(X)$ とする。
+$[f]\in\hmoG$ となる必要十分条件は、次の条件を満たすコンパクトな
+$\xi$ 構造付き八次元多様体 $W$ が存在することである。
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $\partial W=T_f$ であり、境界の一つのファイバーに誘導される
+       $\xi$ 構造は $\ell_X$ とホモトピックである。
+ \item 型 $(2,2)$ の場合に限り、
+ \[
+      (-1)^{\chi(W)}=\operatorname{sign}(f_*|_{H/2H})
+ \]
+ を加える。右辺は $\Sp_4(\F_2)=\mathfrak S_6$ での置換の符号である。
+\end{enumerate}
+\end{maintheorem}
+
+この条件は写像類群の部分群を直接指定する。
+特に $(2,2)$ 以外では指定された安定法束の構造を保ち、
+その構造と両立する写像トーラスの零ボルディズムがあれば十分である。
+
+\begin{maintheorem}\label{hmo:thm:finite}
+$\hmoG$ の全ての有限指数部分群の共通部分は $\hmoD$ である。
+従って $\hmoG$ が剰余有限であるための必要十分条件は
+\eqref{hmo:eq:lattice} の $\Lambda$ に $(0,0,8)$ が入ることである。
+\end{maintheorem}
+
+超曲面での有限指数部分群の共通部分は \cite[Theorem~B]{HMORW} で求められている。
+完全交叉では $Z_X$ のうち $\hmoD$ の外の元を検出する有限商が必要となる。
+そのために $\Pi/d\Pi$ に一つだけ変数を加えた完全交代加群を用いる。
+これにより $\hmoG/\hmoD$ の中心拡大そのものも決まる。
