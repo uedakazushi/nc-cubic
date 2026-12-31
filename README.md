@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v122。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v123。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、次に三次四様体の rotation と Clifford 族を扱う。以下の六稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -33,6 +33,8 @@
 **[三乗根で交換する三次超曲面の可換実現](papers/diagonal-cubics.tex)**　$N\ge5$ 変数の量子多項式環の非零中心三次商で、全 coherent 圏が proper とする。$N=3k+2$ なら $\dim HH_k=N$、$N=3k+1$ なら $\dim HH_{k-1}=\binom N2$ が可換な三次超曲面の残余圏と同値となる必要十分条件である。$N=3k\ge9$ でも $(\dim HH_k,\dim HH_{k-2})=(1,\binom N3)$ が必要十分となる。規格化した交換行列の Cayley 変換が置換から来る条件と同値である。回転と三乗周期を保つ同値は全 $N$ で規格化前の行列から判定できる。[監査](notes/diagonal-cubics.md)・[五変数と七変数の全数検査](computations/verify_diagonal_permutation.py)。
 
 **[符号で交換する場合の変形連結性](papers/sections/sign_euler.tex)**　$5\le N\le19$ または符号行列の二進階数が六以下なら、Hochschild の Euler 数が $(8+(-2)^N)/3$ となること、可換三次の Ku との変形連結性、グラフが孤立頂点と三角形の直和であることが同値。六変数を除き、各三角形の三変数の積が式にあれば可換三次の Ku として実現でき、一つでも欠ければできない。Euler 数の公式は符号以外の係数にも適用できる。[検算](computations/verify_diagonal_euler.py)・[有限表](computations/verify_sign_euler.cpp)。
+
+**[符号型の双対群と座標変換](papers/sections/sign_character.tex)**　全 $N\ge5$ で、双対群の各対合を可換三次の射影自己同型まで変形できることと、グラフが孤立点と三角形の直和であることが同値。双対群の交代跡だけでこの条件が決まる。$N=3k\ge9$ で、各対合の $HH^2$ 上の作用が座標変換から来るような可換実現は、各三角形で三変数の積も現れるとき、かつそのときに限る。[証明の要点と適用範囲](notes/diagonal-cubics.md)・[検算](computations/verify_sign_character.py)。
 
 **[一般の対角交換係数での七様体の分類](papers/sections/all_diagonal_nine.tex)**　九変数では $(\dim HH_3,\dim HH_1)=(1,84)$ が滑らかな三次七様体の Ku との変形連結性を判定する。このとき $HH^2$ 同士の積に双対な空間に非零の階数二以下の形式がなければ可換三次、あれば三変数の平方と別の三変数で書ける重み付き式の成分となる。後者の族は35次元。[証明の入力](notes/diagonal-cubics.md)・[有限検算](computations/verify_diagonal_nine.py)。
 

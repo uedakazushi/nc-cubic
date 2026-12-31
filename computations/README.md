@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v122。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v123。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -35,6 +35,12 @@ g++ -std=c++17 -Wall -Wextra -pedantic -O3 computations/verify_double_plane_grid
 ```bash
 python3 computations/verify_diagonal_euler.py
 python3 computations/verify_diagonal_euler.py --input case.json --pairs
+```
+
+[双対群の交代跡](verify_sign_character.py) は [主稿 §30.14](../papers/sections/sign_character.tex) の恒等式の検算。標準 Python で、奇数次数の頂点がある場合の Fourier 係数の符号、偶数次数の場合の二つの和、各座標の下界と法九での合同式を確認する。グラフの標識を残す。引数なしで七頂点まで（奇数次数は六頂点まで）、短い検査は次の通り。
+
+```bash
+python3 computations/verify_sign_character.py --max-n 6
 ```
 
 [符号の有限表](verify_sign_euler.cpp)は C++17 の標準ライブラリのみを使う。孤立頂点を除いた三～十一頂点の全ての偶数次数グラフについて、同型なものの重複を許す列挙と整数の部分集合和を実行する。完成数3,249,086、主小行列の階数との照合4,655件。[証明](../papers/sections/sign_euler.tex)ではこの表のほかに、階数の小さい場合の上界と階数八の別の議論が必要である。
