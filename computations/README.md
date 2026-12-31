@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v164。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v165。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -285,6 +285,8 @@ python3 computations/verify_diagonal_low.py --all-sectors
 ```
 
 ## 三乗根交換型の可換実現
+
+[判別式243の検算](verify_diagonal_partners.py)は `python3 computations/verify_diagonal_partners.py` で実行する。標準 Python で [独立稿 §§10–11](../papers/sections/diagonal_partners.tex) の定重み符号、符号付き置換と回転の作用、判別形式の等長群の商、被覆群の個数を調べる。
 
 `python3 computations/verify_diagonal_permutation.py` で [三乗根交換稿](../papers/diagonal-cubics.tex) §§2–3 の式を検算する。NumPy を用いて規格化した五変数の729行列、七変数の14,348,907行列の各寄与を数え、最大値を取る行列の集合を奇数長の巡回のみを持つ置換と比較する。固定レベルから独立にも五変数の全行列と七変数の130行列を調べる。計算法と数表は [監査](../notes/diagonal-cubics.md) にある。
 

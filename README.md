@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v164。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v165。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十二稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -79,6 +79,8 @@
 **[一般の対角交換係数での五様体の分類](papers/sections/all_diagonal_low.tex)**　七変数の非零中心三次商で全 coherent 圏が proper なら、残余圏の $\dim HH_1$ は21以下。等号は可換三次五様体の Ku との変形連結性を判定する。その中で Serre 関手から作る三重積の階数35が可換三次実現を、34が特別な次数一 del Pezzo 三様体の Ku を判定し、積の核が圏を分類する。後者の標的は次元13。六変数で $\dim HH_2=1$ なら、三乗根型か三座標の偶符号型へ帰着する。[重みと有限計算](notes/diagonal-cubics.md)・[再現](computations/verify_diagonal_low.py)。
 
 **[平面二重被覆から三次四様体を得る](papers/sections/double_plane_cubic.tex)**　滑らかな平面六次曲線で分岐する K3 曲面で、直線の引戻しを保つシンプレクティックな Klein 四元群の作用があれば、その導来圏は判別式14の滑らかな三次四様体の Ku で実現できる。Picard 数を制限しない。これにより六変数の符号型では積が消える場合も、回転を指定しなければ可換実現できる。[格子](computations/verify_double_plane_lattice.cpp)と[組合せ](computations/verify_double_plane_grid.cpp)の整数計算を使う。
+
+**[超越格子から三次四様体を数える](papers/sections/diagonal_discriminant.tex)**　符号 $(2,4)$、判別群 $(\mathbb Z/3)^3\oplus\mathbb Z/9$ の超越 Hodge 格子で、位数九の元の平方の九倍が法三で二なら可換実現なし、一ならちょうど三つの滑らかな三次四様体がある。三つは有理的で、残余圏が互いに同値である。[自己同型群と個数](papers/sections/diagonal_partners.tex)では特殊な周期も含め、超越階数は六に固定する。位数三の Hodge 等長写像があると、三つの実現で巡回三重被覆の被覆群の個数は1・1・2であり、二つの一変数三次式の同時分離は残余圏の同値で保たれない。
 
 **[三次四様体の反例](papers/sections/diagonal_k3.tex)**　$r=e_1-e_3,\ s=e_2-e_4,\ D=rs^t-sr^t$ と六変数 Fermat 式から判別式3の K3 曲面の導来圏を得た。この圏は可換三次四様体の Ku と連結な smooth proper 族に入るが、どの滑らかな可換三次四様体の Ku とも同値でない。数値格子のどの $A_2$ の直交補にも平方 $-2$ の元が残る。[六変数の分類](papers/sections/diagonal_six.tex)・[二つの格子計算と参照箇所](notes/diagonal-cubics.md)・[有限検算](computations/verify_diagonal_k3.py)。
 
