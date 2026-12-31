@@ -1,6 +1,12 @@
 # 非可換三次超曲面：検証範囲
 
-2026-12-31 / v131。
+2026-12-31 / v132。
+
+## 符号三角形と奇数成分
+
+[主稿 §30.21](../papers/sections/all_diagonal_triangles.tex) の比較、二値指標ごとの重複度、置換による規格化を[点検](diagonal-cubics.md)。[検算](../computations/verify_diagonal_triangles.py)で九変数の81件、二つの三角形の有無、位数十を含む六～十八変数の例において、符号部分を除く前後の正次数の留数の一致を調べた。[判定器](../computations/verify_diagonal_rotation.py)と[奇数成分の検算](../computations/verify_diagonal_odd.py)も再実行した。中央に移せない三角形を含む十二変数の例は判定範囲外として扱う。
+
+229個の TeX ソースと2,814ラベルを検査。七稿の組版と相互参照は二巡で安定し、主稿328頁の233–236頁を画像で確認した。形式証明・外部査読は未実施。
 
 ## 奇数位数の対角交換型
 

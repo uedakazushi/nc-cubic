@@ -81,6 +81,26 @@ def odd_orders(c, m):
     return all(x % power_of_two == 0 for row in c for x in row)
 
 
+def top_matches(c, m):
+    """The volume form test in N divisible by three."""
+    sums = {sum(row) % m for row in c}
+    return len(sums) == 1 and not 3*next(iter(sums)) % m
+
+
+def mixed_triangles(c, m):
+    """Use the matrix test for simultaneous centrality, assuming properness."""
+    power_of_two = m & -m
+    if any(2*x % power_of_two for row in c for x in row):
+        return False
+    signs = [[(m//2 if x % power_of_two else 0) for x in row] for row in c]
+    shape = blocks(signs, m)
+    if not shape or not shape['sign_triangles']:
+        return False
+    # For these triangles the column sum in the sign matrix is already zero.
+    return all(len({sum(row[j] for j in triple) % m for row in c}) == 1
+               for triple in shape['sign_triangles'])
+
+
 def normalize(numerator, denominator, marked):
     """Use the row sum correction only when the rotation is not specified."""
     m = denominator
@@ -103,12 +123,16 @@ def normalize(numerator, denominator, marked):
             if any(sum(row) % m for row in c):
                 return None
             return c
-        if n >= 9 and all(3*x % m == 0 for row in c for x in row):
-            return ternary_lift(c, m)
-        if odd_orders(c, m) and any(3*x % m for row in c for x in row):
+        if n == 6 and not top_matches(c, m):
             return None
-        if n != 9:
-            raise ValueError('No general unmarked test for this multiple of 3.')
+        if odd_orders(c, m):
+            if any(3*x % m for row in c for x in row):
+                return None
+            if n >= 9:
+                return ternary_lift(c, m)
+            raise ValueError('No general unmarked test for the six-variable ternary case.')
+        if n >= 12 and not mixed_triangles(c, m):
+            raise ValueError('No general unmarked test for these mixed coefficients.')
         if any(6*x % m for row in c for x in row):
             return None
         # A nonzero binary row would have to be in a pure sign triangle.
@@ -184,11 +208,17 @@ def criterion(numerator, denominator, marked, triples):
             connected = None
         extra['deformation_connected_if_proper'] = connected
     elif odd_orders(raw, denominator):
-        if any(3*x % denominator for row in raw for x in row):
+        if (any(3*x % denominator for row in raw for x in row)
+                or (n == 6 and not top_matches(raw, denominator))):
             extra['deformation_connected_if_proper'] = False
         elif n != 6:
             unmarked = normalize(raw, denominator, False) if marked else c
             extra['deformation_connected_if_proper'] = blocks(unmarked, denominator) is not None
+    elif n == 6:
+        extra['deformation_connected_if_proper'] = top_matches(raw, denominator)
+    elif n == 9 or mixed_triangles(raw, denominator):
+        unmarked = normalize(raw, denominator, False) if marked else c
+        extra['deformation_connected_if_proper'] = blocks(unmarked, denominator) is not None
     data = blocks(c, denominator)
     if data is None:
         return dict(matrix_condition=False, realizable_if_proper=False, **extra)
