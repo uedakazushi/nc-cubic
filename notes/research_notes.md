@@ -1,12 +1,12 @@
 # 現行研究ノート — 入口
 
-2026-12-31 / v144。[研究方針](../00_research_plan.md) を最初に読む。
+2026-12-31 / v145。[研究方針](../00_research_plan.md) を最初に読む。
 
 旧全称予想は否定されている。現在の中心課題は可換実現可能なクラスの特徴付け、実現 locus、実比較核の構成である。第一論文は [veronese-smoothing.tex](../papers/veronese-smoothing.tex) に置く。原稿の主張と、実行した検算・独立読解の範囲は [検証範囲](validation.md) を参照する。
 
 | ノート | 内容 |
 |---|---|
-| [fano-monodromy.md](fano-monodromy.md) | 有限な Fano 問題のモノドロミーと分岐因子、三次七様体の三次元線型空間 |
+| [fano-monodromy.md](fano-monodromy.md) | 有限な Fano 問題のモノドロミーと分岐因子、七型の線型空間の差の Abel–Jacobi 像と代数的同値 |
 | [torelli-bilinear.md](torelli-bilinear.md) | 十二変数の二つの表示に共通の乗法の核、十三・十四変数での比較、次数ごとの増大、双線型関係の次元の下界、階数二からの持上げ |
 | [cubic-torelli.md](cubic-torelli.md) | 回転付き同値の整格子への作用、分離和での符号、Hodge 等長群、同値核の族から得る射影同型、原始整格子と符号、二つの双対での剰余次数の復元、四次の小行列式、無限小 Hodge 変動の端の一つまたは二つの乗法、Veronese 部分環の Hochschild コホモロジー、入射対応、任意の同型の持上げ、完全旗による分離性と表示数の変化、三因子の交換と純冪からの一次の変化、二段の消去、一次式の交換と対称性による下限の改善、十五・十六変数の三次式の消去と群の指標、三次での別証明、Torelli の三条件、行列式の境界への延長 |
 | [publication-plan.md](publication-plan.md) | 第一論文の論理依存、公表前の判定、同時平滑化と極限周期の試案、関連研究との分担 |

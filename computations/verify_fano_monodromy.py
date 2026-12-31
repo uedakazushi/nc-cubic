@@ -108,6 +108,7 @@ def localization(k, degrees, step):
 def examples():
     for k, ds, expected in [
             (1, (2,), 2), (2, (5,), 2875), (2, (2, 3, 2), 720),
+            (2, (2, 4), 1280), (2, (3, 3), 1053), (2, (2, 2, 2, 2), 512),
             (3, (2, 2, 2), 1024), (4, (3,), 321489)]:
         result = coeff(k, ds)
         assert result[0] == expected
@@ -116,6 +117,100 @@ def examples():
         print("k, degrees, number, corrections, pushforward:", k, ds, *result)
 
 
+def left_null(matrix, prime):
+    """Find a generator of the left kernel if it has dimension exactly one."""
+    a = [list(x) for x in zip(*matrix)]
+    n = len(a)
+    free = set(range(n))
+    r = 0
+    for i in range(n):
+        chosen = next((j for j in range(r, n) if a[j][i] % prime), None)
+        if chosen is None:
+            continue
+        a[chosen], a[r] = a[r], a[chosen]
+        c = pow(a[r][i], -1, prime)
+        a[r] = [c*x % prime for x in a[r]]
+        for j in range(n):
+            if j != r:
+                b = a[j][i]
+                a[j] = [(x-b*y) % prime for x, y in zip(a[j], a[r])]
+        free.remove(i)
+        r += 1
+    if len(free) != 1:
+        return None
+    i = free.pop()
+    v = [0]*n
+    v[i] = 1
+    for row in a[:r]:
+        j = next(j for j, b in enumerate(row) if b)
+        v[j] = -row[i] % prime
+    assert all(sum(x*y for x, y in zip(v, col)) % prime == 0 for col in zip(*matrix))
+    return v
+
+
+def tangent(k, ds, prime):
+    # Fix the first k entries of the kernel vector to x_0,...,x_{k-1},
+    # the remaining entries to zero. Use Koszul relations on the variables.
+    m, _, _ = data(k, ds)
+    assert m == k+len(ds)
+    n = k*m
+    state = 143
+    def choose():
+        nonlocal state
+        state = (1664525*state+1013904223) % 2**32
+        return (state//65536) % prime
+
+    def monomials(d):
+        return combinations_with_replacement(range(k), d)
+
+    for attempt in range(1, 501):
+        matrix = []
+        blocks = []
+        for d in ds:
+            forms = [defaultdict(int) for _ in range(m)]
+            for i, j in combinations(range(k), 2):
+                for a in monomials(d-2):
+                    c = choose()
+                    forms[i][tuple(sorted(a+(j,)))] += c
+                    forms[j][tuple(sorted(a+(i,)))] -= c
+            for form in forms[k:]:
+                for a in monomials(d-1):
+                    form[a] = choose()
+            blocks.append({a: len(matrix)+t for t, a in enumerate(monomials(d))})
+            for a in monomials(d):
+                row = []
+                for form in forms:
+                    for i in range(k):
+                        if i in a:
+                            pos = a.index(i)
+                            row.append(form[a[:pos]+a[pos+1:]])
+                        else:
+                            row.append(0)
+                assert sum(row[i*k+i] for i in range(k)) == 0
+                matrix.append(row)
+        assert len(matrix) == n
+        v = left_null(matrix, prime)
+        if v is None:
+            continue
+        # A singularity along the plane forces the left kernel to be a
+        # point evaluation times scalars. All two-row minors would vanish.
+        derivatives = [[v[block[tuple(sorted(a+(i,)))]] for i in range(k)]
+                       for d, block in zip(ds, blocks) for a in monomials(d-1)]
+        if not any((r[i]*s[j]-r[j]*s[i]) % prime for r, s in combinations(derivatives, 2)
+                   for i, j in combinations(range(k), 2)):
+            continue
+        # Any monomial in a nonzero position gives a nonzero obstruction
+        # by replacing its first two x-variables by the corresponding z's.
+        print("tangent", k, ds, "prime", prime, "trial", attempt, "rank", n-1,
+              "second order row", next(j for j, b in enumerate(v) if b))
+        return
+    raise AssertionError("no witness")
+
+
 if __name__ == "__main__":
     check_incidence()
     examples()
+    for count, degrees in [(2, (5,)), (2, (2, 4)), (2, (3, 3)), (2, (2, 2, 3)),
+                           (2, (2,)*4), (3, (2,)*3), (4, (3,))]:
+        for characteristic in (2, 101):
+            tangent(count, degrees, characteristic)

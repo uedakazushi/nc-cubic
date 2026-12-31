@@ -8,7 +8,7 @@
 \newcommand{\coker}{\operatorname{coker}}
 \title{完全交叉上の線型空間のモノドロミーと分岐因子}
 \author{}
-\date{2026年12月31日・研究稿 v144}
+\date{2026年12月31日・研究稿 v145}
 \hypersetup{pdftitle={完全交叉上の線型空間のモノドロミーと分岐因子}}
 \begin{document}
 \maketitle
@@ -21,6 +21,9 @@
 二つの線型空間の交わりの次元を一つの不等式で扱う。
 さらに分岐因子の多重次数を求める。三次七様体上の三次元線型空間の場合、
 群は $\mathfrak S_{321489}$ であり、標数零での分岐因子の次数は $34169688$ である。
+複素数体上で完全交叉の次元が線型空間の射影次元の二倍に一を加えた値なら、
+非常に一般のファイバーで線型空間の差の Abel--Jacobi 像は独立である。
+三次七様体では $321488$ 個の差は有理 Griffiths 群でも独立である。
 \end{abstract}
 
 \section{有限な Fano 問題}
@@ -417,13 +420,32 @@ $1-321489+34169688/2$ である。
 全対称群となる。
 \end{proof}
 
+\input{papers/sections/fano_abel_jacobi.tex}
+
 \begin{thebibliography}{9}
+\bibitem{FMOAC}
+A.~Albano and A.~Collino, \emph{On the Griffiths group of the cubic sevenfold},
+\href{https://arxiv.org/abs/alg-geom/9308001v1}{arXiv:alg-geom/9308001v1}.
+\bibitem{FMOBP}
+P.~Brosnan and G.~Pearlstein,
+\emph{On the algebraicity of the zero locus of an admissible normal function},
+\href{https://arxiv.org/abs/0910.0628v3}{arXiv:0910.0628v3}.
+\bibitem{FMOCDK}
+E.~Cattani, P.~Deligne and A.~Kaplan,
+\emph{On the locus of Hodge classes},
+\href{https://arxiv.org/abs/alg-geom/9402009v1}{arXiv:alg-geom/9402009v1}.
+\bibitem{FMOCharles}
+F.~Charles, \emph{On the zero locus of normal functions and the \'etale Abel--Jacobi map},
+\href{https://arxiv.org/abs/0902.1948v3}{arXiv:0902.1948v3}.
 \bibitem{FMOHK}
 S.~Hashimoto and B.~Kadets,
 \emph{38406501359372282063949 and All That: Monodromy of Fano Problems},
 Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2022} (2022), 3349--3370,
 \href{https://doi.org/10.1093/imrn/rnaa275}{doi:10.1093/imrn/rnaa275},
 \href{https://arxiv.org/abs/2002.04580v2}{arXiv:2002.04580v2}.
+\bibitem{FMOVoisin}
+C.~Voisin, \emph{Schiffer variations and the generic Torelli theorem for hypersurfaces},
+\href{https://arxiv.org/abs/2004.09310v3}{arXiv:2004.09310v3}.
 \bibitem{FMOY}
 T.~Yahl, \emph{Computing Galois groups of Fano problems},
 \href{https://doi.org/10.1016/j.jsc.2023.02.004}{doi:10.1016/j.jsc.2023.02.004},

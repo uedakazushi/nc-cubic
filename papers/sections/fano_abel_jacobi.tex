@@ -1,0 +1,310 @@
+% !TEX root = ../fano-monodromy.tex
+\section{線型空間の差と Abel--Jacobi 写像}\label{fmo:sec:abel}
+
+この節から体を複素数体とする。
+$k\ge2$ とし、$X=X_F$ の次元が $2k-1$、すなわち
+$m=k+s$ である場合を考える。
+$\PP(L_i)$ は余次元 $k$ のサイクルである。
+以下ではこれを $P_i$ と書く。
+弱 Lefschetz と双対性から $H_{2k-2}(X,\ZZ)$ は超平面類の
+$k-1$ 乗との交点数で $\ZZ$ に同型に写る。
+従って係数和が零の線型結合はホモロジー類が零になる。
+中間 Jacobian と Griffiths 群の記号を
+\[
+ \begin{split}
+ J^k(X)&=(F^kH^{2k-1}(X,\C))^\vee/H_{2k-1}(X,\ZZ),\\
+ \operatorname{Griff}^k(X)&=\operatorname{CH}^k(X)_{\rm hom}/
+                                          \operatorname{CH}^k(X)_{\rm alg}
+ \end{split}
+\]
+とする。後者ではホモロジー類が零のサイクルを代数的同値で割る。
+非常に一般とは、係数空間で可算個の真の閉代数部分集合の和を避けることをいう。
+
+\begin{maintheorem}\label{fmo:thm:aj}
+\eqref{fmo:eq:finite} の下で $m=k+s$、$k\ge2$ とする。
+該当する型と一般の個数は次の通りである。
+\begin{equation}\label{fmo:eq:list}
+\begin{array}{c|c|r|c}
+ k &(d_a)& D & \dim X\\ \hline
+ 2&(5)&2875&3\\
+ 2&(2,4)&1280&3\\
+ 2&(3,3)&1053&3\\
+ 2&(2,2,3)&720&3\\
+ 2&(2,2,2,2)&512&3\\
+ 3&(2,2,2)&1024&5\\
+ 4&(3)&321489&7
+\end{array}
+\end{equation}
+非常に一般の $X$ については、次の写像が単射である。
+\[
+  \left\{(a_i)\in\ZZ^D:\sum_i a_i=0\right\}
+        \longrightarrow J^k(X),\qquad
+            a\longmapsto \operatorname{AJ}_X\left(\sum_i a_i P_i\right).
+\]
+特に零でない組に対する像は捩れ点ではない。
+$k=2,4$ の場合、$P_i-P_D$（$i<D$）の類は
+$\operatorname{Griff}^k(X)\otimes\mathbb Q$ でも一次独立である。
+$k=3$ の場合には $\operatorname{Griff}^3(X)\otimes\mathbb Q=0$ である。
+\end{maintheorem}
+
+三次七様体の Griffiths 群について Albano--Collino
+\cite[Theorem~1]{FMOAC} は、一般の $X$ で有理数を掛けても無限次元となることを
+超平面切断のサイクルを使って示した。
+ここで決めるのは、指定された有限個の三次元線型空間同士の関係である。
+主定理\ref{fmo:thm:aj}では、分岐値の上でも $X$ 自身は滑らかに取れることが重要になる。
+
+\begin{proof}[表の確認]
+$k=2$ では $\sum_a(d_a-1)=4$ の分割を取る。
+$k=3$ では $6s\le 9+3s$ であり、$s=1,2,3$ の場合を調べれば
+三つの二次式だけが残る。
+$k\ge4$ では二次式だけなら $s=2k/(k-1)$ となり整数ではない。
+三次以上の式があれば
+\[
+       k+s\ \ge\ (k+1)(k+2)/6+(s-1)(k+1)/2
+\]
+より $k=4,\ s=1,\ d_1=3$ である。
+個数は系\ref{fmo:cor:seven}と同じく、
+各 $d_a$ に対して $k$ 変数で重複を許す $d_a$ 個の和を全て掛け、
+さらに $\prod_{i<j}(x_i-x_j)$ を掛けて
+$x_1^{k+m-1}\cdots x_k^m$ の係数を取れば得られる。
+\end{proof}
+
+\subsection{法方向を検出する微分}
+
+$P=\PP(L)\subset X$ を一つ取る。ここでは $X$ が滑らかな完全交叉なら、
+$P$ が Fano スキームの被約点であることを仮定しない。
+$N=N_{P/X}$ と置く。余接束の外積を $P$ に制限し、
+法方向を一つ、$P$ の接方向を $k-1$ 個取ると、
+\begin{equation}\label{fmo:eq:restrict}
+    H^{k-1}(X,\Omega_X^k)
+         \longrightarrow H^{k-1}(P,N^\vee\otimes K_P)
+                         \simeq H^0(P,N)^\vee
+\end{equation}
+を得る。ここで $K_P$ は標準束である。
+
+\begin{lemma}\label{fmo:lem:detect}
+\eqref{fmo:eq:restrict} は全射である。
+\end{lemma}
+\begin{proof}
+$K_X=\OO_X(a)$、$a=\sum d_b-2k-s$ とする。
+$\Omega_X^k=\bigwedge^{k-1}T_X\otimes K_X$ なので、
+$P$ 上で使う写像は
+\[
+     \bigwedge^{k-1}T_X|_P\otimes K_X|_P
+          \longrightarrow\bigwedge^{k-1}N\otimes K_X|_P
+                      \simeq N^\vee\otimes K_P
+\]
+である。$X$ 上の接束の列を $P$ 上の法束の列と比べる。
+\[
+\begin{array}{ccccccccc}
+ 0&\to&T_X|_P&\to&T_{\PP(V)}|_P&\to&\bigoplus_b\OO_P(d_b)&\to&0\\
+ &&\downarrow&&\downarrow&&\Vert\\
+ 0&\to&N&\to&\OO_P(1)^m&\to&\bigoplus_b\OO_P(d_b)&\to&0 .
+\end{array}
+\]
+上の列は $X$ 上で先に用いる。
+一般に列 $0\to A\to B\to C\to0$ から
+\[
+ 0\longrightarrow \bigwedge^{k-1} A\longrightarrow \bigwedge^{k-1} B
+   \longrightarrow \bigwedge^{k-2}B\otimes C \longrightarrow\cdots
+   \longrightarrow \Sym^{k-1}C\longrightarrow0
+\]
+を作り、$\OO(a)$ を掛け、最後の項の切断から最初の項の
+$k-1$ 次コホモロジーへの連結写像を取る。
+下の列では $\bigwedge^{k-1-i}B\otimes\Sym^i C$ に捻りを加えた項の
+各直和因子の次数は
+\[
+        k-1-i+2i+a \ \ge\ 1-k
+\]
+以上である。実際、表のどの場合も $\sum_b d_b\ge s+2$ である。
+従って $P=\PP^{k-1}$ 上の高次コホモロジーは全て消え、
+下の列の連結写像は全射である。
+最後の項の全ての切断は、射影空間の多項式を経て $X$ 上へ延びる。
+連結写像の自然性により \eqref{fmo:eq:restrict} も全射である。
+\end{proof}
+
+\begin{proposition}\label{fmo:prop:local-aj}
+主定理\ref{fmo:thm:branch}の一般の分岐値を通り、$\Delta$ に横断的な
+小円板を取る。そのパラメータを $t^2$ とし、合流する二つの線型空間を
+$P_t,P_{-t}$、中心での共通の値を $P$ とする。
+$\operatorname{AJ}(P_t-P_{-t})$ は $t=0$ で零となり、その一次の項は非零である。
+\end{proposition}
+\begin{proof}
+長さ二での一変数の式と入射対応の滑らかさから、
+横断的な円板の上で射は局所座標により $t\mapsto t^2$ と書ける。
+$X$ は一次では動かず、$P_t$ の速度は微分の核を張る
+$0\ne v\in H^0(P,N)$ となる。
+$\omega\in H^{k-1}(X,\Omega_X^k)$ に対し、Abel--Jacobi 積分の一次の項は
+\begin{equation}\label{fmo:eq:integral}
+                       2\int_P\iota_v\omega
+\end{equation}
+である。式の右辺は \eqref{fmo:eq:restrict} と $v$ の対である。
+
+実際、もとの円板上で滑らかに自明化し、中心で $\omega$ を表す
+$(k,k-1)$ 型の閉形式を、各ファイバー上の $F^k$ を表す閉形式の族に滑らかに延ばす。
+この延長には調和代表を使える。二つの近い部分多様体を
+管状近傍で法束の切断のグラフにし、直線で結んだ鎖で積分を取る。
+$t$ を実方向に動かすと一次では切断の差 $2tv$ のみが寄与する。
+反正則方向の縮約は $P$ 上で正則次数が $k$ のままなので消える。
+接方向の選び方にも依存しない。
+この鎖の積分は零の近くで取った持上げであり、周期の不定性はない。
+補題\ref{fmo:lem:detect}からある $\omega$ で \eqref{fmo:eq:integral} は非零となる。
+\end{proof}
+
+\subsection{関係式と置換群}
+
+\begin{proof}[主定理\ref{fmo:thm:aj}の Abel--Jacobi 像の主張の証明]
+滑らかな完全交叉で $D$ 個の線型空間が相異なり、互いに交わらず、
+全てが被約点である開集合を取る。
+その上で全ての線型空間に順序を入れる有限エタール被覆を $B$ とする。
+主定理\ref{fmo:thm:group}により $B$ は連結、従って既約である。
+\[
+                    W=\ker\big(\ZZ^D\xrightarrow{\ \sum\ }\ZZ\big)
+\]
+とする。$a\in W$ に対し $B$ 上の正規関数 $\nu_a$ を
+相対サイクル $\sum_i a_i P_i$ の Abel--Jacobi 像で与える。
+
+恒等的に零になる正規関数を与える $a$ の集合は、
+順序を取り替える全対称群の作用で閉じている。
+零でない $a$ が一つあれば、異なる係数を交換して差を取ることにより、
+ある $n\ne0$ で全ての $n(e_i-e_j)$ がこの集合に入る。
+ところが命題\ref{fmo:prop:local-aj}の円板上では、
+合流する二点を初めの二つに取ると $n\nu_{e_1-e_2}$ は恒等的に零でない。
+ここで円板は原点を除いて上の開集合に入るように取り、
+二乗底変更の後、残りの線型空間にも順序を付けられる。
+従って $a\ne0$ なら $\nu_a$ は恒等的には消えない。
+
+各 $\nu_a$ は代数的サイクルから来る許容正規関数である
+\cite[導入および \S2]{FMOCharles}。
+この場合に対応する混合 Hodge 構造の拡大は、
+$P_*=\coprod_i P_i$ として
+\[
+  0\to H_{2k-1}(X,\ZZ)(1-k)\to H_{2k-1}(X,P_*;\ZZ)(1-k)
+                  \to W\to0
+\]
+を $\ZZ\to W,\ 1\mapsto a$ で引き戻したものである。
+実際、左端に対応する Jacobian への値は、
+境界が $\sum_i a_i P_i$ である相対鎖の積分で与えられる。
+Brosnan--Pearlstein \cite[Corollary~1.3]{FMOBP} により零点集合は
+代数的閉集合である。$a\ne0$ ならその像も、被覆が有限であることから、
+もとの開集合の真の閉集合である。
+$W$ は可算だから、非常に一般の点で求める結論が成立する。
+\end{proof}
+
+\begin{proof}[主定理\ref{fmo:thm:aj}の $k=2,4$ での Griffiths 群の主張の証明]
+この六つの型では、非常に一般の点で
+$H^{2k-1}(X,\mathbb Q)$ に型 $(k,k-1),(k-1,k)$ のみからなる
+零でない Hodge 部分構造は存在しないことを示す。
+そのようなものがあれば、偏極を用いたそれへの直交射影は有理 Hodge 類である。
+非常に一般の点ではこの射影は全ての方向で Hodge 類として平坦に延びる。
+実際、自己準同型の重さ零の変動で分母を払い、
+Cattani--Deligne--Kaplan \cite[Theorem~1.1]{FMOCDK}を用いる。
+長さの上限ごとに Hodge 類の有限な空間で、
+底を支配しない成分の像と、支配する被約成分でエタールでない部分の像を除けばよい。
+従って射影は無限小 Hodge 変動と可換である。
+
+一方、この場合には $H^{k+1,k-2}$ は一次元で、その生成元を全接方向で
+微分した像は $H^{k,k-1}$ を張る。
+$k=2$ では $K_X=\OO_X$ であり、体積形式による
+$T_X\simeq\Omega_X^2$ と、方程式による変形の $H^1(X,T_X)$ への全射を使う。
+後者は接束の列と $H^1(T_{\PP(V)}|_X)=0$ による。
+この消滅は Euler 列と完全交叉上の直線束の中間コホモロジーの消滅に従う。
+法束の切断には射影空間上の式を使える。
+$k=4$ では三次七様体の Jacobian 環を $R$ とすると、
+留数表示で $H^{5,2}=R_0$、$H^{4,3}=R_3$ となり、
+微分は零でない定数倍を除き $R_3\otimes R_0\to R_3$ である
+\cite[式 (4) と Theorem~0.5]{FMOVoisin}。
+従って射影は $H^{k+1,k-2}$ で零であることから $H^{k,k-1}$ でも零となり、
+複素共役も取れば矛盾する。
+
+代数的に零と同値なサイクルの Abel--Jacobi 像は、
+曲線からの対応による Jacobian の像の和に入る。
+実際、曲線上の族の二つのファイバーの差に対し、
+曲線の二点の差を対応で移せばよい。
+この像を与える有理 Hodge 構造は今除いた二つの型しか持たない。
+従って対応による準同型は零である。
+これで Abel--Jacobi 像の独立性から Griffiths 群での独立性が従う。
+\end{proof}
+
+\section{三つの二次式の場合}\label{fmo:sec:net}
+
+最後に表 \eqref{fmo:eq:list} の五次元の場合を調べる。
+この場合も Abel--Jacobi 像は独立だが、代数的同値についての結論は異なる。
+以下、Chow 群の係数は有理数とする。
+
+\begin{lemma}\label{fmo:lem:conics}
+$X\subset\PP^8$ を一般の三つの二次式の交叉、$P\subset X$ を平面とする。
+滑らかな三様体 $Z\subset\PP^5$ があって
+\[
+                  \operatorname{Bl}_P X\simeq\operatorname{Bl}_Z\PP^5
+\]
+となる。$Z$ は $\PP^2$ 上に平坦な平面二次曲線の族として表示できる。
+\end{lemma}
+\begin{proof}
+平面 $P$ を固定して、これを含む一般の三つの式を使う。
+これは入射対応が既約で係数空間と同次元であるため許される。
+$P$ の座標を $x_1,x_2,x_3$、残りを $z_1,\ldots,z_6$ とすると方程式は
+\[
+       \sum_{j=1}^3 L_{ij}(z)x_j+Q_i(z)=0\qquad(1\le i\le3)
+\]
+である。$L_{ij}$ は一般の一次式、$Q_i$ は一般の二次式である。
+$\PP^5$ 上で
+\[
+    A=(L\ \ Q):\OO^3\oplus\OO(-1)\longrightarrow\OO(1)^3
+\]
+を考える。$Z$ を階数が二以下の軌跡とする。
+各点で行列の値は自由だから、余次元六の階数一以下の軌跡は現れず、
+階数二の軌跡は空か滑らかで余次元二である。
+実際、係数も動かした評価は滑らかで、階数二の行列の層も滑らかであるから、
+標数零での一般平滑性が使える。
+
+$Z$ は $[\lambda]\in\PP^2$ と $\lambda^t A(z)=0$ を課した入射対応に同型である。
+階数二では左核が直線束をなすからである。
+$\lambda$ を固定すると、初めの三本は $z$ に関する一次式であり、
+全ての $\lambda$ で独立である。実際、三本が従属することの余次元は四である。
+残る一本はその平面上で二次式であり、恒等的に消えることの余次元は六だから、
+やはり全ての $\lambda$ で零でない。
+従って $Z$ は空でなく、平面束での相対二次曲線である。
+各ファイバーで有効 Cartier 因子を切るので平坦である。
+
+$A(z)$ の右核に含まれる直線を取る入射対応を考える。
+階数二の点の近くでは単位の小行列で消去すれば
+残る式は $a u+b v=0$、$[u:v]\in\PP^1$ であり、$(a,b)$ は $Z$ のイデアルである。
+従ってこれは $\operatorname{Bl}_Z\PP^5$ である。
+他方、右核の直線を $[x_1:x_2:x_3:t]$ と書けば、
+$t\ne0$ の開集合では $[x:t z]$ によって $X\setminus P$ と同一視される。
+この開集合は稠密である。実際、一般の $z$ で $\det L(z)\ne0$ であり、
+入射対応は既約である。
+$\PP_{\PP^5}(\OO^3\oplus\OO(-1))$ は $\PP^8$ の $P$ からの射影のグラフの閉包であるから、
+この入射対応は $X$ の射影のグラフの閉包、すなわち $\operatorname{Bl}_P X$ となる。
+\end{proof}
+
+\begin{proof}[主定理\ref{fmo:thm:aj}の $k=3$ の結論の証明]
+任意の代数閉拡大体上で $Z$ の零サイクルの Chow 群は次数で
+$\mathbb Q$ と同型になる。
+実際、各ファイバーは滑らかな二次曲線、交わる二直線、二重直線のいずれかであり、
+その上の二点は有理同値である。
+相対超平面類を底の一点の平坦引戻しに掛けたものは、
+ファイバー上の任意の点の二倍に等しい。
+底の全ての点が有理同値であることを使えばよい。
+
+このことから $\operatorname{Griff}^2(Z)\otimes\mathbb Q=0$ が従う。
+詳しくは、関数体の代数閉包上で一般点と固定点 $p$ は有理同値である。
+有理同値を与える有限個のデータを有限拡大上に取り、押し下げて次数で割る。
+従って対角から $Z\times p$ を引いたものは第一因子の一般点で消える。
+局所化を使ってから転置すると、
+対角と $p\times Z$ の差は $Z\times D$ 上のサイクルで表される。
+ここで $D\subset Z$ はある因子である。
+$D$ の各成分を消特異化したものの非交和を $\widetilde D$ とし、
+必要なら生成点上で有限拡大を取って次数で割れば、
+このサイクルは $Z\times\widetilde D$ からの押出しで書ける。
+よって、ホモロジー類が零の余次元二のサイクルに対する対角の作用は、
+$\widetilde D$ 上のホモロジー類が零の因子を経由する。
+実際、$p\times Z$ の作用は次元から零である。
+因子の場合には代数的に零と同値なので主張を得る。
+
+補題\ref{fmo:lem:conics}の二通りの爆発の公式を余次元三で使う。
+$\PP^5$ 側に加わるのは $Z$ の余次元二だけである。
+Chow 群の分解とその逆は対応で与えられ、サイクル類とも両立する。
+従って爆発の有理 Griffiths 群は零で、直和因子である $X$ の有理 Griffiths 群も零となる。
+\end{proof}
