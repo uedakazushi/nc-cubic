@@ -407,3 +407,41 @@ $d=\det T\to\infty$ の任意の列で
 特に $T=P(k)$ なら、$k$ が十分大きい全ての整数について、
 同じ K3 曲面の偏極と同じ圏を与える四様体や分岐三様体を
 主定理\ref{cp:thm:density}の指定した開集合に同時に取れる。
+
+\subsection{周期を共有するパートナーの分布}
+$r\ge3$ では同じ格子の上に正の次元の周期領域がある。
+格子を固定し、周期を一つだけ無作為に取り、
+その周期を持つ全ての表示がどこに現れるかを考える。
+
+$\mathcal A$ は式\eqref{cp:eq:spaces}の一つとし、対応する格子を $V$ とする。
+$T$ の符号は $(2,r-2)$ とし、$k=\rank V-r\ge1$ とする。
+$T$ から $V$ への原始等長埋込みがあると仮定する。
+$\mathcal Y$ では $T$ にさらに第三円分多項式を満たす等長写像 $h$ を与え、
+埋込みが $h$ と $f$ を絡めることを要求する。
+$T$ 上の周期 $t$ は、向き付き正二平面の領域の一成分、
+$\mathcal Y$ では指定した固有空間の球で取る。
+判別群で自明な算術群で割って不変体積を規格化し、これを確率とする。
+正確な群は第\ref{cp:sec:dynamics}節で与える。
+$T$ に周期 $t$ を入れたものを $T_t$ と書く。
+
+\begin{maintheorem}[一つの周期と全ての表示]\label{cp:thm:equidist}
+以上の条件で $r$ を固定し、$d=|\det T|\to\infty$ とする。
+$d$ が十分大きいとき、ほとんど全ての $t$ で
+$\mathcal P_{\mathcal A}(T_t)$ は有限かつ空でない。
+この集合の一様確率測度を $\lambda_{T,t}$ とすると
+\[
+          \mathbb E_t[\lambda_{T,t}]\longrightarrow\mu_{\mathcal A}
+\]
+が弱収束の意味で成り立つ。さらに、次の二条件は同値である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 各有界連続関数 $\varphi$ について
+$\lambda_{T,t}(\varphi)\to\mu_{\mathcal A}(\varphi)$ が確率収束する。
+\item $k\ge2$、または $k=1$ で $\omega(d)\to\infty$ である。
+\end{enumerate}
+このとき、同じ周期から独立に復元抽出した任意固定個数の表示の
+同時分布は不変確率測度の積に弱収束する。
+\end{maintheorem}
+
+例えば $\mathcal C$ では $3\le r\le20$ の全階数で確率収束が成り立つ。
+$r=21$ では Hassett 因子の判別式の相異なる素因子の個数が鍵になる。
+ここでは周期を動かしており、任意に選んだ一つの周期ごとの収束は主張しない。

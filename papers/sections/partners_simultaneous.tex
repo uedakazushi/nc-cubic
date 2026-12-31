@@ -1,0 +1,91 @@
+% !TEX root = ../cubic-partners.tex
+\section{異なる周期格子に対する同時実現}\label{cp:sec:simultaneous}
+
+$\mathcal Y$ を使わない場合には、同時実現の問題で解析的な指定を
+整数格子だけの条件から分離できる。
+
+\begin{theorem}\label{cp:thm:seed}
+式\eqref{cp:eq:spaces}のうち $\mathcal Y$ 以外の因子を任意有限個選び、
+対応する格子を $V_i$ とする。$2\le r<\min_i\rank V_i$ とする。
+次の条件は同値である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 符号 $(2,r-2)$ の偶格子 $T_0$ があり、
+全ての $V_i$ に原始的に埋め込める。
+\item 各因子で任意の空でない解析開集合を一つずつ指定すると、
+共通の超越 Hodge 格子を持ち、対応する圏が全て同値である点を
+その中に一つずつ取れる。超越階数は $r$ で、判別式の絶対値は
+任意に大きくできる。
+\end{enumerate}
+さらに $r\ge3$ なら、条件が成り立つとき、
+同じ列の格子 $T$ と同じ周期 $t$ に対し全ての因子で
+主定理\ref{cp:thm:equidist}の確率収束が同時に成り立つように取れる。
+\end{theorem}
+\begin{proof}
+必要性は各点の超越部分を取れば分かる。
+$r=2$ では主定理\ref{cp:thm:density}を使えばよい。
+以下 $r\ge3$ とする。
+因子に $\mathcal C_c$ または $\mathcal M$ があれば、$T_c$ が
+$F$ に原始的に入るから、必要に応じて $\mathcal C$ を追加してよい。
+
+$T_0$ の各 $V_i$ への原始埋込みを一つずつ固定し、
+$V_i(-1)\oplus T_0$ からの貼り合わせで
+$H_i$ と正定値の直交補 $L_i$ を取る。
+$T_0$ で正の平方 $a$ を持つ元 $v$ を選び、
+各 $L_i$ に平方 $b_i$ の非零の元 $w_i$ を選ぶ。
+平方因子を持たない正整数 $l$ を、
+全ての素因子 $p$ が
+\[
+             p\equiv1\bmod 8a|\det T_0|\prod_i b_i|\det V_i|
+\]
+を満たすように取る。Dirichlet の定理により相異なる素因子の個数を
+無限大にできる。新しい格子を
+\[
+  T=\{x\in T_0:(x,v)\equiv0\bmod l\},\qquad
+  L'_i=\{x\in L_i:(x,w_i)\equiv0\bmod l\}
+\]
+とする。
+$p\mid l$ では $T_0$ と $L_i$ は単模で、
+それぞれ $v,w_i$ が単模な直和因子を張る。
+これらを $p$ 倍するので、新しい判別形式の $p$ 部分は
+位数 $p^2$ の巡回群上でそれぞれ $a/p^2,b_i/p^2$ の値を持つ。
+平方剰余の相互法則から $a/b_i$ は $p$ 進単元の平方であり、
+二つの判別形式は等長になる。
+
+$p\nmid l$ では格子を変えていないから同じ $H_i$ と標識を使える。
+従って各 $V_i(-1)\oplus T$ で貼り合わせに $L'_i$ を使うことができ、
+$T$ は各 $V_i$ に原始的に入る。
+また $d=|\det T_0|l^2$ で $\omega(d)\to\infty$ となる。
+各因子で主定理\ref{cp:thm:equidist}を同じ $\Delta_T\backslash X_T$ に適用する。
+各開集合内に台を持ち、積分が正の非負連続関数を選べば、
+全てについて同時に積分が正になる確率が一に近づく。
+従って同じ周期で全ての開集合に入る点が得られる。
+四様体があれば主定理\ref{cp:thm:derived}を用いる。
+残るのは捩れのない K3 曲面だけの場合なので、
+主定理\ref{cp:thm:density}の証明と同様に導来同値が従う。
+\end{proof}
+
+\begin{corollary}\label{cp:cor:larger}
+主定理\ref{cp:thm:density}で $\mathcal Y$ がないとき、
+任意の組で $r\le19$ が可能である。
+$\mathcal C$ と任意の次数の $\mathcal F_D$ の中から選ぶときには
+$r=20$ も可能である。
+\end{corollary}
+\begin{proof}
+$r=19$ は補題\ref{cp:lem:common}で構成した階数十九の格子を使う。
+$r=20$ では $K$ を使えばよい。
+\end{proof}
+
+一方、$\mathcal C_{12}$ と $\mathcal F_{12}$ の組には
+$r=20$ で共通の超越格子は存在しない。
+実際、$T_{12},L_{12}$ はともに判別式の絶対値が十二であり、
+余階数一の共通部分格子があれば直交補の有理平方類も等しく、
+両者が有理等長になる。
+式\eqref{cp:eq:one}により
+\[
+       (T_{12}\oplus\langle-4\rangle)_\Q\simeq F_\Q,\qquad
+       L_{12}=K\oplus\langle-12\rangle .
+\]
+従って Witt の消去により $P_\Q\simeq\langle4,12\rangle_\Q$ となるはずである。
+しかし $P$ が四を有理的に表すなら $x^2-xy+y^2=2$ に有理解がある。
+二進付値を取ると左辺の付値は常に偶数なので矛盾する。
+よって $r=19$ はこの組に対して最良である。
