@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v126。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v127。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -34,9 +34,12 @@ g++ -std=c++17 -Wall -Wextra -pedantic -O3 computations/verify_double_plane_grid
 python3 computations/verify_cubic_veronese.py
 python3 computations/verify_torelli_bar.py
 python3 computations/verify_torelli_rank_one.py
+python3 computations/verify_torelli_incidence.py
 ```
 
-[三次 Torelli 稿](../papers/cubic-torelli.tex) の [二側係数の検算](verify_torelli_bar.py)は、Fermat 型の $HH_2(B,A)$ の内部次数 $N+2$ を正規化 bar 境界の疎行列から法1009で計算する。標準 Python のみ。$N=7,8,9$ を比較する。[判別式の検査](verify_torelli_rank_one.py)では三元体上で三変数の三次式の双対射影空間を列挙し、階数一条件のファイバーを線型方程式から求める。六・七変数では対角判別式の像上の二次式を単項式で検査する。
+[超曲面 Torelli 稿](../papers/cubic-torelli.tex) の [二側係数の検算](verify_torelli_bar.py)は、Fermat 型の $HH_2(B,A)$ の内部次数 $N+2$ を正規化 bar 境界の疎行列から法1009で計算する。標準 Python のみ。$N=7,8,9$ を比較する。[判別式の検査](verify_torelli_rank_one.py)では三元体上で三変数の三次式の双対射影空間を列挙し、階数一条件のファイバーを線型方程式から求める。六・七変数では対角判別式の像上の二次式を単項式で検査する。
+
+[入射対応のスキーム構造](verify_torelli_incidence.py)は SymPy を使う。二変数、$4\le d\le9$ で二種類の線型系を取り、積の関係から階数一条件を作り、単元の係数を持つ変数の消去と有理数上の Gröbner 基底で、被約化を取らずに方程式を照合する。比較定理の不等式は $3\le d\le80$、$2\le m\le9$ の範囲でも検算する。
 
 [主稿 §§30.15–17](../papers/sections/cubic_veronese_recovery.tex) の [接空間の検算](verify_cubic_veronese.py)。標準 Python で、二つの単項式の積を並べ替えて得る全ての関係を微分し、法1009の疎行列の消去で接空間と部分環の次数零の導分の次元を別々に求める。適用外の六変数、七・九変数の Fermat 型と三変数ごとに Hesse 型を入れた二次完全交叉、五変数の Fermat 四次を含む。法1009での階数が標数零での階数の下界を与える。
 

@@ -2,9 +2,9 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v126。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v127。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、三次 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の七稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
+[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の七稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
 ## 現在の問題と到達点
 
@@ -36,7 +36,7 @@
 
 **[符号で交換する場合の変形連結性](papers/sections/sign_euler.tex)**　$5\le N\le19$ または符号行列の二進階数が六以下なら、Hochschild の Euler 数が $(8+(-2)^N)/3$ となること、可換三次の Ku との変形連結性、グラフが孤立頂点と三角形の直和であることが同値。六変数を除き、各三角形の三変数の積が式にあれば可換三次の Ku として実現でき、一つでも欠ければできない。Euler 数の公式は符号以外の係数にも適用できる。[検算](computations/verify_diagonal_euler.py)・[有限表](computations/verify_sign_euler.cpp)。
 
-**[三次超曲面の Torelli 定理](papers/cubic-torelli.tex)**　$N\ge23$ 変数の二次 Artin 完全交叉の同型類を、三の倍数次だけを残した環の Hochschild コホモロジーから復元する。$N=3k\ge24$ なら滑らかな複素三次超曲面は無限小 Hodge 変動からも、回転を指定しない Ku からも決まり、非常に一般のものは原始有理 Hodge 構造から決まる。[主稿 §30.18](papers/sections/torelli_boundary.tex)で同値の変形への作用、複数の行列式の境界での一意性と、符号型での無標識実現判定まで得る。[証明の点検](notes/cubic-torelli.md)・[bar 複体](computations/verify_torelli_bar.py)・[判別式の復元の検算](computations/verify_torelli_rank_one.py)。
+**[Veronese 部分環と超曲面の Torelli 定理](papers/cubic-torelli.tex)**　$d\ge3$、$N(d-2)>d^2+5d-2$ とする。$N$ 変数の $d-1$ 次式 $N$ 本による Artin 完全交叉の同型類を、$d$ の倍数次の部分環から復元する。$d\mid N$ なら滑らかな複素 $d$ 次超曲面は無限小 Hodge 変動からも、回転を指定しない Ku からも決まり、非常に一般のものは原始有理 Hodge 構造から決まる。$d\ge9$ では $N=md$、$m\ge2$ の全てを含む。三次の $N=3k\ge24$ では[主稿 §30.18](papers/sections/torelli_boundary.tex)で同値の変形への作用、複数の行列式の境界での一意性と、符号型での無標識実現判定まで得る。[証明の点検](notes/cubic-torelli.md)・[bar 複体](computations/verify_torelli_bar.py)・[判別式](computations/verify_torelli_rank_one.py)・[入射対応の検算](computations/verify_torelli_incidence.py)。
 
 **[Veronese 部分環と回転を忘れた同値](papers/sections/cubic_veronese_recovery.tex)**　$N$ 本の $(d-1)$ 次式の Artin 完全交叉を $d$ 次ごとに残した環について、$N(d-2)\ge2d+1$ ならその多項式構造は無限小剛性を持ち、変数変換を除いて一様に有限。二次完全交叉の三次 Veronese 部分環で $N\ge9$、元の環が非自明なテンソル積なら、全ての表示とその間の同型を復元できる。$N=3k\ge9$ の滑らかな分離和の三次超曲面では、Ku の任意の同値が標識付き変形に与える作用は一意な射影線型同型による。[範囲と文献](notes/veronese-recovery.md)・[接空間の検算](computations/verify_cubic_veronese.py)。
 
@@ -97,7 +97,7 @@
 | [veronese-smoothing.tex](papers/veronese-smoothing.tex) | 第一論文。次数一 del Pezzo 三様体から三次五様体への同時平滑化、接触次数と形式同型類の分類、代数性、一般ファイバー。 |
 | [veronese-periods.tex](papers/veronese-periods.tex) | 極限の整 Hodge 構造、主偏極中間 Jacobian、周期の法微分と持上げの比較。単独で読める。 |
 | [diagonal-cubics.tex](papers/diagonal-cubics.tex) | 三乗根交換型の Hochschild 数による判定、奇数長の巡回からの同値の構成、回転付き可換実現、四次元の反例と格子障害。単独で読める。 |
-| [cubic-torelli.tex](papers/cubic-torelli.tex) | 三次 Veronese 部分環と二次完全交叉。三次超曲面の無限小変動、一般有理 Torelli、圏論的 Torelli。 |
+| [cubic-torelli.tex](papers/cubic-torelli.tex) | 完全交叉とその Veronese 部分環。超曲面の無限小変動、一般有理 Torelli、圏論的 Torelli。 |
 | [nc-cubic.tex](papers/nc-cubic.tex) | 主原稿。可換実現、三次元・五次元反例、内在的判定、実現 locus |
 | [cubic-moduli-descent.tex](papers/cubic-moduli-descent.tex) | 標識、中心作用、相対積、比較核の降下・モジュライ |
 | [mixed-sklyanin-cubics.tex](papers/mixed-sklyanin-cubics.tex) | 因子別 PBW、混合 Sklyanin / Clifford 族、判別、比較核 |
@@ -124,6 +124,6 @@ python3 scripts/build_papers.py
 
 三乗根交換稿は `latexmk papers/diagonal-cubics.tex` で単独組版できる。分割ソースは `papers/sections/diagonal_*.tex`、文献は `papers/common/diagonal-cubics-references.tex`、出力は `build/diagonal-cubics.pdf` と SyncTeX である。
 
-三次 Torelli 稿は `latexmk papers/cubic-torelli.tex` で単独組版できる。主稿からは T の略号で参照する。
+超曲面 Torelli 稿は `latexmk papers/cubic-torelli.tex` で単独組版できる。主稿からは T の略号で参照する。
 
 七稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む七稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は七稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。

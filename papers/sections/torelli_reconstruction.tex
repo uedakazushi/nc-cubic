@@ -1,5 +1,13 @@
 % !TEX root = ../cubic-torelli.tex
-\section{三次式の空間と余核層}\label{ct:sec:reconstruct}
+\section{三次の場合の別証明}\label{ct:sec:reconstruct}
+
+$d=3$ の場合、位相的な議論を使わずに定理\ref{ct:thm:algebra}を証明できる。
+この節だけ $H$ を $q_t$ の対称行列とし、$M$ を
+\[
+       U\otimes P(-1)\xrightarrow{\ H\ } V\otimes P
+                            \longrightarrow M\longrightarrow0
+\]
+で定める。$W$ は $H$ の列空間である。従って $M_j=E_{1,j}$ である。
 
 \begin{lemma}[一つの積からの判別式の復元]\label{ct:lem:segre}
 $N\ge7$ とし、$K=\ker(P_3\otimes M_2\to M_5)$ と置く。
@@ -43,20 +51,10 @@ $\PP(P_3^\vee)$ の二次式を $\nu_3$ で引き戻すと次数六になる。
 $\Delta$ で消えれば次数 $N>6$ の行列式で割り切れ、恒等的に零となる。
 \end{proof}
 
-\begin{proof}[定理\ref{ct:thm:algebra}の証明]
-\textbf{二つの空間と一つの核。}\enspace
-命題\ref{ct:prop:pieces}と定理\ref{ct:thm:comparison}を次の三箇所に適用する。
-表の右端では所要の範囲の最小値を示した。
-\[
-\begin{array}{c|c|r|c|c}
- (p,a)&\HH^p(A)_a&N-a&\rho\text{ に要る性質}& N\text{ の下限}\\ \hline
- (6,-6)&P_3&N+6&\text{同型}&17\\
- (4,-3)&M_2&N+3&\text{同型}&14\\
- (10,-9)&M_5&N+9&\text{単射}&23
-\end{array}
-\]
-$\rho$ はカップ積を保つので、第\ref{ct:sec:intro}節の表の対応が得られる。
-特に $M_5$ 全体を $\HH^*(B)$ の対応次数と同一視する必要はない。
+\begin{proof}[定理\ref{ct:thm:algebra}の $d=3$ での別証明]
+$N\ge23$ とする。命題\ref{ct:prop:incidence}の冒頭の比較により、
+\eqref{ct:eq:maincup} の二つの入力と積の核は、順序を替えて
+$P_3,M_2,K$ と同一視される。
 
 \textbf{基底となる射影空間。}\enspace
 補題\ref{ct:lem:segre}により、三次 Veronese 埋込みの像の二次関係
@@ -106,17 +104,10 @@ $H$ の行列式は非零であり、
 独立な線型変換による同値が従う。
 
 \textbf{合同変換。}\enspace
-パラメータを揃え、基底を選んで二つの対称行列を $H,H'$ と書く。
-可逆定数行列 $L,R$ によって $H'=L^t H R$ となる。
-$T=RL^{-1}$ とすれば $HT$ が対称で、$T^t H=HT$ である。
-可逆な複素行列 $T$ はその多項式で書ける平方根 $D$ を持つ。
-各非零固有値で平方根の Taylor 展開を必要な長さだけ取り、
-中国剰余定理を適用すればよい。従って $D^tH=HD$ であり、
-\[
-                    H'= L^t HTL=(DL)^t H (DL)
-\]
-となる。よって二つの二次関係の空間は合同であり、
-元の完全交叉は次数付き環として同型である。
+パラメータを揃え、基底を選んで二つの対称行列を $H,H'$ と書けば
+$H'=L^t H R$ である。両辺に左から $L^{-t}$、右から $L^{-1}$ を掛けると、
+$H$ に $RL^{-1}$ を右から掛けたものが対称になる。
+補題\ref{ct:lem:root}を $s=2$ で適用すれば二つの線型系は合同である。
 \end{proof}
 
 \begin{remark}\label{ct:rem:range}
