@@ -371,3 +371,39 @@ $\mathcal Y$ があればさらに $r$ は偶数とする。
 一方、非常に一般の四様体は自分自身以外にパートナーを持たない。
 $\mathcal Y$ と階数二十一の $V_i$ を持つ因子を同時に含めると、
 $r=20$ では $\sqrt d$ が $|\det V_i|$ を割るという障害がある。
+
+\subsection{超越階数二での等分布}
+次に判別式を大きくするたびに、同じ超越格子を持つ点の全部を取る。
+式\eqref{cp:eq:spaces}の空間 $\mathcal A$ の各々で、
+$T$ と Hodge 等長な超越格子を持つ点の集合を $\mathcal P_{\mathcal A}(T)$ と書く。
+偏極や準同型があるときはそのデータも点に含める。
+$\mathcal A$ 自身には周期表示による不変確率測度 $\mu_{\mathcal A}$ を入れる。
+すなわち、直交型領域、$\mathcal Y$ では複素球の不変体積を算術商で規格化し、
+稠密開集合の同一視で移す。補集合の測度は零とする。
+
+\begin{maintheorem}[階数二の判定]\label{cp:thm:points}
+$T$ は向きの付いた正定値二元偶格子とし、これを超越 Hodge 格子と見る。
+$\mathcal A$ は式\eqref{cp:eq:spaces}の一つであり、
+$\mathcal A=\mathcal Y$ の場合には $T=P(k)$ に限る。
+$d=\det T\to\infty$ の任意の列で
+\[
+   |\mathcal P_{\mathcal A}(T)|\asymp
+   \begin{cases}
+      d^{19/2}&\mathcal A=\mathcal C,\\
+      d^5&\mathcal A=\mathcal Y,\\
+      d^9&\mathcal A=\mathcal F_D,\mathcal C_c,\mathcal M
+   \end{cases}
+\]
+であり、次の二条件は同値である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\displaystyle
+      \frac1{|\mathcal P_{\mathcal A}(T)|}
+      \sum_{z\in\mathcal P_{\mathcal A}(T)}\delta_z
+      \ \longrightarrow\ \mu_{\mathcal A}$ が弱収束の意味で成り立つ。
+\item $\displaystyle\min_{0\ne x\in T} x^2\longrightarrow\infty$。
+\end{enumerate}
+\end{maintheorem}
+
+特に $T=P(k)$ なら、$k$ が十分大きい全ての整数について、
+同じ K3 曲面の偏極と同じ圏を与える四様体や分岐三様体を
+主定理\ref{cp:thm:density}の指定した開集合に同時に取れる。

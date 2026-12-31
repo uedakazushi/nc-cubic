@@ -1,0 +1,198 @@
+% !TEX root = ../cubic-partners.tex
+\section{正定値二元格子の周期と非コンパクト部分}\label{cp:sec:points}
+
+主定理\ref{cp:thm:points}の証明を三つに分ける。
+まず埋込みの総数を評価し、周期が無限遠に逃げる割合を抑える。
+次に長さの比を制限しない二本のベクトルに円法を適用する。
+最後に標識と重みを除いてモジュライ空間に戻る。
+円法の主項の定数は必要ない。積分が零である試験関数への評価と、
+質量による総数と無限遠での評価を組み合わせるためである。
+
+\subsection{算術商上での数え方}
+$V$ は式\eqref{cp:eq:spaces}の $V_i$ とし、
+$N=\rank V,\ n'=N-2$ と置く。以下の二種類の設定を使う。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 直交群の場合、$\mathcal D$ は $V$ の向き付き正二平面の空間で
+$\Gamma=\widetilde O(V)$ とする。$T$ の向きは周期の向きとする。
+\item ユニタリ群の場合、$V=F$ とし、補題\ref{cp:lem:ball}の
+$f$ を使う。$\mathcal D$ は指定した固有空間の正の直線の球、
+$\Gamma$ は $\widetilde O(F)$ での $f$ の中心化群とする。
+$T=P(k)$ では、その向きの下で周期直線に $f$ と同じ固有値で作用する
+位数三の回転を $h$ とし、埋込みには $h$ と $f$ を絡めることを課す。
+\end{enumerate}
+ここでの $\mathcal D$ は直交群の場合には二成分を含む。
+$\Gamma$ は二成分を交換する元を持つ。
+$\Gamma\backslash\mathcal D$ の不変体積は有限である
+\cite{CPBHC}。両方の設定で、原始等長埋込み $\iota:T\to V$ の
+$\Gamma$ 軌道ごとに、その像の定める点に
+\[
+           \frac{1}{|\Gamma_\iota|},\qquad
+           \Gamma_\iota=\{\gamma\in\Gamma:\gamma\iota=\iota\}
+\]
+の重みを置く。この測度を $\nu_T$、総和を $m(T)$ とする。
+周期像の開条件はここでは課さない。
+
+\begin{lemma}\label{cp:lem:pointmass}
+$m(T)\asymp d^{(N-3)/2}$ が直交群の場合に、
+$m(T)\asymp d^5$ がユニタリ群の場合に成り立つ。
+いずれの場合にも、$\iota(T)$ の $V$ での直交補に
+絶対値が指定された定数以下の非零の平方を持つベクトルがある項は、
+全体の $O(d^{-1/2})$ 以下である。
+\end{lemma}
+\begin{proof}
+直交群の場合は $V(-1)\oplus T$ の両射影が単射の等方部分群 $H$ から
+上格子 $Q_H$ を作る。その判別形式を $q$ と書けば、寄与は
+\[
+            M_{n'}(q),\qquad |q|=|\det V|d/|H|^2
+\]
+である。実際、$Q_H$ に負定値格子 $L(-1)$ を標識で貼ると、
+符号 $(N,N)$ の偶単模格子に $V(-1)$ が原始的に入る。
+その直交補は $V$ と等長であり、判別形式への全射性によって
+貼り合わせの同一視まで $\widetilde O(V)$ を除き一意に選べる。
+そこでの $T$ の直交補が $L(-1)$ であり、
+$V(-1)$ と $T$ の両方を点ごとに固定する群を使えば重みも一致する。
+これは補題\ref{cp:lem:emb}と同じ構成である。
+$H$ の候補は有界個で、$q$ の長さは四以下なので
+どれも長さと符号の条件を満たす。
+$n'\ge19$ なので、定理\ref{cp:thm:markedmass}の局所積は
+上下から正の定数で抑えられる。
+補題\ref{cp:lem:emb}で階数一の格子を一つ指定しても、
+残る判別形式の長さは五以下で同じ評価が使える。これで後半も分かる。
+
+ユニタリ群の場合、$F$ の等長写像で第三円分多項式を満たすものは
+全て $\widetilde O(F)$ で共役である。
+実際、$O(q_F)$ は位数二なのでこれらは判別群に自明に作用する。
+どの作用にも補題\ref{cp:lem:ball}の証明を適用できる。
+固有値を一つ固定してその固有空間で一般の周期を取ると、
+どれも巡回被覆の指定した生成元から得られる。
+分岐の族の中での平行移動は判別群で自明であり、作用を対応させる。
+従って $f$ を固定して中心化群で割ることと、作用を動かして
+$\widetilde O(F)$ で割ることは同じである。
+
+この場合は式\eqref{cp:eq:qH}の $P\oplus T$ で貼り合わせる。
+$P$ には回転、$T$ には $h$ を作用させ、その作用で保たれる
+$H$ ごとに $U_{10}(q_H,c_h)$ を取った和が $m(T)$ である。
+ここで $c_h$ は $q_H$ 上に誘導される作用である。
+$Q_H$ の $\mathcal O$ 上の階数は二だから、どの素点でも
+判別群の $\mathcal O_p$ 上の生成元は二つで足りる。
+従って $H=0$ の項を含め定理\ref{cp:thm:umass}の局所積は
+上下から正の定数で抑えられる。
+補題\ref{cp:lem:ushort}の証明で $\mathcal O$ 上階数一の格子を
+一つ指定しても、残る判別群の生成元は三つで足りるため同様である。
+\end{proof}
+
+\subsection{双対格子の指定された類にある短いベクトル}
+$\nu_T$ の各項について、直交補の符号を変えた格子を $L$ とし、
+直前の証明のように $H$ と標識 $\gamma:q\to q_L$ を取る。
+ユニタリ群の場合には $q=q_H$ とする。
+$D=|q|\asymp d$ である。$\lambda>0$ は実数とする。
+
+\begin{lemma}\label{cp:lem:dualshort}
+一つの $H$ と $x\in q$ を固定する。
+\[
+         u\in L^\vee,\qquad u^2=\lambda,\qquad [u]=\gamma(x)
+\]
+をさらに指定した項の重みの総和は、直交群の場合には
+$O((D\lambda)^{(n'-2)/2})$、ユニタリ群の場合には
+$O((D\lambda^2)^{9/2})$ である。定数は $x,\lambda,T$ によらない。
+\end{lemma}
+\begin{proof}
+\textbf{直交群}\enspace
+$u$ の正の半直線で $L$ の原始元を $z$ とし、
+$t=\gcd(z,L)$ をその可除性とする。
+$u=bz/t$ となる正整数 $b$ がある。
+$R=\ZZ z$ を指定して補題\ref{cp:lem:emb}の証明を使う。
+このとき
+\[
+     B=\langle [z/t]\rangle\subset A_R,\qquad
+     b\,j([z/t])=x,\qquad
+     |q(j)|=D z^2/t^2=D\lambda/b^2 .
+\]
+実際、$B$ は $R_\Q\cap L^\vee$ の $A_R$ への像であり、
+指定した類の条件はこれを標識で $q$ に戻したものである。
+$e$ を $x$ の位数とすると $e=t/\gcd(b,t)$ だから、
+$b$ ごとに $t$ の候補は $b$ の約数の個数以下である。
+$t$ が決まると $z^2=\lambda t^2/b^2$ も決まる。
+$j$ の候補は $q$ の長さから高々 $b^4$ 個である。
+残る質量は $M_{n'-1}(q(j))\ll (D\lambda/b^2)^{(n'-2)/2}$ であり、
+$b$ について和を取っても収束する。
+
+\textbf{ユニタリ群}\enspace
+$L\cap E u$ の $\mathcal O$ 上の生成元 $z$ を取り、
+$R=\mathcal O z,\ z^2=2a$ とする。
+今度は $B$ が $\mathcal O$ 部分加群であるから、
+$0\ne\beta,b\in\mathcal O$ で
+\[
+ \begin{gathered}
+     B=(\beta^{-1}\mathcal O z)/\mathcal O z,\qquad
+     u=bz/\beta,\qquad b\,j([z/\beta])=x,\\
+     \lambda=2a\,\mathrm N(b)/\mathrm N(\beta),\qquad
+     |q(j)|=3D a^2/\mathrm N(\beta)^2
+              =3D\lambda^2/(4\mathrm N(b)^2)
+ \end{gathered}
+\]
+となる。$\mathrm N$ は絶対ノルムである。
+$x$ の零化イデアルは $(\beta)/((b)+(\beta))$ である。
+従って $b$ ごとの $\beta$ の個数は高々 $6\mathrm N(b)$、
+$\mathcal O$ 線型な $j$ の個数は各々高々 $\mathrm N(b)^2$ である。
+実際、後者には $q$ の生成元が二つで足りることを使った。
+補題\ref{cp:lem:ushort}の同変な貼り合わせにより、
+残る質量は $O((D\lambda^2/\mathrm N(b)^2)^{9/2})$ である。
+$\sum_{b\ne0}\mathrm N(b)^{-6}$ は収束するので結論を得る。
+\end{proof}
+
+\subsection{無限遠に逃げる割合}
+$\Pi\in\mathcal D$ について、対応する正二平面への直交射影を $p_\Pi$ とし、
+\[
+           \|v\|_\Pi^2=2(p_\Pi v)^2-v^2
+\]
+とする。これは正定値のノルムである。
+
+\begin{proposition}\label{cp:prop:tight}
+$0<\epsilon<1$ とする。
+$\|v\|_\Pi<\epsilon$ となる非零の $v\in V$ がある点の集合を
+$B_\epsilon\subset\Gamma\backslash\mathcal D$ とする。
+その補集合はコンパクトであり、一様に
+\[
+        \frac{\nu_T(B_\epsilon)}{m(T)}
+          \ll \epsilon^{N-4}
+\]
+が成り立つ。
+\end{proposition}
+\begin{proof}
+まずコンパクト性を確認する。
+このノルムでの格子の余体積は一定である。
+最小長が $\epsilon$ 以上なら Minkowski の第二定理により
+長さが有界な独立な $N$ 本が取れ、これらが張る部分格子の指数も有界である。
+よって、格子全体の基底を長さが有界になるように取れる。
+実際、有界な指数の上格子の候補は有限個である。
+この基底で元の双線型形式の成分は有界な整数である。
+ユニタリ群の場合は $f$ もこのノルムの等長写像であり、
+基底の体積が一定なので、その行列も有界である。
+従って基底を移すのに $O(V)$ またはその中の $f$ の中心化群を用いれば、
+有限個の基底だけを考えればよい。$\Gamma$ はそれぞれで有限指数である。
+固定した基底でノルムの行列が有界かつ行列式が一定なら、
+収束部分列を取り、その極限も正定値である。
+元の形式に対する正負の部分空間の分解も収束するので、主張が従う。
+
+次に $\nu_T$ の項から来る点 $\Pi\in B_\epsilon$ について、短い元 $v$ を取る。
+$|v^2|\le\|v\|_\Pi^2<1$ だから $v^2=0$ である。
+$v$ の両成分を $z\in T^\vee$ と $u\in L^\vee$ とすると、
+\[
+           0<\lambda=z^2=u^2<\epsilon^2/2
+\]
+となる。貼り合わせの下で、$H,z$ を固定すると $[u]$ は
+標識で指定された一つの類になる。実際、$Q_H$ 側での成分は
+$(0,z)$ である。$T^\vee$ の平方一以下の元は $O(\sqrt d)$ 個である。
+これは $T$ の Gauss 簡約基底の長さを $A,B$ とすれば、
+各元の基底との内積がそれぞれ絶対値 $A,B$ 以下の整数で、
+$AB\asymp\sqrt d$ となることによる。
+従って直交群の場合、補題\ref{cp:lem:dualshort}による上界は
+\[
+             \nu_T(B_\epsilon)
+                 \ll \sqrt d\,(d\epsilon^2)^{(N-4)/2}
+                 \ll m(T)\epsilon^{N-4}.
+\]
+ユニタリ群の場合も
+$\sqrt d\,(d\epsilon^4)^{9/2}=d^5\epsilon^{18}$ を得る。
+\end{proof}
