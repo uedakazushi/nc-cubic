@@ -1,0 +1,153 @@
+% !TEX root = ../cubic-partners.tex
+\section{共通の原始部分格子の局所大域原理}\label{cp:sec:congruences}
+
+主定理\ref{cp:thm:finite}のための算術的な結果を証明する。
+ここでは一般に $V_i$ を符号 $(2,N_i-2)$ の偶格子とし、
+$N_i\ge\ell(A_{V_i})+2$ とする。$\ell$ は最小生成元数である。
+$A_{V_i}$ に巡回等方部分群 $I_i$ を指定し、
+$b_i=|I_i|$、$e_i\mid b_i$ とする。指定がなければ $I_i=0$ と取る。
+$2\le r<\min_i N_i$ とする。
+
+\subsection{必要な合同の精度}
+$S$ を $2\prod_i|\det V_i|$ を割る素数の集合とし、
+$p\in S$ で
+\[
+ \delta_i=v_p(\exp A_{V_i}),\quad s_i=\max(1,v_p(b_i)),\quad
+ h_p=2v_p(2)+\max_i(\delta_i+s_i),\qquad R_p=\ZZ/p^{h_p}\ZZ
+\]
+と置く。ここで $\exp$ は群の指数である。
+$G_i$ を $V_i$ の Gram 行列とし、
+$R_p$ 上で行列 $B_i$ に次の条件を課す。
+\begin{equation}\label{cp:eq:finite}
+ \begin{gathered}
+ B_i\in\operatorname{Mat}_{N_i,r}(R_p),\qquad
+        \rank_{\Fp}(B_i\bmod p)=r,\qquad
+        B_i^tG_i B_i\ \text{は }i\text{ によらない},\\
+ \#\{x\in I_{i,p}:p^{j_i}\widetilde x\bmod p^{j_i}V_{i,p}
+            \in\operatorname{im}(B_i\bmod p^{j_i})\}
+              =p^{v_p(e_i)},\qquad j_i=v_p(b_i).
+ \end{gathered}
+\end{equation}
+ここで $V_{i,p}=V_i\otimes\Zp$、
+$\widetilde x$ は $x$ の双対格子への任意の持上げである。
+第二行は $j_i=0$ なら空の条件とする。
+第一行で共通の行列式の非消滅や付値は要求しない。
+
+\begin{lemma}\label{cp:lem:lift}
+式\eqref{cp:eq:finite}に解があれば、共通の Gram 行列の
+任意の対称な $\Zp$ への持上げ $G$ を、
+$V_{i,p}$ への原始埋込みで同時に実現できる。
+埋込みは各 $B_i$ と法 $p^{s_i}$ で一致するように取れる。
+さらに $G$ は非退化で判別群の指数が $p^{h_p}$ を割るように選べる。
+\end{lemma}
+\begin{proof}
+$i$ を一つ固定する。$B_i$ の整な持上げ $B$ から始め、
+$D=G-B^t G_iB$ が $p^m$ で割れるとする。$m\ge h_p$ である。
+$B$ が法 $p$ で階数 $r$ なので $B^t C=1$ となる整行列 $C$ を選べる。
+\[
+              B'=B+G_i^{-1} C D/2
+\]
+と置く。加えた項の付値は $m-\delta_i-v_p(2)\ge s_i$ 以上である。
+一次の誤差が消え、残る誤差は
+\[
+         G-(B')^tG_i B'=-D C^t G_i^{-1} C D/4
+\]
+で、付値は $2m-\delta_i-2v_p(2)\ge m+1$ 以上である。
+反復すれば所要の埋込みに収束する。
+
+最後の主張では一つ非退化な持上げを取る。
+例えば単位行列の $p^{h_p}$ の倍数を加えて行列式を零でなくできる。
+Jordan 分解で、尺度の付値が $h_p$ 以上の部分を
+同じ階数の $p^{h_p}$ 倍の単位行列に取り替える。
+これは合同を保ち、$h_2\ge1$ だから二進でも偶である。
+\end{proof}
+
+\subsection{一つの補助素数での調整}
+\begin{theorem}\label{cp:thm:localglobal}
+符号 $(2,r-2)$ の偶格子 $T$ と原始等長埋込み $\iota_i:T\to V_i$ が存在し
+$|I_i\cap C(\iota_i)|=e_i$ となるための必要十分条件は、
+各 $p\in S$ で式\eqref{cp:eq:finite}に解があることである。
+そのとき $d=|\det T|$ は
+\[
+              d=q\prod_{p\in S}p^{a_p},\qquad
+              0\le a_p\le r h_p
+\]
+と取れる。各 $a_p$ を固定して、ある等差数列に属する
+$S$ の外の全ての素数 $q$ が使える。その等差数列の初項と公差は互いに素である。
+\end{theorem}
+\begin{proof}
+必要性は式\eqref{cp:eq:testclass}から分かる。十分性を示す。
+各 $p\in S$ で補題\ref{cp:lem:lift}により得た非退化な格子を $T_p$ とし、
+$a_p=v_p(\det T_p)$ とする。
+$(-1)^{r-2}d$ が各 $p\in S$ で $\det T_p$ の単元平方倍になるように
+$q$ の剰余を選ぶ。実際、$p^{a_p}$ を除いて単元を合わせればよく、
+奇素数では法 $p$、二では法八で足りる。
+中国剰余定理と Dirichlet の定理によりそのような $q$ は無限にある。
+以下 $d_0=(-1)^{r-2}d$ とする。
+
+\textbf{共通部分の有理空間}\enspace
+$p\notin S\cup\{q\}$ では $T_p$ を行列式 $d_0$ の階数 $r$ の
+単模格子に取る。各 $V_{i,p}$ も単模であり、
+奇素数での単模格子は階数と行列式の平方類で決まるので、
+各 $V_{i,p}$ の直和因子に取れる。実素点では符号 $(2,r-2)$ を使う。
+$q$ では単元 $u$ を用いて
+\[
+             T_q=\langle 1\rangle^{\oplus(r-2)}
+                        \oplus\langle u\rangle\oplus\langle d_0/u\rangle
+\]
+とする。最後の二項の Hilbert 記号は $(u,d_0/u)_q=(u/q)$、
+右辺は Legendre 記号である。従って Hasse 不変量の全素点での積を
+一にできる。実際、有限素点で $S\cup\{q\}$ の外の不変量は一である。
+これで全ての局所空間を持つ有理空間が存在し、
+その中に全ての局所格子を持つ格子 $T$ が存在する
+\cite[V, Theorem~5.2, VI, Theorem~4.1]{CPMM}。
+格子の貼り合わせでは、一つの有理基底が張る格子を
+ほとんど全ての素数で使える。行列式は $d_0$ となる。
+
+\textbf{補助素数での原始性}\enspace
+$T_q$ の最初の $r-1$ 項は各 $V_{i,q}$ の直和因子に取れる。
+残る単模格子の階数は $k_i+1$、ただし $k_i=N_i-r\ge1$ である。
+$k_i\ge2$ なら双曲平面を含むから、平方 $d_0/u$ の原始元を取れる。
+実際、法 $q$ で非零等方元を取り、滑らかさにより持ち上げればよい。
+
+$k_i=1$ ではこの単模二元格子が分裂することを確かめる。
+有理空間
+\[
+                  T_\Q\oplus\langle\det V_i/d_0\rangle_\Q
+\]
+は $q$ 以外の全素点で $V_{i,\Q}$ と等長である。
+実際、原始埋込みが既にあり、直交補は行列式で決まる。
+従って Hasse 不変量の積公式と局所分類
+\cite[V, Lemma~2.7, Theorem~4.1]{CPMM} により $q$ でも等長である。
+最初の $r-1$ 項を消去すれば、残る単模二元格子は
+付値一の $d_0/u$ を有理的に表す。
+法 $q$ で非等方的なら非零の値の付値は必ず偶数になるから、
+この二元格子も双曲平面である。従ってここでも原始埋込みが得られる。
+
+\textbf{個々の周期格子への埋込み}\enspace
+以上によって、同じ $T$ の各 $V_i$ への所要の局所原始埋込みが得られた。
+最後にこれらから整数上の埋込みを作る。
+局所的に $V_{i,p}(-1)$ と $V_{i,p}$ を判別群の恒等写像で貼り、
+$V_{i,p}(-1)\oplus T_p$ の原始閉包を与える部分群を $H_{i,p}$ とする。
+これらの直和 $H_i$ は両射影が単射であり、
+\[
+      q_i=H_i^\perp/H_i \quad\text{は位数}\quad
+                     |\det V_i|d/|H_i|^2
+\]
+の判別形式である。
+各有限素点で $q_{i,p}$ は $T_p$ の $V_{i,p}$ における直交補の
+符号を変えた格子の判別形式である。
+その行列式は位数 $|q_i|$ の $p$ 進単元平方倍となる。
+実際、付値は判別形式の位数で、平方類は
+$(-1)^{k_i}\det V_i/d_0$ で与えられる。
+また Gauss 和の条件は $V_i(-1)\oplus T$ の符号差 $k_i$ による。
+よって \cite[VI, Theorem~5.2]{CPMM} により、
+判別形式 $q_i$ を持つ階数 $k_i$ の正定値偶格子が存在する。
+
+その符号を変えて貼ればよい。実際、得られる単模格子の中で
+$V_i(-1)$ の直交補は $V_i$ と同じ符号と判別形式を持ち、
+判別群の指定した同一視を誘導する等長写像で $V_i$ に移せる
+\cite[Theorem~1.14.2]{CPNik}。
+従って $T$ は原始的に入り、式\eqref{cp:eq:actual}から
+各指定の位数も実現される。
+\end{proof}

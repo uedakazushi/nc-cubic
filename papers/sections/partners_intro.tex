@@ -445,3 +445,32 @@ $\lambda_{T,t}(\varphi)\to\mu_{\mathcal A}(\varphi)$ が確率収束する。
 例えば $\mathcal C$ では $3\le r\le20$ の全階数で確率収束が成り立つ。
 $r=21$ では Hassett 因子の判別式の相異なる素因子の個数が鍵になる。
 ここでは周期を動かしており、任意に選んだ一つの周期ごとの収束は主張しない。
+
+\subsection{位数を指定した同時実現の有限判定}
+$\mathcal M$ の点において $H^\perp$ 上の準同型 $\alpha$ の位数を $b$ とする。
+曲面上の Brauer 類の位数、すなわち $\alpha|_{T(S)}$ の位数 $e$ は
+$b$ の約数である。この二つを区別したときにも等分布の定理が成り立つ。
+さらに、全表示のうち位数 $e$ のものの割合は、
+誤差 $o(1)$ を除き各素数での確率の積で与えられる
+（定理\ref{cp:thm:conditional}）。
+
+\begin{maintheorem}[有限判定]\label{cp:thm:finite}
+式\eqref{cp:eq:spaces}のうち $\mathcal Y$ 以外の因子を任意有限個選ぶ。
+各 $\mathcal M$ で $e_i\mid b_i$ も指定してよい。
+$2\le r<\min_i\rank V_i$ とする。
+次の三条件は同値である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 超越格子が階数 $r$ で互いに Hodge 等長であり、
+曲面上の位数が指定した値になる点の組が一つでもある。
+\item 同じ条件で各因子に任意の空でない解析開集合を指定でき、
+判別式の絶対値を任意に大きく取れ、対応する圏を全て同値に取れる。
+\item $2\prod_i|\det V_i|$ を割る各素数で独立に、
+式\eqref{cp:eq:finite}の有限環上の条件が成立する。
+\end{enumerate}
+位数を全て指定しても $r\le18$ なら常に成り立ち、$r=19$ で反例がある。
+位数を指定しなければ $r\le19$ なら常に成り立ち、$r=20$ で反例がある。
+\end{maintheorem}
+
+一つでもあるという条件に周期像の開条件を課さず、
+全ての $V_i$ に原始的に入る格子を一つ要求するだけでも同値である。
+このときの位数の読み方は式\eqref{cp:eq:actual}で与える。

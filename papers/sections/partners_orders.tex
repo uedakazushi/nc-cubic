@@ -1,0 +1,132 @@
+% !TEX root = ../cubic-partners.tex
+\section{曲面上の Brauer 類の位数}\label{cp:sec:orders}
+
+$\mathcal M$ の一つの成分を固定し、
+$V=\ker(\alpha:L_D\to\Q/\ZZ)$、$I=L_D/V\subset A_V$ と置く。
+$I$ は位数 $b$ の巡回等方部分群である。
+$\alpha$ はどの点でも位数 $b$ であるが、
+曲面の Brauer 類はその $T(S)$ への制限であり、位数が下がり得る。
+以下、こちらの位数を $e$ と書く。
+
+\subsection{埋込みと位数}
+原始等長埋込み $\iota:T\to V$ に対し
+\[
+    C(\iota)=\operatorname{im}\bigl(\iota(T_\Q)\cap V^\vee
+                                      \longrightarrow A_V\bigr)
+\]
+とする。これを局所格子についても同様に定義する。
+補題\ref{cp:lem:pointmass}の $V(-1)\oplus T$ の貼り合わせの
+等方部分群 $H$ を使うと、
+\begin{equation}\label{cp:eq:actual}
+        C(\iota)=\operatorname{pr}_{A_V}(H),\qquad
+        e=|I\cap C(\iota)|
+\end{equation}
+である。実際、$V(-1)$ と $V$ を判別群の恒等写像で貼った単模格子の中で
+$V(-1)\oplus T$ の原始閉包を取れば第一式を得る。
+第二式では $\iota(T)$ が捩れた超越格子であるとする。
+このとき $T(S)=\iota(T_\Q)\cap L_D$ であるから、
+$T(S)/\iota(T)$ を $L_D/V$ の中で見ればよい。
+
+位数の条件は合同条件でもある。$x\in I$ とその持上げ
+$\widetilde x\in L_D$ に対し
+\begin{equation}\label{cp:eq:testclass}
+ x\in C(\iota)\quad\Longleftrightarrow\quad
+       b\widetilde x\bmod bV\ \in\
+              \operatorname{im}(T/bT\longrightarrow V/bV)
+\end{equation}
+である。実際、左辺の条件で代表を $\iota(T_\Q)$ の中に取ると、
+$b$ 倍は原始性により $\iota(T)$ に属する。逆は $b$ で割ればよい。
+
+\begin{theorem}\label{cp:thm:conditional}
+$\mathcal M$ と $e\mid b$ を固定する。
+$2\le r\le20$ を固定し、式\eqref{cp:eq:actual}を満たす原始等長埋込みのある
+格子 $T$ を取り、$d\to\infty$ とする。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 位数を $e$ に限った表示にも、$r=2$ なら
+主定理\ref{cp:thm:points}、$r\ge3$ なら主定理\ref{cp:thm:equidist}が成り立つ。
+\item $k=21-r$ とし、$H$ を $V(-1)\oplus T$ の両射影が単射の
+等方部分群にわたって動かす。全ての表示に占めるこの位数の割合は
+\begin{equation}\label{cp:eq:orderprob}
+       \frac{\sum_{H:\,|I\cap\operatorname{pr}_{A_V}H|=e} M_k(H^\perp/H)}
+            {\sum_H M_k(H^\perp/H)}+o(1)
+\end{equation}
+である。$r\ge3$ ではほとんど全ての周期についての式であり、
+誤差の上界はそのような周期によらない。
+主項は有限個の値しか取らず、各素数での位数に対する確率の積になる。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+全ての $H$ について、$H^\perp/H$ の Gauss 和の条件は
+$V(-1)\oplus T$ の符号差から自動的である。
+従って $M_k(H^\perp/H)>0$ は素数ごとに決められ、
+その判定に他の素数での $H$ は関係しない。
+実際、行列式 $|\det V|d/|H|^2$ は他の素数で $H$ を変えても
+$p$ 進単元の平方倍しか変わらない。
+
+$k\ge2$ なら式\eqref{cp:eq:orthmass}で $p\nmid|\det V|$ の因子は共通である。
+その他の素点でも $\beta_p$ はその素点の $H$ だけで決まり、
+有限個の値しか取らない。ここでは局所格子が階数、行列式の単元平方倍、
+判別形式で決まることを使う
+\cite[IV, Propositions~2.12, 5.7]{CPMM}。
+従って共通因子を除くと非零の重みは
+\[
+         \prod_{p\mid|\det V|} |H_p|^{1-k}\,\frac2{\beta_p}
+\]
+である。$k=1$ でも非零の項に対し
+$2^{\omega(|\det V|d/(2|H|^2))}/2$ を使えば同様である。
+各素数で選べる $H_p$ の個数も有界だから、
+式\eqref{cp:eq:orderprob}の主項の性質と、非零のときの一様な正の下界を得る。
+
+$r=2$ で最小長が無限大に向かうとき、定理\ref{cp:thm:circle}は
+埋込みの法 $b$ の剰余を指定しても成立する。
+実際、全ての埋込みに対する式で一次の指標が有限個増えるだけであり、
+上格子 $T'$ でも $T$ への制限の剰余は $T'$ での法 $b$ の剰余で決まる。
+式\eqref{cp:eq:testclass}と総質量に対する上の下界から
+命題\ref{cp:prop:pointlimit}がそのまま使える。
+最小平方を固定したときも、定理\ref{cp:thm:reallimit}で
+$\iota(x)=v$ を課した後、第二の元に法 $b$ の条件を課すだけでよい。
+従って式\eqref{cp:eq:mixture}で $H$ を指定の位数のものに限り、
+その総質量で割った式が得られる。重みを外すときも、
+補題\ref{cp:lem:moduliorbits}の有限商は $I$ を保つ。
+
+$r\ge3$ では同じ理由により、補題\ref{cp:lem:orbitgrowth}と
+命題\ref{cp:prop:variance}を指定の位数の埋込みだけで使える。
+ここで式\eqref{cp:eq:orderprob}のために、最初の重みを確認する。
+$\widetilde O(V)$ で割った原始埋込みに、点ごとの安定群の位数の逆数を
+重みとして使えば、各 $H$ に対する質量は $M_k(H^\perp/H)$ である。
+両成分を使っており、安定群は一様有界なので、
+主定理\ref{cp:thm:equidist}で除いた例外の重みの割合は $o(1)$ である。
+例外の外で、算術商の一点当たりの重みは
+主定理\ref{cp:thm:points}の証明と同様に $g_T$ を作用の核の位数で割ったものとなる。
+有限商の次数も一定である。
+ほとんど全ての周期で除くべき埋込みは周期によらずに選べるので、
+誤差についての主張も従う。以上で両方の階数について証明された。
+\end{proof}
+
+\subsection{巡回被覆と同じ圏のとき}
+\begin{corollary}\label{cp:cor:actualtwo}
+$r=2$ で、指定した $e$ を持つ埋込みが存在するための必要十分条件は
+$A_T$ に位数 $e$ の等方元があることである。
+特に、$T=P(k)$ なら条件は
+\[
+       \prod_{\substack{p\mid e\\p\equiv1\bmod3}}p^{v_p(e)}
+       \ \prod_{\substack{p\mid e\\p\equiv2\bmod3}}p^{2v_p(e)}
+       \ \cdot 3^{\max(0,2v_3(e)-1)}\ \mid\ k
+\]
+である。この条件を満たす十分大きい全ての $k$ に対して、
+系\ref{cp:cor:everyk}で各 $\mathcal M$ の曲面上の位数も指定できる。
+\end{corollary}
+\begin{proof}
+必要性は式\eqref{cp:eq:actual}による。
+逆に $I$ の位数 $e$ の部分群と所要の等方元の生成する部分群を
+対応させるグラフを $H$ とする。
+$H^\perp/H$ の長さは四以下なので十分である。
+
+$P(k)$ で位数 $p^j$ の元を $(a,c)/p^j$、$a,c$ の少なくとも一方は単元、
+と書く。$p\ne3$ では双対格子の条件は $j\le v_p(k)$ である。
+等方性には $k(a^2-ac+c^2)$ が $p^{2j}$ で割れることを要する。
+分裂する素数なら括弧内の付値をいくらでも大きくでき、惰性なら付値は零である。
+三では括弧内の付値は高々一であり、$(1,-1)$ で一を実現する。
+このとき $v_3(k)\ge 2j-1$ なら双対格子の条件も満たす。
+定理\ref{cp:thm:conditional}を用いれば最後の主張を得る。
+\end{proof}
