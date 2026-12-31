@@ -67,7 +67,7 @@ $N(T)\asymp d^{(n-1)/2}$ である。
 \end{maintheorem}
 
 \begin{maintheorem}[導来圏による数え上げ]\label{cp:thm:derived}
-$2\le r\le20$ とする。射影的な捩れ K3 曲面 $(S,\alpha)$ の
+$2\le r\le21$ とする。射影的な捩れ K3 曲面 $(S,\alpha)$ の
 Mukai 格子の超越部分が $T$ なら
 \[
  \cX(T)=\{X:\Ku(X)\simeq D^b(S,\alpha)\}/\text{同型}
@@ -75,7 +75,7 @@ Mukai 格子の超越部分が $T$ なら
 である。三次四様体 $X_0$ から $T=T(X_0)$ を取れば、
 $\cX(T)$ は $X_0$ の Fourier--Mukai パートナーの全体である。
 後者は $r\le19$ では捩れ K3 曲面の場合だけで従う。
-$r=20$ で代数部分に非零等方元がない場合の後者には
+$r=20,21$ で代数部分に非零等方元がない場合の後者には
 Guo--Zhang \cite[Theorem~1.1]{CPGZ} を用いる。
 \end{maintheorem}
 
@@ -221,3 +221,36 @@ $s=\sqrt d$ とすると
 三つの巡回三次四様体と、位数三の Brauer 類を持つ四つの捩れ K3 曲面とが
 同じ圏を与え、捩れのない K3 曲面の表示はない。
 系\ref{cp:cor:flagasy}では、捩れ K3 曲面の表示数が $d^{3/4+o(1)}$ となる系列を得る。
+
+\subsection{超越階数と二つの表示数}
+任意の三次四様体について、捩れの位数を問わず
+$\Ku(X)\simeq D^b(S,\alpha)$ となる組の個数 $F^*(T)$ と、
+それらに現れる曲面 $S$ の個数 $Z^*(T)$ を同型を除いて数える。
+両方とも $T=T(X)$ だけで決まる。
+$r=22$ では射影 K3 曲面の超越階数は高々二十一なので両方零である。
+
+\begin{maintheorem}[最適な指数]\label{cp:thm:optimal}
+$2\le r\le21$ で $\ell=\min(r,n)$ とし、次の表で $f_r,z_r$ を定める。
+\[
+ \begin{array}{c|cc}
+            &f_r&z_r\\ \hline
+ r=2        &1/2&1/4\\
+ 3\le r\le19&1-1/\ell&1-2/\ell\\
+ r=20       &3/4&1/2\\
+ r=21       &1/2&0
+ \end{array}
+\]
+任意の $\epsilon>0$ に対し一様に
+\[
+              F^*(T)\ll_\epsilon d^{f_r+\epsilon},\qquad
+              Z^*(T)\ll_\epsilon d^{z_r+\epsilon}
+\]
+である。各階数で $d\to\infty$ となり、同時に
+$F^*(T)=d^{f_r+o(1)},\ Z^*(T)=d^{z_r+o(1)}$ となる系列が存在する。
+\end{maintheorem}
+
+特に $r\le19$ では、判別式が十分大きいと三次四様体の実現数の方が
+捩れ K3 曲面による表示数より多い。$r=20$ ではこの大小が逆になることがある。
+第\ref{cp:sec:bounds}節で示す上界では、有限二次形式に対する指数和により
+位数を指定した等方元の数を評価する。超越階数二では
+判別群の位数 $p$ の元が全て等方的になる例が曲面数の指数を決める。

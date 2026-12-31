@@ -1,0 +1,275 @@
+% !TEX root = ../cubic-partners.tex
+\section{捩れ K3 曲面の個数の最適な指数}\label{cp:sec:bounds}
+
+$2\le r\le21,\ T=T(X)$ とし、第\ref{cp:sec:flags}節の $F_b(T)$ の定義を
+この範囲に広げる。この節では $d$ が平方数であることも三乗根の作用も仮定しない。
+$Z_b(T)$ をこれらの組から Brauer 類を忘れて得られる曲面の同型類の個数とする。
+\[
+       D_b=d/b^2,\qquad s(d)=\prod_p p^{\lfloor v_p(d)/2\rfloor}
+\]
+と置く。位数 $b$ の表示があれば $D_b$ は曲面の超越格子の判別式の絶対値であり、
+$b\mid s(d)$ である。特に異なる位数に同じ曲面が現れることはない。
+
+\subsection{一つ目の等方元とその後の選択}
+\begin{lemma}\label{cp:lem:underlying}
+$b\mid s(d)$ とする。一様に
+\[
+  Z_b(T)\ll\frac{F_b(T)}{\varphi(b)},\qquad
+  F_b(T)\ll_\epsilon |I_b(A_T)|D_b^{\epsilon}
+       \begin{cases}\sqrt{D_b}&n=2,\\1&n\ne2\end{cases}
+\]
+となる。
+\end{lemma}
+\begin{proof}
+同じ曲面 $S$ で同じ核を与える位数 $b$ の準同型は、
+像の生成元の取り方により $\varphi(b)$ 個ある。
+その全てが主定理\ref{cp:thm:derived}により求める表示である。
+曲面の自己同型は $T(S)$ の有限 Hodge 等長群を通して作用するので、
+これらから少なくとも定数倍の $\varphi(b)$ 個の組を得る。
+これが $Z_b(T)$ の上界を与える。
+
+$F_b(T)$ の評価には、第\ref{cp:sec:flags}節の最初の選択のみを用いる。
+$x\in I_b(A_T)$ により $T_x$ と準同型が定まる。
+$T_x$ から K3 格子への原始埋込みを、標的の等長写像で割って数える。
+正錐の成分の選択を含めても、この個数の二倍で組の個数を抑えられる。
+これは定理\ref{cp:thm:flags}の証明で正錐の一成分を選ぶところまでの議論による。
+埋込みの個数は
+\begin{equation}\label{cp:eq:indef}
+       \sum_J [O(q_J):\operatorname{im} O(J)]
+\end{equation}
+である。ここで $J$ は符号 $(1,n-1)$、判別形式 $-q_{T_x}$ の
+偶格子の等長類を動く。これは空か一つの種である。
+
+$n\ge3$ のとき Miranda--Morrison
+\cite[VIII, Theorem~7.2 と Corollary~7.3 直後]{CPMM} により、
+種の類数と式\eqref{cp:eq:indef}の指数の積は、$D_b$ を割る素数での
+$\Gamma_{p,0}$ の位数の積で抑えられる。
+これらは符号と局所単元の平方類からなるので各々高々八である。
+従って $O_\epsilon(D_b^\epsilon)$ を得る。
+$n=1$ のとき格子は高々一つであり、階数一の判別形式の等長群の位数も
+この範囲にある。
+
+\textbf{不定値二元形式}\enspace
+$n=2$ とする。$D=D_b$ と書き、
+$J$ の二次形式を $A u^2+Buv+C v^2$、$B^2-4AC=D$ と書く。
+$c=\gcd(A,B,C)$ は $c^2\mid D$ を満たす。
+まず形式を $c$ で割り、判別式 $\Delta=D/c^2$ の等長類の数を評価する。
+$\Delta$ が平方数なら正錐の境界を使った $J_{m,c}$ の表示により
+$\sqrt\Delta$ 個以下である。
+平方数でなければ、絶対値が最小の非零の値を取る原始元を第一基底元に選び、
+第二基底元を調整して係数 $a,b',c'$ が $|b'|\le|a|\le|c'|$ を満たすように取る。
+すると $0<|a|\le\sqrt\Delta/2$ であり、
+\[
+                     (b')^2\equiv\Delta\bmod 4|a|
+\]
+から $c'$ も決まる。法 $M$ でのこの平方合同式の解数は
+$4^{\omega(M)}\sqrt{\gcd(M,\Delta)}$ 以下である。
+実際、素数冪ごとに両辺から偶数冪を除くと、単元の平方根は二進を含めて
+高々四通りであり、右辺が零の場合にも同じ上界が使える。
+$\sqrt{\gcd(|a|,\Delta)}$ を共通の約数の平方根の和で抑えてから
+$a$ について足せば、等長類の数は $O_\epsilon(\Delta^{1/2+\epsilon})$ となる。
+
+次に $|O(q_J)|\ll_\epsilon cD^\epsilon$ を示す。
+Gram 行列の第一単因子は $\gcd(2A,B,2C)$ なので $2c$ を割る。
+$p$ 部分の二つの単因子を $p^i,p^j,\ i\le j$ として
+局所群の位数が絶対定数倍の $p^i$ 以下であることを示せばよい。
+$i<j$ の場合、最大位数の元の自己対は非退化性から位数 $p^j$ であり、
+その巡回直和因子を直交分離する。
+元の像の第一座標を任意に選ぶと、第二座標は指定された単元の
+平方根を取ることにより高々四通りとなる。直交補での選択も高々四通りである。
+
+$i=j>0$ なら双線型対を $p^i$ 倍した法 $p^i$ の単模形式を用いる。
+奇素数の場合と、二進でこの単模形式の対角が全て偶数の場合には、
+対角を二で割った二次形式の等長群を数える。
+二進では $p^i q_J/2$ の値を用いる。
+法 $p$ で高々 $2(p+1)$ 通りであり、一桁ごとに $p$ 通り持ち上がる。
+実際、微分は単模な双線型対を用いて行列 $X$ を二次式
+$v\mapsto(v,Xv)$ に送る全射である。
+二進で単元の自己対があれば直交化し、一つの基底元の像を取る。
+二座標の少なくとも一方は奇数なので、他方を固定すれば奇数の座標は
+平方根として高々四通りである。直交補での選択も有界である。
+以上を各素点で掛け、さらに $c^2\mid D$ を満たす $c$ について足せば、
+式\eqref{cp:eq:indef}は $O_\epsilon(D^{1/2+\epsilon})$ である。
+\end{proof}
+
+\begin{remark}
+$O_{\Hdg}(T_\Q)=\{\pm I\}$ なら $F_b(T)\le\varphi(b) Z_b(T)$ も成り立つ。
+同じ曲面で二つの核を取ったとき、両者の Hodge 等長写像は
+共通の有理超越部分の等長写像であるから $\pm I$ である。
+従って二つの核は一致する。
+\end{remark}
+
+\subsection{位数を指定した等方元の上界}
+\begin{lemma}\label{cp:lem:fourier}
+$n\ge2,\ \ell=\min(n,r)$ とする。
+$p$ を素数、$a=v_p(d),\ j=v_p(b)$ とし、$\mu=a/\ell$ と置く。
+$B=A_{T,p}[p^j]$ の中の等方元の個数を $I$ とすると
+\begin{equation}\label{cp:eq:concave}
+ I\le 3^{\mathbf{1}_{p=3}}(a+2)
+ p^{\max_{u\ge0}\{-u+\ell\min(j,\mu,(\mu+u)/2)\}}.
+\end{equation}
+特に一様に
+\begin{align}
+ |I_b(A_T)|&\ll_\epsilon d^{1-1/\ell+\epsilon},\label{cp:eq:Ib}\\
+ b^{-1}|I_b(A_T)|&\ll_\epsilon
+         d^{\max(1-2/\ell,(\ell-1)/(2\ell))+\epsilon}.\label{cp:eq:Ibdiv}
+\end{align}
+$\ell=2$ の場合にはさらに $|I_b(A_T)|\ll_\epsilon
+d^\epsilon\prod_{p\mid d}p^{\min(2v_p(b),\lfloor v_p(d)/2\rfloor)}$ となる。
+\end{lemma}
+\begin{proof}
+$A_{T,p}$ は $r$ 個以下の元で生成される。
+命題\ref{cp:prop:count}より $H=0$ なら $q_P\oplus q_T\simeq q_L$ であり、
+$H\ne0$ なら $q_T\simeq(-q_P)\oplus q_L$ である。
+従って $\ell$ 個を超える場合は $p=3$ に限られ、
+そのとき位数三の非退化な直和因子を一つ除けばよい。
+この因子の座標を固定したとき、残りでは指定された値を取る元を数える。
+
+残った群を $A'$、その位数を $p^{a'}$ とし、
+$B'=A'[p^j]$ と置く。指数 $p^{a+1}$ で全ての二次形式の値が消える。
+そこで $p^{a+1}$ 乗根を用いた指標の直交性により各値の個数を求める。
+$Q=q_T/2$、$\mathbf e(t)=\exp(2\pi\sqrt{-1}\,t)$ とする。
+周波数 $h$ の付値を $u$ とし、$h=0$ では $u=a+1$ とする。
+絶対値の二乗を取り、二変数の一方を差に取り換えると
+\[
+ \left|\sum_{x\in B'}\mathbf e(h Q(x))\right|^2
+    \le |B'|\cdot |\{z\in B':p^u z\in (B')^\perp\}|.
+\]
+$(B')^\perp=p^j A'$ である。$A'$ の単因子を $p^{a_i}$ として
+零の指数を補い $\ell$ 個並べる。
+第 $i$ 成分の $B'$ の位数は $p^{h_i},\ h_i=\min(a_i,j)$ である。
+右辺の二つ目の因子でのその成分の指数は
+$\min(h_i,a_i-h_i+u)$ なので、上式の左辺の平方根は
+\[
+       p^{\sum_i\min(j,a_i,(a_i+u)/2)}
+              \le p^{\ell\min(j,\mu,(\mu+u)/2)}
+\]
+以下である。ここで $a'\le a$ を使った。
+各 $u$ の周波数の割合は $p^{-u}$ 以下なので式\eqref{cp:eq:concave}を得る。
+
+右辺の指数の最大値は $j\le\mu/2$ なら $\ell j$、
+$\mu/2\le j\le\mu$ なら $(\ell-2)j+\mu$、
+$j\ge\mu$ なら $(\ell-1)\mu$ である。
+従って最大値は $j$ も動かすと $(\ell-1)\mu$ であり、
+$j$ を引いた後の最大値は $(\ell-1)\mu/2$ と $(\ell-2)\mu$ の大きい方である。
+$\prod_{p\mid d}(a+2)=d^{o(1)}$ より二式が従う。
+
+$\ell=2$ では式\eqref{cp:eq:concave}の指数は $\min(2j,a/2)$ である。
+$a$ が奇数の場合の丸めは、二と三では絶対定数の変更で済む。
+他の素数では二つの単因子の指数の偶奇が異なる。
+局所的に直交化すれば各座標の二次形式の値は、分母に単因子を持つ単元倍の平方になる。
+二つの分母の付値は非零なら異なるので、等方元では二座標とも等方的である。
+その個数は $p^{\lfloor a/2\rfloor}$ 以下である。
+\end{proof}
+
+\begin{proof}[主定理\ref{cp:thm:optimal}の上界の証明]
+$n\ge3$ なら補題\ref{cp:lem:underlying}と補題\ref{cp:lem:fourier}を組み合わせ、
+$\varphi(b)=b^{1+o(1)}$ を使う。
+$n=2$ なら同じ二補題から
+\begin{equation}\label{cp:eq:binarysharp}
+      F_b(T)\ll_\epsilon d^{1/2+\epsilon}\gcd(b,s(d)/b)
+\end{equation}
+を得る。実際、$p$ ごとに $\min(2j,\lfloor a/2\rfloor)-j
+=\min(j,\lfloor a/2\rfloor-j)$ である。
+最大公約数は $b$ 以下かつ $d^{1/4}$ 以下なので結論を得る。
+$n=1$ なら三の部分の高々位数三の直和因子を除き判別群は巡回群であり、
+$|I_b(A_T)|\le3b$ である。従って $b\le\sqrt d$ と補題\ref{cp:lem:underlying}が使える。
+いずれの場合も可能な $b$ の総数は $d^{o(1)}$ である。
+\end{proof}
+
+\subsection{両方の指数を達成する系列}
+\begin{proof}[主定理\ref{cp:thm:optimal}の最適性の証明]
+$K=U^{\oplus2}\oplus E_8(-1)^{\oplus2}$ とする。
+$F=K\oplus P(-1)$ と書け、K3 格子は $K\oplus U$ である。
+以下で $x\in I_b(A_T)$ に対応する $T_x$ が K3 格子に原始的に入れば、
+曲面と Brauer 類が存在する。これは補題\ref{cp:lem:underlying}で用いた構成による。
+異なる $x$ から同型な組を得るのは一つの $G_T$ 軌道の中だけである。
+従ってこのような $x$ の個数を $g_T$ で割れば $F_b(T)$ の下界になる。
+
+\textbf{$3\le r\le19$}\enspace
+まず $K$ の符号 $(2,r-2)$ の原始部分格子 $T_0$ を一つ選ぶ。
+これはその符号の有理部分空間と $K$ の共通部分で得られる。
+$d_0=|\det T_0|$ とし、
+$T_0$ の形式を有理基底で $\operatorname{diag}(a_1,\ldots,a_r)$ とする。
+最初の $\ell$ 個の $a_i$ を $p$ 倍し、元の整数加群にこの形式を入れたものを
+$T(p)$ と書く。素数 $p$ は以下の条件を満たすように取る。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 二、三、$d_0$ の素因子、基底変換とその逆の分母の素因子、
+$a_i$ の分子と分母の素因子を含む有限集合 $\Sigma$ の外である。
+\item $q\in\Sigma$ では $T(p)$ と $T_0$ が $\ZZ_q$ 上等長である。
+\item $a_i,-1,3d_0$ は全て法 $p$ で非零平方である。
+\end{enumerate}
+実際、$p$ を十分な固定整数を法として一に合同な素数に取ればよい。
+\textup{(ii)} では $\sqrt p$ を各 $q$ で十分一に近く選べば、
+最初の $\ell$ 座標をこの元で掛ける操作は元の格子上で可逆である。
+\textup{(iii)} には平方剰余の相互法則を使う。
+この算術級数には素数が無限にある。
+
+$T=T(p)$ は偶格子で、$d=d_0 p^\ell$ である。
+$p$ 以外では判別形式は $T_0$ と同じであり、
+$p$ では $(\ZZ/p)^\ell$ 上の単位行列を $p$ で割った形式を持つ。
+$H=0$ で局所条件\eqref{cp:eq:local}を確認する。
+$\Sigma$ では $F$ における $T_0$ の直交補の符号を変えたものを使える。
+$p$ では
+\[
+                 p I_\ell\oplus I_{n-\ell}
+\]
+が必要な行列式の平方類 $3d$ と判別形式を持つ。
+そのほかの素数では単模で行列式の平方類を合わせられる。
+符号差の条件も満たされる。従って主定理\ref{cp:thm:growth}より
+$p$ が大きければ三次四様体の実現がある。
+周期は非常に一般に取り、$O_{\Hdg}(T_\Q)=\{\pm I\}$ とする。
+実際、$r\ge3$ では周期の二次曲面は既約で全空間を張り、
+非スカラーの有理等長写像の固有直線の集合と有理超平面を可算個避けられる。
+
+上の $\ell$ 変数の形式の法 $p$ での非零等方元は
+$p^{\ell-1}+O(p^{\ell/2})$ 個である。
+これは加法指標で展開し非自明な周波数で各一変数和の絶対値が $\sqrt p$ になることから従う。
+ここで $\ell\ge3$ である。このような $x$ を選ぶと
+$A_{T_x,p}=x^\perp/\langle x\rangle$ の長さは $\ell-2$ である。
+ほかの素数でも $T_0$ が $K$ の原始部分格子であるから長さは
+$20-r=n-2$ 以下である。従って符号 $(1,n-1)$、判別形式 $-q_{T_x}$ の
+偶格子が存在し、$T_x$ は K3 格子に原始的に入る。
+以上から
+\[
+                  F_p(T)\gg p^{\ell-1},\qquad
+                  Z_p(T)\gg p^{\ell-2}
+\]
+となる。後者には補題\ref{cp:lem:underlying}直後の注意を使った。
+
+\textbf{$r=2$}\enspace
+$p\equiv3\bmod4$ を動かし、$T_0=\langle 2\rangle^{\oplus2},\
+T=T_0(p^2)$ とする。$d=4p^4$ であり、主定理\ref{cp:thm:growth}で実現がある。
+判別群の位数 $p$ の元は全て等方的で、
+各 $T_x$ は長さの条件から K3 格子に原始的に入る。
+従って $F_p(T)\gg p^2$ である。
+$T$ を $pT_0\subset T_0$ に同一視すれば、$T_x$ は
+$T_0/pT_0$ の直線の逆像全てを動く。
+このうち二つが等長なら、等長写像を有理的に延長したものは
+$p$ 以外の各素点で $T_0$ を保つ。$p$ でも
+\[
+  T_0\otimes\Zp=\{u\in T_0\otimes\Q_p:u^2\in\Zp\}
+\]
+だから同じことがいえる。これは $-1$ が法 $p$ で非平方であるためである。
+従ってこの等長写像は $O(T_0)$ の元であり、曲面の個数は
+$Z_p(T)\ge(p+1)/8$ となる。
+
+\textbf{$r=20$}\enspace
+命題\ref{cp:prop:examples}の I で $k=7^{2i}$ とし、$i$ を増やす。
+系\ref{cp:cor:flagasy}から $F_{7^i}(T)=d^{3/4+o(1)}$、
+定理\ref{cp:thm:K3}から $Z_1(T)=F_1(T)\gg d^{1/2}$ である。
+
+\textbf{$r=21$}\enspace
+$p\equiv1\bmod3,\ p>7$ とし、$T=K\oplus\langle-14p^2\rangle$ とする。
+非常に一般の周期を取る。
+$H=0$ として $L=\langle42p^2\rangle$ を取れる。
+実際、$A_L$ の位数三の部分には平方 $14p^2/3\equiv 2/3\bmod2\ZZ$ の生成元があり、
+その直交補には平方 $3/(14p^2)$ の生成元がある。
+$3u^2\equiv-1\bmod28p^2$ が解を持つので $q_L\simeq q_P\oplus q_T$ である。
+ここで $-3$ は法二十八で $5^2$、法 $p$ でも非零平方であるから、
+法 $28p^2$ での平方根の逆元を取ればよい。
+$L$ に平方二、六の元はなく、命題\ref{cp:prop:count}から実現がある。
+位数 $p$ の $p-1$ 個の元は全て等方的で、
+$T_x\simeq K\oplus\langle-14\rangle$ は K3 格子に原始的に入る。
+よって $F_p(T)\gg p$ で $Z_p(T)\ge1$ となる。
+\end{proof}
