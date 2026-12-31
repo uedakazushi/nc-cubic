@@ -1,0 +1,149 @@
+% !TEX root = ../complete-intersection-monodromy.tex
+\section{線型空間を境界に取る相対ホモロジー}\label{hmo:sec:rel}
+
+\subsection{七つの型と整格子}
+
+ここから $\PP^{k-1}\subset X$ の個数 $D$ が一般の $X$ で有限正である場合を考える。
+以下の表を用いる。
+\begin{equation}\label{hmo:eq:seven}
+\begin{array}{c|c|r|r|r|r}
+ k &(d_a)&d&D&\rank H&\epsilon\\ \hline
+ 2&(5)&5&2875&204&0\\
+ 2&(2,4)&8&1280&180&1\\
+ 2&(3,3)&9&1053&148&0\\
+ 2&(2,2,3)&12&720&148&1\\
+ 2&(2,2,2,2)&16&512&132&0\\
+ 3&(2,2,2)&8&1024&54&0\\
+ 4&(3)&3&321489&170&0
+\end{array}
+\end{equation}
+全ての場合に $d\mid D$ である。
+最初の四列と、以下に述べる置換に関する二つの事実は
+\cite[主定理 A--C]{HMOFano} を使う。
+すなわち、置換の像は全対称群である。
+また $X$ 自身は滑らかなまま、ただ二つの線型空間が合流する
+分岐因子の一般点を一周して互換が得られる。
+最後の二列は補題\ref{hmo:lem:rank}の Betti 数の式と主定理\ref{hmo:thm:pi}で得る。
+
+$\cB$ の中で、線型空間 $P_1,\ldots,P_D$ が被約な $D$ 点をなし
+互いに交わらない開集合を取る（非空性は \cite[\S4]{HMOFano}）。
+さらに余次元 $k$ の線型空間 $\Lambda\subset\PP$ を固定し、
+$C=X\cap\Lambda$ が滑らかで全ての $P_i$ と交わらないとする。
+これも一般の $\Lambda$ では明らかで、射影変換により任意の $\Lambda$ で非空である。
+以上を満たす開集合を $U$ とし、
+$Z=\coprod_iP_i$ と置く。$U$ に制限しても $\Gamma$ は変わらない。
+
+$A=\ker(\ZZ^D\xrightarrow{\sum}\ZZ)$ とし、$\mathbf1$ に垂直な空間上で
+標準内積を用いる。$p_i=e_i-\mathbf1/D$ と置けば
+$A^\vee=\sum_i\ZZ p_i$ である。次の中間格子を用いる。
+\[
+      L=A+dA^\vee,\qquad u_i=d p_i,\qquad u=u_D .
+\]
+$L/A$ は $u$ で生成される位数 $D/d$ の群である。
+$u$ は $L$ の原始元である。実際、$i\ne D$ の座標に $D/d$ を掛ける写像は
+$L$ から $\ZZ$ に値を取り、$u$ では $-1$ となる。
+また $u_i\bmod dL$ は添字によらない。
+双対格子と評価による完全列は次の通りである。
+\begin{equation}\label{hmo:eq:eval}
+ L^\vee=A+(D/d)A^\vee,\qquad
+ 0\longrightarrow A\longrightarrow L^\vee
+           \xrightarrow{\ \langle-,u\rangle\ }\ZZ/d\longrightarrow0 .
+\end{equation}
+実際、$A^\vee/A$ は $p_D$ で生成される位数 $D$ の群であり、
+$\langle p_D,p_D\rangle=1-1/D$ である。
+
+\subsection{全ての線型空間の和}
+
+相対ホモロジーの完全列を二つ取る。
+\begin{equation}\label{hmo:eq:wide}
+\begin{split}
+ 0&\longrightarrow H\longrightarrow E=H_n(X,Z)
+                             \longrightarrow A\longrightarrow0,\\
+ 0&\longrightarrow H\longrightarrow \widehat E=H_n(X,Z\sqcup C)
+                             \longrightarrow\widehat A\longrightarrow0,\qquad
+ \widehat A=\{(a,b)\in\ZZ^D\oplus\ZZ:\textstyle\sum_i a_i+db=0\}.
+\end{split}
+\end{equation}
+$C$ は連結である。境界の各成分は最高次の向き付け類で測り、
+$H_{n-1}(X)=\ZZ$ への写像には次数を使った。
+$r_0=(\mathbf1,-D/d)$ と置く。
+
+\begin{lemma}\label{hmo:lem:sum}
+$r_0$ は $\widehat E$ にただ一つのモノドロミー不変な持上げ
+$\widetilde r_0$ を持つ。
+$E'=\widehat E/\ZZ\widetilde r_0$ と置くと
+\begin{equation}\label{hmo:eq:enlarge}
+           0\longrightarrow H\longrightarrow E'
+                         \longrightarrow L\longrightarrow0
+\end{equation}
+であり、$E$ は $A$ の逆像である。
+このとき $\widehat E=E'\times_L\widehat A$ である。
+\end{lemma}
+\begin{proof}
+$U$ 上の全空間を $\cX$、二つの部分族を $\cZ$、$\cC$ とする。
+$\cX$ の Chow 群は超平面類 $h$ の冪で整数上生成される。
+実際、全ての方程式の組を許した普遍零点集合は $\PP$ 上のベクトル束の全空間であり、
+その開集合に制限すればよい。従って余次元 $k$ の群で
+\[
+                 [\cZ]=(D/d)h^k=(D/d)[\cC] .
+\]
+係数は滑らかな一ファイバー上で $h^{k-1}$ と交わらせて決まる。
+従って整コホモロジーでもこの等式が成立する。
+$\cZ$ は線型空間を順序付けるエタール被覆上で
+互いに交わらない滑らかな部分族の和であり、
+$\cC$ とも交わらない。
+よって補集合の Gysin 完全列により、
+$H^n(\cX\setminus(\cZ\sqcup\cC))$ に
+留数 $(1,-D/d)$ を持つ類がある。
+これをファイバーに制限し、双対性
+$H^n(X\setminus(Z\sqcup C))\simeq H_n(X,Z\sqcup C)$ で移せば
+不変な持上げとなる。境界と留数の符号は対応するように取る。
+$H$ の不変部分は消滅サイクルが $H$ を張ることから零なので一意である。
+
+$(a,b)\mapsto\sum_i a_i p_i$ の像は $A$ と $u$ で生成され、
+核は $\ZZ r_0$ である。これで \eqref{hmo:eq:enlarge} と
+$E$ の記述、最後のファイバー積表示が従う。
+\end{proof}
+
+\subsection{法 $d$ で残る中間ホモトピー群}
+
+$R=\ZZ/d$ とする。$E'/dE'$ で $Ru\subset L/dL$ の逆像を $B$ と書く。
+$\Pi^*=\Hom(\Pi,R)$ には反変双対の作用を入れる。
+
+\begin{proposition}\label{hmo:prop:dual}
+モノドロミーと両立する同型
+\[
+     B \ \simeq\ H_n(X,C;R)\ \simeq\ \Pi^*
+\]
+がある。$H/dH$ は $\eta$ を零に移す部分に対応し、
+$B/(H/dH)$ の生成元 $-u$ は $\eta$ での値が一であることに対応する。
+ここで全体の符号はこの最後の条件で合わせる。
+\end{proposition}
+\begin{proof}
+$H_{n-1}(Z\sqcup C)\to H_{n-1}(X)$ は全射なので、
+$H_{n-1}(X,Z\sqcup C)$ は $H_{n-2}(Z\sqcup C)$ の部分群である。
+後者は双対性で $H^1(Z\sqcup C)$ となり捩れを持たない。
+従って普遍係数定理により $\widehat E/d\widehat E$ は同じ対の $R$ 係数の群である。
+一方、$C$ の次数は $R$ で零なので
+\[
+         0\longrightarrow H/dH\longrightarrow H_n(X,C;R)
+                    \longrightarrow R[C]\longrightarrow0
+\]
+となる。包含から $\widehat E/d\widehat E$ に写し、さらに $E'/dE'$ に写す。
+境界 $[C]$ は $\widehat A/d\widehat A$ で $(-d e_D,1)$ の類であり、
+従って $-u$ に写る。これが位数 $d$ であることから最初の同型を得る。
+
+次に $R$ 係数で対の制限
+\[
+ H^{n+1}(\PP,X)\longrightarrow H^{n+1}(\PP\setminus\Lambda,X\setminus C)
+\]
+は同型である。実際、台付きの相対群は横断性と Thom 同型により
+$H^{*-2k}(\Lambda,C)$ であり、$*=n+1,n+2$ では零である。
+$\PP\setminus\Lambda$ は $\PP^{k-1}$ に変形収縮するから、
+右辺は $H^n(X\setminus C)$、すなわち $H_n(X,C;R)$ と同型である。
+左辺は $H_n(\PP,X;\ZZ)=0$ より $\Pi^*$ に一致する。
+制限の完全列により、$H^n(X)$ から来る部分が対応する。
+また $H^0(\Lambda)\to H^{n+1}(\PP)$ は一を $h^k$ に移し、
+$H^0(C)$ への制限も一を一に移す。
+従って留数を取ることは、全体の符号を除いて $\eta$ での評価となる。
+\end{proof}

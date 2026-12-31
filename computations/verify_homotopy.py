@@ -1,7 +1,7 @@
 """Checks for complete-intersection-monodromy.tex. Run without -O."""
 
 from itertools import combinations_with_replacement
-from math import comb, prod
+from math import comb, gcd, prod
 
 
 def quotient(numerator, poles):
@@ -98,6 +98,75 @@ CASES = [
 ]
 
 
+def translation_lattices(D, d, c, m):
+    """Compare on A and on L in the basis e_i-e_D (i<D-1), u_D."""
+    r = D-1
+    p = D//d
+    assert D == d*p and d % c == 0
+
+    def order(columns):
+        zero = (0,)*r
+        subgroup = {zero}
+        todo = [zero]
+        while todo:
+            x = todo.pop()
+            for y in columns:
+                z = tuple((a+b) % m for a, b in zip(x, y))
+                if z not in subgroup:
+                    subgroup.add(z)
+                    todo.append(z)
+        return len(subgroup)
+
+    cols = [tuple((i == j)+1 for j in range(r)) for i in range(r)]
+    cols += [tuple((i == j)*p*c for j in range(r)) for i in range(r)]
+    assert all(sum(v) % (p*c) == 0 for v in cols)
+    # In A we use the generators e_i-e_D. Their sum is -p*u_D.
+    on_L = [v[:-1]+(-sum(v)//p,) for v in cols]
+    assert order(cols)*gcd(m, p*c) == m**r
+    assert order(on_L)*gcd(m, c) == m**r
+
+
+def quadratic_orbits(g):
+    """All forms q_a(x)=q_0(x)+<a,x>, acted on by transvections."""
+    mask = (1 << g)-1
+    vectors = range(1 << (2*g))
+
+    def q(a):
+        return ((a & mask) & (a >> g)).bit_count() % 2
+
+    def pairing(a, b):
+        return q(a ^ b) ^ q(a) ^ q(b)
+
+    def move(a, v):
+        return a ^ v if (q(v) ^ pairing(a, v)) == 0 else a
+
+    for a in (0, 1+(1 << g)):
+        orbit = {move(a, v) for v in vectors}
+        assert orbit == {b for b in vectors if q(b) == q(a)}
+        assert len(orbit) == 2**(g-1)*(2**g + (-1)**q(a))
+    for v in vectors:
+        for x in vectors:
+            # Check the action on q_0. The linear term is transformed by T_v.
+            assert q(x ^ (v if pairing(v, x) else 0)) == (q(x) ^ pairing(move(0, v), x))
+
+
+def relative_examples():
+    for (_, degrees, r, b), D, p in zip(CASES,
+                                       (2875, 1280, 1053, 720, 512, 1024, 321489),
+                                       (575, 160, 117, 60, 32, 128, 107163)):
+        d = prod(degrees)
+        c = 1 + r % 2
+        assert p*d == D and d % c == 0
+        print("D, rank, one-row indices (A,L):", D, (D-1)*b, p*c, c)
+    for D, d in ((4, 2), (6, 2), (6, 3), (8, 4)):
+        for c in range(1, 2+(d % 2 == 0)):
+            for m in range(2, 5):
+                translation_lattices(D, d, c, m)
+    for g in range(2, 6):
+        quadratic_orbits(g)
+    print("translation indices and quadratic orbits OK")
+
+
 if __name__ == "__main__":
     count = 0
     for s in range(1, 7):
@@ -116,3 +185,4 @@ if __name__ == "__main__":
     for m in range(6, 15, 2):
         subsets(m)
     print("commutators and even subsets OK")
+    relative_examples()

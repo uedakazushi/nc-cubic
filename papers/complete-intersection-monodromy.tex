@@ -12,7 +12,7 @@
 \newcommand{\Autrad}{\operatorname{Aut}_{\eta}}
 \title{奇数次元完全交叉の中間ホモトピー群の\\モノドロミー}
 \author{}
-\date{2026年12月31日・研究稿 v151}
+\date{2026年12月31日・研究稿 v152}
 \hypersetup{pdftitle={奇数次元完全交叉の中間ホモトピー群のモノドロミー}}
 \begin{document}
 \maketitle
@@ -28,6 +28,10 @@
 節点の消滅サイクルの唯一の関係を相対ホモロジーに持ち上げる。
 この関係を用いて、通常のホモロジーには見えない平行移動を構成し、
 ホモロジーへの射影が群として分裂する条件も求める。
+さらに一般のファイバーが中間次元の一つ下の線型空間を有限正個含む七型で、
+これらを境界に取る相対ホモロジーの整モノドロミーを決定する。
+線型空間の Abel--Jacobi 像の同時の割り算の被覆に適用し、
+二つの型で二次形式の Arf 不変量による二成分を得る。
 \end{abstract}
 
 \section{中間ホモトピー群に残る有限巡回群}
@@ -140,9 +144,33 @@ $r$ は $d_a-1$ の $k$ 次完全対称式である。
 この関係を保ったまま消滅サイクルへの交点数を整数で指定し、
 Picard--Lefschetz 変換の交換子により所要の核を得る。
 
+\medskip
+\textbf{相対ホモロジーへの応用}\enspace
+後半では中間ホモトピー群が代数的サイクルの族のどこに現れるかを調べる。
+対象は一般の $X$ に含まれる $\PP^{k-1}$ が有限正個の七型である。
+これらの線型空間の差と、次数を合わせた線型切断との差を境界に取る。
+全ての線型空間の和に由来する関係を除いた境界の格子を $L$ と書く。
+主定理\ref{hmo:thm:mixed}では相対ホモロジーのモノドロミーを決める。
+$H$ と線型空間の置換への作用がともに自明な元の像は、
+$\epsilon=0$ なら $\Hom(L,H)$ 全体である。
+$\epsilon=1$ ならある一つの原始元で偶数となる条件が加わる。
+上界には $\Pi$ の双対を使う。下界には二つの線型空間を固定した
+Lefschetz 束の軸の中での交点数を使う。
+
+正規関数の相対的な整モノドロミーについては、
+Andr\'e \cite[\S5.3]{HMOAndre} が算術群に関する仮定の下で
+相対代数的モノドロミー内の格子となることを論じている。
+ここでは線型空間の順序を決めた被覆上で、格子そのものを求める。
+主定理\ref{hmo:thm:division}ではこれを使って
+Abel--Jacobi 像の同時の割り算を分類する。
+
 \input{papers/sections/homotopy_nodes.tex}
 \input{papers/sections/homotopy_vanishing.tex}
 \input{papers/sections/homotopy_image.tex}
 \input{papers/sections/homotopy_quadrics.tex}
+\input{papers/sections/homotopy_relative.tex}
+\input{papers/sections/homotopy_pencil.tex}
+\input{papers/sections/homotopy_mixed.tex}
+\input{papers/sections/homotopy_division.tex}
 \input{papers/common/homotopy-references.tex}
 \end{document}

@@ -1,0 +1,146 @@
+% !TEX root = ../complete-intersection-monodromy.tex
+\section{相対ホモロジーのモノドロミーの像}\label{hmo:sec:mixed}
+
+$\pi_1(U)$ の $E'$ 上の像を $\Gamma_{\rm rel}$ と書く。
+$E$ は $E'$ の有限指数部分格子であるから、
+$E'$ 上の像は制限により $E$ 上の像と同型である。
+また $\widehat E$ 上の作用は補題\ref{hmo:lem:sum}のファイバー積で復元できる。
+
+\begin{maintheorem}\label{hmo:thm:mixed}
+表 \eqref{hmo:eq:seven} の七型について、$\Gamma_{\rm rel}$ は
+$E'$ の自己同型で次の二条件を満たすものの全体である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $H$ を保ち、$H$ と $L$ にそれぞれ
+       $\Gamma_H$ と $\mathfrak S_D$ の元として作用する。
+ \item 法 $d$ で $B$ に誘導する作用が、
+      命題\ref{hmo:prop:dual}で $\Gamma$ の $\Pi^*$ への作用に属する。
+\end{enumerate}
+$\Gamma_H\times\mathfrak S_D$ への射は全射である。その核 $\mathcal T$ は
+$\Hom(L,H)$ の部分格子として
+\begin{equation}\label{hmo:eq:trans}
+ \mathcal T=H\otimes\big(A+c(D/d)A^\vee\big),\qquad
+ c=\begin{cases}1&\epsilon=0,\\2&\epsilon=1\end{cases}
+\end{equation}
+であり、指数は $c^{2g}$ である。
+この全射が群として分裂するための必要十分条件は $\epsilon=0$ である。
+\end{maintheorem}
+
+\subsection{置換の持上げ}
+
+\begin{lemma}\label{hmo:lem:tree}
+$E=H\oplus A$ とアーベル群として分解し、
+全ての $\sigma\in\mathfrak S_D$ に対して
+$(h,a)\mapsto(h,\sigma a)$ がモノドロミーの像に入るようにできる。
+これらは同時に $\Pi$ への作用が自明となるループから得られる。
+\end{lemma}
+\begin{proof}
+分岐因子の一般点での互換の小ループは $\cB$ 内で縮むので、
+$H$ と $\Pi$ に自明に作用する。さらに $E$ 上の作用の二乗は恒等である。
+実際、横断円板を二乗で底変更すれば全ての線型空間は
+円板上で別々に標識された族として延びる。
+中心で像が交わったり一致したりしても、
+定義域を直和に取った写像 $\coprod_i P_i\to X$ の族が円板に延びる。
+円板上で定義域と値域の族をそれぞれ自明化すれば、
+写像の鎖複体の錐のホモロジーは円板上で局所定数である。
+実際、道に沿う写像のホモトピーで錐の間の同型を得て、
+道のホモトピーで同じ同型を得る。円板の中心以外では
+このホモロジーが対の相対ホモロジーである。
+
+任意の分解を一つ取る。小ループを共役で移し、任意の互換
+$\sigma=(i\,j)$ について $E$ 上の作用を
+$(h,a)\mapsto(h+b(a),\sigma a)$ と書く。
+$b\circ\sigma=-b$ で、$H$ は自由なので $b$ は $a_i=a_j$ で零となる。
+$D\ge3$ より $a\mapsto a_i-a_j$ は全射であり、
+$b(a)=(a_i-a_j)t_{ij}$、$t_{ij}\in H$ である。
+全ての頂点を結ぶ木の辺に一つずつこのような持上げを取る。
+分解を $a\mapsto\sum_i a_i t_i$ で変えると、辺の係数に
+$t_i-t_j$ を加えられる。木なので順に全てを零にできる。
+木の辺の互換は対称群を生成するので結論が従う。
+\end{proof}
+
+\subsection{根格子に対応する平行移動}
+
+\begin{proposition}\label{hmo:prop:lower}
+標準内積により $A\subset L^\vee$ と見て、
+$H\otimes A\subset\mathcal T$ である。
+\end{proposition}
+\begin{proof}
+補題\ref{hmo:lem:tree}の分解で任意の $\gamma\in\Gamma_{\rm rel}$ を
+\[
+         (h,a)\longmapsto(g_\gamma h+b_\gamma(a),\sigma_\gamma a)
+\]
+と書く。$H_0\subset H$ を全ての $b_\gamma(e_i-e_j)$ が張る部分群とする。
+$b_{\gamma\beta}=g_\gamma b_\beta+b_\gamma\circ\sigma_\beta$ より、
+$H_0$ は $\Gamma_H$ で保たれる。
+任意の $\gamma$ に対し置換を後から打ち消して
+$b_\gamma$ を保ったまま $\sigma_\gamma=1$ とできる。
+この元と $(i\,j)$ の持上げの交換子は
+\[
+           a\longmapsto b_\gamma(a)-b_\gamma((i\,j)a)
+                    =(a_i-a_j)b_\gamma(e_i-e_j)
+\]
+による平行移動である。置換で共役すれば添字 $i,j$ の差を
+任意の二つの添字の差に替えられる。
+よって $\mathcal T$ は $H_0\otimes A$ を含む。
+これは $E$ 上で確かめたが、$A$ は $L$ の有限指数部分格子なので
+$L$ 上の作用も一意に決まる。
+
+どの素数 $p$ に対しても $H/pH$ は $\Gamma_H$ の既約表現である。
+実際、非零不変部分空間のある元と交点数が法 $p$ で零でない
+消滅サイクルがある。その変換との差を取ればその消滅サイクルが入り、
+共役性と生成性で全空間になる。
+従って $H_0\ne H$ ならある $p$ に対して $H_0\subset pH$ となる。
+このとき $(0,e_i-e_j)$ の法 $p$ での類は
+$P_i,P_j$ を個別に固定する全てのループで不変である。
+対の完全列を比べると
+$H_n(X,P_i\sqcup P_j;\F_p)$ は $E/pE$ の中の
+$\F_p(e_i-e_j)$ の逆像である。従って命題\ref{hmo:prop:pencil}に反する。
+\end{proof}
+
+\subsection{法 $d$ の制約と分裂}
+
+\begin{proof}[主定理\ref{hmo:thm:mixed}の証明]
+二条件は構成から必要である。
+条件 (i) の下で $u_i\bmod dL$ は全て同じなので、$B$ は自動的に保たれる。
+$\Pi^*$ は有限群なので、$\Gamma$ を復元するには $H$ での作用も使う。
+実際、自然な写像
+\[
+      \Gamma\longrightarrow \Gamma_H\times\Aut(\Pi^*)
+\]
+は単射であり、その像は $H$ と $\Pi^*$ で許される作用のうち
+$H/dH$ 上で一致する組の全体である。
+$H$ への作用を一つ持ち上げておき、$\Pi^*$ 上で比較する。
+$H/dH$ 上に同じ作用を与える二つの許される元の比は
+$\Hom(H,\ZZ/d)$ による法 $d$ の平行移動となる。
+$\epsilon=1$ の場合は二次形式の保存が法二で決まるので
+その差は偶数倍であり、いずれも主定理\ref{hmo:thm:pi}で実現できる。
+また $H$ に自明な元は $\Pi^*$ 上で既に区別できる。
+これと命題\ref{hmo:prop:dual}、補題\ref{hmo:lem:tree}により、
+$H,B$ の二つの作用と置換を取った像は
+$\Gamma\times\mathfrak S_D$ である。
+
+$H,L$ と $B$ に自明な自己同型は平行移動 $f\in\Hom(L,H)$ で
+$f(u)=0\bmod dH$ となるものに限る。
+\eqref{hmo:eq:eval} からこれは $H\otimes A$ であり、
+命題\ref{hmo:prop:lower}で全て得られる。従って二条件は十分でもある。
+$H,L$ への作用だけを自明とすれば、主定理\ref{hmo:thm:pi}により
+$f(u)$ は $H/dH$ において $c$ の倍数をちょうど動く。
+再び \eqref{hmo:eq:eval} から \eqref{hmo:eq:trans} と指数が従う。
+
+$\epsilon=0$ の場合は $\mu$ の保存が $H$ 上の条件だけなので、
+任意のアーベル群の分解 $E'=H\oplus L$ で
+$\Gamma_H\times\mathfrak S_D$ の成分ごとの作用が像に入る。
+$\epsilon=1$ の場合、切断があれば $\Gamma_H$ に制限して
+$H,B$ での作用を取ることで $\Gamma\to\Gamma_H$ の切断ができる。
+表の二型はともに $4\mid d$ なので定理\ref{hmo:thm:split}に反する。
+\end{proof}
+
+\begin{example}\label{hmo:ex:cubic}
+三次七様体では $\mathcal T=\Hom(L,H)$ であり、その階数は
+$170\cdot321488=54652960$ である。
+$E$ だけを使って $\Hom(A,H)$ の中で測れば指数は $107163^{170}$ である。
+ここで $L=A+3A^\vee$ は
+\cite[主定理 E]{HMOSeven} における球面捻りの平行移動の値域と同じ置換格子である。
+この格子はそちらでは対象の Grothendieck 群に、ここでは
+法三の中間ホモトピー群との比較を可能にする境界の格子に現れる。
+\end{example}
