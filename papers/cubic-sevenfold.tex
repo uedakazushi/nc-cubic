@@ -14,7 +14,7 @@
 \newcommand{\Q}{\mathbb Q}
 \title{三次七様体上の線型空間と\\三次元 Calabi--Yau 圏の対象}
 \author{}
-\date{2026年12月31日・研究稿 v147}
+\date{2026年12月31日・研究稿 v148}
 \hypersetup{pdftitle={三次七様体上の線型空間と三次元 Calabi--Yau 圏の対象}}
 \begin{document}
 \maketitle
@@ -33,6 +33,8 @@ $321489$ となる。一般の三次七様体ではこの数だけ互いに直�
 また、代数的および位相的 $K$ 群に自明に作用しながら
 安定性条件の連結成分の集合に自由に作用する可算無限階数の自由群を構成する。
 この群の非自明な元は全て正の圏論的エントロピーを持つ。
+さらに、線型空間の超平面切断が整係数で有理同値であることを用いて、
+これらの球面対象とその内部シフトによる捻りの代数的 $K_0$ への作用を決定する。
 \end{abstract}
 
 \section{線型空間を対象として見る}
@@ -156,10 +158,34 @@ Wu \cite[Theorem~1.3]{SVWu} はその作用で連結成分が無限個あるこ�
 (iii) では二つの対象間の射の総次元が同じでも次数の分布が異なれば区別するために、
 Laurent 多項式を三つの正の実数で評価する。
 
+\begin{maintheorem}\label{sv:thm:action}
+滑らかな任意の $X$ において、二つの三次元線型空間の超平面切断は
+整係数で有理同値であり、その構造層の類は $K_0(X)$ で等しい。
+
+非常に一般の $X$ で、$D$ 個の線型空間の対象を $A_i=E_{P_i}$ と書く。
+内部次数の移動を $J$ とし、全ての $J^a A_i$ の球面捻りで生成される群を取る。
+$K_0(\cC_F)$ へのその作用の像は
+\[
+      \Hom(\ZZ^2,L)\rtimes\SL_2(\ZZ),\qquad
+      L=A_{\mathbb Z}+3A_{\mathbb Z}^\vee,\qquad
+      A_{\mathbb Z}=\ker(\ZZ^D\xrightarrow{\sum}\ZZ)
+\]
+である。ここで双対格子は標準内積で取り、
+$\SL_2(\ZZ)$ は始域の基底変換で作用する。
+$L$ は Euler 形式の根基に入り、
+$A_{\mathbb Z}$ は $[A_i]-[A_D]$ の張る指数 $107163$ の部分格子である。
+\end{maintheorem}
+
+この最後の主張では、一つを基準にした三次元線型空間の差の独立性を
+Abel--Jacobi 写像で調べた \cite[主定理 C]{SVFano} を用いる。
+先の主定理 A--D はこの結果を必要としない。
+
 \input{papers/sections/sevenfold_factorization.tex}
 \input{papers/sections/sevenfold_moduli.tex}
 \input{papers/sections/sevenfold_strata.tex}
 \input{papers/sections/sevenfold_twists.tex}
 \input{papers/sections/sevenfold_stability.tex}
+\input{papers/sections/sevenfold_chow.tex}
+\input{papers/sections/sevenfold_translations.tex}
 \input{papers/common/sevenfold-references.tex}
 \end{document}

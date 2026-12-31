@@ -1,0 +1,159 @@
+% !TEX root = ../cubic-sevenfold.tex
+\section{代数的 $K$ 群での平行移動}\label{sv:sec:kzero}
+
+$K=K_0(\cC_F)$、$K^\circ=\ker(K\to\Knum(\cC_F))$ とする。
+$u\colon K_0(X)\to K$ は \eqref{sv:eq:orlov} の誘導する射、
+$y=J^{-1}$、$t=[\OO_X(-1)]$ と書く。
+$K$ で $J^3=1$ である。
+\begin{equation}\label{sv:eq:cut}
+             u(z)-y u(t^{-1}z)=\chi_X(z)\delta
+\end{equation}
+が成り立つ。ここで $\delta$ は次数零の剰余体の特異圏での類である。
+実際、非負次数の切断加群から次数零だけを取り出せばよい。
+
+\subsection{整係数での一つの関係}
+
+一般の $X$ を取り、$Y_F=\{P_1,\ldots,P_D\}$ とする。
+数値類と区別して
+\[
+              v_i=[A_i]\in K,\qquad d_i=v_i-v_D,\qquad
+              u_D=(1+J+J^2)v_D
+\]
+と書く。$d_D=0$ である。$d_i,u_D$ は全て $K^\circ$ に入る。
+
+\begin{lemma}\label{sv:lem:relation}
+$K$ において
+\[
+                  Jd_i=d_i,\qquad
+                  (D/3)u_D=-\sum_{i<D}d_i
+\]
+である。
+\end{lemma}
+\begin{proof}
+$P=P_i$ とすると、$l=0,1,2$ について
+\[
+                     y^l v_i=u(t^l[\OO_P])
+\]
+である。これは $\OO_P(-l)$ の切断加群を使えば従う。
+従って $(1-y)v_i=u([\OO_{P_2}])$ であり、
+命題\ref{sv:prop:integral}より右辺は $i$ によらない。
+これで第一の等式を得る。
+
+$K_0(X)$ で直線束の張る部分を $K_{\mathrm{amb}}$ と書く。
+ここでは $u(K_{\mathrm{amb}})$ の元が数値類で決まることを使う。
+実際、共通零点を持たない八つの一次式によって $(1-t)^8=0$ だから、
+$t^{-2},\ldots,t^5$ が $K_{\mathrm{amb}}$ を生成する。
+これらの有理 Chern 指標は独立である。
+しかも $\ker u$ はこのうち $1,\ldots,t^5$ の張る部分である。
+よって $u(K_{\mathrm{amb}})$ は階数二の自由群であり、
+数値群へ単射である。最後の単射性は、
+$K_{\mathrm{amb}}$ が $X$ の有理数値群を張り、半直交分解による射影が
+数値同値を保つことから従う。
+
+さらに $\sum_i [\OO_{P_i}]$ は $K_{\mathrm{amb}}$ に入る。
+全ての三次式を射影化した空間上の普遍三次超曲面を考える。
+これは $\PP^8$ 上では射影束である。
+三次式、三次元線型空間とその上の点からなる入射対応から
+構造層をこの普遍超曲面へ導来押出しする。
+$K$ 群の射影束公式により、この類は $\PP^8$ と係数の射影空間からの
+直線束の積で書ける。制限を一般のファイバーに取れば、
+三次元線型空間の族はその近くで有限エタールなので所要の和となる。
+
+$1+J+J^2=1+y+y^2$ を使うと、$P=P_D$ として
+\[
+       \frac D3 u_D+\sum_{i<D}d_i
+           =u\left(\sum_i[\OO_{P_i}]+\frac D3
+                        (-3s+s^2)[\OO_P]\right),\qquad s=1-t .
+\]
+第二の項も整係数で $K_{\mathrm{amb}}$ に入る。
+実際、$\PP^8$ に押し出してから導来引戻しを取ると
+\[
+   s^5=(1-t^3)[\OO_P]=(3s-3s^2+s^3)[\OO_P],\qquad
+   s^4[\OO_P]=0 .
+\]
+従って
+\[
+                3(-3s+s^2)[\OO_P]=-3s^5-2s^6-s^7 .
+\]
+$D=321489$ は九の倍数である。
+以上により求める差は $u(K_{\mathrm{amb}})$ の元であり数値的に零だから零となる。
+この手順では $K$ の等式の両辺を三で割っていない。
+\end{proof}
+
+\begin{proposition}\label{sv:prop:translations}
+非常に一般の $X$ において、$K^\circ$ の中で
+$d_i$ と $u_D$ の生成する群を $L$ と書く。
+\[
+   A_{\mathbb Z}=\ker\big(\ZZ^D\xrightarrow{\sum}\ZZ\big),\qquad
+   p\colon\Q^D\to A_{\mathbb Z}\otimes\Q,\qquad
+   p(x)=x-\frac{\sum x_i}{D}{\bf 1}
+\]
+とする。標準内積に関する双対格子は
+$A_{\mathbb Z}^\vee=p(\ZZ^D)$ である。
+このとき
+\begin{equation}\label{sv:eq:lattice}
+       L\simeq A_{\mathbb Z}+3A_{\mathbb Z}^\vee,\qquad
+       d_i\longmapsto e_i-e_D,\quad u_D\longmapsto3p(e_D)
+\end{equation}
+とくに $d_i$ のみで生成する部分の $L$ における指数は $107163$ である。
+\end{proposition}
+\begin{proof}
+$d_i$（$i<D$）が有理化して独立であることを示す。
+もし有理係数の関係があれば
+$[\OO_{P_i}]-[\OO_{P_D}]$ の同じ係数での和は $\ker u$ の有理化に入る。
+この和は数値的に零であり、$\ker u$ の例外列上での Euler 形式は非退化だから、
+和は $K_0(X)\otimes\Q$ で零である。
+Chern 指標の余次元四を取ると
+$[P_i]-[P_D]$ の間の有理同値関係を得る。
+ところが \cite[主定理 C]{SVFano} により、これらの差の Abel--Jacobi 像は
+非常に一般の $X$ で独立である。
+ここでは有理係数の関係から分母と捩れを払って整数関係を得ればよい。
+従って $d_i$ は独立である。
+
+補題\ref{sv:lem:relation}の第二の関係は $d_i$ の係数が一なので原始的である。
+従ってこれが全ての関係を生成する。実際、この関係だけで割った群は
+階数 $D-1$ の自由群であり、$L$ への全射の核の階数は零である。
+右辺でも同じ関係が成り立ち、$A_{\mathbb Z}^\vee/A_{\mathbb Z}$ は
+$p(e_D)$ を生成元とする位数 $D$ の巡回群である。
+これで同型と指数が従う。
+\end{proof}
+
+\subsection{捻りの群の像}
+
+\begin{proof}[主定理\ref{sv:thm:action}の証明]
+$v_D,w_D=Jv_D$ の張る部分を $N$ と置く。
+命題\ref{sv:prop:lattice}により
+$K=N\oplus K^\circ$ は整係数の分解で、$N=\ZZ^2$ と同定できる。
+全ての球面捻りは $K^\circ$ を点ごとに固定する。
+特に $T_{A_D}$ と $T_{B_D}$ は $N$ を保ち、
+この直和分解で $\SL_2(\ZZ)$ の標準作用全体を与える。
+
+$J$ は $L$ を点ごとに固定するから、$J^a A_i$ の類は $a=0,1,2$ に対して順に
+\begin{equation}\label{sv:eq:three}
+          v_D+d_i,\qquad w_D+d_i,\qquad -v_D-w_D+u_D+d_i
+\end{equation}
+である。
+$x\in N,\ l\in L$ とし、類 $x+l$ の捻りの作用を $\tau_{x+l}$ と書く。
+$\tau_x$ は $x$ の与える数値格子上の変換を $K^\circ$ で恒等に延ばしたものである。
+このとき
+\[
+           \tau_{x+l}\tau_x^{-1}\colon
+     (z,r)\longmapsto (z,r-\chi(x,z)l),\qquad z\in N,\quad r\in K^\circ.
+\]
+\eqref{sv:eq:three} の初めの二つから、
+各 $d_i$ を値として取る二つの座標方向の平行移動を得る。
+三つ目で $i=D$ とすれば $u_D$ を値とし原始的な線型形式を持つ平行移動が得られる。
+その $\SL_2(\ZZ)$ による共役から両方向のものが得られる。
+従って $\Hom(N,L)$ の全体が得られ、逆に全ての生成元はこの二種類の積で書ける。
+
+二つの変換は $N$ に制限すれば区別できるため、記述した半直積が忠実に作用する。
+平行移動群の階数は $2(D-1)=642976$ である。
+\end{proof}
+
+\begin{remark}
+ここでの半直積は代数的 $K_0$ の自己同型群の中の像である。
+実際の自己同値群の中で $\SL_2(\ZZ)$ や平行移動群への切断は主張しない。
+また、$J$ 自身は捻りの対象を指定するために用いた。
+\eqref{sv:eq:three} が与える $N\oplus L$ 上の $J$ の作用は上の像に入るが、
+これを $K^\circ$ の全てに対する主張には用いない。
+\end{remark}

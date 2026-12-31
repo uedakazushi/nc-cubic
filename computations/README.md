@@ -1,10 +1,10 @@
 # 計算の再現
 
-2026-12-31 / v147。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v148。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 三次七様体の圏
 
-`python3 computations/verify_sevenfold.py` は SymPy と同じディレクトリの `verify_fano_monodromy.py` を使用する。[三次七様体稿](../papers/cubic-sevenfold.tex) の Koszul ホモロジー、二十次の交点計算、接行列の核・余核と非線型項を検算する。法1009では最大階数だけを用いて有理数上の非消滅を確認する。後半では Cartan 束の Hilbert 多項式、整行列と階数一の作用の積、重み付きの三つの評価と語の成長率の下界を調べる。
+`python3 computations/verify_sevenfold.py` は SymPy と同じディレクトリの `verify_fano_monodromy.py` を使用する。[三次七様体稿](../papers/cubic-sevenfold.tex) の Koszul ホモロジー、二十次の交点計算、接行列の核・余核と非線型項を検算する。法1009では最大階数だけを用いて有理数上の非消滅を確認する。後半では Cartan 束の Hilbert 多項式、整行列と階数一の作用の積、重み付きの三つの評価と語の成長率の下界を調べる。最後に Grothendieck 群での導来引戻しの恒等式、内部シフトと平行移動の行列、根格子の有限指数の計算を検算する。
 
 ## 有限な Fano 問題
 

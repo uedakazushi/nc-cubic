@@ -168,6 +168,38 @@ def growth():
     print("weighted minimum", min(samples), "block ratio", lower)
 
 
+def translations(number):
+    # The formula in K_0 for a plane, with s = 1-[O_X(-1)].
+    s = sp.Symbol("s")
+    normal = 1-(1-s)**3
+    assert sp.rem((3+2*s+s*s)*normal+3*(-3*s+s*s), s**4, s) == 0
+    assert number % 9 == 0 and number//3 == 107163
+    assert 2*(number-1) == 642976
+
+    # Keep the symbols d_i and u_D independent here so even the signs of the
+    # translation terms are tested before passing to the relation.
+    p = sp.zeros(4)
+    p[0, 1], p[1, 0] = -1, 1
+    v, w, d, u = (sp.eye(4)[:, i] for i in range(4))
+    j = sp.Matrix.hstack(w, -v-w+u, d, u)
+    assert j**3 == sp.eye(4) and j.T*p*j == p
+    assert j*(v+d) == w+d and j**2*(v+d) == -v-w+d+u
+    assert (sp.eye(4)+j+j**2)*(v+d) == u+3*d
+    def trans(x):
+        return sp.eye(4)-x*x.T*p
+    for x, ell in [(v, d), (w, d), (-v-w, u), (-v-w, d+u)]:
+        assert trans(x+ell)*trans(x).inv() == sp.eye(4)-ell*x.T*p
+    assert trans(-v-w) == trans(v)*trans(w)*trans(v).inv()
+    # Model the lattice in basis (d_1,...,d_{D-2},u_D). The change
+    # of the last column of the identity to (-1,...,-1,-D/3) has determinant -D/3.
+    for size in (9, 18, 27):
+        embedding = sp.eye(size-1)
+        embedding[:, -1] = sp.Matrix([-1]*(size-2)+[-size//3])
+        assert embedding.det() == -size//3
+        assert embedding*sp.ones(size-1, 1) == -size//3*sp.eye(size-1)[:, -1]
+    print("translation rank", 2*(number-1), "index", number//3)
+
+
 def main():
     degree = coeff(4, (3,))
     assert degree[0] == 321489
@@ -189,6 +221,7 @@ def main():
     print("local lengths 1, 2, 4, 16; triple section 81")
     actions()
     growth()
+    translations(degree[0])
 
 
 if __name__ == "__main__":
