@@ -1,8 +1,9 @@
-"""Integer checks for the rank and product estimates in torelli_lifting.tex.
+"""Integer and finite-field checks for torelli_lifting and torelli_separation.
 
 The first test builds actual monomial images (one nonzero row per
 nonzero column up to a common scalar). The second uses exact fractions.
-No deformation, openness or passage to the general point is simulated.
+The last tests check the flag argument on examples. No deformation,
+openness or passage to the general point is simulated.
 """
 from collections import Counter
 from fractions import Fraction
@@ -96,7 +97,65 @@ def estimates(n, d):
     return delta // c, r, min(margins)
 
 
+def flag_products(n, b, reverse):
+    """Test the greedy choice in a non-monomial triangular complete intersection."""
+    # Reduce x_i^(b+1) to x_(i-1)^b*x_i for i>0; x_0^(b+1)=0.
+    # Leading monomials are coprime. Use both orders of a Vandermonde basis.
+    p = 101
+    basis = [[pow(i+1, j, p) for j in range(n)] for i in range(n)]
+    if reverse:
+        basis.reverse()
+
+    def multiply(z, v):
+        w = Counter()
+        for alpha, c in z.items():
+            for i, a in enumerate(v):
+                beta = list(alpha)
+                beta[i] += 1
+                for j in range(i, 0, -1):
+                    if beta[j] > b:
+                        beta[j] -= b
+                        beta[j-1] += b
+                if beta[0] <= b:
+                    w[tuple(beta)] += c*a
+        return {a: c % p for a, c in w.items() if c % p}
+
+    z = {(0,)*n: 1}
+    for i in range(n):
+        for _ in range(b):
+            for v in basis[:i+1]:
+                w = multiply(z, v)
+                if w:
+                    z = w
+                    break
+            else:
+                raise AssertionError((n, b, i, z))
+    assert set(z) == {(b,)*n}
+
+
+def intermediate_degrees():
+    count = 0
+    for n in range(1, 9):
+        for b in range(1, 5):
+            if n*b <= 16:
+                flag_products(n, b, False)
+                flag_products(n, b, True)
+            for v in multisets(range(-3, 4), n):
+                a = [x for x in v for _ in range(b)]
+                small = large = 0
+                for c in range(1, n*b):
+                    small += a[c-1]
+                    large += a[-c]
+                    assert (large <= 0 <= small) == (v[0] == v[-1] == 0)
+                    count += 1
+                # At the very top the argument fails for e.g. (-1,1).
+                if n == 2 and v == (-1, 1):
+                    assert sum(a) == 0
+    print(f"Flag products and {count} intermediate-degree inequalities checked.")
+
+
 def main():
+    intermediate_degrees()
     for d in range(3, 7):
         for n in range(4, 7):
             cols, rank, corank = pure_power(n, d)
