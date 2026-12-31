@@ -1,6 +1,6 @@
 # Veronese 部分環からの完全交叉と超曲面の復元
 
-2026-12-31 / v158。[超曲面 Torelli 稿](../papers/cubic-torelli.tex)は他稿への依存を持たない。三次での圏同値の作用と退化への適用は[主稿 §30.18](../papers/sections/torelli_boundary.tex)。低い次数での無限小剛性と分離和の場合の同型の復元は[別の議論](veronese-recovery.md)。
+2026-12-31 / v159。[超曲面 Torelli 稿](../papers/cubic-torelli.tex)は他稿への依存を持たない。三次での圏同値の作用と退化への適用は[主稿 §30.18](../papers/sections/torelli_boundary.tex)。低い次数での無限小剛性と分離和の場合の同型の復元は[別の議論](veronese-recovery.md)。
 
 ## 到達範囲
 
@@ -11,6 +11,7 @@ $V$ を $N$ 次元、$d\ge3$、$s=d-1$、$b=d-2$、$Q\subset\operatorname{Sym}^s
 - $N\ge4$、$d\nmid N$ では三次曲面を除き、無限小 Hodge 変動の端で一つまたは二つの写像があれば足りる。任意の完全交叉で対応する図式の同型を持ち上げる。$d<N$ の場合は回転を指定しない Ku からも得る。
 - 最初の範囲で $N=md$ なら、滑らかな $d$ 次超曲面の射影同型類を、無限小 Hodge 変動から復元できる。$N>d$ なら回転を指定しない Ku からも復元できる。原始有理 Hodge 構造一点からは非常に一般の点で、偏極を保つ仮定なしに復元できる。
 - 上の開埋込みの範囲は三次が $m\ge4$、四次・五次が $m\ge2$、六次以上は $m\ge1$ の全て。さらに $d=m=3$ では[等号の分類](torelli-spectrum.md)で Fermat 点を含む開集合に一方があれば無限小変動から復元できる。非常に一般の点での原始有理 Hodge 構造と全点での成分からの復元も得る。これで [Lin–Zhang の問1.6](https://arxiv.org/abs/2611.05915v1) の全範囲を扱える。
+- [五次三様体と長さを制限した Hodge 写像](torelli-calabi-yau.md)は定理6.24と定理1.4。三次七様体と同様に、五次三様体も一方が Fermat 点を含む開集合に入れば無限小変動から復元できる。$N=d\ge5$ の全点で導来圏の同値とその族の作用も扱う。原始整 Hodge 写像は長さの上限ごとに一方の稠密開部分で決まる。
 - 三次での境界と符号型への適用は $N=3k\ge9$ で使う。成分の同値の標識付き変形への作用は射影同型で誘導される。関手そのものの幾何的表示や、二つの関手の同型は得ていない。
 
 ## 証明の監査
@@ -96,7 +97,7 @@ $V$ を $N$ 次元、$d\ge3$、$s=d-1$、$b=d-2$、$Q\subset\operatorname{Sym}^s
 
 ## 同値核の層と原始整格子
 
-[§14](../papers/sections/torelli_equivalence.tex) と [§15](../papers/sections/torelli_primitive.tex) の範囲は $3\le d<N$、$N\ge5$、$(d,N)\ne(3,6)$ である。圏の変形の接空間と超曲面の変形の接空間が一致し、負次数と一次の Hochschild コホモロジーが消える。三次七様体でも、§6 の定理6.23と Lin–Zhang の命題3.6から稠密開部分での対象の復元を使える。
+[§14](../papers/sections/torelli_equivalence.tex) と [§15](../papers/sections/torelli_primitive.tex) の範囲は $3\le d\le N$、$N\ge5$、$(d,N)\ne(3,6)$ である。圏の変形の接空間と超曲面の変形の接空間が一致し、負次数と一次の Hochschild コホモロジーが消える。三次七様体でも、§6 の定理6.23と Lin–Zhang の命題3.6から稠密開部分での対象の復元を使える。
 
 1. **射影同型。** 稠密開部分で対象が復元できるとする。Lin–Zhang に従い、成分の同値核を両方の方程式の空間に滑らかに射影する族に入れる。射影同型の空間を引き戻すと有限で、基底を支配する成分を持つ。一般点での各分枝の射影同型に対しても、同値核に対しても、同じ Kodaira–Spencer 写像を移す式が成り立つ。したがってそれぞれの $\mathrm{HH}^2$ 上の作用は一致し、忠実性から支配成分は一つで次数一である。正規性で延ばして降下させる。自己同型をもつ点でも同値の選択に応じた一つの射影同型が決まる。核の層のエタール性には、終域の射影同型による局所切断の調整と一次自己拡大の消滅を使う。
 2. **原始部分。** 対象の復元を使わず、両射影の滑らかさと原始部分の無限小変動で、一定の Tate 部分と原始部分を結ぶ二つの成分を消す。随伴の作用は原始部分で交叉形式に関して転置になる。位相的 $K$ 群で中間より高い項を順に整数係数で引く。射影同型まで得た場合は、その逆を合成し、§12 の加群の自己準同型の計算で符号だけが残る。偶数シフトも残り得るので、核そのものの分類とは異なる。
@@ -113,7 +114,7 @@ $V$ を $N$ 次元、$d\ge3$、$s=d-1$、$b=d-2$、$Q\subset\operatorname{Sym}^s
 
 ## 一次資料との照合
 
-- [Orlov](https://arxiv.org/abs/math/0503632v3) 命題1.11、補題2.4、定理2.5と3.10、[Ballard–Favero–Katzarkov](https://arxiv.org/abs/1310.2656v2) 系2.40、定理3.5、式 (3.5)、命題4.5と系4.6を参照。次数の変更での射複体と周期を確認した。[Favero–Kelly](https://arxiv.org/abs/1610.04918v3) 定理2.18の証明は逆 Serre 双加群の計算を含む。Perry 定理5.1・補題5.2は位相的 $K$ 群の加法性、積、Euler 形式。Pirozhkov 定理5.3が扱う回転付き復元の対象と、§17 の作用の決定を区別する。
+- [Orlov](https://arxiv.org/abs/math/0503632v3) 命題1.11、補題2.4、定理2.5・3.10・3.11、[Ballard–Favero–Katzarkov](https://arxiv.org/abs/1310.2656v2) 系2.40、定理3.5、式 (3.5)、命題4.5と系4.6を参照。次数の変更での射複体と周期を確認した。[Favero–Kelly](https://arxiv.org/abs/1610.04918v3) 定理2.18の証明は逆 Serre 双加群の計算を含む。Perry 定理5.1・補題5.2は位相的 $K$ 群の加法性、積、Euler 形式。Pirozhkov 定理5.3が扱う回転付き復元の対象と、§17 の作用の決定を区別する。
 
 - [Lin–Zhang](https://arxiv.org/abs/2611.05915v1) 補題2.1、定理2.2、式 (2.8)–(2.9) と命題2.4の証明は、射影済み核の自己拡大、障害と特性作用、滑らかな両射影の根拠である。三次の $3\nmid N$ には [Pirozhkov](https://arxiv.org/abs/2208.13604v1) 補題5.2と Lin–Rennemo–Zhang 命題3.10を合わせた。射影同型の族の有限性と不分岐性には Benoist 定理1.6・1.7を用いる。
 - [Addington–Thomas](https://arxiv.org/abs/1211.3758v3) §2.1・定理2.1、[Perry](https://arxiv.org/abs/2004.03163v3) 命題5.16の証明で、位相的 $K$ 群の先頭項と圏の成分の取り扱いを確認した。
@@ -121,7 +122,7 @@ $V$ を $N$ 次元、$d\ge3$、$s=d-1$、$b=d-2$、$Q\subset\operatorname{Sym}^s
 - [Lin–Rennemo–Zhang, arXiv:2408.08266v1](https://arxiv.org/abs/2408.08266v1) の命題3.10・3.11 は圏から $\gcd(N,d)$ の倍数次の Jacobian 環を取り出す。定理3.12 の $d\nmid N$ の圏論的 Torelli には四次の $N=4k+2$ の例外があり、Lin–Zhang 定理1.1 が残る場合を処理する。Lin–Zhang 定理1.2 は一般有理 Torelli、定理4.4 は一般の四次式での偶数次からの復元。§12 は勾配の仮定のない全ての系で、偶数次の指定同型を持ち上げる。Voisin 定理0.6 に記された Donagi の対象・例外と完全対の仮定も区別する。独立な同一の結果の有無は未確認。
 - [Lin–Zhang, arXiv:2611.05915v1](https://arxiv.org/abs/2611.05915v1) の命題3.6が圏からの部分環、命題3.8・3.10が変形との比較。定理1.3の一様有限性、注意1.5の D. Wu に帰される分離和、問1.6と付録 A.2 を参照。有限性それ自体は同値の作用を決めない。
 - [Voisin, arXiv:2004.09310v3](https://arxiv.org/abs/2004.09310v3) 定理0.5と式 (4)–(6) は Griffiths の留数と無限小変動。§1 の多項式構造と高次数での議論は、ここでの斉次完全交叉の復元と仮定が違う。
-- [Cattani–Deligne–Kaplan, Theorem 1.1](https://arxiv.org/abs/alg-geom/9402009v1) を重さ零の Hom の変動に適用。[Benoist, Theorem 1.7 と Lemma 2.2](https://arxiv.org/abs/1111.1582v2) は滑らかな三次の射影同型の延長と閉性に使用。
+- [Cattani–Deligne–Kaplan, Theorem 1.1](https://arxiv.org/abs/alg-geom/9402009v1) を重さ零の Hom の変動に適用。[Benoist, Theorem 1.7 と Lemma 2.2](https://arxiv.org/abs/1111.1582v2) は滑らかな超曲面の射影同型の延長と閉性に使用。
 - Andreotti–Frankel [原論文の書誌](https://doi.org/10.2307/1970034) と距離の二乗による Morse 指数の評価。[Serre, GAGA](https://doi.org/10.5802/aif.59) §12 定理1の $q=0$ を、射影的な被約空間の冪等元に使う。
 
 ## 二つの表示の比較

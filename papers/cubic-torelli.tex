@@ -8,7 +8,7 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v158}
+\date{2026年12月31日・研究稿 v159}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
@@ -30,16 +30,16 @@ $\mu_d$ による一次式の一斉スカラー倍を除いて一意に元の環
 $d\mid N$ のとき、上の範囲で滑らかな複素 $d$ 次超曲面は
 原始コホモロジーの無限小 Hodge 変動から射影同型を除いて復元できる。
 非常に一般のものは原始有理 Hodge 構造だけで決まる。
-特に $N=d\ge6$ の Calabi--Yau 超曲面を含む。
-三次七様体では、三元集合と六元集合の包含行列の特異値を用い、
-Fermat 点を含む開集合で無限小変動から復元する。
-これで $N=md$、$m\ge2$ では三次四様体を除き、
+三次七様体と五次三様体も、Fermat 点を含む開集合で無限小変動から復元する。
+前者では三元集合と六元集合の包含行列の特異値と等号の分類を用いる。
+これで $3\le d\le N$、$N\ge5$ では三次四様体を除き、
 非常に一般の点を原始有理 Hodge 構造から復元できる。
-さらに $3\le d<N$、$N\ge5$ では三次四様体を除き、
-全ての滑らかな点で回転を指定しない Kuznetsov 成分から復元する。
+偏極付き整同型は一方に Zariski 開条件を課せば射影同型の作用の符号倍である。
+同じ範囲の全ての滑らかな点で、回転を指定しない Kuznetsov 成分、
+Calabi--Yau の場合は導来圏から復元する。
 $d\nmid N$、$N\ge4$ では三次曲面を除き、
 無限小変動の端の一つまたは二つの写像から全ての滑らかな点で復元できる。
-Fano の場合、同値核の族に対して底変更と合成に両立する射影同型を構成する。
+Fano と Calabi--Yau の場合、同値核の族に対して底変更と合成に両立する射影同型を構成する。
 原始整コホモロジー上ではさらに符号が現れる。
 次数付き行列因子化の位相的 $K$ 群では、内部シフトを保つ同値の作用を
 射影同型、符号、内部シフトの冪により決定する。
@@ -85,24 +85,41 @@ $\GL(V)/\mu_d$ で割ったスタックから $B$ の Hilbert 関数を持つ
 
 \begin{theorem}[超曲面の復元]\label{ct:thm:torelli}
 $N\ge4$、$d\ge3$ とし、
-$(d,N)=(3,4),(3,6),(4,4),(5,5)$ を除く。
+$(d,N)=(3,4),(3,6),(4,4)$ を除く。
 $X,Y\subset\PP^{N-1}$ を滑らかな複素 $d$ 次超曲面とする。
 次の各条件の下で $X$ と $Y$ は射影同型である。
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item 原始中間コホモロジーの無限小 Hodge 変動が同型である。
-三次七様体の場合に限り、$X$ は Fermat 点を含むある固定した Zariski 開集合に
+三次七様体と五次三様体の場合に限り、$X$ は Fermat 点を含むある固定した Zariski 開集合に
 属すると仮定する。
 \item $X$ は非常に一般であり、$X,Y$ の原始中間コホモロジーが
 有理 Hodge 構造として同型である。
-\item $d<N$ であり、$\Ku(X)$ と $\Ku(Y)$ が dg Morita 同値である。
+\item $d\le N$ であり、$\Ku(X)$ と $\Ku(Y)$ が dg Morita 同値である。
+$d=N$ では $\Ku(X)=\operatorname{Perf}(X)$ とする。
 \end{enumerate}
 (i), (ii) の同型には偏極を保つ条件を課さない。
-(iii) の同値には回転を保つ条件を課さず、三次七様体でも $X,Y$ に
+(iii) の同値には回転を保つ条件を課さず、三次七様体や五次三様体でも $X,Y$ に
 一般性を仮定しない。
 \end{theorem}
 
+\begin{theorem}[原始部分の Hodge 写像]\label{ct:thm:hodge-maps}
+$N,d$ は定理\ref{ct:thm:torelli}と同じ範囲とする。
+$L_X=H^{N-2}_{\rm prim}(X,\ZZ)$ とし、$u^\dagger$ は偏極に関する随伴を表す。
+任意の $C>0$ に対して空でない Zariski 開集合があり、
+そこに属する $X$ と任意の滑らかな $Y$ に対して次が成り立つ。
+整 Hodge 写像 $u:L_X\to L_Y$ が
+\[
+                    0<\operatorname{tr}(u^\dagger u)\le C
+\]
+ならば、一意な射影同型 $g:X\to Y$ と整数 $a\ne0$ について
+$u=a g_*$ である。
+特に偏極付き整同型は $C=\rank L_X$ として $u=\pm g_*$ となる。
+非常に一般の $X$ では非零の有理 Hodge 写像は全て
+一意な射影同型の作用の非零有理数倍である。
+\end{theorem}
+
 \paragraph{同値の作用}
-$3\le d<N$、$N\ge5$ として三次四様体を除く。
+$3\le d\le N$、$N\ge5$ として三次四様体を除く。
 このとき、射影同型を復元できるという仮定なしに、
 成分の同値は偏極を保つ原始整 Hodge 同型を与える
 （定理\ref{ct:thm:primitive}）。
@@ -137,7 +154,7 @@ $N$ が偶数のとき一、奇数のとき二である。
 超曲面の定理で $N=md$ のときの $m$ の範囲は次の通りである。
 \[
 \begin{array}{c|ccc}
- d&3&4,5&\ge6\\ \hline
+ d&3&4&\ge5\\ \hline
  m\text{ の下限}&3&2&1
 \end{array}
 \]
@@ -145,8 +162,9 @@ $N$ が偶数のとき一、奇数のとき二である。
 超曲面の定理はこの範囲のほかに $N=5,9$ も含む。
 定理\ref{ct:thm:lift}の範囲では $B$ の多項式構造、すなわちこの型の $Q$ と
 $(S/(Q))^{(d)}\simeq B$ の組は変数変換を除いて一意である。
-九変数の三次では、定理\ref{ct:thm:nine}により一方の系を
-平方の系の近くに取れば同じ結論を得る。
+九変数の三次、五変数の五次では、
+定理\ref{ct:thm:nine}・\ref{ct:thm:five-variables}により
+一方の系を純冪の系を含む開集合に取れば同じ結論を得る。
 $d\mid N$ では Voisin \cite[Definition~1.2]{CTVoisin} の定義で
 零次の同型が単位元を保つように規格化した場合に当たる。
 
@@ -167,7 +185,14 @@ Voisin は十分大きい次数で一般 Torelli を、Lin--Zhang
 定理\ref{ct:thm:torelli}\textup{(ii)}は、
 同問で挙げられた四次六様体と三次七様体を含めて、
 \cite[Question~1.6]{CTLZ}の全ての場合に肯定的な答えを与える。
-$N=d\ge6$ の場合には、同値の比較を使わずに無限小変動からの復元を得る。
+$N=d\ge5$ の場合も同じ方法で扱える。
+五次三様体の一般 Torelli は Voisin
+\cite[Theorem~0.7 の後の解説と文献17]{CTVoisin}、
+五次三様体どうしの圏論的 Torelli は Ouchi \cite[Theorem~1.1]{CTOuchi}
+により既知である。ここでは、勾配と仮定しない四次完全交叉の指定同型を
+四乗の系の近くで持ち上げ、超曲面に対しては同値の作用も決める。
+任意の多様体との導来同値や、全点での偏極付き整 Hodge 同型からの復元という
+\cite[Problem~1.5]{CTOuchi}の問題について結論するものではない。
 
 $d\nmid N$ のとき、定理\ref{ct:thm:torelli}の (ii), (iii) は
 \cite[Theorem~1.2, Corollary~4.20]{CTLZ}で既に知られている。
@@ -287,6 +312,7 @@ $d$ が偶数で $d/2$ の倍数次までしか得られない場合には、
 \input{papers/sections/torelli_quartic_weights.tex}
 \input{papers/sections/torelli_higher_weights.tex}
 \input{papers/sections/torelli_spectrum.tex}
+\input{papers/sections/torelli_five_variables.tex}
 \input{papers/sections/torelli_short_products.tex}
 \input{papers/sections/torelli_cubic_support.tex}
 \input{papers/sections/torelli_filtered.tex}

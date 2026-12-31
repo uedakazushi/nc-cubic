@@ -3,7 +3,7 @@
 
 ここでは
 \begin{equation}\label{ct:eq:fano}
-           3\le d<N,\qquad N\ge5,\qquad (d,N)\ne(3,6)
+           3\le d\le N,\qquad N\ge5,\qquad (d,N)\ne(3,6)
 \end{equation}
 とする。滑らかな $d$ 次超曲面の方程式の空間を
 $D\subset\PP(S_d)$ とし、$X\to D$ を普遍族とする。
@@ -15,8 +15,9 @@ $D\subset\PP(S_d)$ とし、$X\to D$ を普遍族とする。
 と置く。定理\ref{ct:thm:torelli}\textup{(iii)} の結論が
 ある稠密開部分の任意の二点の間で成り立つという仮定を \textup{(G)} と書く。
 前節により、\eqref{ct:eq:fano}の下で \textup{(G)} は常に成立する。
-三次七様体でも、定理\ref{ct:thm:nine}と
-\cite[Proposition~3.6]{CTLZ}から直接この条件を得る。
+三次七様体と五次三様体でも、
+定理\ref{ct:thm:nine}・\ref{ct:thm:five-variables}と $\HH^2$ の積から
+直接この条件を得る。
 以下ではどの段階で一般点での復元が必要かを明示するために、
 \textup{(G)} を記したまま一つの同値の作用を取り出す。
 
@@ -64,6 +65,21 @@ $D$ 上の圏の Kodaira--Spencer 写像は全射である。
 射影自己同型群の $\HH^2$ 上の作用は忠実である。
 \end{lemma}
 \begin{proof}
+まず $d=N$ とする。$n=N-2\ge3$ であり、射影核は相対対角の構造層である。
+$K_X\simeq\OO_X$、$H^i(\OO_X)=0$ \ $(0<i<n)$ より
+\[
+   H^0(T_X)=H^0(\Omega_X^{n-1})=0,\qquad
+   H^0(\wedge^2 T_X)=H^0(\Omega_X^{n-2})=0 .
+\]
+ここで $X$ は一つのファイバーを表す。
+Hochschild--Kostant--Rosenberg 同型で
+$\HH^2(X)=H^1(T_X)$ となり、写像はこの成分への包含である。
+次数零・一次と負次数の主張も従う。Euler 列と法線束の列から
+$H^1(T_X)=(R_F)_d$ であり、従って方程式からの写像は全射となる。
+実際、$H^1(T_{\PP^{N-1}}|_X)=0$ は
+$H^1(\OO_X(1))=H^2(\OO_X)=0$ による。
+
+次に $d<N$ とする。
 $d\ge4$ なら \cite[Theorem~3.1, Lemma~3.4]{CTLZ}、
 $d\mid N$ なら \cite[Propositions~3.6, 3.8, 3.10]{CTLZ}を使う。
 消滅と次元は全ての場合で \cite[Proposition~3.10]{CTLRZ}からも直接分かる。
@@ -82,7 +98,7 @@ Euler 列と法線束の列から始域は $(R_F)_3$ であるから、次元か
 実際、方程式の微分を無限小線型変換で割り、
 相対例外列 $\OO,\ldots,\OO(N-d-1)$ の変異を合成すればよい。
 
-最後に射影自己同型を式 $F$ を保つ線型変換に持ち上げる。
+最後にいずれの場合も、射影自己同型を式 $F$ を保つ線型変換に持ち上げる。
 上の同型の自然性から、接空間への作用は $(R_F)_d$ への作用である。
 $e>d$ なので命題\ref{ct:prop:separated}で $c=d$ とすれば、
 これが恒等なら一次式での変換はスカラーである。
