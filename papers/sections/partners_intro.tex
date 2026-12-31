@@ -254,3 +254,70 @@ $F^*(T)=d^{f_r+o(1)},\ Z^*(T)=d^{z_r+o(1)}$ となる系列が存在する。
 第\ref{cp:sec:bounds}節で示す上界では、有限二次形式に対する指数和により
 位数を指定した等方元の数を評価する。超越階数二では
 判別群の位数 $p$ の元が全て等方的になる例が曲面数の指数を決める。
+
+\subsection{Hassett 因子上での有理的な選択}
+超越階数二十一では、個数に加えてモノドロミーを決める。
+$d>6,\ d\equiv0,2\bmod6$ とし、
+\[
+       d=2\cdot 3^a m,\qquad 3\nmid m,\qquad w=\omega(m)
+\]
+と書く。$\mathcal C_d$ を判別式 $d$ の Hassett 因子とする。
+標識を忘れた超越周期の空間 $\mathcal B_d$ と判別形式を標識した被覆
+$\mathcal V_d\to\mathcal B_d$ を第\ref{cp:sec:divisors}節で定める。
+
+\begin{maintheorem}[パートナーの置換]\label{cp:thm:monodromy}
+$\mathcal V_d\to\mathcal B_d$ は群 $G_d$ の Galois 被覆であり、
+$\mathcal C_d$ は $\mathcal V_d/J_d$ と双有理である。
+$\mathcal C_d\dashrightarrow\mathcal B_d$ の非常に一般のファイバーは
+一つの Fourier--Mukai 同値類であり、モノドロミーは $G_d$ の
+$G_d/J_d$ への置換表現の像である。
+$E_i=(\ZZ/2)^i$ とし、$D_8$ を正方形の対称群とすると
+\[
+ \begin{array}{c|c|c|c}
+          &G_d&J_d&N(T)\\ \hline
+ a=0 &E_{w-1}&1&2^{w-1}\\
+ a=1 &E_w&C_2&2^{w-1}\\
+ a=2,\ m\equiv1\bmod3 &E_{w+1}&C_2&2^w\\
+ a=2,\ m\equiv2\bmod3 &D_8\times E_{w-1}&C_2&2^{w+1}\\
+ a\ge3 &\mathfrak S_3\times E_w&C_2&3\cdot 2^w
+ \end{array}
+\]
+である。$C_2$ は位数二の部分群を表し、最後の二行では第一因子の
+対角線に関する鏡映、互換でそれぞれ生成される。
+個数の列は超越階数二十一の全ての $X\in\mathcal C_d$ に適用できる。
+\end{maintheorem}
+
+非常に一般の点での最後の列は Fan--Lai \cite[Theorem~1.1]{CPFL} の公式である。
+同論文で由来が問われた因子三は、同時に置換される三点集合の被覆として現れる。
+例えば $d=54$ の三つのパートナーから出発点以外の一つを
+有理的に選ぶことはできない。
+
+同じ超越格子を核に持つ K3 曲面については偏極の次数を $D$、捩れの位数を
+$b$ とし、$d=Db^2$ とする。以下では $D$ に
+\begin{equation}\label{cp:eq:admissible}
+       D=2\cdot 3^\eta\prod_{p\equiv1\bmod3}p^{c_p},
+       \qquad \eta=0,1,\qquad c_p\ge0
+\end{equation}
+を課す。次数二と六も含める。
+Brakkee \cite[\S\S 2, 4]{CPBr} のモジュライでは
+原始偏極と原始コホモロジーから $\Q/\ZZ$ への位数 $b$ の準同型を指定する。
+準同型の核が $T_d$ と等長な成分 $\mathcal M$ を取る。
+Picard 数一では準同型は Brauer 類そのものである。
+
+\begin{maintheorem}[捩れ K3 曲面への被覆]\label{cp:thm:degree}
+このような成分は式\eqref{cp:eq:admissible}のとき、かつそのときに限り存在する。
+全ての $b$ と全ての該当成分に対し、
+$\mathcal M$ は $\mathcal B_d$ 上で同じ商 $\mathcal V_d/K_d$ と双有理である。
+$K_d$ は $G_d$ の正規巡回部分群であり、Brakkee の標識を忘れる被覆の次数は
+\begin{equation}\label{cp:eq:coverdegree}
+        |K_d|=
+        2^{\mathbf{1}_{v_2(d)=3,\ d\ne8}}
+        3^{\mathbf{1}_{a\ge3,\ a\text{ 奇数}}}.
+\end{equation}
+次数六は $d=216$ で達成される。
+\end{maintheorem}
+
+ここでの次数は $\mathcal V_d\dashrightarrow\mathcal M$ に対するものである。
+$\mathcal V_d\dashrightarrow\mathcal C_d$ の次数は一または二である。
+第\ref{cp:sec:cover}節では成分数と二種類の表示数を決め、
+四様体と捩れ K3 曲面の一方から他方を有理的に選べる条件を与える。

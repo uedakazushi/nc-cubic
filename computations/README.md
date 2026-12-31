@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v171。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v172。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 線型空間を指定した完全交叉
 
@@ -295,6 +295,8 @@ python3 computations/verify_diagonal_low.py --all-sectors
 `python3 computations/verify_cubic_flags.py` は SymPy で整数を素因数分解し、[主定理 G の積公式](../papers/sections/partners_flag_products.tex) と [定理11.1](../papers/sections/partners_flags.tex) の等方元を二回選ぶ方法を比べる。後者は素数ごとに分けず、判別群全体で上格子、二本の半直線の交換、Hodge 等長群による軌道を直接計算する。
 
 `python3 computations/verify_cubic_bounds.py` は [主定理 H の証明](../papers/sections/partners_bounds.tex) の検算。標準 Python で二進の二種類の偶平面と巡回群を含む有限二次形式の値を直接列挙し、位数を制限して補題13.3の上界と比較する。下界の系列では階数二の部分格子の Gauss 簡約、有限体上の平方和、階数二十一の合同式を確認する。
+
+`python3 computations/verify_cubic_divisors.py` は [Hassett 因子](../papers/sections/partners_divisors.tex)・[捩れ K3 曲面の成分](../papers/sections/partners_cover.tex) の検算。標準 Python で判別群の生成元の像から等長群を列挙し、三点の置換、二つの安定群、核から得られる各位数の表示数と標識を忘れる次数を計算する。
 
 ## 三乗根交換型の可換実現
 

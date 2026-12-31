@@ -1,0 +1,154 @@
+% !TEX root = ../cubic-partners.tex
+\section{Hassett 因子とパートナーのモノドロミー}\label{cp:sec:divisors}
+
+この節と次節では $r=21$ とする。$d>6,\ d\equiv0,2\bmod6$ に対し
+$\mathcal C_d$ を Hassett 因子とする。
+$\mathcal C_d$ の非常に一般の四様体の超越格子から Hodge 構造を忘れ、
+$T_d$ と書く。$d$ はこの格子の判別式の絶対値である。
+本節では四様体を変えながら、同時にその Fourier--Mukai パートナーも動かす。
+
+\subsection{三の部分と標識を忘れる写像}
+判別形式は次のようになる \cite[\S 3.2]{CPBr}。
+\begin{equation}\label{cp:eq:one}
+ \begin{array}{c|c|c|c}
+     & H & L & q_{T_d}\\ \hline
+  3\nmid d &0&\langle3d\rangle & \langle 3/d\rangle\\
+  3\mid d & |H|=3 &\langle d/3\rangle &(-q_P)\oplus\langle 3/d\rangle
+ \end{array}
+\end{equation}
+右端の $\langle 3/d\rangle$ はこの値を取る生成元を持ち、位数は
+$d/\gcd(3,d)$ である。実際、式\eqref{cp:eq:qH}で $L$ の階数が一だから、
+$H=0$ なら $q_P\oplus q_{T_d}$ は巡回群上にあり $3\nmid d$ が必要で、
+$A_L$ の位数 $d$ の部分の生成元には所要の平方を持つものがある。
+$H\ne0$ なら $-q_P$ が $q_{T_d}$ の直和因子として分離される。
+いずれも $L$ は短根を持たず、長根についても補題\ref{cp:lem:long}の
+障害はない。判別群の長さは高々二だから、格子は符号と判別形式で決まり、
+$O(T_d)\to O(q_{T_d})$ は全射である \cite[Theorem~1.14.2]{CPNik}。
+また $T_d$ は $U^{\oplus2}$ を含む。実際、同じ判別形式で
+負定値階数十七の格子が存在し、これと二つの双曲平面の直和を使える。
+
+$D(T_d)$ を周期領域、$\widetilde O(T_d)$ を判別群に自明に作用する部分群とし、
+\[
+  \mathcal B_d=O(T_d)\backslash D(T_d),\qquad
+  \mathcal V_d=\widetilde O(T_d)\backslash D(T_d),\qquad
+  G_d=O(q_{T_d})/\{\pm I\}
+\]
+と置く。両成分を使っている。$\widetilde O(T_d)$ には平方二の元の鏡映があるので、
+$\mathcal V_d$ は連結である。算術商にはその標準的な代数多様体の構造を入れる。
+$\mathcal V_d\to\mathcal B_d$ は群 $G_d$ の Galois 被覆である。
+ここで以下、被覆とその次数、モノドロミーは函数体で、
+または適当な稠密開集合に制限して考える。
+実際、周期領域に自明に作用するのはスカラーだけで、
+$A_{T_d}$ は二で消えない。さらに、階数が奇数であることから
+余分な有理代数類を持たないどの周期についても
+\begin{equation}\label{cp:eq:odd}
+                    O_{\Hdg}(T_{d,\Q})=\{\pm I\}
+\end{equation}
+である。正二平面を保つ有理等長写像は実固有値 $1$ または $-1$ を持つ。
+対応する固有空間は有理的であり、正二平面に直交するかそれを含む。
+前者ではこの空間自体が、後者ではその直交補が有理代数類からなるためである。
+
+$3\mid d$ のとき $s$ を式\eqref{cp:eq:one}の $-q_P$ だけに
+$-I$ で作用する元の $G_d$ における像とする。
+\[
+        J_d=\begin{cases}1&3\nmid d,\\ \langle s\rangle &3\mid d.\end{cases}
+\]
+後者の位数は二である。
+
+\begin{proposition}\label{cp:prop:quotient}
+$\mathcal C_d$ は $\mathcal V_d/J_d$ と双有理である。
+$\mathcal C_d\dashrightarrow\mathcal B_d$ の非常に一般のファイバーは
+一つの四様体とその Fourier--Mukai パートナー全体からなり、
+モノドロミーは $G_d$ の $G_d/J_d$ への作用の像である。
+同じ個数の公式 $N(T)=|G_d|/|J_d|$ が階数二十一の全ての $T=T(X)$ で成り立つ。
+\end{proposition}
+\begin{proof}
+$T_d$ から $F$ への一つの原始埋込みを用いる。
+埋込みの像を保ち $A_F$ に自明に作用する群から $O(q_{T_d})$ への像を求める。
+$P$ は点ごとに固定し、$L$ で使えるのは二つの符号である。
+$3\nmid d$ なら $A_P$ で恒等であるため $L$ でも恒等である。
+$3\mid d$ なら $H$ を保つため $-q_P$ では恒等であり、残りの
+$\langle 3/d\rangle$ では $L$ の二つの符号が使える。
+従って射影化するとちょうど $J_d$ を得る。
+
+全ての埋込みは $O(T_d)$ と $\widetilde O(F)$ の作用を除き一意である。
+第一の場合には $A_P$ からの写像を $L$ の符号で合わせ、残りは
+$O(T_d)$ による変更で合わせられる。第二の場合は $-q_P$ 上の指定と
+その直交補から $q_L$ への写像を合わせればよい。
+従って周期写像による $\mathcal C_d$ の表示
+\cite[\S 4.1]{CPBr} は上の商を与える。
+別の見方をすれば、余分な有理代数類のない周期では
+$T_d$ の像は周期から復元されるので、上記の安定群による商から
+$\mathcal C_d$ への優勢な周期対応は一般に一対一である。
+主定理\ref{cp:thm:derived}からファイバーの記述が従う。
+式\eqref{cp:eq:odd}と命題\ref{cp:prop:count}により、
+階数二十一の全ての周期で同じ数え方ができる。
+\end{proof}
+
+\subsection{判別群の直交群と三点の被覆}
+\begin{proof}[主定理\ref{cp:thm:monodromy}の証明]
+位数が偶数 $M$ で生成元の平方が $1/M$ の判別形式の等長群は
+\[
+       \{u\bmod M:u^2\equiv1\bmod 2M\}\simeq(\ZZ/2)^{\omega(M/2)}
+\]
+である。奇素数では各符号が可能で、二の部分は $4\mid M$ のときにだけ
+二通りある。生成元の平方の分子を $2M$ と互いに素な元に換えても同じである。
+よって三以外の部分の群は $(\ZZ/2)^w$ となる。
+
+$a=0$ ならこれを $\pm I$ で割り、$a=1$ なら三の部分の符号を
+全体の符号変更で消せばよい。
+$a\ge2$ とし、$e=a-1$ と置く。$A_{T_d,3}$ では $q_{T_d}/2$ が
+\begin{equation}\label{cp:eq:one3}
+       Q(u,v)=-u^2/3+m v^2/3^e,\qquad
+                   (u,v)\in\ZZ/3\oplus\ZZ/3^e
+\end{equation}
+となる。$a=2$ なら $m\equiv1\bmod3$ のとき、
+二本の基底軸のそれぞれを符号を除いて保ち、群は $(\ZZ/2)^2$ である。
+$m\equiv2\bmod3$ ならさらに交換ができ、群は正方形の対称群 $D_8$ である。
+これは二変数の有限体上の式で、第一基底元と同じ値を持つ元を調べれば従う。
+後者では $w\ge1$ なので三以外の一つの符号を全体の符号変更で消せる。
+この表示で $s$ は第一座標の符号変更であり、正方形の対角線に関する鏡映である。
+
+$a\ge3$ では全ての等長写像は
+\[
+     (u,v)\longmapsto(\lambda u+\mu v,\,3^{e-1}\nu u+\rho v)
+\]
+と書け、条件は
+\[
+ \lambda^2=1,\quad m\rho\nu=\lambda\mu\quad\text{in }\mathbb F_3,
+ \qquad
+ m\rho^2\equiv m+3^{e-1}\mu^2\bmod3^e
+\]
+である。従って $\lambda,\rho\bmod3$ の二つの符号と
+$\mu\in\mathbb F_3$ を決めれば一意に定まる。
+二つの符号への準同型の核は位数三であり、
+第一座標だけの符号変更はその上に反転で作用する。
+$-I$ は中心にあるので局所群は $\mathfrak S_3\times\ZZ/2$ となり、
+第二因子を全体の符号変更で消せる。
+以上と命題\ref{cp:prop:quotient}により表の全ての行が従う。
+\end{proof}
+
+特に $27\mid d$ なら、一般のファイバーの三点ずつの分割があり、
+一つの三点集合でのモノドロミーは $\mathfrak S_3$ である。
+実際、$\mathcal V_d/\mathfrak S_3\to\mathcal B_d$ の各点の上で
+$\mathcal V_d/J_d$ の三点を取ればよい。
+三点は式\eqref{cp:eq:one3}で $u=1,\ v=0,\pm3^{e-1}$ とした
+三つの元が生成する位数三の部分群で区別される。
+これらが $P$ と貼り合わせる部分群の候補であり、
+局所群の位数三の正規部分群が巡回的に移す。
+従って他の素点による標識をそろえると、これらの三点の置換は
+全ての三点集合で同時に起きる。
+
+\begin{corollary}\label{cp:cor:selfmaps}
+$\mathcal C_d$ の有理自己写像で、非常に一般の四様体をそのパートナーに
+送るものは全て双有理である。その群は
+$N_{G_d}(J_d)/J_d$ であり、$a\ge3$ では $(\ZZ/2)^w$ である。
+特にこの場合、一つの三点集合内の他の点を有理的に選べない。
+\end{corollary}
+\begin{proof}
+そのような自己写像は優勢である。実際、そうでなければ非常に一般の点を通る
+ファイバーの次元が正となり、可算個の真の閉集合の外に同じ圏を与える四様体が
+無限にあって、命題\ref{cp:prop:quotient}に反する。
+従って $\mathcal B_d$ 上の自己写像であり、有限次拡大の自己準同型を与える。
+これは自己同型であり、Galois 対応と表から結論を得る。
+\end{proof}

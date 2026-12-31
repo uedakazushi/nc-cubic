@@ -1,0 +1,223 @@
+% !TEX root = ../cubic-partners.tex
+\section{次数と捩れを指定したモジュライ成分}\label{cp:sec:cover}
+
+\subsection{位数ごとの二つの個数}
+$d=Db^2$ とする。ここでは $D$ に式\eqref{cp:eq:admissible}を
+まだ課さない。$D$ が偶数のとき $J=\langle D\rangle$ とし、
+\[
+  \mathcal E_{D,b}=\{(x,\gamma): x\in I_b(A_{T_d}),\
+       \gamma:(A_J,-q_J)\xrightarrow{\sim}(A_x,q_{T_x})\}
+\]
+と置く。$A_x$ と $T_x$ は第\ref{cp:sec:flags}節の記号である。
+$D$ が奇数なら空集合とする。
+
+\begin{theorem}\label{cp:thm:oneK3}
+$T=T(X)$ が超越階数二十一で判別式の絶対値が $d$ とする。
+$F_b(T)>0$ であるための必要十分条件は $D=d/b^2$ が整数で
+式\eqref{cp:eq:admissible}を満たすことである。そのとき
+\[
+   \kappa=1+\mathbf{1}_{a>0,\ a\text{ 偶数}},\qquad h_D=2^{\omega(D/2)}
+\]
+として
+\begin{equation}\label{cp:eq:onecounts}
+ F_b(T)=\frac{(1+\mathbf{1}_{d=8})\kappa\varphi(b)h_D}{2},
+ \qquad Z_b(T)=\kappa\max(1,h_D/2)
+\end{equation}
+である。各曲面の Néron--Severi 格子は $\langle D\rangle$ である。
+\end{theorem}
+\begin{proof}
+正錐の成分は $J$ の正の生成元を豊富とすることで指定できる。
+従って定理\ref{cp:thm:flags}と同様の貼り合わせと式\eqref{cp:eq:odd}により
+\[
+                    F_b(T)=|\mathcal E_{D,b}/\{\pm I\}|
+\]
+である。逆に $b^2\nmid d$ の場合は第\ref{cp:sec:bounds}節により表示はない。
+よって $D$ は正の偶数としてよい。
+
+\textbf{三以外の素数}\enspace
+式\eqref{cp:eq:one}から判別群は局所的に巡回である。
+従って $x$ の生成する部分群は一意で、$b^2\mid d$ と $2\mid D$ から
+この部分群は等方的である。
+その直交補をこの部分群で割ると、$A_x$ はこの素点で
+分母を $d$ から $D$ に換えた $3/D$ の形式を持つ。
+実際、生成元を $b$ 倍した元の像を取ればよい。
+これは局所的な同一視であり、素数と互いに素な平方倍は無視している。
+よって $p\ne2,3$ で $p\mid D$ のときは $-3$ が法 $p$ で平方となること、
+すなわち $p\equiv1\bmod3$ が必要十分である。
+二進では $-3$ が法四で平方、法八で非平方なので $v_2(D)=1$ が必要十分である。
+
+\textbf{三の部分}\enspace
+$a=0$ なら条件はない。
+$a=1$ なら $-q_P$ が残り、上の素数条件の下で
+$D/3\equiv2\bmod3$ となるので $-q_J$ の三の部分と等長である。
+$a\ge2$ のとき、式\eqref{cp:eq:one3}を使い
+$j=v_3(b),\ t=a-2j$ とする。$x$ の三の部分を
+\[
+             (u,3^{a-1-j}v),\qquad v\bmod3^j
+\]
+と書く。$t\ge1$ なら等方条件から $u=0$ となり、
+$A_{x,3}$ には位数三と $3^{t-1}$ の二つの巡回直和因子が残る。
+従って $t=1$ に限られ、$x$ が生成する部分群は一意である。
+このとき残るのは $-q_P$ であり、$a=1$ の場合と同じである。
+$t=0$ なら $u^2\equiv m v^2\bmod3$ が条件で、位数から $v$ は単元である。
+三以外の素数条件により $m\equiv1\bmod3$ なので、
+生成する部分群が $u\equiv v,-v\bmod3$ に対応して二つある。
+いずれも $A_{x,3}$ は自明である。
+
+以上で式\eqref{cp:eq:admissible}が必要十分であり、
+使える部分群は $\kappa$ 個、各々の生成元は $\varphi(b)$ 個、
+$\gamma$ は $h_D$ 通りと分かった。
+$-I$ が $(x,\gamma)$ を固定する条件は $b\mid2$ かつ $D=2$ であり、
+$d>6$ より $d=8$ のときに限る。これで第一式を得る。
+曲面を数えるには $x$ の代わりに部分群を使えばよい。
+実際、曲面の間の同型は有理超越部分での Hodge 等長写像を誘導し、
+式\eqref{cp:eq:odd}により核を保つ。
+この場合の $-I$ の作用は $D=2$ のときだけ自明だから第二式も従う。
+\end{proof}
+
+式\eqref{cp:eq:admissible}による存在の方向は
+Huybrechts \cite[\S 2.6]{CPHuy} と
+Brakkee \cite[Theorem~3.5, Corollary~3.6]{CPBr} に対応する。
+ここではどの表示から出発してもこの次数条件が必要であることを確認し、
+同じ核を持つ Brauer 類と同じ超越格子を持つ曲面を区別して数えた。
+
+\subsection{標識を忘れる被覆の次数}
+以下では式\eqref{cp:eq:admissible}を仮定する。
+$L_D=K\oplus\langle-D\rangle$ を次数 $D$ の偏極の直交補とする。
+$K$ は第\ref{cp:sec:bounds}節の偶単模格子である。
+主定理\ref{cp:thm:degree}で考えるのは
+Brakkee \cite[\S 2, Lemma~4.1, Corollary~4.3]{CPBr} の
+\[
+       \widetilde{\mathcal M}\longrightarrow\mathcal M
+\]
+である。右辺では $(S,H,\alpha)$ の $H$ が次数 $D$ の原始偏極で、
+$\alpha$ は $H^\perp$ 上の位数 $b$ の準同型を表す。
+左辺ではさらに $\ker\alpha$ の判別形式の標識を指定する。
+この被覆の次数には同論文で $|G_d|$ という上界が与えられている。
+
+\begin{lemma}\label{cp:lem:moduliorbits}
+該当するモジュライの成分は $O(q_{T_d})$ の
+$\mathcal E_{D,b}$ 上の軌道に対応する。
+$(x,\gamma)$ の安定群の $G_d$ での像を $K(x,\gamma)$ とすると、
+その成分への被覆は
+$\mathcal V_d\dashrightarrow\mathcal V_d/K(x,\gamma)$ と双有理に同じである。
+\end{lemma}
+\begin{proof}
+$\alpha:L_D\to\Q/\ZZ$ と核の $T_d$ からの等長写像を選ぶと、
+上格子 $L_D$、$1/b$ に移る剰余類、偏極格子との貼り合わせにより
+$(x,\gamma)$ が得られる。$O(L_D)$ のうち偏極を固定して
+K3 格子全体に延びる群は $\widetilde O(L_D)$ である。
+逆に $(x,\gamma)$ から貼り合わせると K3 格子と次数 $D$ の原始元を得る。
+K3 格子でこの原始元の軌道は一つなので、$\widetilde O(L_D)$ を除いて
+元のデータに戻る。さらに核の同一視を忘れる操作が $O(T_d)$、
+従って $O(q_{T_d})$ で割ることに対応する。
+
+固定した $\alpha$ の $\widetilde O(L_D)$ での安定群を核に制限した像は、
+ちょうど $(x,\gamma)$ の $O(T_d)$ での安定群である。
+実際、$x$ を固定することは上格子に延びて準同型を保つことを意味し、
+$\gamma$ を固定することは判別群 $A_x$ で恒等となることを意味する。
+この群は $\widetilde O(T_d)$ を含む。
+従って周期領域の二成分の交換も可能である。
+偏極の周期像への制限は商の稠密開集合を取る操作なので、
+Brakkee の周期表示から主張が従う。
+\end{proof}
+
+\begin{proof}[主定理\ref{cp:thm:degree}の証明]
+存在条件は直前の補題と定理\ref{cp:thm:oneK3}による。
+安定群は、$x$ を保ち $A_x$ 上で恒等となる局所群の積である。
+これを射影化する前に求める。
+
+三以外の奇素数 $p\mid d$ では、二つの符号のうち負の方は
+$x$ か $A_x$ のいずれかで非自明に作用する。
+二進では $v_2(D)=1$ より $A_{x,2}$ に自明に作用する。
+負の符号が判別群で非自明かつ $x$ を保つのは $v_2(b)=1$、
+すなわち $v_2(d)=3$ のときに限る。
+
+三進では $a=0,1$ のとき安定群は自明である。
+$a=2$ では $m\equiv1\bmod3$ となり、
+$x$ の三の部分の二座標はともに非零なので安定群はやはり自明である。
+$a\ge3$ とし、前節の $\lambda,\mu,\nu,\rho$ を使う。
+$a=2j$ なら $j\ge2$ で $x$ の三の部分は
+$(u,3^{j-1}v)$、$u,v$ は単元である。
+これを保つなら $\lambda=1,\ \rho\equiv1\bmod3$、
+従って $\rho\equiv1\bmod3^{2j-2}$ である。
+第二座標を法 $3^{2j-1}$ で見ると $\nu=0$ となるから、恒等しかない。
+$a=2j+1$ なら $x$ の三の部分は $(0,3^j v)$、$v$ は単元である。
+これを保つには $\rho\equiv1\bmod3$ が必要十分であり、
+$A_{x,3}$ での作用が自明となる条件は $\lambda=1$ である。
+従ってこのときは $\mathfrak S_3$ の中の位数三の正規部分群が残る。
+
+これらの安定群は $d$ だけで決まり、直積は正規巡回部分群である。
+射影化の際に全体の $-I$ が安定群に入るのは $d=8$ の場合だけである。
+このとき位数が二から一になる。
+以上から $K(x,\gamma)=K_d$ は $d$ だけで決まり、
+式\eqref{cp:eq:coverdegree}が従う。
+\end{proof}
+
+\begin{corollary}\label{cp:cor:components}
+固定した $D,b$ で $\ker\alpha$ が $T_d$ と等長な成分の個数は
+\[
+                    \frac{|K_d|}{|G_d|} F_b(T)
+\]
+である。従って各成分は $\mathcal B_d$ 上で他の全ての該当成分と双有理であり、
+次数と位数を変えても同じことがいえる。
+\end{corollary}
+\begin{proof}
+$\mathcal E_{D,b}/\{\pm I\}$ は要素数が $F_b(T)$ で、
+各軌道は $G_d/K_d$ と同型である。主定理\ref{cp:thm:degree}と
+補題\ref{cp:lem:moduliorbits}を使えばよい。
+\end{proof}
+
+\subsection{有理写像で同値な対象を選ぶ条件}
+\begin{theorem}\label{cp:thm:maps}
+該当する成分 $\mathcal M$ を一つ固定する。
+非常に一般の点で $\Ku(X)\simeq D^b(S,\alpha)$ となるように送る有理写像の
+存在条件は次の通りである。
+\[
+\begin{array}{c|l}
+ \mathcal C_d\dashrightarrow\mathcal M & 3\nmid d\ \text{または}\ d=24\\
+ \mathcal M\dashrightarrow\mathcal C_d & |K_d|=1\ \text{または}\ d=24
+\end{array}
+\]
+より一般に、$\mathcal B_d$ 上のファイバー積で底を支配する既約成分は
+全て $\mathcal V_d/(J_d\cap K_d)$ と双有理である。
+その個数は $[G_d:J_d K_d]$ で、
+$\mathcal C_d,\mathcal M$ への次数はそれぞれ
+$[J_d:J_d\cap K_d],[K_d:J_d\cap K_d]$ である。
+\end{theorem}
+\begin{proof}
+非常に一般の点の像はやはり超越階数二十一である。
+圏が同値なら像で超越 Hodge 格子が同じであり、逆も主定理\ref{cp:thm:derived}により従う。
+このような有理写像は優勢である。実際、そうでなければ非常に一般の点を通る
+ファイバーが正次元であり、除いた可算個の真の閉集合の外に
+同じ圏を与える点が無限にある。これは命題\ref{cp:prop:quotient}または
+定理\ref{cp:thm:oneK3}に反する。
+従って求める有理写像はちょうど $\mathcal B_d$ 上の有理写像である。
+底の点に余分な有理代数類がないところでは、ファイバー積が上の同値の条件を表す。
+
+$K_d$ は正規部分群だから、$G_d/J_d\times G_d/K_d$ の
+対角作用での軌道は $G_d/(J_d\cap K_d)$ と同型で、
+軌道の個数は $[G_d:J_d K_d]$ である。
+よって Galois 対応により後半の記述が従う。
+有理写像の存在には、始域への次数が一となることが必要十分である。
+
+残るのは $3\mid d$ の場合に $s\in K_d$ となる条件である。
+$a$ が正の偶数なら $x$ の三の部分が二つの非零座標を持つため、
+第一座標の符号だけ変えると $x$ とも $-x$ とも異なる。
+$a$ が奇数なら、第一座標の符号変更は $x$ を保ち、$A_{x,3}$ を符号反転する。
+従って射影化した安定群に入るには、これが $(x,\gamma)$ に対し
+全体の $-I$ と同じ作用を持つ必要がある。
+これは $b\mid2$ かつ $D=6$ のときに限る。
+$d>6$ より $d=24$ であり、このとき実際に $J_d=K_d$ である。
+\end{proof}
+
+例えば $d=54$ では $D=6,\ b=3$ であり、該当成分は一つである。
+$\mathcal B_d$ の上の三点からなる四様体の被覆と、
+二点からなる捩れ K3 曲面の被覆のファイバー積が
+$\mathfrak S_3$ を群とする Galois 閉包である。
+どちらからも他方の一点を有理的に選べない。
+$d=216$ では $D=6,\ b=6$ であり、該当成分は同じく一つで、
+ファイバー積から $\mathcal M$ への次数は六である。
+Brakkee \cite[Remark~4.5]{CPBr} が複数の成分を指摘した
+$d=686,\ D=14,\ b=7$ では該当成分は六つあり、
+いずれからも四様体への双有理写像を得る。
