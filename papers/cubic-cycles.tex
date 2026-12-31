@@ -1,0 +1,134 @@
+% !TEX root = cubic-cycles.tex
+\input{papers/common/preamble.tex}
+\SetPaper{cycles}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\GG}{\operatorname{Griff}}
+\newcommand{\AJ}{\operatorname{AJ}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\alt}{\operatorname{Alt}}
+\title{完全交叉上の線型空間の差の外積と\\二次の無限小不変量}
+\author{}
+\date{2026年12月31日・研究稿 v149}
+\hypersetup{pdftitle={完全交叉上の線型空間の差の外積と二次の無限小不変量}}
+\begin{document}
+\maketitle
+\begin{abstract}
+非常に一般の三次七様体または完全交叉 Calabi--Yau 三様体について、
+中間次元の一つ下の線型空間の差を二つ取り、その外積の間の関係を調べる。
+有理同値を法とすると、関係は置換群の不変直線に限られる。
+対称な外積については代数的同値を法としても同じ上界を得る。
+超曲面の場合には不変直線がちょうど核となる。
+三次七様体では、二乗上の Griffiths 群の Abel--Jacobi 核の中に、
+これらの外積で生成される次元 $51677427815$ の部分空間を得る。
+証明では Voisin の無限小不変量を使う。
+入射対応の微分の余階数が二となる点で、四つの因子を交代化した
+多項式を使って評価する。
+\end{abstract}
+
+\section{何を関係と数えるか}
+
+複素数体上で考え、Chow 群と Griffiths 群は有理係数で取る。
+$k=2,4$ とし、$X$ を $\PP(V)=\PP^{2k+s-1}$ における
+多重次数 $(d_1,\ldots,d_s)$ の滑らかな完全交叉とする。
+本稿では次の六つの型を考える。
+$\dim X=2k-1$ であり、一般の $X$ の中の $(k-1)$ 次元射影空間は
+相異なる $D$ 個の互いに交わらない線型空間 $P_1,\ldots,P_D$ である。
+\begin{equation}\label{cy:eq:types}
+ \begin{array}{c|c|r|r}
+   k&(d_1,\ldots,d_s)& D& D(D-1)/2-1\\ \hline
+   2&(5)&2875&4131374\\
+   2&(2,4)&1280&818559\\
+   2&(3,3)&1053&553877\\
+   2&(2,2,3)&720&258839\\
+   2&(2,2,2,2)&512&130815\\
+   4&(3)&321489&51677427815
+ \end{array}
+\end{equation}
+個数は $\Gr(k,V)$ 上の普遍部分束の双対の $d_i$ 次対称冪の
+最高 Chern 類の積である。係数を動かしたときの置換群は
+全対称群 $\mathfrak S_D$ である \cite[主定理 A, C]{CYFano}。
+
+$h$ を超平面類、$d=\prod_i d_i$ と置く。
+弱 Lefschetz と双対性によって
+\[
+                    z_i=[P_i]-\frac1d h^k\in\CH^k(X)_{\mathrm{hom}} .
+\]
+また $\sum_i z_i=0$ である。実際、係数の各射影空間の積の上で
+全ての完全交叉とその上の一点を取る入射対応は
+$\PP(V)$ 上の射影束の繊維積である。線型空間一つとその上の一点を
+指定した入射対応の類をここへ押し出し、一般のファイバーに制限する。
+射影束公式により $\sum_i [P_i]$ は $h^k$ の倍数なので次数を比べればよい。
+
+$W=\ker(\Q^D\xrightarrow{\sum}\Q)$ とし、標準基底 $e_i$ の
+$W$ への直交射影を $p_i=e_i-\frac1D{\mathbf1}$ とする。
+$p_i\mapsto z_i$ は線型写像を定める。
+$[P_i]-[P_j]$ は $e_i-e_j$ の像である。
+\[
+ \begin{split}
+  \mu\colon W\otimes W&\longrightarrow \CH^{2k}(X\times X),\qquad
+             p_i\otimes p_j\longmapsto z_i\boxtimes z_j,\\
+  \tau&=\sum_i p_i\otimes p_i\in\Sym^2 W .
+ \end{split}
+\]
+ここで $\Sym^2 W$ は交換に不変な部分空間として取る。
+$\bar\mu$ を代数的同値を法とした写像とする。
+
+\begin{maintheorem}\label{cy:thm:products}
+表 \eqref{cy:eq:types} の非常に一般の完全交叉 $X$ に対して
+\begin{equation}\label{cy:eq:kernels}
+      \ker\mu\subset\Q\tau,\qquad
+      \ker(\bar\mu|_{\Sym^2 W})\subset\Q\tau .
+\end{equation}
+超曲面の二型では両方とも等号が成り立つ。
+$\bar\mu$ の像は $\GG^{2k}(X\times X)$ の中で
+有理 Abel--Jacobi 写像の核に入る。
+従ってその対称部分の次元は表の最終列以上である。
+\end{maintheorem}
+
+非常に一般とは、係数空間で可算個の真の閉代数部分集合を避けることをいう。
+最後の核については、ホモロジー類が零の二つのサイクルの外積は
+通常の Abel--Jacobi 写像で零になるという意味である。
+一般に Abel--Jacobi 写像を Griffiths 群で使うときは、
+中間 Jacobian を代数的に零と同値なサイクルの像で割る。
+ここではその商を取る前から零となる。
+実際、一方を境界とする鎖と他方の積を用いれば、
+Künneth 分解と他方のホモロジー類の消滅により積分は零である。
+
+\begin{corollary}\label{cy:cor:pair}
+$u,v\in W$ がともに零でないとき、
+$\mu(u\otimes v)$ は代数的に零と同値ではない。
+とくに一つの差を自分自身と掛けても消えない。
+\end{corollary}
+\begin{proof}
+もし消えれば因子を交換しても消える。
+しかし $u\otimes v+v\otimes u$ は非零で階数が高々二であるのに対し、
+$\tau$ は階数 $D-1$ だからである。
+\end{proof}
+
+外積の非消滅については Rosenschon--Saito
+\cite[定義 2.4, 定理 2.6]{CYRS} が、固定した二つの多様体上の
+サイクルを別々に広げたときの非退化条件を与えた。
+ここでは $X$ を定める係数体の代数閉包上で全ての $P_i$ が定まる。
+従って $X$ を固定して広げると、同論文の記号で
+$\xi_{i,0}=\xi_{i,1}=0$ となり、この非退化条件を使えない。
+本稿では二つの因子の多様体を同じパラメータで動かす。
+
+通常の Abel--Jacobi 像では一つの因子上の差の独立性が分かる
+\cite[主定理 C]{CYFano}。外積に対しては二次の無限小不変量が必要になる。
+一つの線型空間が二方向に動く場合と二つが一方向ずつ動く場合を使い分ける。
+代数的同値に対しては Voisin \cite[Proposition~1.4]{CYVoisin} の
+より大きい不定性を消すため、対称部分に制限する。
+表にある超曲面以外の四型については、残る一つの類を
+対角の超平面切断で記述する。
+
+\input{papers/sections/cycles_infinitesimal.tex}
+\input{papers/sections/cycles_ramification.tex}
+\input{papers/sections/cycles_products.tex}
+\input{papers/sections/cycles_diagonal.tex}
+\input{papers/common/cycles-references.tex}
+\end{document}

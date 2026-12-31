@@ -1,0 +1,229 @@
+% !TEX root = ../cubic-cycles.tex
+\section{二次の無限小不変量を評価するテンソル}\label{cy:sec:inf}
+
+\subsection{三重積が消える条件}
+
+$S=\Sym V^\vee$、$E=\bigoplus_{a=1}^s\OO_{\PP(V)}(d_a)$、
+$M=H^0(\PP(V),E)$ と置く。$B\subset M$ を滑らかな完全交叉の開集合とし、
+$T_FB=M$ と書く。$X=X_F$ の中間コホモロジーで使うのは、次の四つの型である。
+\[
+    H^{k+1,k-2}=\C\omega,\qquad H^{k,k-1}=U,\qquad
+    H^{k-1,k}=U^\vee,\qquad H^{k-2,k+1}=\C\omega^\vee .
+\]
+これ以外の中間の成分は零である。双対は交叉形式で取る。
+$\omega$ は局所的に選んだ生成元である。
+無限小 Hodge 変動を $\theta$ とし、
+\[
+                 \bar t=\theta_t\omega,\qquad
+                 Y(t,a,b)=\langle\theta_t\bar a,\bar b\rangle
+                      \qquad(t,a,b\in M)
+\]
+と書く。偏極との両立により $\theta_t$ の $U^\vee$ 上での作用は、
+共通の符号を除いて $\bar t$ での評価である。
+
+\begin{lemma}\label{cy:lem:yukawa}
+写像 $M\to U,\ t\mapsto\bar t$ は全射である。
+$Y$ は対称で、$t,a,b$ の積
+\[
+                      tab\in H^0(\PP(V),\Sym^3 E)
+\]
+の線型汎関数で書ける。
+\end{lemma}
+\begin{proof}
+三次七様体では留数表示を使う
+\cite[式 (4), Theorem~0.5]{CYResidue}。
+四つの成分は Jacobian 環の次数 $0,3,6,9$ であり、
+$\theta_t$ は非零の定数倍を除き $t$ の乗法である。
+三回の作用を $\omega$ と対にすれば、偏極との両立から符号を除いて
+$Y$ を得る。
+
+三様体の場合、体積形式によって $T_X\simeq\Omega_X^2$ である。
+接束の列
+\[
+         0\longrightarrow T_X\longrightarrow T_{\PP(V)}|_X
+                    \longrightarrow E|_X\longrightarrow0
+\]
+の連結写像は全射である。
+実際、Euler 列と完全交叉上の直線束の中間コホモロジーの消滅より
+$H^1(T_{\PP(V)}|_X)=0$ であり、$E|_X$ の切断は全て延長できる。
+三回の作用は、三つの Kodaira--Spencer 類の積を
+$H^3(\bigwedge^3 T_X)$ に移して $\omega$ に縮約することである。
+この積は $\Sym^3(E|_X)$ の切断によって決まる。
+実際、上の列の拡大類を $E|_X\to T_X[1]$ と見ると、
+その三重テンソル積は対称三乗から
+$\bigwedge^3 T_X[3]$ への射を誘導する。
+三つの切断の積にこの射を施せば、規格化の定数倍を除いて所要の積となる。
+\end{proof}
+
+\subsection{絶対微分形式からの類}
+
+$\rho\colon B'\to B$ を滑らかな既約な複素多様体からの
+支配的で生成点でエタールな射とし、
+$f\colon\cX\to B'$ を普遍族の引戻し、$\cY=\cX\times_{B'}\cX$ とする。
+$\rho$ 自体には分岐を許す。
+滑らかな射影族 $\pi\colon\mathcal Z\to B'$ について
+$\cH^{p,q}=R^q\pi_*\Omega^p_{\mathcal Z/B'}$ と置く。
+絶対微分形式上で
+\[
+      L^i\Omega_{\mathcal Z}^m
+         =\pi^*\Omega_{B'}^i\wedge\Omega_{\mathcal Z}^{m-i}
+\]
+と濾過する。ここでは底のアフィン開集合上で計算する。
+この濾過のスペクトル系列の第一微分は
+\begin{equation}\label{cy:eq:higgs}
+       \partial\colon
+        \Omega_{B'}^i\otimes\cH^{p,q}\longrightarrow
+        \Omega_{B'}^{i+1}\otimes\cH^{p-1,q+1},
+            \qquad p=m-i
+\end{equation}
+であり、$\theta$ を外積で延長したものである。
+第二項で退化することとサイクル類への適用は
+\cite[\S1.1, 式 (1.2)--(1.5)]{CYVoisin}による。
+
+$Z$ を $\cX$ 上の相対余次元 $k$ のサイクルで、
+各ファイバーでホモロジー類が零のものとする。
+その絶対類 $[Z]^{k,k}$ は $L^1$ に属する。
+従って一次の成分を局所的に
+\begin{equation}\label{cy:eq:first}
+        \eta_Z\in\Omega_{B'}^1\otimes\cH^{k-1,k},\qquad
+        \partial\eta_Z=0
+\end{equation}
+で表せる。不定性は $\cH^{k,k-1}$ からの $\partial$ の像である。
+より具体的には、$[Z]^{k,k}$ を $L^1\Omega^k_{\cX}$ のコホモロジーに持ち上げてから
+$\operatorname{Gr}^1_L$ に写せばよい。
+このため、$\rho$ が分岐する点でも代表を正則に選べる。
+$Z'$ もこの条件を満たすとき、
+$\cY$ 上の $Z\boxtimes Z'$ の絶対類は $L^2$ に属し、
+その二次の成分は共通の符号を除き
+\begin{equation}\label{cy:eq:second}
+      \eta_Z\wedge\eta_{Z'}\in\Omega_{B'}^2\otimes
+             \big(\cH^{k-1,k}\otimes\cH^{k-1,k}\big)
+\end{equation}
+で表される。これは絶対類と濾過の積による。
+外積は底の微分形式について取り、係数は書いた順でテンソル積にする。
+
+$\cY$ のファイバーの Hodge 構造を $H^{p,q}(X^2)$ と書く。
+以下、複数の外積の線型結合も許し、\eqref{cy:eq:second} の対応する和を $D_2$ とする。
+その値は $\Omega_{B'}^2\otimes H^{2k-2,2k}(X^2)$ に入る。
+$\rho$ がエタールな一般点で $T_{B'}$ と $M$ を同一視する。
+\begin{lemma}\label{cy:lem:target}
+対象とするサイクルが全ての一般ファイバーで有理同値で零なら、
+一般点で
+\[
+                D_2\in\partial\big(M^\vee\otimes H^{2k-1,2k-1}(X^2)\big).
+\]
+代数的に零と同値なら、一般点で
+\begin{equation}\label{cy:eq:alg}
+ D_2\in M^\vee\wedge
+ \ker\left(\partial\colon
+ M^\vee\otimes H^{2k-2,2k}(X^2)
+ \longrightarrow \bigwedge^2 M^\vee\otimes H^{2k-3,2k+1}(X^2)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+前者は \cite[Lemma~1.2]{CYVoisin}により、底を縮めると絶対類が消えることによる。
+後者は \cite[Proposition~1.4, Lemma~1.5]{CYVoisin} を
+同論文の添字で $n=2k,\ s=2$ として用いたものである。
+その仮定である絶対類が $L^2$ に入ることは既に確認した。
+ここでの「一般」はある稠密開集合の全ての点を意味し、
+必要なら階数一定の開集合まで縮めてから評価する。
+\end{proof}
+
+\subsection{四つの列の交代化}
+
+$m\ge0$ を選び、
+\[
+    r_1,r_2,r_3,r_4\in S_m,\qquad
+    l_1,l_2,l_3,l_4\in H^0(\PP(V),E(-m))
+\]
+とする。次のテンソルは $M$ の中の多項式だけで構成できる。
+\begin{equation}\label{cy:eq:tensor}
+ K=\sum_{\pi\in\mathfrak S_4}\operatorname{sgn}(\pi)
+       \,(r_1 l_{\pi(1)}\wedge r_2 l_{\pi(2)})\otimes
+              \overline{r_3 l_{\pi(3)}}\otimes\overline{r_4 l_{\pi(4)}}
+       \quad\in\bigwedge^2 M\otimes U\otimes U .
+\end{equation}
+$K^-$ は最後の二つの $U$ を交換したテンソルを $K$ から引いて二で割ったものとする。
+$H^{2k-2,2k}(X^2)$ から $U^\vee\otimes U^\vee$ への射影に対して評価する。
+
+\begin{proposition}\label{cy:prop:kill}
+$K$ は補題\ref{cy:lem:target}の第一の空間を消し、
+$K^-$ は第二の空間も消す。
+\end{proposition}
+\begin{proof}
+第一の空間については、Künneth 分解から $U^\vee\otimes U^\vee$ に寄与するのは
+$U\otimes U^\vee$ と $U^\vee\otimes U$ からの微分だけである。
+評価の各項には、四つの場所のうち二つ、すなわち一つの接方向と一つの $U$ を使う
+$Y(r_i l_{\pi(i)},r_j l_{\pi(j)},a)$ が現れる。
+補題\ref{cy:lem:yukawa}によりこれは $l_{\pi(i)},l_{\pi(j)}$ の交換で変わらない。
+従って交代和では消える。
+
+第二の空間については
+\[
+ H^{2k-2,2k}(X^2)=
+ (U^\vee\otimes U^\vee)\oplus(\C\omega^\vee\otimes U)
+                         \oplus(U\otimes\C\omega^\vee)
+\]
+である。実際、片方の因子が中間以外の次数なら両方とも偶数次で
+Hodge 型の差が零となる。
+\eqref{cy:eq:alg}の核の元 $\gamma$ を取り、その第一成分を
+\[
+                  G(a,b,c)=\gamma_1(a)(\bar b,\bar c)
+                        \qquad(a,b,c\in M)
+\]
+と書く。
+$\partial\gamma=0$ は
+$\theta_b\gamma(a)=\theta_a\gamma(b)$ を意味する。
+$\C\omega^\vee\otimes U^\vee$ に射影して $\bar c$ と対にし、
+次に $U^\vee\otimes\C\omega^\vee$ に射影して $\bar b$ と対にすれば、
+ある線型写像 $A,B_0\colon M\to M$ に対して
+\[
+\begin{split}
+ G(a,b,c)-G(b,a,c)&=Y(a,c,A(b))-Y(b,c,A(a)),\\
+ G(a,b,c)-G(c,b,a)&=Y(a,b,B_0(c))-Y(c,b,B_0(a))
+\end{split}
+\]
+となる。$A,B_0$ はそれぞれ第二、第三成分を $M$ に持ち上げたもので、
+双対の符号と定数はここに含めた。
+ここで第一変数を他の一つと交換する操作を三回行えば
+第二、第三変数を交換できる。
+従って $G(a,b,c)-G(a,c,b)$ はいずれも $a,b,c$ のうち二つをそのまま
+$Y$ に入れた項の和である。
+$K^-$ を任意の $\lambda\wedge\gamma$ に評価すると、この差だけが現れる。
+各項は先と同じ二列の交換で打ち消し合う。
+\end{proof}
+
+\subsection{分岐点で評価できる形にする}
+
+$N=\dim M$ と置く。$\bigwedge^2d\rho$ の逆を行列式倍した写像
+\[
+              C_2(d\rho)\colon\bigwedge^2 M\longrightarrow
+                                   \bigwedge^2 T_{B'}
+\]
+を使う。両側の行列式束は局所的に自明化する。
+この写像は $\bigwedge^{N-2}d\rho$ の双対にあたり、
+余小行列式で書けるので分岐点でも正則である。
+$K$ の初めの因子にこれを作用させたものを $\widetilde K$ と書き、
+$\widetilde K^-$ も同様に定める。
+$\rho$ がエタールな点では、これは接方向を引き戻したものの行列式倍である。
+
+\begin{corollary}\label{cy:cor:extend}
+補題\ref{cy:lem:target}の有理同値の仮定の下で
+$\langle D_2,\widetilde K\rangle$ は恒等的に零となる。
+代数的同値の仮定の下で $\langle D_2,\widetilde K^-\rangle$ は恒等的に零となる。
+とくに余階数二の点でもこれらの消滅が必要である。
+\end{corollary}
+\begin{proof}
+命題\ref{cy:prop:kill}によって稠密開集合で零であり、
+選んだ代表を用いた評価は正則であるため、全体で零である。
+この議論では無限小不変量が入る商層が分岐点で局所自由であることを仮定していない。
+\end{proof}
+
+余階数二の点で $v_1,v_2$ を $\ker d\rho$ の基底、
+$\alpha,\beta\in M^\vee$ を $\operatorname{im}d\rho$ の零化空間の基底とする。
+その点で $C_2(d\rho)$ は非零定数倍を除き
+\begin{equation}\label{cy:eq:rank}
+       a\wedge b\longmapsto
+         (\alpha(a)\beta(b)-\alpha(b)\beta(a))\,v_1\wedge v_2
+\end{equation}
+である。実際、階数 $N-2$ の標準形で直ちに分かる。

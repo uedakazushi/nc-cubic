@@ -1,0 +1,248 @@
+% !TEX root = ../cubic-cycles.tex
+\section{二つの方向を持つ入射対応}\label{cy:sec:jets}
+
+\subsection{垂直な接ベクトルの像}
+
+$B'$ として、一つの線型空間 $P$ を指定する入射対応 $\cI_1$、
+または互いに交わらない順序付きの対 $(P,Q)$ を指定する入射対応 $\cI_2$ を使う。
+いずれも滑らかで既約であり、$B$ と同次元である。
+実際、方程式を線型空間に制限する写像は全射で、
+交わらない二つの線型空間にも同時に制限できる。
+従ってこれらは Grassmann 多様体またはその二乗の開集合上のベクトル束の開部分である。
+射 $\rho\colon\cI_j\to B$ は生成点で有限エタールである。
+
+$P=\PP(L)$ とし、法方向の座標を $z_1,\ldots,z_{k+s}$ とする。
+$F$ の法微分を $Q_{ai}=\partial F_a/\partial z_i|_P$ と書き、
+\[
+ D_P\colon H^0(P,\OO_P(1))^{k+s}\longrightarrow H^0(P,E|_P),
+           \qquad u\longmapsto\left(\sum_i u_i Q_{ai}\right)_a
+\]
+と置く。この写像は同じ次元の空間の間の写像である。
+$\cI_1$ 上では $\ker d\rho=\ker D_P=H^0(P,N_{P/X})$ であり、
+$\operatorname{im}d\rho$ は $t|_P\in\operatorname{im}D_P$ となる $t\in M$ の空間である。
+後者の零化空間を
+\[
+                      C_P=(\coker D_P)^\vee\subset M^\vee
+\]
+とする。$\cI_2$ 上では核は二つの核の直和になり、
+像の零化空間も $C_P\oplus C_Q$ である。
+いずれも線型空間をグラフとして方程式を微分すれば従う。
+
+\begin{lemma}\label{cy:lem:vertical}
+$z_P=[P]-h^k/d$ の族に対し、\eqref{cy:eq:first} は
+$\cI_1$ 上の各点で同型
+\begin{equation}\label{cy:eq:vertical}
+             \ker D_P\longrightarrow C_P,\qquad
+          v\longmapsto \big(t\mapsto\eta_{z_P}(v)(\bar t)\big)
+\end{equation}
+を与える。$\cI_2$ 上でも同じであり、$Q$ だけを動かす方向では
+$\eta_{z_P}$ は零である。
+\end{lemma}
+\begin{proof}
+$U$ からの $\partial$ の像は $\ker d\rho$ に制限すると零なので、
+この評価には代表の不定性がない。
+また、$\partial\eta_{z_P}=0$ と $\theta_v=0$ から
+任意の接方向 $w$ に対して
+$\theta_w\eta_{z_P}(v)=0$ である。
+従って \eqref{cy:eq:vertical} の像は $C_P$ に入る。
+
+単射性を確認する。$v$ は一次で $X$ を動かさないため、
+この方向で $\eta_{z_P}(v)$ と $\gamma\in H^{k-1}(X,\Omega_X^k)$ の対は
+共通の非零定数倍を除き
+\begin{equation}\label{cy:eq:contract}
+                              \int_P\iota_v\gamma
+\end{equation}
+である。
+これは Abel--Jacobi 積分の微分でもあり、絶対類からも直接分かる。
+実際、$d\rho(v)=0$ の方向へ底の余接空間を一次元に押し出すと、
+ファイバー上の絶対余接束の列は $X$ を固定する自明化で分裂する。
+局所的な法座標 $y_1,\ldots,y_k$ で、一次変形は $y_i-t v_i=0$ と書ける。
+局所コホモロジーで基本類を表す対数微分の積
+$\bigwedge_i d(y_i-tv_i)/(y_i-tv_i)$ を $t=0$ に制限し、
+$dt$ の係数と $\gamma$ の積で留数を取ると \eqref{cy:eq:contract} となる。
+これは法束の一方向への縮約なので局所表示によらない。
+$h^k$ は周囲の一定の射影空間から来るため寄与しない。
+
+写像
+\[
+ H^{k-1}(X,\Omega_X^k)\longrightarrow
+     H^{k-1}(P,N_{P/X}^\vee\otimes K_P)=H^0(P,N_{P/X})^\vee
+\]
+は全射である \cite[補題7.1]{CYFano}。
+要点を述べると、接束の列と法束の列の $\bigwedge^{k-1}$ の解消を比較し、
+$K_X$ を掛けて最後の項からの連結写像を取る。
+下の列の中間項は $P$ 上次数 $1-k$ 以上の直線束の和であり、
+最後の項の切断は周囲の射影空間から取れる。
+従って \eqref{cy:eq:contract} は全ての非零 $v$ を検出する。
+補題\ref{cy:lem:yukawa}と次元の一致から同型が従う。
+二点の入射対応では一方を忘れる射への引戻しを使う。
+\end{proof}
+
+\subsection{二つの線型空間が一方向ずつ動く場合}
+
+\begin{lemma}\label{cy:lem:two}
+$\cI_2$ に $\dim\ker D_P=\dim\ker D_Q=1$ となる点がある。
+そのような点で $C_P=\C\alpha,\ C_Q=\C\beta$ とすると、
+\eqref{cy:eq:tensor} を
+\[
+    (\alpha\wedge\beta)\otimes\alpha\otimes\beta,\qquad
+    (\alpha\wedge\beta)\otimes\beta\otimes\alpha
+\]
+に評価した値を、順に非零と零にできる。
+ここでは $\alpha,\beta$ は $M\to U$ を経由するので $U^\vee$ の元とも見る。
+最後の二つの $r_i$ を取り替えれば逆にもできる。
+\end{lemma}
+\begin{proof}
+\textbf{点の存在}\enspace
+$V=L\oplus L'\oplus R$ とし、$P=\PP(L),Q=\PP(L')$ とする。
+$\dim R=s$ である。一つの線型空間について、
+指定した単射 $L\to V/L$ を核に持つ $D_P$ は
+その条件下で一般に余階数一となり、対応する式は $P$ に沿って滑らかである。
+これは \cite[主定理 B の証明]{CYFano}の入射対応の微分の計算による。
+その計算では一般の分岐点で核の生成元が単射となる。
+単射は基底変換で互いに移り、指定した単射の条件は一次の係数に線型である。
+
+$s\ge2$ では $k=2$ である。
+$L,L'$ から $R$ に一つずつ単射を取り、各微分がこれを消す条件を同時に課す。
+$R$ 方向の一次の係数の二組は共有されない。
+二次式の $L,L'$ 間の混合項は両方の微分に使われるが、
+指定した単射の条件には現れない。
+従って各点の許される一次の係数への射影はそれぞれ全射であり、
+二つの一般の条件を同時に満たせる。
+共通の線型系は $P\cup Q$ の外に基点を持たない。
+実際、$R$ の座標だけの冪と、$L$ と $L'$ の両方の座標を含み
+$R$ の座標を含まない単項式を使える。
+$s=1$ の場合は次数が三以上なので、両方の一次の係数を独立に指定できる。
+単射は任意に選んでよい。
+五次の場合には $L,L'$ の各々で二次以上の単項式と
+$R$ の座標の五乗を使って基点を除ける。
+三次七様体の場合には別に次のようにする。
+まず $\PP(L\oplus L')$ 上に $P,Q$ を含む一般の三次六様体を取る。
+これは滑らかであり、両方の四つの法微分は一般の四つの二次式である。
+残りの法方向の二次式をそれぞれで選んで余階数一にできる。
+実際、$P$ 上の多項式環を $T$、四つの二次式の張る部分空間を $H$ とし、
+$A=T/(H)$ と置く。$H$ は一般なので正則列を与え、
+$A$ の Hilbert 級数は $(1+t)^4$ である。
+$A_4\simeq\C$ を選ぶと、Gorenstein 双対性により第五の二次式 $q$ の定める対称形式
+\[
+          (u,v)\longmapsto [quv]\in A_4\qquad(u,v\in T_1)
+\]
+は $H^\perp\subset T_2^\vee$ の全ての元を動く。
+$\PP(H^\perp)$ は一般の五次元線型空間であり、
+行列式超曲面との交わりは四次元、そのうち階数二以下の部分は
+二次元である。後者は四次対称行列の空間で余次元三だからである。
+従って階数三を選べる。
+$\coker D_P=A_3/qA_1$ なので、同じ双対性によって余階数一となる。
+$Q$ の側も同様である。
+$R$ の座標の二乗に任意の一次式を掛けた項を加えれば、
+$\PP(L\oplus L')$ の外に基点はない。
+いずれの場合にも、残りの滑らかさは Bertini の定理による。
+
+\medskip
+\textbf{評価の選択}\enspace
+$m=1$ とする。
+$\alpha$ の $L$ 上での縮約
+\[
+  L^\vee\longrightarrow H^0(P,E|_P(-1))^\vee,\qquad
+                     x\longmapsto (l\mapsto\alpha(xl))
+\]
+の階数は二以上である。
+実際、階数一なら各多重次数の対称性から、全成分はある同じ点での
+評価のスカラー倍となる。
+これはその点を $[p]$ とすると、
+$p$ を消す一次式の倍数が全て核に入ることによる。
+$\alpha$ は $D_P$ の像を消すので、法微分の行列がその点で全射でなくなり、
+滑らかさと矛盾する。$\beta$ についても同様である。
+
+$r_1,r_3$ を $P$ 上の二つの独立な縮約を与え $Q$ 上で消える一次式とし、
+$r_2,r_4$ を $Q$ 上で同じ条件を満たし $P$ 上で消える一次式とする。
+各 $d_a-1\ge1$ なので $l_j$ は両方の上に独立な制限を与えられる。
+第一の評価は
+\[
+          \det\big(\alpha(r_1l_j),\ \beta(r_2l_j),\
+                   \alpha(r_3l_j),\ \beta(r_4l_j)\big)_{j=1}^4
+\]
+となり、四つの汎関数が独立なので非零にできる。
+第二の評価は選択から零である。
+\end{proof}
+
+\subsection{一つの線型空間が二方向に動く場合}
+
+\begin{lemma}\label{cy:lem:one}
+$\cI_1$ に $\dim\ker D_P=2$ となる点で、$C_P$ の基底を $\alpha,\beta$ とすると
+\[
+           \langle K^-,(\alpha\wedge\beta)\otimes
+                            (\alpha\otimes\beta-\beta\otimes\alpha)\rangle
+                   \ne0
+\]
+となるように \eqref{cy:eq:tensor} の因子を選べるものがある。
+\end{lemma}
+\begin{proof}
+$m=2$、$r_1=r_2=r$、$r_3=r_4=r'$ とする。
+このとき評価は
+\begin{equation}\label{cy:eq:matrix}
+  4\det\big(\alpha(rl_j),\ \beta(rl_j),\
+                 \alpha(r'l_j),\ \beta(r'l_j)\big)_{j=1}^4
+\end{equation}
+である。従って $P$ 上でこの四つの汎関数が独立であればよい。
+切断も法微分も全て延長できる。
+法微分が各点で全射であれば $P$ に沿って滑らかであり、
+法方向の次数が二以上の項で残りも滑らかにできる。
+
+\medskip
+\textbf{直線の場合}\enspace
+法微分の行列の最後の列を零にし、残りを一般に選ぶ。後者は全射
+\[
+         \OO_P^{s+1}\longrightarrow E|_P(-1)
+\]
+を与える。実際、一点での階数低下は余次元二であり、$\dim P=1$ である。
+核は次数から $\OO_P(-4)$ である。この列を $1,-1$ だけ捻って
+\[
+      \coker D_P\simeq H^1(P,\OO_P(-3)),\qquad
+      H^0(P,E|_P(-2))\simeq H^1(P,\OO_P(-5))
+\]
+を得る。これらの間の二次式による乗法は連結写像と可換である。
+Serre 双対性により、$x,y$ を直線の斉次座標とすると
+$r=x^2,r'=y^2$ の二つの乗法の双対の像は
+$x^3,x^2y,xy^2,y^3$ を含む。従って所要の独立性を得る。
+
+\medskip
+\textbf{三次七様体の場合}\enspace
+前の証明と同じく $T$ を $P$ の多項式環とする。
+今度は先に階数二の $\lambda\in T_2^\vee$ を選び、
+$W_0=\{w\in T_1\mid\lambda(wT_1)=0\}$ と置く。
+$\ker\lambda$ は基点を持たない。基点での評価は階数一だからである。
+従ってその中で一般の四次元部分空間 $H$ は正則列を与える。
+さらに
+\begin{equation}\label{cy:eq:avoid}
+             H\cap wT_1=0\quad(0\ne w\in W_0)
+\end{equation}
+とできる。実際、九次元の $\ker\lambda$ の中で固定した四次元部分空間
+$wT_1$ と非自明に交わる条件は余次元二で、$\PP(W_0)$ は一次元である。
+
+$A=T/(H)$ とし、$q\in T_2$ を $[quv]=\lambda(uv)$ となるように取る。
+四つの生成元と $q$ を法微分に選ぶと、
+$C_P$ は $W_0$ と同一視され、$w\in W_0$ は $g\mapsto[wg]$ を与える。
+$J=A_2/\C q$ と書く。各 $0\ne w\in W_0$ について写像
+\[
+             J\longrightarrow T_1^\vee,\qquad
+               r\longmapsto (x\mapsto[wrx])
+\]
+は階数四である。双対が \eqref{cy:eq:avoid} により単射だからである。
+従って $\PP(W_0)\simeq\PP^1$ 上で完全列
+\[
+     0\longrightarrow\OO(-4)\longrightarrow J\otimes\OO
+                \longrightarrow T_1^\vee\otimes\OO(1)\longrightarrow0
+\]
+を得る。双対列の大域切断により $J^\vee\simeq H^0(\OO(4))$ である。
+四次単項式の順に基底を選ぶと、隣り合う単項式間の四つの一次関係が
+$\OO(-1)^4$ の像を生成する。実際、これらは各点で独立である。
+従って座標 $s,t$ と基底を選べば上の全射の行列は
+\[
+ (a_0,\ldots,a_4)\longmapsto
+       (s a_0+t a_1,\ s a_1+t a_2,\ s a_2+t a_3,\ s a_3+t a_4)
+\]
+と書ける。$r,r'$ として $a_1,a_3$ に対応する単位ベクトルの持上げを取ると、
+$s,t$ の係数の四つのベクトルが基底となる。
+これが \eqref{cy:eq:matrix} で必要な独立性である。
+\end{proof}
