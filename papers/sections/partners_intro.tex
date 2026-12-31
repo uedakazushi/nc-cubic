@@ -530,3 +530,53 @@ $r=18$ で反例がある。位数を指定しなければ $r=18$ でも常に�
 全ての因子で同時に不変確率測度への等分布が成り立つようにできる。
 $r\ge4$ では一つの球の周期に関する確率収束である。
 \end{maintheorem}
+
+\subsection{有理的な三乗根と等分布しない場合の極限}
+巡回被覆を与えるのは原始格子 $F$ 上の整数等長写像で
+第三円分多項式を満たすものであった。
+同じ条件を有理数上で課すと、周期領域にはやはり十次元の複素球が得られる。
+\begin{maintheorem}[有理作用の分類]\label{cp:thm:rational}
+$u\in O(F_\Q)$ が $1+u+u^2=0$ を満たすとき、
+その $\widetilde O(F)$ 共役類は
+\[
+    F/(F\cap uF)\simeq\bigoplus_{i=1}^5(\ZZ/b_i)^2,\qquad
+                         b_1\mid b_2\mid b_3\mid b_4\mid b_5
+\]
+で定まる。全てのこのような正整数の列が一度ずつ現れる。
+各列の球の像は $\mathcal C$ の閉じた真の解析的部分集合であり、
+その不変確率測度は互いに特異である。
+分母 $b_5$ が無限大に向かうと、これらの測度は $\mu_{\mathcal C}$ に弱収束する。
+\end{maintheorem}
+
+$b_1=\dots=b_4=1,\ b_5=b$ の球の像を $Z_b$、その確率測度を
+$\eta_b$ とする。$Z_1$ が巡回被覆のなす部分である。
+主定理\ref{cp:thm:ball}の $r=20$ の場合を考え、
+定理\ref{cp:thm:example}の記号を使う。
+従って $d=k^2$ または $9k^2$、$\rho=w_0/w$ と置く。
+
+\begin{maintheorem}[階数二十の極限]\label{cp:thm:mixture}
+$k\to\infty$ で $\omega(k)$ が有界とする。
+部分列で $\rho$ を一定とし、
+\[
+      k=m q_1\cdots q_j,\qquad
+      m,j\ \text{は一定},\quad j\ge1,\quad q_i\to\infty
+\]
+と書く。ここで各 $q_i$ は素数冪で、右辺の各因子は互いに素とする。
+$m$ の約数 $a$ で $\gcd(a,m/a)=1$ となるものを一様に選び、
+それとは独立に確率 $\rho$ で $s=1$、残りで $s=3$ とする。
+$f=2^{1-j},\ \tau=f\rho/2^{\omega(m)}$ と置くと、
+全表示の一様確率測度 $\lambda_{T,t}$ は
+\begin{equation}\label{cp:eq:ballmixture}
+       \frac{(1-f)\mu_{\mathcal C}+
+                  f\,\mathbb E_{a,s}[\eta_{\operatorname{lcm}(a,s)}]
+                          +2\tau\eta_1}{1+2\tau}
+\end{equation}
+に確率収束する。
+$\omega(k)\to\infty$ の場合の $\mu_{\mathcal C}$ と合わせて
+これで全ての部分列極限が得られる。
+\end{maintheorem}
+
+例えば $k$ が三以外の二つの相異なる素数の積で、両方が無限大に向かうと、
+極限は $\mu_{\mathcal C}/4+3\eta_1/4$ である。
+一方、II 型で $k=3^e,\ e\to\infty$ なら
+$3\eta_1/5+2\eta_3/5$ となり、全体の体積に関する絶対連続部分はない。

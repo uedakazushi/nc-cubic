@@ -1,0 +1,154 @@
+% !TEX root = ../cubic-partners.tex
+\section{超越階数二十で現れる二つの分母}\label{cp:sec:splitting}
+
+定理\ref{cp:thm:example}の I または II とし、その $k,e,u,\nu,w,w_0$ を使う。
+作用 $h$ の固有値 $\zeta$ の球から周期を取り、
+四様体への一つの表示を固定する。直交補の符号を変えた格子は
+$L=P(k)$ である。$h$ の $F_\Q$ への延長は $L$ の二つの回転
+$c,c^{-1}$ に対応する二つだけである。
+それぞれの分母を $b_+,b_-$ と書き、順序は区別しない。
+両方とも第\ref{cp:sec:rational}節の単因子は $(1,1,1,1,b_\pm)$ である。
+実際、$T\oplus L(-1)$ は各作用で保たれ、
+$F/(T\oplus L(-1))$ は $A_L$ に入るから二元で生成できる。
+以後この型の球について $Z_b,\eta_b$ と略記する。
+
+\subsection{貼り合わせと二つの回転}
+\begin{lemma}\label{cp:lem:splitden}
+一つの $H$ を固定し、標識 $\gamma:q_H\to q_L$ を一様に取る。
+$a$ を $k$ の約数で $\gcd(a,k/a)=1$ となるものから一様に取るとき、
+分母の対の分布は
+\begin{equation}\label{cp:eq:splitden}
+     \{b_+,b_-\}\ \overset{\mathrm{law}}{=}\
+   \begin{cases}
+       \{a,k/a\} & H\text{ が }h\text{ で保たれるとき},\\
+       \{\operatorname{lcm}(a,3),\operatorname{lcm}(k/a,3)\}
+                         & \text{それ以外}
+   \end{cases}
+\end{equation}
+で与えられる。後者は II で $3\mid k$ のときしか起こらない。
+\end{lemma}
+\begin{proof}
+$I=F/(T\oplus L(-1))$ を使う。I 型では $I$ は
+$A_L$ の三の外の部分全体に射影される。
+II 型では $I$ は $A_L$ 全体に射影される。
+実際、$|I|^2=d\det L/3$ であり、両射影が単射である。
+II 型の $I$ は、$A_T$ への $A_L$ の等長埋込み
+\[
+                     j:A_L\longrightarrow A_T
+\]
+のグラフである。像は $H$ の $A_T$ への射影の直交補である。
+これは $P$ と直交する条件を貼り合わせに課せばよい。
+I 型の三の外でも同じ記号を使う。
+延長の分母は、対応する符号 $\sigma=\pm1$ に対し
+\begin{equation}\label{cp:eq:obstruct}
+                h j-j c^\sigma
+\end{equation}
+を零にする最小の正整数である。
+実際、$T\oplus L(-1)$ では延長は整であり、
+その整数倍が $I$ を保つかだけを調べればよい。
+
+\textbf{三の外}\enspace
+$p^f\Vert k,\ p\ne3,\ f>0$ とする。
+$A_{L,p}$ も $A_{T,p}$ も $\mathcal O_p/(p^f)$ に同型である。
+ここでの作用はそれぞれ $c,h$ を使う。
+判別形式と作用の同型が存在する。
+実際、各々の生成元 $x$ を使うと
+$y\mapsto q(yx)/2$ はノルムの単元倍を $p^f$ で割ったものである。
+これは $x$ と $\zeta x$ が基底であり
+$(x,\zeta x)=-q(x)/2\bmod\ZZ$ であることと非退化性による。
+単元の違いはノルムで吸収できる。
+
+この同一視の下で、二次形式を保つ行列は
+ノルム一の元による乗法か、それと共役の合成である。
+実際、$1$ の像を $1$ に戻せば $\zeta$ の像は
+跡 $-1$、ノルム $1$ である。
+$\zeta$ と $\bar\zeta$ の差は単元なので、
+惰性素点では二通りしかなく、分裂素点でも跡の条件から同じである。
+これは二進でも成り立つ。
+従って一方の符号で式\eqref{cp:eq:obstruct}は零になり、
+他方では $c-c^{-1}$ が可逆なので分母のこの部分は $p^f$ となる。
+
+\textbf{三進の二つの単因子}\enspace
+$e=0$ では三進で両方とも整である。
+II 型で $e\ge1$ とする。定理\ref{cp:thm:example}の証明から
+$A_{T,3}$ に次の直交基底を取れる。
+\[
+ \begin{array}{c|ccc}
+        &x& y=(h-h^{-1})x&z\\ \hline
+  \text{位数}&3^{e+1}&3^e&3\\
+  \text{自己対}&v/3^{e+1}&v/3^e&w'/3
+ \end{array}
+\]
+$v,w'$ は三進単元で、$hz=z$ である。
+$A_{L,3}$ にも初めの二成分と同じ自己対の直交基底
+$X,Y=(c-c^{-1})X$ を取れる。
+実際、最大位数の成分の自己対の単元は平方類まで一致する。
+\[
+     jX=A x+B y+C z,\qquad jY=3D x+E' y+G z
+\]
+と書く。$\delta=w'/v$ とすると、等長性から
+\begin{align}
+    A^2+3B^2+3^e\delta C^2&\equiv1\pmod{3^{e+1}},\notag\\
+    3D^2+(E')^2+3^{e-1}\delta G^2&\equiv1\pmod{3^e},\label{cp:eq:threepair}\\
+    AD+BE'+3^{e-1}\delta CG&\equiv0\pmod{3^e}.\notag
+\end{align}
+$\Delta=AE'-3BD$ と置くと、これら三式と
+\[
+   \Delta^2=(A^2+3B^2)(3D^2+(E')^2)-3(AD+BE')^2
+\]
+から $\Delta^2\equiv1\bmod 3^{e-1}$ となる。
+一方、補題\ref{cp:lem:alternating}の交代対の二倍は
+$F$ 上で延長とその逆の差を第二変数に作用させた対である。
+これは $I$ を経由し、生成元の対 $(jX,X),(jY,Y)$ での値は
+\[
+     (jX,(h-h^{-1})jY)-\sigma(X,(c-c^{-1})Y)
+                    =\frac{v(\sigma-\Delta)}{3^e}\bmod\ZZ_3
+\]
+となる。完全性によりこの値の位数が分母の三の部分である。
+実際、二は単元であり、この値を消す整数は交代対全体を消す。
+$e\ge2$ では $\Delta\equiv\sigma\bmod 3^{e-1}$ となる符号がただ一つある。
+よってこの符号では分母の三の部分は高々三、
+反対の符号ではちょうど $3^e$ である。
+$e=1$ では両方とも高々三であり、少なくとも一方で三である。
+
+一方の符号で整となるための必要十分条件は $H$ が $h$ で保たれることである。
+必要性は $j$ の像の直交補から従う。
+十分性は、$h$ で保たれたとき $jX,(h-h^{-1})jX$ が
+$j$ の像の直交基底となることによる。
+実際、第二の元は $jY$ の単元倍となり、自己対からその係数は $\pm1$ である。
+従って式\eqref{cp:eq:obstruct}は一つの符号で零となる。
+
+以上より各素数で二つの分母の部分が決まった。
+順序は、$L$ の鏡映をこの素数での標識だけに施すことで反転できる。
+各素数での選択は独立である。二つの部分がともに三となる素点では
+順序は無関係である。これで式\eqref{cp:eq:splitden}を得る。
+\end{proof}
+
+\subsection{一様に数えたときの分母の分布}
+$\rho=w_0/w$ とする。$a$ は補題\ref{cp:lem:splitden}の通りに選び、
+これと独立に確率 $\rho$ で $s=1$、残りで $s=3$ と置く。
+\begin{equation}\label{cp:eq:smallb}
+     b=\min\{\operatorname{lcm}(a,s),\operatorname{lcm}(k/a,s)\},
+        \qquad \tau=\Pr(b=1)=2^{1-\nu}\rho .
+\end{equation}
+\begin{proposition}\label{cp:prop:smallb}
+ほとんど全ての周期 $t$ で、$\cX(T_t)$ の各四様体に
+二つの延長の分母のうち小さい方を対応させると、
+その一様分布での値 $b_0$ の確率は
+\[
+                 \frac{(1+2\,\mathbf 1_{b_0=1})\Pr(b=b_0)}{1+2\tau}
+\]
+である。各点は $Z_{b_0}$ に入り、$b_0=1$ と巡回被覆であることは同値である。
+\end{proposition}
+\begin{proof}
+ほとんど全ての周期で $G_T=\mathcal O^\times$ であるから、
+$h$ は標識の変更で不変である。$L$ における標識の変更は
+二つの回転の対を保つ。分母が一なら整数作用が得られ、
+逆に巡回被覆なら生成元の一方の制限が $h$ になる。
+これは補題\ref{cp:lem:deck}と強 Torelli 定理による。
+二つの作用のどちらも周期直線上で固有値は $\zeta$ である。
+全ての $H$ で標識の数は同じだから、式\eqref{cp:eq:weightcount}により
+自己同型群で重みを付けた分布は式\eqref{cp:eq:smallb}のものとなる。
+定理\ref{cp:thm:example}により、重みを外すには $b=1$ の項だけを
+三倍すればよい。
+\end{proof}
