@@ -8,7 +8,7 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v133}
+\date{2026年12月31日・研究稿 v134}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
@@ -25,7 +25,7 @@ $\mu_d$ による一次式の一斉スカラー倍を除いて一意に元の環
 $d\mid N$ のとき、この範囲で滑らかな複素 $d$ 次超曲面は
 原始コホモロジーの無限小 Hodge 変動から、また回転を指定しない
 Kuznetsov 成分から、射影同型を除いて復元できる。
-特に $N=md$、$d\ge6$、$m\ge2$ の全てを含む。
+特に $N=md$、$d\ge5$、$m\ge2$ の全てを含む。
 非常に一般のものは原始有理 Hodge 構造だけで決まる。
 \end{abstract}
 
@@ -50,7 +50,7 @@ $B$ のみを与えたとき、$V$ や $Q$ は指定されていない。
 \begin{equation}\label{ct:eq:short}
  \begin{array}{c|cccccc}
  d&3&4&5&6&7&8\\ \hline
- N\text{ の下限}&17&12&13&12&13&12
+ N\text{ の下限}&17&12&10&12&13&12
  \end{array}
 \end{equation}
 上の形の二つの環 $A,A'$ について
@@ -87,7 +87,7 @@ $X,Y\subset\PP^{N-1}$ を滑らかな複素 $d$ 次超曲面とする。
 \[
 \begin{array}{c|cccc}
  d&3&4&5&\ge6\\ \hline
- m\text{ の下限}&6&3&3&2
+ m\text{ の下限}&6&3&2&2
 \end{array}
 \]
 例えば三次では最初の定理は $N\ge17$、超曲面の定理は $3\mid N$ かつ
@@ -141,9 +141,12 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 入射対応を定める積の核を復元する。
 二因子の積に第三の因子を加え、因子の交換を済ませてから第三の因子を消去する。
 この消去には、四次以上で一般の一つの式の Jacobian 環に他の式を加えた商を使う。
-三次と四次の残る場合では純冪からの一次の変化を使い、パラメータの単項式に現れる添字集合で
-複体を分ける。この範囲の証明には補題\ref{ct:lem:small-socle}と
-補題\ref{ct:lem:blocks}、\ref{ct:lem:fil-ranks}の有限体上の階数計算を含む。
+三次から五次までの残る場合では純冪からの一次の変化を使い、パラメータの単項式に現れる添字集合で
+複体を分ける。五次ではさらに、二次式や三次式の積から対称性を使って
+一次式とパラメータの四次式とのテンソル積を復元する。
+この範囲の証明には補題\ref{ct:lem:small-socle}、
+\ref{ct:lem:blocks}、\ref{ct:lem:fil-ranks}、
+\ref{ct:lem:five-first}、\ref{ct:lem:five-socle}の有限体上の階数計算を含む。
 \eqref{ct:eq:range} だけの場合の証明はこの計算を使わない。
 
 \input{papers/sections/torelli_koszul.tex}
@@ -154,6 +157,7 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 \input{papers/sections/torelli_short_products.tex}
 \input{papers/sections/torelli_cubic_support.tex}
 \input{papers/sections/torelli_filtered.tex}
+\input{papers/sections/torelli_quintic.tex}
 \input{papers/sections/torelli_applications.tex}
 \input{papers/common/cubic-torelli-references.tex}
 \end{document}

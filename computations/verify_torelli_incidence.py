@@ -111,10 +111,19 @@ def ranges():
             assert bound//b+1 == 12
             for n in (12, 13):
                 assert n*b > bound and d < (n-1)*b
+        if d == 5:
+            # Recover C(1) as a symmetrizer in section 10.
+            from math import comb
+            bound = 6*d-2
+            assert bound//b+1 == 10
+            for n in (10, 11, 12):
+                assert n*b > bound and d < (n-1)*b
+                assert comb(n+3, 4)-n*comb(n+1, 2) > n*(n-1)+1
+                assert comb(n+2, 3) > n*n+n
         for m in range(2, 10):
             if m*d*b <= bound and (m, d) != (2, 3):
                 remaining.append((d, m))
-    assert remaining == [(3, m) for m in range(3, 6)]+[(4, 2), (5, 2)]
+    assert remaining == [(3, m) for m in range(3, 6)]+[(4, 2)]
     print("Uncovered pairs (d,m), excluding (3,2), in this box:", remaining)
 
 

@@ -1,10 +1,16 @@
 # 非可換三次超曲面：検証範囲
 
-2026-12-31 / v133。
+2026-12-31 / v134。
+
+## 五次での一次式の復元
+
+[超曲面 Torelli 稿 §10](../papers/sections/torelli_quintic.tex) の二つの階数表、制限の貼合せ、高さ一での正則性、対称性を持つ写像と特殊化を[点検](cubic-torelli.md)。法二では §7 の検算を拡張し、十〜十二変数で七次から八次への乗法を二つの方法で調べ、階数2,850、6,292、12,364が一致した。[入射対応の検算](../computations/verify_torelli_incidence.py)で $N=md$、$2\le m\le9$、$3\le d\le80$ を点検し、三次四様体を別にすると範囲外は4組。
+
+法七では §9 と合わせて33件について列・行の生成から消去まで二実装で実行し、出力が全て一致した。231個の TeX ソースと2,831ラベルを検査。七稿と相互参照は二巡で安定し、独立稿40頁の冒頭と35–38頁を画像で確認した。形式証明・外部査読は未実施。
 
 ## 四次の二段の消去
 
-[超曲面 Torelli 稿 §9](../papers/sections/torelli_filtered.tex) の一次の微分、二段の消去、一次式の交換と特殊化を[点検](cubic-torelli.md)。十二・十三変数で二重次数 $(7,5),(5,7),(5,3)$ の24件について[列の生成](../computations/verify_torelli_filtered.cpp)と[行の生成](../computations/verify_torelli_filtered_rows.cpp)で法七の消去を実行し、全出力が一致した。[入射対応の検算](../computations/verify_torelli_incidence.py)で $N=md$、$2\le m\le9$、$3\le d\le80$ のうち、三次四様体を別にすると範囲外は5組。
+[超曲面 Torelli 稿 §9](../papers/sections/torelli_filtered.tex) の一次の微分、二段の消去、一次式の交換と特殊化を[点検](cubic-torelli.md)。十二・十三変数で二重次数 $(7,5),(5,7),(5,3)$ の24件について[列の生成](../computations/verify_torelli_filtered.cpp)と[行の生成](../computations/verify_torelli_filtered_rows.cpp)で法七の消去を実行し、全出力が一致した。[入射対応の検算](../computations/verify_torelli_incidence.py)で $N=md$、$2\le m\le9$、$3\le d\le80$ のうち、三次四様体を別にすると §9 までの範囲外は5組。
 
 230個の TeX ソースと2,823ラベルを検査。七稿と相互参照が二巡で安定し、独立稿36頁の冒頭と30–34頁を画像で確認した。形式証明・外部査読は未実施。
 

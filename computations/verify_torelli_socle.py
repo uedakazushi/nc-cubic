@@ -24,7 +24,7 @@ def basis(n, b, degree, modulus):
     return blocks
 
 
-def test(b, n, m, target, modulus, seed=1):
+def test(b, n, m, target, modulus, seed=1, detect_seven=0):
     s = b + 1
     entries = basis(n, b, s, modulus)
     coefficients = basis(n, b, target - s, modulus)
@@ -43,6 +43,7 @@ def test(b, n, m, target, modulus, seed=1):
 
     rank = 0
     pair_images = defaultdict(list)
+    quotient = []
     for w in range(modulus):
         rows = {a: 1 << i for i, a in enumerate(output[w])}
         echelon = {}
@@ -58,6 +59,8 @@ def test(b, n, m, target, modulus, seed=1):
                         break
                     x ^= echelon[p]
         rank += len(echelon)
+        if detect_seven:
+            quotient.append((rows, echelon))
         if b == 2:
             # For every H in C_3, record C_2 -> C_5/(f)_5, z |-> Hz.
             # Each block gives a disjoint group of coordinates in the target.
@@ -89,6 +92,42 @@ def test(b, n, m, target, modulus, seed=1):
         assert detection == comb(n, 2)
         print(f"C_2 to Hom(C_3, quotient_5): rank {detection}")
 
+    if detect_seven:
+        # Form columns indexed by degree-seven monomials. Stack the
+        # remainders of their products with the individual variables.
+        assert (b, m, target) == (3, n-1, 8)
+        width = max(len(q) for q in output.values())
+        detection = 0
+        for w, block in basis(n, b, 7, modulus).items():
+            pivots = {}
+            for mon in block:
+                column = 0
+                for i in range(n):
+                    rows, echelon = quotient[(w+i) % modulus]
+                    product = mon + (2*b)**(n-1-i)
+                    x = rows.get(product, 0)
+                    remainder = 0
+                    while x:
+                        pos = x.bit_length()
+                        if pos in echelon:
+                            x ^= echelon[pos]
+                        else:
+                            bit = 1 << (pos-1)
+                            remainder |= bit
+                            x ^= bit
+                    column = (column << width) | remainder
+                while column:
+                    pos = column.bit_length()
+                    if pos not in pivots:
+                        pivots[pos] = column
+                        break
+                    column ^= pivots[pos]
+            detection += len(pivots)
+        dim7 = sum(map(len, basis(n, b, 7, modulus).values()))
+        dim7 -= m * sum(map(len, basis(n, b, 3, modulus).values()))
+        assert detection == dim7 == detect_seven
+        print(f"n={n}, C_7 to Hom(C_1, quotient_8): rank {detection}")
+
     expected = columns - (comb(m, 2) if target == 2*s else 0)
     print(f"b={b}, n={n}, m={m}, L={target}, mod={modulus}, seed={seed}: "
           f"{sum(map(len, output.values()))} x {columns}, rank {rank}, deficit {expected-rank}",
@@ -104,3 +143,6 @@ if __name__ == "__main__":
         if b >= 3:
             assert test(b, n, m, target - 1, modulus) == 0
         assert test(*row) == 0
+    for n, dim7 in [(10, 2850), (11, 6292), (12, 12364)]:
+        assert test(3, n, n-1, 7, 13) == 0
+        assert test(3, n, n-1, 8, 13, detect_seven=dim7) == 0

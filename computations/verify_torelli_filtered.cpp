@@ -186,6 +186,19 @@ struct Computation {
         }
         return m.rank-increase;
     }
+    // Only the left maps are needed on overlaps of ten-variable sets.
+    void overlap() const {
+        auto h2=basis(10,5,2),h1=basis(10,5,1);
+        auto src=basis(6,4,0),rel=basis(6,4,1);
+        int r2=0,rels=0;
+        for(int w=0;w<modulus;++w) {
+            int v=(w+1)%modulus,extra;
+            r2+=rank(h1[v],h2[w],{},extra);
+            rels+=rank(src[v],rel[w],{},extra);
+        }
+        std::cout<<n<<" 10 5 "<<r<<" : - "<<r2<<" "<<rels<<" -"<<std::endl;
+        assert(r2==sizeOf(h2) && rels==sizeOf(rel));
+    }
     void check(int i,int j,bool mult) const {
         int s=b+1;
         assert(i<3*s);
@@ -214,4 +227,7 @@ int main() {
         for(int r=1;r<=6;++r) Computation(n,2,r,9).check(5,7,true);
         for(int r=1;r<=2;++r) Computation(n,2,r,9).check(5,3,false);
     }
+    for(int r=1;r<=3;++r) Computation(9,3,r,13).overlap();
+    for(int r=1;r<=2;++r) Computation(10,3,r,13).check(7,3,false);
+    for(int r=1;r<=4;++r) Computation(10,3,r,13).check(10,5,true);
 }

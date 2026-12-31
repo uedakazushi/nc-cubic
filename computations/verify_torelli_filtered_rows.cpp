@@ -1,4 +1,4 @@
-// Independent check of the fixed-support matrices for the quartic case.
+// Independent check of the fixed-support matrices for the quartic and quintic cases.
 // Build rows by taking divisors of each output monomial. Ordinary arithmetic
 // on integers mod 7, no bit planes or packed monomial keys.
 #include <algorithm>
@@ -29,23 +29,27 @@ class Rows {
 public:
     int first=0, total=0;
     Rows(int n, int original): pivots(n), split(original) {}
-    void add(Row row) {
+    void add(const Row& input) {
+        // Store normalized pivots. Accumulate before reduction, at most
+        // 6+36*width per entry, then multiply by a residue at most 6.
+        assert(input.size()<1000000);
+        std::vector<std::uint32_t> row(input.begin(),input.end());
         int n=static_cast<int>(row.size());
         for (int i=0; i<n; ++i) {
-            int x=row[i];
+            int x=row[i]%7;
             if (!x) continue;
             auto& p=pivots[i];
             if (p.empty()) {
                 int inv=1;
                 while (x*inv%7!=1) ++inv;
-                for (int j=i; j<n; ++j) row[j]=inv*row[j]%7;
-                p=std::move(row);
+                p.resize(n);
+                for (int j=i; j<n; ++j) p[j]=inv*row[j]%7;
                 ++total;
                 if (i<split) ++first;
                 return;
             }
             const unsigned char* v=p.data();
-            for (int j=i; j<n; ++j) row[j]=(row[j]+(7-x)*v[j])%7;
+            for (int j=i; j<n; ++j) row[j]+=(7-x)*v[j];
         }
     }
 };
@@ -72,8 +76,8 @@ std::vector<Powers> terms(int n,int d,const Powers& cap) {
     return out;
 }
 
+template<int s, int modulus>
 struct Computation {
-    static constexpr int modulus=9;
     int n,r;
     Powers caps{};
     using Term = std::pair<Powers,int>;
@@ -81,17 +85,17 @@ struct Computation {
 
     int weight(const Powers& x,const Powers& t={}) const {
         int w=0;
-        for(int i=0;i<n;++i) w+=i*(x[i]-3*t[i]);
+        for(int i=0;i<n;++i) w+=i*(x[i]-s*t[i]);
         return (w%modulus+modulus)%modulus;
     }
 
     Computation(int variables,int support): n(variables), r(support) {
-        for(int i=0;i<n;++i) caps[i]=i<r?1:2;
+        for(int i=0;i<n;++i) caps[i]=i<r?s-2:s-1;
         std::uint32_t seed=1;
-        auto mon=terms(n,3,caps);
+        auto mon=terms(n,s,caps);
         for(int k=0;k<r;++k)
             for(auto* p:{&form[k],&aux[k]}) for(auto alpha:mon) {
-                if(weight(alpha)!=(1+3*k)%modulus) continue;
+                if(weight(alpha)!=(1+s*k)%modulus) continue;
                 seed=seed*1664525u+1013904223u;
                 int a=(seed/4096)%7;
                 if(a) p->emplace_back(alpha,a);
@@ -101,7 +105,7 @@ struct Computation {
     using Basis=std::array<std::vector<Monomial>,modulus>;
     Basis basis(int i,int j,int h) const {
         Basis ans;
-        if(i<3*h || j<r+h) return ans;
+        if(i<s*h || j<r+h) return ans;
         Powers unlimited;
         unlimited.fill(j);
         auto ts=terms(r,j-r-h,unlimited);
@@ -113,9 +117,9 @@ struct Computation {
             auto cap=caps;
             for(int a=0;a<n;++a) if(wedge[a]) {
                 e.push_back(a);
-                cap[a]=1;
+                cap[a]=s-2;
             }
-            for(auto x:terms(n,i-3*h,cap))
+            for(auto x:terms(n,i-s*h,cap))
                 for(auto t:ts) ans[weight(x,t)].push_back({x,t,e});
         }
         return ans;
@@ -149,8 +153,8 @@ struct Computation {
                             continue;
                         }
                         for(int l=0;l<n;++l) {
-                            if(l==r-1 || x[l]>=2) continue;
-                            int coeff=p[l]-3*(l==k);
+                            if(l==r-1 || x[l]>=s-1) continue;
+                            int coeff=p[l]-s*(l==k);
                             if(!coeff) continue;
                             auto e=y.wedge;
                             auto it=std::lower_bound(e.begin(),e.end(),l);
@@ -163,15 +167,29 @@ struct Computation {
                     }
                 }
             }
-            a.add(std::move(row));
+            a.add(row);
         }
         return a;
     }
 
+    void overlap() const {
+        auto h2=basis(10,5,2), h1=basis(10,5,1);
+        auto c0=basis(6,4,0), c1=basis(6,4,1);
+        int rank2=0, rank1=0, expected2=0, expected1=0;
+        for(int i=0;i<modulus;++i) {
+            int target=(i+1)%modulus;
+            rank2+=reduce(h1[target],h2[i]).total;
+            rank1+=reduce(c0[target],c1[i]).total;
+            expected2+=h2[i].size();
+            expected1+=c1[i].size();
+        }
+        std::cout<<n<<" 10 5 "<<r<<" : - "<<rank2<<" "<<rank1<<" -"<<std::endl;
+        assert(rank2==expected2 && rank1==expected1);
+    }
     void check(int i,int j,bool mul) const {
         auto b0=basis(i,j,0), b1=basis(i,j,1), b2=basis(i,j,2);
-        auto c0=mul?basis(i-3,j-1,0):Basis{};
-        auto c1=mul?basis(i-3,j-1,1):Basis{};
+        auto c0=mul?basis(i-s,j-1,0):Basis{};
+        auto c1=mul?basis(i-s,j-1,1):Basis{};
         int a=0,b=0,c=0,added=0;
         for(int m=0;m<modulus;++m) {
             int target=(m+1)%modulus;
@@ -197,8 +215,11 @@ struct Computation {
 
 int main() {
     for(int n:{12,13}) {
-        for(int r=1;r<=4;++r) Computation(n,r).check(7,5,true);
-        for(int r=1;r<=6;++r) Computation(n,r).check(5,7,true);
-        for(int r=1;r<=2;++r) Computation(n,r).check(5,3,false);
+        for(int r=1;r<=4;++r) Computation<3,9>(n,r).check(7,5,true);
+        for(int r=1;r<=6;++r) Computation<3,9>(n,r).check(5,7,true);
+        for(int r=1;r<=2;++r) Computation<3,9>(n,r).check(5,3,false);
     }
+    for(int r=1;r<=3;++r) Computation<4,13>(9,r).overlap();
+    for(int r=1;r<=2;++r) Computation<4,13>(10,r).check(7,3,false);
+    for(int r=1;r<=4;++r) Computation<4,13>(10,r).check(10,5,true);
 }
