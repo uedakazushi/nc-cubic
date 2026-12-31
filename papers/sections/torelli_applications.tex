@@ -18,26 +18,32 @@ $F'(x_1,\ldots,x_d)=F(Tx_1,x_2,\ldots,x_d)$ となる。
 
 \begin{proof}[定理\ref{ct:thm:torelli}の証明]
 \textbf{無限小変動。}\enspace
-$n=N-2=dm-2$、$c=m(d-2)$ とする。原始中間コホモロジーの Hodge 分解と
-モジュライの接空間による変動を考える。
+$n=N-2$、$k=\lceil N/d\rceil$、$t=kd-N$、$\ell=N-2k$ とする。
+原始中間コホモロジーの Hodge 分解とモジュライの接空間による変動を考える。
 Griffiths の留数とその微分
 \cite[Theorem~0.5 と式 (4)--(6)]{CTVoisin}により
 \[
  \begin{split}
-      H^{(d-1)m-1-j,m-1+j}_{\mathrm{prim}}(X)&\simeq(R_F)_{dj}\qquad(0\le j\le c),\\
-            (R_F)_d\otimes(R_F)_{dj}&\longrightarrow (R_F)_{dj+d}
-                                        \qquad(0\le j<c)
+      H^{n-k+1-j,k-1+j}_{\mathrm{prim}}(X)
+          &\simeq(R_F)_{t+dj}\qquad(0\le j\le\ell),\\
+     (R_F)_d\otimes(R_F)_{t+dj}&\longrightarrow (R_F)_{t+d(j+1)}
+                                        \qquad(0\le j<\ell)
  \end{split}
 \]
 となる。第二行は次数ごとの非零定数を除いて乗法であり、
 接空間は無限小線型変換を法とした $d$ 次式の空間である。
-$j=0$ の部分は一次元だから、微分は接空間で単射である。
+$e=2t+\ell d$、$\ell\ge1$ なので、
+最初の乗法だけで微分は接空間上単射である。
+実際、$(R_F)_t$ の全てを掛けて零なら頂次数との完全対から零である。
 無限小変動が同型とは、接空間と各 Hodge 成分の線型同型で
 これらの写像が対応することをいう。
-$j=0$ の非零ベクトルから始めて $j$ 回作用させたときの
-対称冪の核を取れば $B_F$ の定義関係を得る。
-$d$ の倍数次の環は $(R_F)_d$ で生成されるので、これで全てである。
-定理\ref{ct:thm:algebra}と補題\ref{ct:lem:gradient}より (i) を得る。
+
+$t=0$ では $j=0$ の一次元空間の非零ベクトルから始め、
+$j$ 回作用させたときの対称冪の核を取れば $B_F$ の定義関係を得る。
+$t>0$ では最初の二つまでの写像で定理\ref{ct:thm:arrows}を適用する。
+従って、前者では定理\ref{ct:thm:lift}により、後者では直接、
+与えられた接空間の同型が Jacobian 環の同型に持ち上がる。
+補題\ref{ct:lem:gradient}より (i) を得る。
 
 \textbf{有理 Hodge 構造。}\enspace
 Hodge 類の軌跡の代数性を用いて (i) を (ii) に移す。
@@ -70,11 +76,24 @@ $\mathcal H om(\operatorname{pr}_1^*\mathbb H,\operatorname{pr}_2^*\mathbb H)$
 \textbf{Kuznetsov 成分。}\enspace
 $\Ku(X)$ は $\OO_X,\ldots,\OO_X(N-d-1)$ の生成する部分の右直交を
 自然な dg 増強とともに取る。
+$d\mid N$ のとき $m=N/d$、$c=m(d-2)$ とする。
 \cite[Proposition~3.6]{CTLZ}により、$\HH^*(\Ku(X))$ の中で
 $\HH^2$ が生成する単位的部分環は、$\HH^2$ を次数一として $B_F$ である。
-ここでは $m\ge2$、$c\ge3$ なのでコホモロジー次数 $c$ の $d-1$ 個の追加成分は $\HH^2$ に入らない。
-dg Morita 同値はこの積を保つから、再び定理\ref{ct:thm:algebra}と
-補題\ref{ct:lem:gradient}から (iii) が従う。
+ここでは $m\ge2$、$c\ge3$ なのでコホモロジー次数 $c$ の $d-1$ 個の追加成分は
+$\HH^2$ に入らない。dg Morita 同値はこの積を保つから、
+定理\ref{ct:thm:lift}により Jacobian 環の同型を得る。
+
+$d\nmid N$ のときは $h=\gcd(d,N)$ とする。
+\cite[Propositions~3.10, 3.11]{CTLRZ}により、
+Serre 関手とシフトへの自然変換の積から $R_F^{(h)}$ の同型が得られる。
+ここで使うのは恒等関手から $h$ 次の内部シフトへの写像が生成する部分環である。
+実際、内部シフトの $d$ 乗が二重シフトであり、$-N$ 乗は
+Serre 関手のシフトなので、$h$ 乗は回転の指定なしに得られる。
+$h\le d/2$ で、$N$ が偶数のときに生じる追加の成分の内部次数 $e/2$ は
+$h$ より大きい。従って恒等成分の積だけを使っている。
+$N>d\ge3$ なので $e\ge d$ であり、
+系\ref{ct:cor:proper-divisor}は得られた同型を Jacobian 環に持ち上げる。
+いずれも補題\ref{ct:lem:gradient}により (iii) が従う。
 \end{proof}
 
 無限小変動を与えず、一点での Hodge 構造だけを使う (ii) には

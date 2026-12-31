@@ -8,7 +8,7 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v136}
+\date{2026年12月31日・研究稿 v140}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
@@ -17,16 +17,21 @@ $N$ 変数の $d-1$ 次式 $N$ 本で定義される Artin 完全交叉を考え
 $d\ge3$、$N(d-2)>d^2+5d-2$ なら、次数が $d$ の倍数の部分だけを
 残した環の同型類から、元の環の同型類を復元できることを示す。
 三次から八次にはさらに低い変数数で同じ結果を得る。
+また $d\nmid 2N$ のときは $N(d-2)\ge2d$ で十分である。
 部分環の任意の次数付き同型は、
 $\mu_d$ による一次式の一斉スカラー倍を除いて一意に元の環の同型に持ち上がる。
 部分環の Hochschild コホモロジーの積から、
 関係式の線型系の特異点と式の入射対応をスキームとして取り出す。
 比較に必要な内部次数は、剰余次数ごとの加群と対角の自由分解で評価する。
-$d\mid N$ のとき、この範囲で滑らかな複素 $d$ 次超曲面は
+頂次数が残らない場合には剰余次数の加群と二通りの双対を使う。
+$d\mid N$ のとき、上の範囲で滑らかな複素 $d$ 次超曲面は
 原始コホモロジーの無限小 Hodge 変動から、また回転を指定しない
 Kuznetsov 成分から、射影同型を除いて復元できる。
 特に $N=md$、$d\ge5$、$m\ge2$ の全てを含む。
 非常に一般のものは原始有理 Hodge 構造だけで決まる。
+$d\nmid N$、$N\ge4$ では三次曲面を除き、
+無限小変動の端の一つまたは二つの写像から全ての滑らかな点で復元できる。
+四次の場合を含めて、部分環の同型を持ち上げる同じ手法を使う。
 \end{abstract}
 
 \section{復元の問題}\label{ct:sec:intro}
@@ -43,7 +48,7 @@ Artin Gorenstein 環である。$B$ は $B_1$ で生成される。
 $B$ のみを与えたとき、$V$ や $Q$ は指定されていない。
 
 \begin{theorem}[完全交叉の復元]\label{ct:thm:algebra}
-次の条件のいずれかを仮定する。
+次の条件のいずれかを仮定する。表の各列は独立の十分条件である。
 \begin{equation}\label{ct:eq:range}
                          N(d-2)>d^2+5d-2
 \end{equation}
@@ -52,6 +57,9 @@ $B$ のみを与えたとき、$V$ や $Q$ は指定されていない。
  d&3&4&5&6&7&8\\ \hline
  N\text{ の下限}&15&12&10&12&13&12
  \end{array}
+\end{equation}
+\begin{equation}\label{ct:eq:residue}
+                         d\nmid 2N,\qquad N(d-2)\ge2d .
 \end{equation}
 上の形の二つの環 $A,A'$ について
 $A^{(d)}\simeq (A')^{(d)}$ なら $A\simeq A'$ である。
@@ -68,30 +76,31 @@ $A^{(d)}\simeq (A')^{(d)}$ なら $A\simeq A'$ である。
 \end{theorem}
 
 \begin{theorem}[超曲面の復元]\label{ct:thm:torelli}
-定理\ref{ct:thm:algebra}の数値条件を仮定し、$N=md$ とする。
+$N\ge4$、$(d,N)\ne(3,4)$ とする。
+$d\mid N$ のときだけ定理\ref{ct:thm:algebra}の数値条件を仮定する。
 $X,Y\subset\PP^{N-1}$ を滑らかな複素 $d$ 次超曲面とする。
 次の各条件の下で $X$ と $Y$ は射影同型である。
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item 原始中間コホモロジーの無限小 Hodge 変動が同型である。
 \item $X$ は非常に一般であり、$X,Y$ の原始中間コホモロジーが
 有理 Hodge 構造として同型である。
-\item $\Ku(X)$ と $\Ku(Y)$ が dg Morita 同値である。
+\item $d<N$ であり、$\Ku(X)$ と $\Ku(Y)$ が dg Morita 同値である。
 \end{enumerate}
-(ii) の同型には偏極を保つ条件を課さない。
+(i), (ii) の同型には偏極を保つ条件を課さない。
 (iii) の同値には回転を保つ条件を課さない。
 \end{theorem}
 
 \paragraph{変数の数}
 \eqref{ct:eq:range}は $N>d+7+12/(d-2)$ と同値である。
-超曲面の定理での $m$ の範囲は次の通りである。
+超曲面の定理で $N=md$ のときの $m$ の範囲は次の通りである。
 \[
 \begin{array}{c|cccc}
  d&3&4&5&\ge6\\ \hline
  m\text{ の下限}&5&3&2&2
 \end{array}
 \]
-例えば三次では最初の定理は $N\ge15$、超曲面の定理は $3\mid N$ かつ
-$N\ge15$ を扱う。ここでの下限の最適性は主張しない。
+例えば三次では最初の定理は $N\ge7$ のうち $9,12$ を除く全てを扱う。
+超曲面の定理はこの範囲のほかに $N=5$ も含む。ここでの下限の最適性は主張しない。
 特に $B$ の多項式構造、すなわちこの型の $Q$ と
 $(S/(Q))^{(d)}\simeq B$ の組は変数変換を除いて一意である。
 $d\mid N$ では Voisin \cite[Definition~1.2]{CTVoisin} の定義で
@@ -112,7 +121,20 @@ Voisin は十分大きい次数で一般 Torelli を、Lin--Zhang
 後者ではまた同値な成分を持つ超曲面の個数の一様有限性を示し、
 低次数での有理一般 Torelli の問題を挙げている。
 本稿の変数数の条件は明示的で、次数を三以上に固定したとき
-十分多変数の全ての滑らかな点を同じ方法で扱える。
+十分多変数の全ての滑らかな点を扱える。
+
+$d\nmid N$ のとき、定理\ref{ct:thm:torelli}の (ii), (iii) は
+\cite[Theorem~1.2, Corollary~4.20]{CTLZ}で既に知られている。
+(i) については Donagi の対称化による方法とその例外、
+Cox--Green による六次の場合を
+\cite[Theorems~0.2, 0.6 とその前後]{CTVoisin}、
+\cite[\S3]{CTLRZ}と比較されたい。
+特に $d=4$、$N=4k+2$ では
+\cite[Theorem~4.4, Appendix~A]{CTLZ}は一般の四次式について
+Jacobian 環の偶数次からの復元を使う。
+本稿では、任意の基点のない三次式の系で偶数次の指定された同型を持ち上げる。
+一般の点への移行も、個々の階数三以下の関係の分類も要しない。
+無限小変動では最初の二つまでの乗法を用い、指定された接空間の同型も復元する。
 
 \paragraph{方法}
 $B$ を通常の結合代数としてもう一度 Hochschild コホモロジーを取る。
@@ -137,7 +159,8 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 部分環の同型に持上げがあるという条件が閉じていることを示す。
 定理\ref{ct:thm:etale}では $N(d-2)>4d-2$ だけでモジュライの射の
 エタール性と、表示の数が減る軌跡が空か純余次元一であることを示す。
-系\ref{ct:cor:open}では、これらの部分環が次数付き可換代数のモジュライの
+系\ref{ct:cor:open}では、このエタール性の範囲で復元ができれば、
+これらの部分環が次数付き可換代数のモジュライの
 滑らかな開部分をなすことを示す。
 
 \eqref{ct:eq:short} への拡張では、低い余鎖次数で得られる関係から
@@ -155,6 +178,14 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 \ref{ct:lem:cubic-global}、\ref{ct:lem:cubic-local}の有限体上の階数計算を含む。
 \eqref{ct:eq:range} だけの場合の証明はこの計算を使わない。
 
+\eqref{ct:eq:residue} の証明は \S\ref{ct:sec:residues} に与える。
+$B$ の双対加群と $B$ への準同型を交互に使って、
+$\gcd(d,e)$ の倍数次の同型を作る。
+この部分は一次で生成され、関係の次数が $d$ 以下の Artin Gorenstein 環で成り立つ。
+$d$ が偶数で $d/2$ の倍数次までしか得られない場合には、
+二次小行列式の恒等式と正則列の関係を比較する。
+特に四次では三次小行列式の因子まで調べる。
+
 \input{papers/sections/torelli_koszul.tex}
 \input{papers/sections/torelli_comparison.tex}
 \input{papers/sections/torelli_incidence.tex}
@@ -166,6 +197,7 @@ $P=\Sym Q^\vee$ とし、$q_t$ をパラメータ $t\in Q$ で表した
 \input{papers/sections/torelli_filtered.tex}
 \input{papers/sections/torelli_quintic.tex}
 \input{papers/sections/torelli_cubic_low.tex}
+\input{papers/sections/torelli_residues.tex}
 \input{papers/sections/torelli_applications.tex}
 \input{papers/common/cubic-torelli-references.tex}
 \end{document}
