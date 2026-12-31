@@ -8,7 +8,7 @@
 \newcommand{\gr}{\operatorname{gr}}
 \title{Veronese 部分環からの完全交叉の復元と\\超曲面の Torelli 定理}
 \author{}
-\date{2026年12月31日・研究稿 v140}
+\date{2026年12月31日・研究稿 v141}
 \hypersetup{pdftitle={Veronese 部分環からの完全交叉の復元と超曲面の Torelli 定理}}
 \begin{document}
 \maketitle
@@ -31,7 +31,8 @@ Kuznetsov 成分から、射影同型を除いて復元できる。
 非常に一般のものは原始有理 Hodge 構造だけで決まる。
 $d\nmid N$、$N\ge4$ では三次曲面を除き、
 無限小変動の端の一つまたは二つの写像から全ての滑らかな点で復元できる。
-四次の場合を含めて、部分環の同型を持ち上げる同じ手法を使う。
+Fano の場合、同値核の族に対して底変更と合成に両立する射影同型を構成する。
+原始整コホモロジー上ではさらに符号が現れる。
 \end{abstract}
 
 \section{復元の問題}\label{ct:sec:intro}
@@ -89,6 +90,21 @@ $X,Y\subset\PP^{N-1}$ を滑らかな複素 $d$ 次超曲面とする。
 (i), (ii) の同型には偏極を保つ条件を課さない。
 (iii) の同値には回転を保つ条件を課さない。
 \end{theorem}
+
+\paragraph{同値の作用}
+$3\le d<N$、$N\ge5$ として三次四様体を除く。
+このとき、射影同型を復元できるという仮定なしに、
+成分の同値は偏極を保つ原始整 Hodge 同型を与える
+（定理\ref{ct:thm:primitive}）。
+定理\ref{ct:thm:torelli}\textup{(iii)}の範囲ではさらに、
+各同値に $\HH^2$ 上で作用が一致する射影同型が一意に対応する。
+この対応は族に対して定まり、核の同型類のエタール層から
+射影同型の空間へのエタール射となる（定理\ref{ct:thm:relative}）。
+原始部分の作用はその射影同型の作用の符号倍である。
+同値核を滑らかな二つの射の上に延ばす構成は
+Lin--Zhang \cite[Theorem~1.7, Proposition~2.4]{CTLZ}を使う。
+ここで加えるのは、粗モジュライでの一致から進んで
+各核について射影同型自体を選ぶことと、その整コホモロジーへの作用の決定である。
 
 \paragraph{変数の数}
 \eqref{ct:eq:range}は $N>d+7+12/(d-2)$ と同値である。
@@ -199,5 +215,7 @@ $d$ が偶数で $d/2$ の倍数次までしか得られない場合には、
 \input{papers/sections/torelli_cubic_low.tex}
 \input{papers/sections/torelli_residues.tex}
 \input{papers/sections/torelli_applications.tex}
+\input{papers/sections/torelli_equivalence.tex}
+\input{papers/sections/torelli_primitive.tex}
 \input{papers/common/cubic-torelli-references.tex}
 \end{document}

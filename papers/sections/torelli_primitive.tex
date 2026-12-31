@@ -1,0 +1,152 @@
+% !TEX root = ../cubic-torelli.tex
+\section{原始整コホモロジーへの作用}\label{ct:sec:primitive}
+
+第\ref{ct:sec:equivalence}節の記号を使う。
+$n=N-2$ とし、超曲面 $X$ に対して
+\[
+     L_X=H^n_{\rm prim}(X,\ZZ),\qquad
+     H_X=H^* (X,\mathbb Q),\qquad
+     D_X=\langle 1,H,\ldots,H^n\rangle_{\mathbb Q}
+\]
+と置く。$H$ は超平面類であり、
+$H_X=D_X\oplus(L_X\otimes\mathbb Q)$ である。
+同値 $\Phi:\Ku(X)\to\Ku(Y)$ の射影済み核 $P$ に対して
+\begin{equation}\label{ct:eq:cohom}
+   P_*(u)=(\pi_Y)_*\bigl(\pi_X^*u\ \operatorname{ch}(P)\
+                                  \pi_X^*\operatorname{td}(X)\bigr)
+\end{equation}
+とする。ここでは Chern 指標をそのまま使う。
+$\sqrt{\operatorname{td}}$ を掛ける規約に替えても原始部分への作用は同じになる。
+
+\begin{theorem}\label{ct:thm:primitive}
+\eqref{ct:eq:fano} だけを仮定する。
+$P_*$ は $D_X$ を $D_Y$ に入れ、原始部分では偏極を保つ整 Hodge 同型
+\[
+                         L_X\xrightarrow{\ \sim\ }L_Y
+\]
+を与える。特に原始部分に余分な Hodge 類がある点でも両部分を混ぜない。
+
+さらに \textup{(G)} を仮定すれば、前節の射影同型 $g=p(\Phi)$ に対し
+\[
+                        P_*|_{L_X}=\pm g_*|_{L_X}.
+\]
+従って、同値が $\HH^2$ と原始整コホモロジーに誘導する写像の組の全体は
+射影同型と原始部分の符号の組に一対一に対応する。
+\end{theorem}
+
+\subsection{族での分解}
+
+\begin{proof}[定理\ref{ct:thm:primitive}の有理係数での証明]
+\textbf{水平性。}\enspace
+前節の滑らかな $T$ と二つの滑らかな射 $f_i:T\to D$ を取る。
+この段階で \textup{(G)} は必要ない。式 \eqref{ct:eq:cohom} は局所系の写像である。
+実際、相対核と相対接束の特性類は全空間のコホモロジー類であり、
+ファイバーへの制限は平坦である。射影に沿う積分も局所系と両立する。
+次数の異なる項については、偶奇を固定し、
+$H^{a+2i}(\ ,\mathbb Q)(i)$ をまとめて重さ $a$ に揃えれば、
+代数的な核によるこの写像は Hodge 構造の変動の写像となる。
+$t$ 次の Chern 指標は型 $(t,t)$、ファイバー積分は型 $(-n,-n)$ だからである。
+
+$n$ が奇数なら偶奇だけで二つの部分は分かれる。
+偶数なら $a=n$ とし、$D_X$ の各項は一定の Tate 部分である。
+二つの部分の間に写像が現れ得るのは原始部分の中央の型だけである。
+無限小変動は平坦な Hodge 写像と可換なので、
+原始部分から Tate 部分への写像は中央に入る全ての微分の像を消し、
+Tate 部分から原始部分への写像の像は中央から出る全ての微分の核に入る。
+両 $f_i$ は滑らかだから、それぞれの側で接ベクトルを全て使える。
+第\ref{ct:sec:applications}節の $\ell$ はこの場合二以上の偶数である。
+入る側では
+\[
+          (R_F)_d (R_F)_{e/2-d}=(R_F)_{e/2}
+\]
+であり、出る側では $(R_F)_d$ を全て掛けて零となる
+$(R_F)_{e/2}$ の元は完全対から零である。これで交差する二つの写像が消える。
+
+\textbf{対の保存。}\enspace
+射影の核は原始部分に恒等に作用する。
+実際、恒等核との差は例外列を通る変異の項であり、
+これらは線束とその双対、標準束の積からなる外積を用いる。
+線束による Euler 特性の汎関数は原始部分で零である。
+ここで成分の右への直交部分には、例外列を Serre 関手で移した列を使えばよい。
+従って逆同値の射影済み核は原始部分で逆写像を与える。
+
+右随伴の核を $P^R$ とする。
+$j_Y\Phi r_X$ の右随伴との合成は $r_X^R r_X=(j_Xr_X)^R$ なので、
+畳み込みと \eqref{ct:eq:cohom} の両立から
+$(P^R)_*P_*$ は原始部分で恒等である。
+ここで $r_X^R$ は $r_X$ の右随伴である。
+原始部分同士の積分で寄与するのは $\operatorname{ch}_n(P)$ の項だけである。
+実際、Todd 類の正次数部分も標準束の一次 Chern 類も $H$ の倍数であり、
+原始類との積が零になる。
+右随伴は二因子を交換して $P^\vee\otimes\pi_X^*\omega_X[n]$ から得られる。
+双対とシフトによる二つの符号は $(-1)^n$ で打ち消し合う。よって
+\[
+             \int_Y P_*u\ v=\int_X u\ (P^R)_*v
+                       \qquad (u\in L_X,\ v\in L_Y)
+\]
+である。従って中間の交叉形式が保たれる。
+
+\textbf{射影同型との比較。}\enspace
+\textup{(G)} の下では $T$ 上で得た射影同型の逆を合成できる。
+原始部分への作用は、同じ族の上の平坦な Hodge 自己同型となる。
+全接方向で微分と可換なので、各点で
+第\ref{ct:sec:applications}節の加群
+$\bigoplus_j(R_F)_{t+jd}$ の次数零の $B_F$ 自己同型を与える。
+実際、微分は次数ごとの共通の非零係数を除いて $(R_F)_d$ の乗法である。
+$e\ge d+t$ なので、補題\ref{ct:lem:residue-hom}で $a=0$ として、
+この作用は全体のスカラーである。交叉形式の保存から符号に限られる。
+任意の射影同型とその後にシフトを一つ合成した同値とで両符号が現れる。
+シフトの $\HH^2$ への作用は恒等であり、射影同型の作用は忠実である。
+\end{proof}
+
+\subsection{整数格子}
+
+\begin{lemma}\label{ct:lem:primitive-lattice}
+$K_{\rm top}^*(X)$ を複素位相的 $K$ 群の偶数部分と奇数部分の和とする。
+\[
+      \operatorname{ch}(K_{\rm top}^*(X))
+                   \cap (L_X\otimes\mathbb Q)=L_X .
+\]
+\end{lemma}
+\begin{proof}
+$X$ の整コホモロジーは Lefschetz 超平面定理と Poincaré 双対性により
+捩れを持たない。実際、中間より下のホモロジーは射影空間のものと同じで自由であり、
+中間のコホモロジーも普遍係数定理から自由である。
+Atiyah--Hirzebruch の先頭項の定理
+\cite[Theorem~2.1]{CTAT}、\cite[Proposition~5.16 の証明]{CTPerry}より、
+Chern 指標の最初の非零成分は整であり、逆に任意の非零整類は先頭項にできる。
+従って左辺は右辺に含まれる。
+$n$ が奇数なら他の奇数次は零なので逆も従う。
+
+$n=2m$ とする。$u\in L_X$ を先頭項とした元を取り、
+より高い成分を $H^{2j}$、$j>m$ の順に消す。
+$j$ の段階でその成分を $\lambda H^j/d$ と書く。
+$H^{n-j}$ は $H^{2(n-j)}(X,\ZZ)$ の生成元であり、
+$\int_X H^n=d$ なので $H^j/d$ は双対の整生成元である。
+今の位相的 $K$ 類に $(1-[\OO_X(-1)])^{n-j}$ を掛け、
+一点へ押し出す。Riemann--Roch 公式によりこの整数は $\lambda$ である。
+実際、$u$ は $H$ の正冪と直交し、残るのは
+$\lambda H^j/d$ と $H^{n-j}$ の積分である。
+よって、この整類を先頭項とする位相的 $K$ 類を引けばよい。
+これを $j=n$ まで繰り返せば、Chern 指標がちょうど $u$ となる。
+\end{proof}
+
+\begin{proof}[定理\ref{ct:thm:primitive}の証明の完結]
+\eqref{ct:eq:cohom} は位相的 $K$ 群で引き戻し、$P$ を掛け、押し出す写像に
+Chern 指標で対応する \cite[\S2.1]{CTAT}。
+従って補題\ref{ct:lem:primitive-lattice}をこの核と逆同値の核の両方に使えば、
+原始部分の整同型を得る。
+\end{proof}
+
+\begin{corollary}\label{ct:cor:primitive-torelli}
+\eqref{ct:eq:fano} の下で、非常に一般の超曲面が同じ次数・次元の
+任意の滑らかな超曲面との偏極付き原始整 Hodge 同型から復元できるなら、
+さらに \textup{(G)} を仮定することなく、
+定理\ref{ct:thm:relative}と定理\ref{ct:thm:primitive}の全ての結論が成立する。
+\end{corollary}
+\begin{proof}
+定理\ref{ct:thm:primitive}の第一の主張で、個別の非常に一般の集合上で
+同値から射影同型が従う。$T$ への例外集合の二つの引戻しは
+真閉集合の可算和である。その補集合は稠密なので、前節の有限な射の議論に十分である。
+この稠密性の使い方については \cite[Remark~2.7]{CTLZ}も参照。
+\end{proof}
