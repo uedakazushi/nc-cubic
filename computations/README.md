@@ -1,6 +1,6 @@
 # 計算の再現
 
-2026-12-31 / v137。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
+2026-12-31 / v138。実行はリポジトリのルートから。有限代数の計算は原稿の圏論的証明全体を自動的に検証するものではない。検算の仮定・結果・実行済み範囲は [検証範囲](../notes/validation.md)、主張の正本は [論文一覧](../README.md)。
 
 ## 複数の対称行列式による平滑化
 
@@ -65,6 +65,8 @@ build/filtered > build/filtered-cols.txt
 build/filtered-rows > build/filtered-rows.txt
 diff -u build/filtered-cols.txt build/filtered-rows.txt
 ```
+
+`python3 computations/verify_torelli_bilinear.py` は標準 Python で動く。[双線型関係](../notes/torelli-bilinear.md)の十二～十四変数で、部分集合を一元ずつ分けて求める下界と二進順で達する値を照合する。二つの一次式で割った後の階数、純粋な平方の系の置換に対する双線型関係の核も計算する。一般の系における階数二の関係の存在判定は含めない。
 
 [独立稿 §11](../papers/sections/torelli_cubic_low.tex) の法61での二つの検算は次の通り。C++17 で assert を有効にする。三次式による消去は最大で約4 GiB のメモリを必要とし、他の表に比べて時間がかかる。通常の整数演算と、対応する環境での AVX512 VNNI による整数演算の両方を [共通の行消去](verify_torelli_cubic_matrix.hpp) に置く。後者を無効にするには `-DTOR_PORTABLE` を指定する。
 

@@ -1,6 +1,6 @@
 # Veronese 部分環からの完全交叉と超曲面の復元
 
-2026-12-31 / v136。[超曲面 Torelli 稿](../papers/cubic-torelli.tex)は他稿への依存を持たない。三次での圏同値の作用と退化への適用は[主稿 §30.18](../papers/sections/torelli_boundary.tex)。低い次数での無限小剛性と分離和の場合の同型の復元は[別の議論](veronese-recovery.md)。
+2026-12-31 / v138。[超曲面 Torelli 稿](../papers/cubic-torelli.tex)は他稿への依存を持たない。三次での圏同値の作用と退化への適用は[主稿 §30.18](../papers/sections/torelli_boundary.tex)。低い次数での無限小剛性と分離和の場合の同型の復元は[別の議論](veronese-recovery.md)。
 
 ## 到達範囲
 
@@ -86,6 +86,10 @@ $V$ を $N$ 次元、$d\ge3$、$s=d-1$、$b=d-2$、$Q\subset\operatorname{Sym}^s
 - [Voisin, arXiv:2004.09310v3](https://arxiv.org/abs/2004.09310v3) 定理0.5と式 (4)–(6) は Griffiths の留数と無限小変動。§1 の多項式構造と高次数での議論は、ここでの斉次完全交叉の復元と仮定が違う。
 - [Cattani–Deligne–Kaplan, Theorem 1.1](https://arxiv.org/abs/alg-geom/9402009v1) を重さ零の Hom の変動に適用。[Benoist, Theorem 1.7 と Lemma 2.2](https://arxiv.org/abs/1111.1582v2) は滑らかな三次の射影同型の延長と閉性に使用。
 - Andreotti–Frankel [原論文の書誌](https://doi.org/10.2307/1970034) と距離の二乗による Morse 指数の評価。[Serre, GAGA](https://doi.org/10.5802/aif.59) §12 定理1の $q=0$ を、射影的な被約空間の冪等元に使う。
+
+## 二つの表示の比較
+
+[双線型関係](torelli-bilinear.md)では、二次式の系を二つ用いて三次の十二～十四変数を扱う。各系の Hilbert 関数の増大を別々に評価し、二つの一次式の空間を結ぶ関係の次元を下から抑えた。開条件を満たす階数二の関係があるときは二つの乗法の比較から持上げを得る。一般の二つの表示での存在問題が残る。
 
 ## 残る制約
 
