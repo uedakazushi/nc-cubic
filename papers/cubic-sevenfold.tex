@@ -1,0 +1,137 @@
+% !TEX root = cubic-sevenfold.tex
+\input{papers/common/preamble.tex}
+\SetPaper{seven}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Fano}{\operatorname{F}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Knum}{K_{\mathrm{num}}}
+\newcommand{\Ktop}{K_{\mathrm{top}}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Q}{\mathbb Q}
+\title{三次七様体上の線型空間と\\三次元 Calabi--Yau 圏の対象}
+\author{}
+\date{2026年12月31日・研究稿 v146}
+\hypersetup{pdftitle={三次七様体上の線型空間と三次元 Calabi--Yau 圏の対象}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+滑らかな三次七様体上の三次元線型空間を、
+Kuznetsov 成分の単純対象のモジュライの開部分として構成する。
+行列因子化を用いて二つの線型空間から来る対象の間の射を求め、
+方程式も動かすことで非被約な Fano スキームを含めて開埋込みを示す。
+Fano スキームを切り出す階数二十のベクトル束の与える障害理論は対称である。
+任意の滑らかな三次七様体で Behrend 関数による重み付き Euler 数は
+$321489$ となる。一般の三次七様体ではこの数だけ互いに直交する
+三次元球面対象を得る。接空間の次元による四つの層を決め、
+さらに三重の線型空間を切り出す場合には局所長 $81$ が現れることを示す。
+\end{abstract}
+
+\section{線型空間を対象として見る}
+
+複素数体上で考える。$V$ を九次元ベクトル空間、
+$S=\Sym V^\vee$、$F\in S_3$、
+$X=(F=0)\subset\PP(V)$ を滑らかな超曲面とする。
+$G=\Gr(4,V)$ の普遍部分束を $\cU$ とし、
+\[
+     Y_F=\Fano_3(X)=Z(F|_{\cU})\subset G,\qquad
+     F|_{\cU}\in H^0(G,\Sym^3\cU^\vee)
+\]
+と置く。$G$ の次元と束の階数はともに二十である。
+$Y_F$ の点は三次元射影空間 $P=\PP(L)\subset X$ を表す。
+
+Kuznetsov 成分とは、次の半直交分解の左端の圏である。
+\[
+  \Perf(X)=\langle\Ku(X),\OO_X,\OO_X(1),\ldots,\OO_X(5)\rangle .
+\]
+これは滑らかで固有な連結な三次元 Calabi--Yau 圏である。
+すなわち Serre 関手は $[3]$ であり、恒等関手の零次の自己準同型は
+スカラーのみである \cite[Example~6.5]{SVHP}。
+比較に便利なように、Serre 双対性と捻りを使って
+\begin{equation}\label{sv:eq:window}
+ \Perf(X)=\langle\OO_X(-5),\ldots,\OO_X,\cC_F\rangle,
+        \qquad \cC_F=\Ku(X)\otimes\OO_X(1)
+\end{equation}
+と書く。$\cC_F$ への射影を $\pi$ とする。
+従って $\pi A\to A$ の錐は六つの直線束で生成される。
+本稿の対象は
+\[
+                              E_P=\pi\OO_P
+\]
+である。
+
+$B\subset S_3$ を滑らかな三次七様体の方程式の開集合とし、
+$\cX\to B$ を普遍族、$\cY\subset B\times G$ を三次元線型空間の入射対応とする。
+\eqref{sv:eq:window} の相対版を取り、
+$\cC_F$ の単純対象で負次数の自己拡大が消えるものの相対モジュライを
+$M\to B$ と書く。スカラー自己同型を除いた代数空間を使う。
+安定性は仮定しない。
+
+\begin{maintheorem}\label{sv:thm:planes}
+写像 $(F,P)\mapsto E_P$ は $B$ 上の開埋込み
+$\cY\hookrightarrow M$ を与える。特に $Y_F$ はスキームとして
+$M_F$ の開部分であり、$P$ の変形と $E_P$ の変形は形式的に一致する。
+
+$e_P=\dim T_P Y_F$ とすると
+\[
+ \dim\Ext^p(E_P,E_P)=
+ \begin{cases}
+ 1 & p=0,3,\\
+ e_P & p=1,2,\\
+ 0 & \text{その他}
+ \end{cases}
+\]
+である。従って $E_P$ が三次元球面対象であることと、
+$P$ が $Y_F$ の孤立した被約点であることは同値である。
+異なる $P,Q$ では $\Hom(E_P,E_Q)=0$ であり、
+$P\cap Q=\varnothing$ なら全ての次数の射が消える。
+\end{maintheorem}
+
+\begin{maintheorem}\label{sv:thm:dt}
+$Y_F$ 上の切断の零点としての完全障害理論
+\begin{equation}\label{sv:eq:pot}
+ \left[\Sym^3\cU\big|_{Y_F}\xrightarrow{\ (dF|_{\cU})^\vee\ }
+                       \Omega_G\big|_{Y_F}\right]
+                          \longrightarrow \tau^{\ge-1}L_{Y_F}
+\end{equation}
+は対称構造を持つ。複体は次数 $-1,0$ に置く。
+特に $\nu_{Y_F}$ を Behrend 関数とすると、
+任意の滑らかな $X$ で
+\[
+ \chi(Y_F,\nu_{Y_F})=
+ \sum_{n\in\ZZ} n\,\chi_{\mathrm{top}}(\nu_{Y_F}^{-1}(n))
+       =\int_G c_{20}(\Sym^3\cU^\vee)=321489 .
+\]
+\end{maintheorem}
+
+最後の交点数と全ての滑らかな $X$ での三次元線型空間の存在は
+Hotchkiss--Perry \cite[Lemma~6.6]{SVHP} にも現れる。
+ここでは特殊な $F$ での余剰次元や冪零元を許し、
+この交点数を単純対象のモジュライの指定された開部分での仮想数と同定する。
+安定対象のモジュライ全体の Donaldson--Thomas 不変量を求める主張は含まない。
+
+\begin{maintheorem}\label{sv:thm:strata}
+$\cY$ を $e_P=\dim\Ext^1(E_P,E_P)$ によって分ける。
+起こる値は次の四つに限られる。各層は被約構造で滑らかかつ既約であり、
+余次元と一般の $(F,P)$ でのファイバー $Y_F$ の $P$ における局所長は
+\[
+\begin{array}{c|rrrr}
+ e_P &0&1&2&4\\ \hline
+ \cY\text{ での余次元}&0&1&3&6\\
+ \text{局所長}&1&2&4&16
+\end{array}
+\]
+となる。さらに、$P$ を含むある $\PP^4$ で $X$ を切ると
+三重の $P$ になる軌跡は、$e_P=4$ の層の中で滑らかかつ既約な余次元四の部分をなし、
+その一般点での局所長は $81$ である。
+\end{maintheorem}
+
+\input{papers/sections/sevenfold_factorization.tex}
+\input{papers/sections/sevenfold_moduli.tex}
+\input{papers/sections/sevenfold_strata.tex}
+\input{papers/common/sevenfold-references.tex}
+\end{document}

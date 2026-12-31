@@ -79,8 +79,8 @@
 % clean build では scripts/build_papers.py が各稿の aux を順に生成・収束させる。
 \newcommand{\SetPaper}[1]{%
   \def\CurrentPaper{#1}%
-  % 平滑化稿・周期稿・三乗根交換稿・超曲面 Torelli 稿・Fano モノドロミー稿はそれぞれ他稿の aux を必要としない。
-  \ifboolexpr{test {\ifstrequal{#1}{smoothing}} or test {\ifstrequal{#1}{periods}} or test {\ifstrequal{#1}{diagonal}} or test {\ifstrequal{#1}{torelli}} or test {\ifstrequal{#1}{fano}}}{}{%
+  % 平滑化稿・周期稿・三乗根交換稿・超曲面 Torelli 稿・Fano モノドロミー稿・三次七様体稿はそれぞれ他稿の aux を必要としない。
+  \ifboolexpr{test {\ifstrequal{#1}{smoothing}} or test {\ifstrequal{#1}{periods}} or test {\ifstrequal{#1}{diagonal}} or test {\ifstrequal{#1}{torelli}} or test {\ifstrequal{#1}{fano}} or test {\ifstrequal{#1}{seven}}}{}{%
     \ifstrequal{#1}{main}{}{\externaldocument[main-][nocite]{build/nc-cubic}[nc-cubic.pdf]}%
     \ifstrequal{#1}{moduli}{}{\externaldocument[moduli-][nocite]{build/cubic-moduli-descent}[cubic-moduli-descent.pdf]}%
     \ifstrequal{#1}{mixed}{}{\externaldocument[mixed-][nocite]{build/mixed-sklyanin-cubics}[mixed-sklyanin-cubics.pdf]}%

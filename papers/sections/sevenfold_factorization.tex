@@ -1,0 +1,173 @@
+% !TEX root = ../cubic-sevenfold.tex
+\section{二つの線型空間の間の射}\label{sv:sec:mf}
+
+\subsection{切断加群と Koszul 型の行列因子化}
+
+$C=S/(F)$ とし、有限生成次数付き $C$ 加群の有界導来圏を
+完全複体で割ったものを $\Dsg^{\ZZ}(C)$ と書く。
+Orlov の比較
+\cite[Lemma~2.4, Theorems~2.5, 3.10]{SVOrlov} により、
+\begin{equation}\label{sv:eq:orlov}
+ U(A)=\bigoplus_{l\ge0}{\bf R}\Gamma(X,A(l))
+             \quad\text{を $\Dsg^{\ZZ}(C)$ に移したもの}
+\end{equation}
+は $\cC_F$ 上で同値を与え、$\pi$ を経由する。
+実際、Gorenstein パラメータが六で、次数零から切断を取る窓に
+\eqref{sv:eq:window} が対応する。左側の六つの直線束の切断加群は自由である。
+右側では導来切断が特異圏からの埋込みの逆となる。
+$\Dsg^{\ZZ}(C)$ は次数付き行列因子化のホモトピー圏と同値であり、
+この比較は dg 圏にも持ち上がる \cite[Theorem~3.5]{SVBFK}。
+内部次数の移動 $M(1)_j=M_{j+1}$ を $J$ と書くと $J^3=[2]$ である。
+
+以下では多項式の各変数に重み二を与え、偶奇を重みの偶奇で読む。
+有限階数の重み付き自由 $S$ 加群と重み三の作用素 $d$ で
+$d^2=F$ を満たすものを使う。
+通常の表示に直すには、第 $i$ 項 $K^i$ で $i$ と同じ偶奇の成分を取り、
+重み $w$ の元を次数 $(w-3i)/2$ に置く。
+すると $K^{i+2}=K^i(3)$ であり、特異圏への関手は
+$\coker(K^{-1}\to K^0)$ で与えられる。
+二つの行列因子化の間で全ての重みの $S$ 線型写像を取り、
+\[
+              \partial f=d' f-(-1)^{\wt(f)} f d
+\]
+を微分とする。重み $w$ のコホモロジーとは重み $w$ の核を
+重み $w-3$ からの像で割ったものである。
+$\Hom(K,J^a K'[p])$ を求めるには重み $3p+2a$ を取る。
+
+$P\subset X$ の一次の方程式を $z_1,\ldots,z_5$ とする。
+$F$ を $F=\sum z_i q_i$ と書く。$q_i$ は二次式である。
+各 $\ee_i$ に重み $-1$ を与え、
+$\iota_i$ を双対基底による縮約とする。
+\begin{lemma}\label{sv:lem:stab}
+$E_P$ は次の行列因子化で表される。
+\begin{equation}\label{sv:eq:koszul}
+   K_P=S\otimes\bigwedge\langle\ee_1,\ldots,\ee_5\rangle,\qquad
+           d=\sum_i z_i\iota_i+\sum_i q_i\,\ee_i\wedge{} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$U(\OO_P)$ は $S_P=S/(z_i)$ である。この加群の $C$ 上の自由分解を書く。
+ホモロジー次数 $l$ に、$j+2t=l$、$0\le j\le5$、$t\ge0$ の各対について
+外積次数 $j$ の基底を内部次数 $j+3t$ に置く。
+微分の縮約項は $t$ を保ち、外積項は $t$ を一つ下げる。
+$t=0$ では後者を零とする。微分の二乗は $C$ 上で零となる。
+
+$t$ で濾過すると、最初のホモロジーは各 $t$ で
+$\operatorname{Tor}^S_*(S_P,C)$ である。$F$ による長さ一の分解から、
+外積次数零に $S_P$、一次に $S_P(-3)$ が残る。
+一次の生成元は $\sum q_i\ee_i$ である。
+実際、$S$ 上でその Koszul 微分は $F$ だから、
+$F$ で割る列の連結写像で $1$ に行く。
+従って次の微分は $t>0$ の零次を $t-1$ の一次へ同型に写し、
+$t=0$ の零次だけが残る。
+
+$l\ge4$ では第 $l$ 項は $K_P^{-l}$ そのものであり、
+$l\ge5$ からの微分も一致する。よって
+$\coker(K_P^{-5}\to K_P^{-4})$ は第四シジジーである。
+特異圏でこれは $S_P[-4]$ と同型なので結論を得る。
+特に $q_i$ の選び方には依存しない。
+この分解の証明は、双対数環上で $z_i$ が一次独立な座標の一部であり、
+$F$ が非零因子である場合にも使える。
+\end{proof}
+
+\subsection{交わりへの制限}
+
+$Q=\PP(L')$ とし、
+\[
+    W=L\cap L',\qquad r=\dim W,\qquad b=4-r,\qquad S_W=\Sym W^\vee
+\]
+と置く。$z_1,\ldots,z_b$ が $L'$ 上で独立であり、
+残りが $L'$ 上で零になるように基底を取る。
+$S_W$ 上で $r+1$ 個の二次式
+\[
+                      q_{b+1}|_W,\ldots,q_5|_W
+\]
+の Koszul 複体を作り、ホモロジー次数 $j$、多項式部分の通常の次数 $l$ の
+ホモロジーを $H_j(l)$ と書く。微分は $(j,l)$ を $(j-1,l+2)$ に送る。
+
+\begin{proposition}\label{sv:prop:hom}
+全ての $p,a$ について
+\begin{equation}\label{sv:eq:hom}
+             \Hom(E_P,J^a E_Q[p])
+                      \simeq\bigoplus_{b+j+2l=3p+2a} H_j(l).
+\end{equation}
+ここで上位外積の一次元空間は選んだ基底で自明化した。
+$r=0$ では $S_W=\C$、残る二次式は一本の零である。
+\end{proposition}
+\begin{proof}
+まず $K_Q$ を外積次数零への射影と $S_Q$ への制限により $S_Q$ に写す。
+$F$ は $S_Q$ に零で作用するので
+\[
+          \Hom_S(K_P,K_Q)\longrightarrow\Hom_S(K_P,S_Q)
+\]
+は微分と両立する。左辺では重み $w$ と終域の外積次数 $j'$ について
+$w+3j'$ が一定値以上の部分で濾過する。
+随伴次数付きでは $Q$ の一次式による縮約だけが残る。
+この Koszul 複体は $S_Q$ の自由分解だから、上の射は擬同型である。
+
+右辺は $S_Q$ に双対外積代数を掛けたものであり、
+微分は符号を除き $z_i$ による外積と $q_i$ による縮約である。
+初めの $b$ 個の双対基底について外積の最高次を取り、
+係数を $S_W$ に制限する。これは、残りの外積代数に
+$q_i|_W$ による縮約を入れた複体への射を与える。
+実際、初めの $b$ 個の縮約は最高次に寄与せず、
+$z_i$ による外積の像は制限で消える。
+双対外積次数を $j''$ とし、今度は $w-3j''$ が一定値以上の部分で濾過する。
+随伴次数付きでは $z_i$ による外積だけが残る。
+$L'$ 上で初めの $b$ 個が正則列なので、
+最高次を取って制限する射は擬同型である。
+二つの濾過はいずれも各重みで有限である。
+残った双対外積次数は $b+j$ であり、重みは $b+j+2l$ となる。
+\end{proof}
+
+$W$ 上のこれらの二次式は原点の外に共通零点を持たない。
+実際、$F|_{L'}=0$ は $z_1,\ldots,z_b$ の関係を与えるので、
+$i\le b$ では $q_i|_W=0$ である。
+従って共通零点が射影空間にあれば $X$ はその点で特異となる。
+
+\begin{corollary}\label{sv:cor:ext}
+主定理\ref{sv:thm:planes}の射と自己拡大に関する主張が成り立つ。
+さらに
+\[
+    \chi(E_P,JE_P)=-1,\qquad
+    \Hom(E_P,JE_Q[p])=
+       \begin{cases}\C & p=1,\\0 & p\ne1\end{cases}
+                           \quad (P\cap Q=\varnothing).
+\]
+\end{corollary}
+\begin{proof}
+$P\ne Q$ なら $b>0$ である。交わらない場合は重み $4,5$ に
+それぞれ一次元だけが残る。
+
+$P=Q$ のときは五つの二次式を $L$ に制限して考える。
+\[
+  D_P\colon (S_P)_1^{\oplus5}\longrightarrow(S_P)_3,\qquad
+                        (u_i)\longmapsto\sum_i u_i q_i
+\]
+と置く。これは $G$ のグラフ座標で見た切断の微分である。
+従って $\ker D_P=T_P Y_F$、$\dim\coker D_P=e_P$ である。
+初めの四本が正則列になるよう線型結合を取り、
+それらで割った完全交叉環を $A$、最後の二次式の像を $q$ と書く。
+これは五本が射影空間に共通零点を持たないため可能である。
+$A$ の Hilbert 関数は $(1,4,6,4,1)$ である。
+Koszul ホモロジーは $H_0=A/qA$ と $H_1=\operatorname{Ann}_A(q)$ である。
+$\epsilon=1$ を $q=0$ の場合、$\epsilon=0$ をそれ以外の場合とすると、
+$A$ の最高次への完全対により次の表を得る。
+\begin{equation}\label{sv:eq:table}
+\begin{array}{c|ccccc}
+ l &0&1&2&3&4\\ \hline
+ \dim H_0(l)&1&4&5+\epsilon&e_P&\epsilon\\
+ \dim H_1(l)&\epsilon&e_P&5+\epsilon&4&1
+\end{array}
+\end{equation}
+重み $0,3,6,9$ と $2,5,8$ をそれぞれ読めばよい。
+三次元 Calabi--Yau 性から完全対の条件は自動的に満たされる。
+\end{proof}
+
+以下で使う二つの同定を明記しておく。
+\begin{equation}\label{sv:eq:two}
+          \Ext^1(E_P,E_P)=\ker D_P,\qquad
+          \Ext^2(E_P,E_P)=\coker D_P .
+\end{equation}
+第一の同定で外積一次、係数次数一の関係式には境界がない。
+第二の同定で三次式の乗法はその $P$ 上への制限の剰余類に対応する。

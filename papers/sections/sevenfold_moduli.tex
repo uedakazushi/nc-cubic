@@ -1,0 +1,200 @@
+% !TEX root = ../cubic-sevenfold.tex
+\section{方程式も動かしたモジュライ}\label{sv:sec:open}
+
+\eqref{sv:eq:window} の射影は、六つの相対直線束を通る右変異で与えられ、
+底変更と可換である。実際、各変異は相対 Hom と評価の双対による三角で
+与えられ、滑らかで固有な族の完全複体の相対 Hom は底変更と可換である。
+$\cY$ 上の普遍線型空間の構造層は完全である。
+例えば $\cY$ は $G$ 上のベクトル束の開部分として滑らかであり、
+$\cX\times_B\cY$ も滑らかである。
+系\ref{sv:cor:ext} と \cite[Theorem~7.1]{SVHP} から、
+その射影は局所有限表示の代数空間への射
+\[
+                         j\colon\cY\longrightarrow M
+\]
+を与える。単純対象のスタックは $M$ 上の $\mathbb G_m$ ジェルブである。
+従って点での接空間は対象の一次変形の同型類で記述できる。
+実際、双対数環上で閉点上の代表は滑らかなジェルブに沿って持ち上がり、
+その選択の差を与える直線束は自明である。
+固定した $F$ での接空間は $\Ext^1(E_P,E_P)$ である
+\cite[Theorem~7.5]{SVHP}。
+
+\begin{lemma}\label{sv:lem:tangent}
+$D=\C[\eta]/(\eta^2)$ とする。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $T_PY_F\to T_{E_P}M_F$ は \eqref{sv:eq:two} のもとで同型である。
+\item $\dot F\in S_3$ とする。$E_P$ が $F+\eta\dot F$ の上に変形できれば、
+$\dot F|_P$ は $D_P$ の像に入る。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{固定した三次式}\enspace
+線型空間を $z_i+\eta u_i=0$ で動かす。式の上にある条件は
+$\sum u_iq_i=0$ が $P$ 上で成立することであり、
+このとき $F=\sum(z_i+\eta u_i)(q_i+\eta v_i)$ となる二次式 $v_i$ が存在する。
+$D$ 上の \eqref{sv:eq:koszul} の変化は
+\[
+        d+\eta\delta,\qquad
+        \delta=\sum_i u_i\iota_i+\sum_i v_i\,\ee_i\wedge{} .
+\]
+$D$ 加群を $\C$ 上のベクトル空間と見れば、部分加群 $\eta D$ と商について上三角の
+行列因子化となり、拡大の類は $\delta$ である。
+これは $\pi\OO_P$ の変形の類に対応する。
+実際、切断を取ると変形した線型空間の座標環の自己拡大を得る。
+補題\ref{sv:lem:stab}の分解は部分・商の分解を含む短完全列をなし、
+第四シジジーに移っても同じ三角を与える。射影による補正は
+\eqref{sv:eq:orlov} で消える。
+命題\ref{sv:prop:hom}の最初の射影で $\delta$ の外積項は消え、
+$(u_i|_P)$ が残る。これはグラフ座標の符号を除いて接ベクトルそのものである。
+
+\medskip
+\textbf{三次式の変形}\enspace
+$S_D=S\otimes D$、$\widetilde F=F+\eta\dot F$、
+$\widetilde C=S_D/(\widetilde F)$ と置く。
+変形した対象を $\cX_D$ 上の完全複体 $\widetilde E$ として取り、
+次数零以上の導来切断を取る。得られる $\widetilde C$ 複体 $T$ は
+有界で有限生成のコホモロジーを持ち、$D$ 上有限 Tor 振幅であり、
+$\C$ への導来底変更で $E_P$ の切断複体を与える。
+有限性は Serre 消滅から従う。Tor 振幅は
+$\widetilde E$ の振幅と射影空間の標準アフィン被覆の長さで
+全ての捻りについて一様に抑えられる。
+
+この $T$ を十分左で自由分解の一つの加群に置き換える。
+詳しくは、有界上の各項有限自由な分解 $P^\bullet\to T$ を取り、
+十分大きい $l$ で
+\[
+                    N=\coker(P^{-l-1}\to P^{-l})
+\]
+と置く。$\widetilde C$ は $D$ 上平坦であり、
+$\operatorname{Tor}_1^D(N,\C)=H^{-l-1}(T\otL_D\C)=0$ だから
+$N$ は $D$ 上平坦である。
+$N_0=N\otimes_D\C$ は閉ファイバーでの高次シジジーであり、
+$C$ 上極大 Cohen--Macaulay である。
+これは分解の完全な部分に深さの補題を繰り返し用いればよい。
+従って $S$ 上長さ高々一の次数付き自由分解を持つ。
+
+この表示を持ち上げる。$N_0$ の生成元を持ち上げて
+$S_D$ 上の有限自由加群から $N$ に全射を取る。
+核は $D$ 上平坦で、その還元は $S$ 上自由であるから、
+基底を持ち上げれば核も自由となる。
+従って $0\to A_1\xrightarrow{a} A_0\to N\to0$ という表示がある。
+$N$ を $\widetilde F$ が消すため、$\widetilde F$ の乗法が $a$ を通り、
+$a$ の単射性により逆順の合成も $\widetilde F$ の乗法である。
+こうして $\widetilde F$ の行列因子化が得られる。
+閉ファイバーで $N_0[l]$ は特異圏で $U(E_P)$ に同型である。
+従って行列因子化を $[l]$ だけ移せば、その還元 $K$ は
+$K_P$ とホモトピー同値である。
+ここで特異圏との同値を使うのは体上だけである。
+
+持上げの作用素を基底を選んで $d_K+\eta h$ と書くと、
+\[
+                         d_Kh+hd_K=\dot F\cdot\Id_K .
+\]
+従って三次式 $\dot F$ の乗法は $K$ 上、よって $K_P$ 上でも
+ホモトピーで零である。\eqref{sv:eq:two} の最後の同定を使えば (ii) が従う。
+\end{proof}
+
+\begin{proof}[主定理\ref{sv:thm:planes}の証明]
+$T_{(F,P)}\cY\to S_3$ の像は
+$\dot F|_P\in\operatorname{im}D_P$ で与えられる。
+補題\ref{sv:lem:tangent}(ii) によれば $T_{E_P}M\to S_3$ の像もこれに等しい。
+両方の核の間は (i) により同型だから、$dj$ は同型である。
+
+$\cY$ は滑らかなので、$j$ は各閉点で完備局所環の同型を誘導する。
+実際、標的の完備局所環は接空間の次元と同数の変数の冪級数環の商である。
+それを通る始域の冪級数環への写像は一次の項が可逆なので同型である。
+代数空間ではエタール局所座標でこの議論を行う。
+局所有限表示より $j$ はエタールである。
+命題\ref{sv:prop:hom} は代数閉拡大体でも同じ証明で成り立ち、
+異なる線型空間の対象は同型でない。
+従って $j$ は普遍単射であり、開埋込みである。
+残りの主張は系\ref{sv:cor:ext}による。
+\end{proof}
+
+\section{対称障害理論と仮想数}\label{sv:sec:dt}
+
+\begin{proof}[主定理\ref{sv:thm:dt}の証明]
+まず $B$ 上で考える。$\cY$ は既約で $\dim\cY=\dim B$ であり、
+一般点で $\cY\to B$ はエタールである。
+実際、評価は全射なので入射対応は $G$ 上のベクトル束の開部分である。
+最高 Chern 数は非零であり、後で値も計算する。
+従って射は支配的で、標数零の一般平滑性が使える。
+相対余接複体は
+\begin{equation}\label{sv:eq:relative}
+       L_{\cY/B}\simeq
+       [\Sym^3\cU|_{\cY}\longrightarrow\Omega_G|_{\cY}]
+\end{equation}
+となる。実際、$B\times G$ 上の普遍切断は正則切断である。
+
+主定理\ref{sv:thm:planes}で与えられた開部分上に
+Hotchkiss--Perry \cite[Theorem~14.4]{SVHP}を適用する。
+条件を確認する。
+相対圏は滑らかな複素多様体 $B$ 上で幾何的な三次元 Calabi--Yau 圏である。
+方程式自体をパラメータに取ったので
+\cite[Example~6.5]{SVHP} の底の直線束は自明である。
+対象の偶数位相的 $K$ 類は $B$ 上で一定の Hodge 類を与える。
+実際、弱 Lefschetz と双対性により $X$ の偶数コホモロジーは
+捩れを持たず、有理数上で超平面類の冪で張られる。
+奇数部分も捩れがないので Atiyah--Hirzebruch スペクトル系列は
+有理退化から整数上でも退化し、位相的 $K$ 群は捩れを持たない。
+$\OO_P$ の Chern 指標は、$P$ の類とその法束の Chern 類の押出しで表され、
+$P$ によらず超平面類の有理多項式である。
+\eqref{sv:eq:window} の射影とも両立するため所要の一定性が従う。
+相対的な局所系には \cite[Theorem~5.20]{SVHP} を使った。
+
+さらに、各ファイバーで
+\[
+                \HH^1(\cC_F)\simeq \HH_2(\cC_F)=0 .
+\]
+前半は Calabi--Yau 双対性、後半は Hochschild ホモロジーの加法性と
+Hochschild--Kostant--Rosenberg 同型による。
+実際、$p-q=2$ の Hodge 成分は $X$ に存在しない。
+従って自己同値の群空間の単位連結成分は自明である。
+これは \cite[Proposition~8.2, Lemma~8.11]{SVHP} の滑らかさと、
+単位での接空間が $\HH^1$ であることによる。
+開部分群スタックにはその逆像 $B\mathbb G_m$ を取れる。
+この商は単にスカラーを除いた空間である \cite[Remark~14.2]{SVHP}。
+以上により $\cY$ 上に相対対称完全障害理論
+$\phi\colon\cE\to L_{\cY/B}$ を得る。
+
+ここで $\phi$ は擬同型である。
+実際、$h^0(\phi)$ は同型であり、
+両複体は階数零で、振幅は $[-1,0]$ に含まれ、一般点では全てのコホモロジーが消える。
+後者について $\cE$ では $h^0$ の消滅と階数零を使う。
+両方の $h^{-1}$ はベクトル束の部分層なので、
+既約かつ滑らかな $\cY$ 上で一般点での消滅から零となる。
+こうして \eqref{sv:eq:relative} 自身が対称構造を持つ。
+これを $F$ に引き戻すと \eqref{sv:eq:pot} が得られる。
+底変更で用いるのは二項複体の導来引戻しから
+ファイバーの余接複体への自然な射であり、
+特殊な切断が正則である必要はない \cite[Remark~13.12]{SVHP}。
+
+$Y_F$ は射影スキームなので、Behrend \cite[Theorem~4.18]{SVBeh} により
+重み付き Euler 数は仮想零サイクルの次数である。
+\eqref{sv:eq:pot} は零切断との交叉の障害理論だから、
+その仮想類を $G$ へ押し出せば
+$c_{20}(\Sym^3\cU^\vee)\cap[G]$ となる。
+$x_i$ を $\cU^\vee$ の Chern 根とすると、
+Grassmann 多様体の積分公式で次数は
+\[
+    [x_1^8x_2^7x_3^6x_4^5]\,
+      \prod_{i<j}(x_i-x_j)
+      \prod_{1\le i\le j\le l\le4}(x_i+x_j+x_l)=321489
+\]
+である。
+\end{proof}
+
+\begin{corollary}\label{sv:cor:spheres}
+一般の $X$ では $D=321489$ 個の相異なる $P_i$ が存在し、
+$E_{P_i}$ は互いに直交する三次元球面対象である。
+\end{corollary}
+\begin{proof}
+一般点での被約性は上の証明による。
+相異なる二つの四次元部分空間が $r$ 次元で交わるとき、
+対の空間の余次元は $r(r+1)$ であり、
+二つの制限条件の間の重複は $\binom{r+2}{3}$ 個である。
+実際、共通部分で一致する二つの式は座標を選んで同時に延長できる。
+$r=1,2,3$ で差は正だから、一般の $X$ でこのような対はない。
+主定理\ref{sv:thm:planes}から結論を得る。
+\end{proof}

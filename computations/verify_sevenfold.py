@@ -1,0 +1,146 @@
+"""Cubic sevenfolds. Test first and higher jets independently of the dimension counts."""
+from itertools import combinations, combinations_with_replacement
+from math import comb, prod
+
+import sympy as sp
+
+from verify_fano_monodromy import coeff, localization
+
+X = sp.symbols("x:4")
+A, B, C, D = X
+PRIME = 1009
+
+
+def mons(variables, d):
+    return [prod(row) for row in combinations_with_replacement(variables, d)]
+
+
+def matrix(variables, d, polynomials):
+    keys = [sp.Poly(m, *variables).monoms()[0] for m in mons(variables, d)]
+    data = [sp.Poly(f, *variables).as_dict() for f in polynomials]
+    return sp.Matrix([[f.get(k, 0) for f in data] for k in keys])
+
+
+def full_degree(variables, polynomials, degree):
+    # Certify generation in a given degree over Q by a maximal minor modulo p.
+    polynomials = [sp.Poly(f, *variables) for f in polynomials]
+    columns = []
+    for f in polynomials:
+        for m in mons(variables, degree - f.total_degree()):
+            v = sp.Poly(m, *variables).monoms()[0]
+            columns.append({tuple(a+b for a, b in zip(u, v)):
+                            (int(t.p)*pow(int(t.q), -1, PRIME)) % PRIME
+                            for u, t in f.terms()})
+    pivots = {}
+    for col in columns:
+        while col:
+            u = min(col)
+            c = col[u] % PRIME
+            if not c:
+                del col[u]
+            elif u not in pivots:
+                r = pow(c, -1, PRIME)
+                pivots[u] = {v: t*r % PRIME for v, t in col.items()}
+                break
+            else:
+                for v, t in pivots[u].items():
+                    m = (col.get(v, 0)-c*t) % PRIME
+                    if m:
+                        col[v] = m
+                    else:
+                        col.pop(v, None)
+    assert len(pivots) == comb(degree+len(variables)-1, len(variables)-1)
+    return len(pivots)
+
+
+def apolar(q):
+    # Prescribe the rank-two functional [x0 x1] in degree 2.
+    # Solve for Q5 rather than assuming a particular dual basis for degree 4.
+    assert all(sp.Poly(f, *X).coeff_monomial(A*B) == 0 for f in q)
+    mon = mons(X, 2)
+    socle, = matrix(X, 4, [f*m for f in q for m in mon]).T.nullspace()
+    pairing = (socle.T*matrix(X, 4, [m*n for m in mon for n in mon])).reshape(10, 10)
+    target = sp.Matrix([int(m == A*B) for m in mon])
+    v, params = pairing.gauss_jordan_solve(target)
+    w = v.subs({s: 0 for s in params})
+    assert pairing*w == target
+    return sp.expand(sum(t*m for t, m in zip(w, mon)))
+
+
+def homology(q, e):
+    # H_0 and H_1 by direct ranks of the first two Koszul differentials over Q.
+    h0, h1 = [], []
+    for l in range(5):
+        m = mons(X, l)
+        out = matrix(X, l+2, [f*a for f in q for a in m])
+        if l >= 2:
+            prod_q = matrix(X, l, [f*a for f in q for a in mons(X, l-2)])
+            h0.append(len(m)-prod_q.rank())
+            cols = []
+            for i, j in combinations(range(5), 2):
+                for k in range(prod_q.cols//5):
+                    v = sp.zeros(len(m)*5, 1)
+                    v[i*len(m):(i+1)*len(m), :] = prod_q[:, j*(prod_q.cols//5)+k]
+                    v[j*len(m):(j+1)*len(m), :] = -prod_q[:, i*(prod_q.cols//5)+k]
+                    cols.append(v)
+            incoming = sp.Matrix.hstack(*cols)
+            assert (out*incoming).is_zero_matrix
+            r = sp.polys.matrices.DomainMatrix.from_Matrix(incoming).rank()
+        else:
+            h0.append(len(m))
+            r = 0
+        h1.append(out.cols-sp.polys.matrices.DomainMatrix.from_Matrix(out).rank()-r)
+    eps = int(e == 4)
+    assert h0 == [1, 4, 5+eps, e, eps] and h1 == h0[::-1]
+    assert h0[1]-h1[2]+h0[4] == -1
+    return h0, h1
+
+
+def jets(q, e, order=2):
+    tangent = matrix(X, 3, [f*x for f in q for x in X])
+    directions, dual = tangent.nullspace(), tangent.T.nullspace()
+    assert len(directions) == len(dual) == e
+    if not e:
+        return 1
+    t = sp.symbols("t:"+str(e))
+    v = sp.Matrix.hstack(*directions)*sp.Matrix(t)
+    u = [sum(v[4*i+j]*X[j] for j in range(4)) for i in range(5)]
+    if order == 3:
+        assert e == 4 and u[:4] == [0]*4
+        g = u[4]**3
+    else:
+        # Coefficients of z_i z_j x_k indexed starting at 1.
+        g = sum(u[i-1]*u[j-1]*x*((17*i*i+7*j*k+11*k*k+3*i*j+k) % 19-9)
+                for i, j in combinations_with_replacement(range(1, 6), 2)
+                for k, x in enumerate(X, start=1))
+    obstructions = list(sp.Matrix.hstack(*dual).T*matrix(X, 3, [g]))
+    assert all(sp.Poly(f, *t).total_degree() == order for f in obstructions)
+    # A regular sequence of e forms of degree d has socle degree e(d-1).
+    n = full_degree(t, obstructions, e*(order-1)+1)
+    print("  order", order, "full rank", n)
+    return order**e
+
+
+def main():
+    degree = coeff(4, (3,))
+    assert degree[0] == 321489
+    assert all(degree == localization(4, (3,), j) for j in (1, 2))
+    print("number", degree[0])
+    squares = [x**2 for x in X]
+    q = [A**2+B*C+C*D, B**2+A*D+C**2, C**2+A*C+B*D, D**2+A*D+B*C]
+    assert full_degree(X, q, 5) == 56
+    examples = {
+        0: squares+[A*B+C*D],
+        1: squares+[A*(B+C+D)],
+        2: q+[apolar(q)],
+        4: q+[0],
+    }
+    for e, data in examples.items():
+        print("tangent dimension", e, "homology", homology(data, e))
+        assert jets(data, e) == 2**e
+    assert jets(examples[4], 4, 3) == 81
+    print("local lengths 1, 2, 4, 16; triple section 81")
+
+
+if __name__ == "__main__":
+    main()
