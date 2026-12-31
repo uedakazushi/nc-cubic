@@ -1,0 +1,240 @@
+% !TEX root = ../cubic-torelli.tex
+\section{四次の二段の消去}\label{ct:sec:filtered}
+
+$d=4$, $N=12,13$ を扱う。
+$e=2N>22$ により、一つの因子として $C(1),C(2),C(3),C(4)$ が分かり、
+二つの因子の積では $t$ 次数の和が三以下の全ての関係が分かる。
+まずこの上限を四に上げ、次に $C(1)$ 同士の積を調べる。
+二度の消去に使う第三の因子はいずれも $C(3)=T^1(B)$ である。
+
+\subsection{二重次数の指定}
+
+\begin{proposition}\label{ct:prop:quartic}
+$d=4$, $N=12,13$ で $Q$ が一般なら、乗法による次の写像は単射である。
+\begin{equation}\label{ct:eq:quartic}
+ \begin{aligned}
+ R_{4,4}&\longrightarrow\Hom(S_3\otimes P_1,R_{7,5}),\\
+ R_{2,6}&\longrightarrow\Hom(S_3\otimes P_1,R_{5,7}),\\
+ A_5&\longrightarrow\Hom(P_3,R_{5,3}).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+前節の計算を高い次数の純冪でも使える形で記す。
+$s=b+1$、$q_i=x_i^s-u p_i$ とし、$p_i$ は一般の $s$ 次式とする。
+式 \eqref{ct:eq:euler-complex} で
+\[
+ w_i=x_i^b t_i-\frac{u}{s}\partial_i p_t,\qquad
+ \deg\theta_i=(b,1),\qquad \deg y=(s,1)
+\]
+を使う。以下、対象とする二重次数を $(l,j)$ とし
+$l<3s$, $l<Nb$, $j>2$ とする。
+
+\begin{lemma}\label{ct:lem:filtered}
+$u=0$ でのホモロジー上の一次の微分を、$t$ 単項式の添字集合の大きさで
+前節のように濾過する。次数付きにおいて各添字集合 $T$ に対応する複体は
+次の $F_2\to F_1\to F_0$ である。
+
+$r=|T|$ とし、$T=\{0,\ldots,r-1\}$ と番号を付け直す。
+$L=\C[t_0,\ldots,t_{r-1}]$、$L_a=0$ \textup{($a<0$)} とする。
+$E\subseteq\{0,\ldots,N-1\}\setminus\{r-1\}$ について
+\[
+    D(E)=S/(x_i^{s-[i\in T\cup E]}:0\le i<N),\qquad D=D(\varnothing)
+\]
+と置く。$[\,]$ は真なら一、偽なら零である。このとき
+\begin{equation}\label{ct:eq:fil-basis}
+ F_h=\bigoplus_{|E|=h} D(E)_{l-sh}\otimes L_{j-r-h}\,e_E .
+\end{equation}
+$p_k$ を $D$ に移したものを $P'_k$ とし、$t_i=0$ \textup{($i\notin T$)} として
+\[
+   f_i=x_i\partial_i\left(\sum_{k\in T} t_kP'_k\right)
+            -s t_i P'_i
+\]
+を用いる。第二項は $i\notin T$ なら零とする。
+微分 $\delta_h$ は $e_E$ の各 $i$ を順に外し、$f_i$ を掛けて
+$D(E\setminus\{i\})$ に移し、通常の交代符号で足す。
+\end{lemma}
+\begin{proof}
+$y$ を入れる前は $x_i^b t_i$ に関する Koszul 複体である。
+$i$ ごとの零次は $\C[x_i,t_i]/(x_i^s,x_i^b t_i)$、
+一次は $e_i=x_i\theta_i$ に $x_i$ の指数が $b-1$ 以下の単項式を掛けたものである。
+従って $x^\alpha t^\beta$ ごとに $\alpha_i<b$ の $e_i$ による外積空間が得られる。
+$l<Nb$ だからこの添字は少なくとも一つある。
+補題\ref{ct:lem:euler-homology}と同様に、$y$ を入れると
+$\sum_{\alpha_i<b}e_i$ で割った外積空間が残る。
+$l<3s$ なので $h\le2$、$j>2$ なので $T=\operatorname{supp}\beta$ は空でない。
+特に $\alpha_{r-1}<b$ であり、常に $e_{r-1}$ を消去できる。
+$\prod_{k\in T}t_k$ を取り除けば \eqref{ct:eq:fil-basis} となる。
+
+$\partial(x_i\theta_i)=u(t_i p_i-x_i\partial_i p_t/s)$ により、
+一次の微分を $-s$ 倍して $T$ を保つ部分を取れば表示した式を得る。
+$x_i\partial_i$ は各単項式をその $i$ 番目の指数倍するから $D$ で計算できる。
+$i\notin T$ の場合の $f_i$ は $x_i$ で割れ、
+$D(E)$ の指数の打切りとも両立する。
+\end{proof}
+
+\begin{lemma}\label{ct:lem:fil-ranks}
+$b=2$, $N=12,13$ とする。各 $T$ について
+$(l,j)=(7,5),(5,7),(5,3)$ では一般の $P'_k$ に対し
+$\delta_2$ は単射で $\ker\delta_1=\im\delta_2$ となる。
+初めの二つではさらに一般の $\nu=\sum_{k\in T}t_k h_k$、$h_k\in D_3$ に対し、
+同じ $T$ の複体の零次ホモロジーの間で
+\begin{equation}\label{ct:eq:fil-mult}
+      H_0(l-3,j-1)\xrightarrow{\ \nu\ } H_0(l,j)
+\end{equation}
+が単射である。
+\end{lemma}
+\begin{proof}
+$r=j$ では $F_1=F_2=0$、\eqref{ct:eq:fil-mult} の始域も零である。
+$r<j$ では次の検算を行う。表は各 $N$ について順に
+$\delta_1,\delta_2$ の階数と、$\delta_1$ に $\nu$ の乗法の列を
+加えたときの階数の増分である。$(5,3)$ には乗法の列を加えない。
+\begin{equation}\label{ct:eq:fil-table}
+\begin{array}{cc|rrr|rrr}
+ &&\multicolumn{3}{c|}{N=12}&\multicolumn{3}{c}{N=13}\\
+ (l,j)&r&\rank\delta_1&\rank\delta_2&\text{増分}&
+        \rank\delta_1&\rank\delta_2&\text{増分}\\ \hline
+ (7,5)&1&11330&660&1023&17094&858&1417\\
+ &2&32730&1320&3006&49632&1716&4176\\
+ &3&31497&660&2946&48012&858&4104\\
+ &4&10097&0&963&15474&0&1345\\ \hline
+ (5,7)&1&836&0&77&1068&0&90\\
+ &2&4130&0&380&5285&0&445\\
+ &3&8160&0&750&10460&0&880\\
+ &4&8060&0&740&10350&0&870\\
+ &5&3980&0&365&5120&0&430\\
+ &6&786&0&72&1013&0&85\\ \hline
+ (5,3)&1&836&0&-&1068&0&-\\
+ &2&826&0&-&1057&0&-
+\end{array}
+\end{equation}
+以下の手順で法七の整数計算を行った。
+\begin{enumerate}
+\item $x_i$ に重み $i$、$t_k$ に重み $-s k$ を与え、重みを法九で読む。
+各 $N,r$ で $v=1$ とする。
+$k=0,\ldots,r-1$ の順に $P'_k$、続いて $h_k$ を作る。
+それぞれ $D_s$ の基底単項式 $x^\alpha$ のうち、$t_k x^\alpha$ の重みが
+一のものを、$(\alpha_{N-1},\ldots,\alpha_0)$ の辞書式昇順に取る。
+各回 $v\leftarrow(1664525 v+1013904223)\bmod 2^{32}$ として、
+$\lfloor v/4096\rfloor\bmod 7$ を係数にする。他の係数は零とする。
+\item \eqref{ct:eq:fil-basis} の単項式基底を重みで分ける。
+$\delta_h$ と $\nu$ の乗法は重みを一だけ上げる。
+$e_E$ の一つの添字 $i$ を除いて掛ける係数は
+$P'_k$ の係数の $\alpha_i-s[i=k]$ 倍に交代符号を付けたものである。
+指定した環で残る単項式だけを該当する行に入れる。
+\item 各重みで列を順に取り、初めの非零成分を一にしてその行に保存する。
+その行に既に列があれば、保存列の倍を引いて非零成分を消し、同じ操作を繰り返す。
+乗法の列は最後に取る。全ての重みで保存した列の個数を足す。
+\end{enumerate}
+$\delta_2$ の階数は $\dim F_2$ に等しく、$\delta_1$ の階数は
+$\dim F_1-\dim F_2$ に等しい。始域 $(l-3,j-1)$ の複体での
+$\delta_1$ も同じ方法で列数に等しい階数を持つことを確認した。
+このときの $F_2$ は零である。表の増分は始域の
+$\dim F_0-\dim F_1$ に等しい。
+これらの寸法は \eqref{ct:eq:fil-basis} の単項式の個数である。
+\texttt{verify\_torelli\_filtered.cpp} は列を生成して消去し、
+\texttt{verify\_torelli\_filtered\_rows.cpp} は各出力単項式を
+分解して行を生成し消去する。
+
+法七の階数は標数零の一般の階数の下界を与える。
+一方、複体の条件と乗法が誘導されることから、示した順にそれぞれ同じ上界がある。
+特に増分については、追加後の全階数の下界と追加前の上界を使う。
+従って一般の場合に主張が従う。
+\end{proof}
+
+\begin{proof}[命題\ref{ct:prop:quartic}の証明]
+各添字集合に制限すると一般の $P'_k,h_k$ を得るから、有限個の条件は
+同じ一般の $p_k$ と乗数で同時に成立する。
+補題\ref{ct:lem:fil-ranks}により、始域と値域のいずれも添字集合の濾過で
+正次数のホモロジーは消え、零次の次数付きは各余核の直和となる。
+命題\ref{ct:prop:cubic-test}の証明と同様に、単元による可縮因子を消去してから
+微分を $u$ で割る。従って $u$ 捩れを除いた各零次ホモロジーの特殊化は
+一次の微分の余核である。この同定は零次の多項式をその類に送る写像で得られるから、
+乗法を比較できる。
+$\sum_k t_k h_k$ の乗法は添字集合の濾過を保ち、
+次数付きの写像は \eqref{ct:eq:fil-mult} となる。
+よって \eqref{ct:eq:quartic} の最初の二つの写像が単射となる。
+
+最後の写像は $(l,j)=(5,3)$、$r=3$ の成分で検出できる。
+純冪の $A_5$ の基底単項式 $x^\alpha$ に対し、$\alpha_i=2$ の添字を
+全て避けて三元集合 $T$ を選ぶ。
+$\prod_{k\in T}t_k$ を掛けると、その $T$ に対応する余核で
+$x^\alpha$ の係数をそのまま読み取れる。
+実際、$F_1=0$ であり、切り捨てられなかった相異なる単項式は一次独立である。
+従って特殊化で単射であり、分数体でも単射である。
+\end{proof}
+
+\subsection{二因子の関係と一次式の交換}
+
+以下でも使うため、同型のスカラー倍を検出する方法を記す。
+$C(a)=S_a\otimes P_{d-a}$ と $C(d)=B_1$ の積の全ての関係が
+$B$ から分かるとする。
+\begin{lemma}\label{ct:lem:exchange}
+$1\le a<b$, $d<(N-1)b$ とし、乗法
+\[
+                A_{d+a}\longrightarrow\Hom(P_{d-a},R_{d+a,d-a})
+\]
+が単射であるとする。$B$ の次数付き自己同型が $C(a)$ 上でスカラーなら
+$B_1$ 上でもスカラーである。
+\end{lemma}
+\begin{proof}
+$B_1=A_d$ 上の作用を $g$ と書く。
+$x,y\in V$, $p\in S_{d-1}$, $h\in S_{a-1}$, $v\in P_{d-a}$ について
+\[
+             (xp)(yh v)=(yp)(xh v)
+\]
+という関係を移す。$C(a)$ のスカラーを消し、仮定の単射と
+$A$ の頂次数への完全対を使って $v,h$ を除くと
+$y g(xp)=x g(yp)$ となる。
+$x_0,\ldots,x_{N-1}$ による $A$ 上の Koszul 余鎖複体では、
+一次のコホモロジーの係数次数は $(N-1)b$ に限られる。
+実際、係数次数 $m$ の部分は
+$\Tor^S_{N-1}(\C,A)_{N-1+m}$ であり、$Q$ による自由分解で計算できる。
+従って $g(xp)=xg_1(p)$ となる一意な線型写像
+$g_1:S_{d-1}\to A_{d-1}$ がある。
+ここで一意性は再び完全対による。$p=y p'$ と置けば
+$xg_1(yp')=yg_1(xp')$ であるから、同じ議論を繰り返せばよい。
+最後に $S_0\to A_0$ のスカラーが残る。
+\end{proof}
+
+\begin{proof}[$d=4$, $N=12,13$ での定理\ref{ct:thm:algebra}と定理\ref{ct:thm:lift}の証明]
+$\S\ref{ct:sec:short}$ と同じく、今度は $C(1),\ldots,C(4)$ を取り、
+$t$ 次数の和が三以下の二因子の関係を課して $\mathcal R$ を作る。
+まず二因子の $t$ 次数が $(2,2)$ または $(3,1)$ の積の間の
+全ての関係を、両方を合わせて求める。
+第三に $C(3)$ を掛ければ、$t$ 次数の分配は
+\[
+             (2,2,1)\qquad\text{または}\qquad(3,1,1)
+\]
+となる。後者で最後の二つを $(2,0)$ に移し、
+$(3,0)$ を $(2,1)$ に移せば前者になる。
+前者では第三の因子を介して第一と第二の間の $x$ 同士、$t$ 同士の交換ができる。
+また $Q,W$ はいずれも第三の中に入る。
+従って命題\ref{ct:prop:third}の証明と同様に、
+これら三因子の積の像は $R_{7,5}$ に同型に移る。
+ゆえに $\mathcal R$ で $C(3)$ の全てを掛けて零になるという条件が、
+求める $R_{4,4}$ への積の核に等しい。
+ここで命題\ref{ct:prop:quartic}の最初の単射を使った。
+
+新しく得た二因子の関係を $\mathcal R$ に追加する。
+$C(1)$ の二つの因子に改めて $C(3)$ を掛ける。
+今度の $t$ 次数は $(3,3,1)$ であり、追加した関係で第三を介した交換ができる。
+従って三因子の積の像は $R_{5,7}$ に同型に移る。
+命題\ref{ct:prop:quartic}の第二の単射により、
+$C(1)\otimes C(1)\to R_{2,6}$ の核を得る。
+
+以上は一般の $Q$ に対する計算である。
+この核は式 \eqref{ct:eq:central} の核に他ならないから、
+系\ref{ct:cor:generic-I}の証明により入射対応とそれを誘導する完全交叉の同型を得る。
+従って $C(1)$ でスカラーとなる自己同型に帰着できる。
+$B_1 C(1)$ は初めから分かっていた積である。
+命題\ref{ct:prop:quartic}の最後の単射と補題\ref{ct:lem:exchange}を
+$a=1$ で使えば、$B_1$ でもスカラーとなり、一般の点での持上げが従う。
+
+二つの系を同時に動かす段階と特殊化については、
+$\S\ref{ct:sec:short}$ の最後の証明の通りである。
+実際、一次変形の比較には $e>4d-2$ があり、
+分母を除くときに使う $C(1)=V\otimes P_3$ には
+$e>3d+3d-2$ があるので、いずれも全ての点で使える。
+一意性と系\ref{ct:cor:open}の結論も同様に従う。
+\end{proof}

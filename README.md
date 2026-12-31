@@ -2,7 +2,7 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v132。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v133。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
 [研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の七稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
@@ -40,7 +40,7 @@
 
 **[符号で交換する場合の変形連結性](papers/sections/sign_euler.tex)**　$5\le N\le19$ または符号行列の二進階数が六以下なら、Hochschild の Euler 数が $(8+(-2)^N)/3$ となること、可換三次の Ku との変形連結性、グラフが孤立頂点と三角形の直和であることが同値。六変数を除き、各三角形の三変数の積が式にあれば可換三次の Ku として実現でき、一つでも欠ければできない。Euler 数の公式は符号以外の係数にも適用できる。[検算](computations/verify_diagonal_euler.py)・[有限表](computations/verify_sign_euler.cpp)。
 
-**[Veronese 部分環と超曲面の Torelli 定理](papers/cubic-torelli.tex)**　$d\ge3$、$N(d-2)>d^2+5d-2$ とする。[§7](papers/sections/torelli_short_products.tex)・[§8](papers/sections/torelli_cubic_support.tex)により $d=3,4,5,6,7,8$ ではそれぞれ $N\ge17,14,13,12,13,12$ まで広げられる。$N$ 変数の $d-1$ 次式 $N$ 本による Artin 完全交叉を、$d$ の倍数次の部分環から復元する。[定理1.2・系6.5](papers/sections/torelli_lifting.tex)で指定した同型を $\mu_d$ を除いて一意に持ち上げ、次数付き可換代数のモジュライで滑らかな開部分を得る。$d\mid N$ なら滑らかな複素 $d$ 次超曲面は無限小 Hodge 変動からも、回転を指定しない Ku からも決まり、非常に一般のものは原始有理 Hodge 構造から決まる。$d\ge6$ では $N=md$、$m\ge2$ の全てを含む。三次の $N=3k\ge18$ では[主稿 §30.18](papers/sections/torelli_boundary.tex)で同値の変形への作用、複数の行列式の境界での一意性と、符号型での無標識実現判定まで得る。[証明の点検](notes/cubic-torelli.md)・[bar 複体](computations/verify_torelli_bar.py)・[判別式](computations/verify_torelli_rank_one.py)・[入射対応](computations/verify_torelli_incidence.py)・[大きい部分空間の積](computations/verify_torelli_lifting.py)・[§7の階数表](computations/verify_torelli_socle.py)・[§8の階数表](computations/verify_torelli_support.py)。
+**[Veronese 部分環と超曲面の Torelli 定理](papers/cubic-torelli.tex)**　$d\ge3$、$N(d-2)>d^2+5d-2$ とする。[§7](papers/sections/torelli_short_products.tex)・[§8](papers/sections/torelli_cubic_support.tex)・[§9](papers/sections/torelli_filtered.tex)により $d=3,4,5,6,7,8$ ではそれぞれ $N\ge17,12,13,12,13,12$ まで広げられる。$N$ 変数の $d-1$ 次式 $N$ 本による Artin 完全交叉を、$d$ の倍数次の部分環から復元する。[定理1.2・系6.5](papers/sections/torelli_lifting.tex)で指定した同型を $\mu_d$ を除いて一意に持ち上げ、次数付き可換代数のモジュライで滑らかな開部分を得る。$d\mid N$ なら滑らかな複素 $d$ 次超曲面は無限小 Hodge 変動からも、回転を指定しない Ku からも決まり、非常に一般のものは原始有理 Hodge 構造から決まる。$d\ge6$ では $N=md$、$m\ge2$ の全てを含む。三次の $N=3k\ge18$ では[主稿 §30.18](papers/sections/torelli_boundary.tex)で同値の変形への作用、複数の行列式の境界での一意性と、符号型での無標識実現判定まで得る。[証明の点検](notes/cubic-torelli.md)・[bar 複体](computations/verify_torelli_bar.py)・[判別式](computations/verify_torelli_rank_one.py)・[入射対応](computations/verify_torelli_incidence.py)・[大きい部分空間の積](computations/verify_torelli_lifting.py)・[§7の階数表](computations/verify_torelli_socle.py)・[§8の階数表](computations/verify_torelli_support.py)・[§9の階数表](computations/verify_torelli_filtered.cpp)。
 
 **[Veronese 部分環と回転を忘れた同値](papers/sections/cubic_veronese_recovery.tex)**　$N$ 本の $(d-1)$ 次式の Artin 完全交叉を $d$ 次ごとに残した環について、$N(d-2)\ge2d+1$ ならその多項式構造は無限小剛性を持ち、変数変換を除いて一様に有限。二次完全交叉の三次 Veronese 部分環で $N\ge9$、元の環が非自明なテンソル積なら、全ての表示とその間の同型を復元できる。$N=3k\ge9$ の滑らかな分離和の三次超曲面では、Ku の任意の同値が標識付き変形に与える作用は一意な射影線型同型による。[範囲と文献](notes/veronese-recovery.md)・[接空間の検算](computations/verify_cubic_veronese.py)。
 

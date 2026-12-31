@@ -105,10 +105,16 @@ def ranges():
                     from fractions import Fraction
                     loss = Fraction(4*n*n*(n+2), (n-1)*(n-2)) + Fraction(6*n, n-2)
                     assert loss < 110 < Fraction(comb(4*(n*b//d-1)-1, 3), 16)
+        if d == 4:
+            # Two eliminations, starting with t-degree three in section 9.
+            bound = d*3+3*d-2
+            assert bound//b+1 == 12
+            for n in (12, 13):
+                assert n*b > bound and d < (n-1)*b
         for m in range(2, 10):
             if m*d*b <= bound and (m, d) != (2, 3):
                 remaining.append((d, m))
-    assert remaining == [(3, m) for m in range(3, 6)]+[(4, 2), (4, 3), (5, 2)]
+    assert remaining == [(3, m) for m in range(3, 6)]+[(4, 2), (5, 2)]
     print("Uncovered pairs (d,m), excluding (3,2), in this box:", remaining)
 
 
