@@ -15,6 +15,7 @@ PAPERS = {
     "periods": "veronese-periods",
     "diagonal": "diagonal-cubics",
     "torelli": "cubic-torelli",
+    "products": "quadratic-products",
     "fano": "fano-monodromy",
     "seven": "cubic-sevenfold",
     "cycles": "cubic-cycles",
@@ -105,7 +106,7 @@ def audit(only=None):
         assert refs <= labels[tag].keys(), \
             f"{name}: use explicit paperref for external/missing labels: {sorted(refs-labels[tag].keys())}"
         external = re.findall(r"\\paper(?:ref|eqref|pageref)\{([^}]+)\}\{([^}]+)\}", text)
-        if tag in {"smoothing", "periods", "diagonal", "torelli", "fano", "seven", "cycles", "homotopy", "marked", "partners"}:
+        if tag in {"smoothing", "periods", "diagonal", "torelli", "fano", "seven", "cycles", "homotopy", "marked", "partners", "products"}:
             assert not external, f"{tag} must not depend on other papers"
         for target, key in external:
             if "#" in target + key:

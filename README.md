@@ -2,11 +2,13 @@
 
 **共同研究プロジェクト：大川新之介・植田一石。** 個々の論文の著者は別途確定する。
 
-2026-12-31 / v182。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
+2026-12-31 / v183。正本は本リポジトリの main。研究全体の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)。
 
-[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十三稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
+[研究方針](00_research_plan.md)から再開する。[研究と公表の計画案](notes/publication-plan.md)では、次数一三様体からの平滑化と対角量子三次三様体の実現判定を優先し、超曲面 Torelli 稿を並行して点検する。次に三次四様体の rotation と Clifford 族を扱う。以下の十四稿は現在の証明の所在を示す。公表単位・著者・投稿は未決定。
 
 ## 現在の問題と到達点
+
+**[二次完全交叉の積と Eisenbud–Green–Harris 予想](papers/quadratic-products.tex)**　二次式の正則列の長さが六以下なら、これを含む任意の斉次イデアルの Hilbert 関数を変数の平方を含む単項式イデアルで実現できる。任意の変数数で同次数の二本・三本に一次式を掛けたときの次元の下界と等号条件も与える。二次式二本の場合は Chen の問に答える。[証明の二つの経路と先行研究](notes/quadratic-products.md)・[有限体と部分集合族の検算](computations/verify_quadratic_products.py)。
 
 **[三次四様体の実現数と Fourier–Mukai パートナー](papers/cubic-partners.tex)**　超越 Hodge 格子を指定し、これを持つ滑らかな三次四様体を数える。階数 $2\le r\le20$ で判別式の絶対値 $d$ が十分大きければ、実現性は局所条件で決まり、実現があればその個数は $d^{(21-r)/2+o(1)}$。Picard 数十二以上の捩れ K3 曲面の導来圏は $d$ が十分大きければ必ず実現し、十一には判別式非有界の反例がある。[自己同型群による重みを外し](papers/sections/partners_symmetry.tex)、巡回三重被覆となるものと分岐三様体を別に数える。[超越階数二十](papers/sections/partners_twenty.tex)で位数三の Hodge 等長写像があると、実現が一つでもあれば巡回被覆による実現もある。巡回である割合を全判別式で求め、[捩れ K3 曲面の表示](papers/sections/partners_twists.tex)に現れる Brauer 類の位数と[各位数の表示数](papers/sections/partners_flag_products.tex)も求める。$r\le19$ では捩れ K3 曲面による表示数と三次四様体による表示数の比は $d\to\infty$ で零に収束する。$r=20$ ではこの比は非有界である。$2\le r\le21$ で、捩れ K3 曲面の表示数と Brauer 類を忘れた曲面数の[最適な増大指数](papers/sections/partners_bounds.tex)を求める。[Hassett 因子でのモノドロミー](papers/sections/partners_divisors.tex)を求め、$27\mid d$ のときの個数の因子三を三点の置換で説明する。[捩れ K3 曲面への被覆](papers/sections/partners_cover.tex)の次数は一、二、三、六で、両方向で同じ圏を与える点を有理的に選べる条件を決定する。三次四様体と分岐三様体、偏極 K3 曲面のモジュライに任意有限個の解析開集合を指定し、これらの中に[同じ圏を同時に実現](papers/sections/partners_density.tex)する。一つの Picard 数二十の曲面の偏極を変えて、異なる次数のモジュライに指定した開集合を全て訪れることができる。超越階数二では、最小平方が発散することと[全ての表示が等分布すること](papers/sections/partners_limits.tex)が同値である。最小平方が一定なら実双曲空間の測度の混合となる。[無限遠の評価](papers/sections/partners_points.tex)と[二本の長さの比に依存しない円法](papers/sections/partners_circle.tex)を使う。階数三以上では、一つの周期を動かしたときの[全ての表示の分布](papers/sections/partners_equidistribution.tex)が不変測度に確率収束する条件を求める。三次四様体では階数二十まで常に収束し、二十一では相異なる素因子数の発散が必要十分である。分岐三様体を含まない[同時実現](papers/sections/partners_simultaneous.tex)は、全ての周期格子に原始的に入る格子を一つ見つければよい。[曲面上の Brauer 類の位数](papers/sections/partners_orders.tex)を指定した同時実現にも[有限個の合同条件](papers/sections/partners_congruences.tex)による判定を与える。常に可能な階数は、位数を指定すると十八まで、指定しなければ十九までで、[どちらも最良](papers/sections/partners_decision.tex)である。分岐三様体を含めると、それぞれ偶数階数十六と十八までで、[位数三の作用を保つ合同条件](papers/sections/partners_ball_glue.tex)を加える。[球の中で周期を動かす](papers/sections/partners_ball.tex)と超越階数二十で四様体全体に等分布する条件は、巡回被覆の割合が零に収束することである。さらに[有理的な三乗根の作用](papers/sections/partners_rational.tex)を五つの単因子で分類し、[分母の分布](papers/sections/partners_splitting.tex)から[等分布しない場合の極限](papers/sections/partners_mixture.tex)を求める。例えば直交補の尺度が二つの相異なる素数の積で両方が大きくなると、極限は全体の体積と巡回被覆の測度を一対三で混ぜたものになる。[質量と根の補正](notes/cubic-partners.md)・[直交群の検算](computations/verify_cubic_partners.py)・[ユニタリ群の検算](computations/verify_cubic_unitary.py)・[超越階数二十の検算](computations/verify_cubic_twenty.py)・[等方元の検算](computations/verify_cubic_flags.py)・[上界と下界の検算](computations/verify_cubic_bounds.py)・[被覆の検算](computations/verify_cubic_divisors.py)・[貼り合わせと鏡映の検算](computations/verify_cubic_density.py)・[極限測度の検算](computations/verify_cubic_limits.py)・[位数と合同の検算](computations/verify_cubic_orders.py)・[回転の検算](computations/verify_cubic_ball.py)・[分母の検算](computations/verify_cubic_denominators.py)・[最小指数での次数の検算](computations/verify_cubic_neighbors.py)・[置換群の核の検算](computations/verify_cubic_monodromy.py)。
 
@@ -145,6 +147,7 @@
 | [cubic-cycles.tex](papers/cubic-cycles.tex) | 六型での外積の関係、二つの分岐の仕方と無限小不変量、対角の切断と有限被覆。 |
 | [cubic-sevenfold.tex](papers/cubic-sevenfold.tex) | 三次元線型空間と単純対象、対称障害理論、接空間の次元と局所長。球面捻り、安定性条件の連結成分、エントロピーと代数的 K 群、完全関手の類と中心。 |
 | [fano-monodromy.tex](papers/fano-monodromy.tex) | 完全交叉上の線型空間の置換群と分岐因子。一般の鉛筆、Abel–Jacobi 写像と Griffiths 群。 |
+| [quadratic-products.tex](papers/quadratic-products.tex) | 二次完全交叉での積の次元と等号、Chen の問、長さ六以下の二次式の正則列での Eisenbud–Green–Harris 予想。 |
 | [cubic-torelli.tex](papers/cubic-torelli.tex) | 完全交叉の Veronese 部分環の同型とモジュライ、九変数での重みと二本の一次式。超曲面の無限小変動、一般有理 Torelli、圏論的 Torelli。分離和と同値の整格子への作用。 |
 | [nc-cubic.tex](papers/nc-cubic.tex) | 主原稿。可換実現、三次元・五次元反例、内在的判定、実現 locus |
 | [cubic-moduli-descent.tex](papers/cubic-moduli-descent.tex) | 標識、中心作用、相対積、比較核の降下・モジュライ |
@@ -163,6 +166,7 @@ python3 scripts/build_smoothing.py
 latexmk papers/veronese-periods.tex
 latexmk papers/diagonal-cubics.tex
 latexmk papers/cubic-torelli.tex
+latexmk papers/quadratic-products.tex
 latexmk papers/fano-monodromy.tex
 latexmk papers/cubic-sevenfold.tex
 latexmk papers/cubic-cycles.tex
@@ -179,6 +183,8 @@ python3 scripts/build_papers.py
 
 超曲面 Torelli 稿は `latexmk papers/cubic-torelli.tex` で単独組版できる。主稿からは T の略号で参照する。
 
+二次完全交叉の積稿は `latexmk papers/quadratic-products.tex` で単独組版できる。分割ソースは `papers/sections/products_*.tex`、文献は `papers/common/products-references.tex` である。
+
 三次四様体の実現数稿は `latexmk papers/cubic-partners.tex` で単独組版できる。分割ソースは `papers/sections/partners_*.tex`、文献は `papers/common/partners-references.tex` である。
 
 線型空間指定稿は `latexmk papers/marked-complete-intersections.tex` で単独組版できる。分割ソースは `papers/sections/marked_*.tex`、文献は `papers/common/marked-references.tex` である。
@@ -191,4 +197,4 @@ python3 scripts/build_papers.py
 
 Fano モノドロミー稿は `latexmk papers/fano-monodromy.tex` で単独組版できる。
 
-十三稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む十三稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は十二稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。
+十四稿の PDF・SyncTeX は `build/` に生成する。相互参照の収束を含む十四稿組版には `build_papers.py` を用い、VS Code の LaTeX Workshop でも同じビルド設定を用いる。証明環境内の小見出しには `\paragraph` 等の節見出しコマンドを使わず、`\textbf{...}\enspace` を用いる（`check_sources.py` で検査）。個別稿の初回組版で他稿への参照が未解決の場合は十二稿組版を行う。PDF・中間生成物は Git に含めない。個別検算・証明書再生成は [計算の再現](computations/README.md) に従う。証明記載と計算確認・独立監査・組版確認は区別し、実施範囲は [検証範囲](notes/validation.md) に記す。

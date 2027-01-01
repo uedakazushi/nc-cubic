@@ -1,0 +1,252 @@
+"""Independent small checks for quadratic-products. Python 3.10+, no packages.
+
+The checks over F_2 do not certify ranks for all extension fields.
+Pivot bits are numbered from zero, and a squarefree monomial is a subset.
+"""
+from functools import cache
+from itertools import combinations, combinations_with_replacement
+from math import comb, prod
+from random import Random
+
+
+def bits(a):
+    while a:
+        b = a & -a
+        yield b.bit_length()-1
+        a ^= b
+
+
+def xor_sum(seq):
+    a = 0
+    for b in seq:
+        a ^= b
+    return a
+
+
+def reduce_row(r, pivots):
+    out = 0
+    while r:
+        i = r.bit_length()-1
+        if i in pivots:
+            r ^= pivots[i]
+        else:
+            out ^= 1 << i
+            r ^= 1 << i
+    return out
+
+
+def echelon(rows):
+    pivots = {}
+    for r in rows:
+        while r:
+            i = r.bit_length()-1
+            if i in pivots:
+                r ^= pivots[i]
+            else:
+                pivots[i] = r
+                break
+    return pivots
+
+
+def kernel(rows):
+    pivots = {}
+    result = []
+    for j, row in enumerate(rows):
+        b = 1 << j
+        while row:
+            i = row.bit_length()-1
+            if i not in pivots:
+                pivots[i] = row, b
+                break
+            r, a = pivots[i]
+            row ^= r
+            b ^= a
+        if not row:
+            result.append(b)
+    return result
+
+
+def all_subspaces(n, p):
+    for pos in combinations(range(n), p):
+        free = [(i, b) for i, a in enumerate(pos)
+                for b in range(a+1, n) if b not in pos]
+        for mask in range(1 << len(free)):
+            rows = [1 << a for a in pos]
+            for j in bits(mask):
+                i, b = free[j]
+                rows[i] |= 1 << b
+            yield tuple(rows)
+
+
+def binary_binomial(n, p):
+    return prod((1 << n)-(1 << j) for j in range(p)) // prod(
+        (1 << p)-(1 << j) for j in range(p))
+
+
+@cache
+def subsets(n, e):
+    return tuple(i for i in range(1 << n) if i.bit_count() == e)
+
+
+def triangle(t):
+    a = 1
+    while comb(a+1, 2) <= t:
+        a += 1
+    return comb(a, 3)+comb(t-comb(a, 2), 2)
+
+
+def shadows():
+    count = 0
+    for n in range(1, 7):
+        for j in range(n):
+            small = subsets(n, j)
+            big = subsets(n, j+1)
+            one = [sum(1 << i for i, v in enumerate(small) if v & u == v)
+                   for u in big]
+            lower = [0]*(1 << len(big))
+            minimum = [len(small)+1]*(len(big)+1)
+            for f in range(len(lower)):
+                if f:
+                    b = f & -f
+                    lower[f] = lower[f ^ b] | one[b.bit_length()-1]
+                c = f.bit_count()
+                minimum[c] = min(minimum[c], lower[f].bit_count())
+            count += len(lower)
+            # Initial segments are extremal, and their shadows are initial.
+            for c, v in enumerate(minimum):
+                assert lower[(1 << c)-1] == (1 << v)-1
+            if j == 2:
+                for t in range(len(small)+1):
+                    assert max(i for i, v in enumerate(minimum) if v <= t) == triangle(t)
+            # Complement followed by reversal of the two orders.
+            assert [((1 << n)-1) ^ a for a in small] == list(reversed(subsets(n, n-j)))
+    for t in range(1, 1001):
+        for b in range(1, t+1):
+            assert triangle(t-b)+min(comb(b, 2), t-b) <= triangle(t)
+    print("families through n=6:", count, "graph inequality: 1..1000")
+
+
+def triangular(n, squares, rng, exhaustive=False):
+    # The relations are x_i^2 = a sum of squarefree products in earlier variables.
+    sq = [[subsets(i, 2)[j] for j in bits(c)] for i, c in enumerate(squares)]
+
+    @cache
+    def mon(m):
+        for j in range(len(m)-1, 0, -1):
+            if m[j] == m[j-1]:
+                return xor_sum(mon(tuple(sorted(m[:j-1]+m[j+1:]+tuple(bits(q)))))
+                               for q in sq[m[j]])
+        return 1 << sum(1 << j for j in m)
+
+    @cache
+    def times(i, a):
+        return mon(tuple(sorted((i,)+tuple(bits(a)))))
+
+    total = tight = 0
+    for e in range(1, n):
+        basis = subsets(n, e)
+        d = len(basis)
+
+        @cache
+        def mult(u):
+            return tuple(xor_sum(times(i, basis[j]) for j in bits(u))
+                         for i in range(n))
+
+        for p in (2, 3, 4):
+            if p > d or (p == 4 and (e != 2 or n not in (6, 7))):
+                continue
+            bound = p*(n-e)-comb(p, 2)
+            if exhaustive:
+                seq = all_subspaces(d, p)
+            else:
+                seq = [tuple(1 << j for j in range(p))]
+                while len(seq) < 100:
+                    space = tuple(rng.randrange(1 << d) for _ in range(p))
+                    if len(echelon(space)) == p:
+                        seq.append(space)
+            cnt = 0
+            for space in seq:
+                cnt += 1
+                values = [mult(u) for u in space]
+                rank = len(echelon(v for row in values for v in row))
+                assert rank >= bound
+                ann = n-len(echelon(sum(row[i] << (j*(1 << n))
+                                        for j, row in enumerate(values)) for i in range(n)))
+                assert ann <= e-1
+                if p <= 3 and rank == bound:
+                    tight += 1
+                    assert ann == e-1
+                # In characteristic two the pure-square ideal is invariant
+                # under change of coordinates. For it the quotient in B is automatic.
+                if p <= 3 and not any(squares):
+                    assert (rank == bound) == (ann == e-1)
+            if exhaustive:
+                assert cnt == binary_binomial(d, p)
+            total += cnt
+    return total, tight
+
+
+def scroll():
+    # A two-by-four matrix with independent rows of variables a_1,...,b_4.
+    # Q contains (a_1)^2, (a_{i+1}-b_i)^2 and (b_4)^2, then three minors.
+    n = 8
+
+    @cache
+    def basis(d):
+        return tuple(combinations_with_replacement(range(n), d))
+
+    @cache
+    def index(d):
+        return {m: i for i, m in enumerate(basis(d))}
+
+    def term(m):
+        return 1 << index(len(m))[tuple(sorted(m))]
+
+    def mul(u, v, d, f):
+        return xor_sum(term(basis(d)[i]+basis(f)[j]) for i in bits(u) for j in bits(v))
+
+    def minor(i, j):
+        return term((i, j+4)) ^ term((j, i+4))
+
+    minors = [minor(i, j) for i, j in combinations(range(4), 2)]
+    cuts = [term((0, 0)), term((7, 7))]
+    cuts += [term((i+1, i+1)) ^ term((i+4, i+4)) for i in range(3)]
+    q = cuts+[minor(0, 1), minor(1, 2) ^ minor(0, 3), minor(2, 3)]
+
+    def ideal(gens, degree):
+        return echelon(mul(g, 1 << j, 2, degree-2) for g in gens
+                       for j in range(len(basis(degree-2))))
+
+    ideals = {i: ideal(q, i) for i in (2, 3, 4)}
+    for i, s in ideals.items():
+        assert len(basis(i))-len(s) == comb(8, i)
+    for d in range(2, 7):
+        assert len(basis(d))-len(ideal(cuts+minors, d)) == comb(5, d)+3*comb(5, d-1)
+    free = [1 << i for i in range(len(basis(2))) if i not in ideals[2]]
+    rows = [sum(reduce_row(mul(u, g, 2, 2), ideals[4]) << (i*len(basis(4)))
+                for i, g in enumerate(minors)) for u in free]
+    net = [xor_sum(free[i] for i in bits(b)) for b in kernel(rows)]
+    assert len(net) == 3
+    ranks = []
+    for p in (1, 2, 3):
+        spaces = all_subspaces(3, p)
+        rk = set()
+        for space in spaces:
+            forms = [xor_sum(net[i] for i in bits(u)) for u in space]
+            rk.add(len(echelon(reduce_row(mul(f, 1 << i, 2, 1), ideals[3])
+                               for f in forms for i in range(n))))
+        ranks.append(sorted(rk))
+    assert ranks[0] == [8] and min(ranks[1]) == 12 and ranks[2] == [16]
+    print("two-by-four scroll: product ranks", ranks)
+
+
+if __name__ == "__main__":
+    rng = Random(183)
+    shadows()
+    trials = [triangular(4, (0, 0, a, b), rng, True)
+              for a in range(2) for b in range(8)]
+    print("all 16 four-variable triangular systems, spaces, equalities:", tuple(map(sum, zip(*trials))))
+    samples = [triangular(n, [rng.randrange(1 << comb(i, 2)) for i in range(n)], rng)
+               for n in (5, 6, 7) for _ in range(12)]
+    print("sampled spaces, equalities:", tuple(map(sum, zip(*samples))))
+    scroll()

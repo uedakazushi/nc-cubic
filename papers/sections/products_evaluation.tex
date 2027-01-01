@@ -1,0 +1,147 @@
+% !TEX root = ../quadratic-products.tex
+\section{一次関係の評価と行列式}\label{qp:sec:evaluation}
+
+この節では $p\ge2$ は任意とし、
+$X=\PP(U^\vee)$ を $U^\vee$ の直線の空間とする。
+$\lambda\in U^\vee\setminus\{0\}$ に対し
+\[
+  K=K(U),\quad
+  W_\lambda=(\lambda\otimes 1)K\subset V,\quad
+  \rho_\lambda=\dim W_\lambda
+                 =r(U)-r(\ker\lambda)
+\]
+とする。ここではテンソル因子を入れ替えて $K\subset U\otimes V$ と書いた。
+次が三本の証明に使う評価である。
+
+\begin{theorem}\label{qp:thm:evaluation}
+$1\le e<n$ とする。全ての $[\lambda]\in X$ で
+\[
+                         \rho_\lambda\ge e+2p-2
+\]
+ならば、至るところ $\rho_\lambda=e+2p-2$ である。
+また $K\otimes\OO_X(-1)\to V\otimes\OO_X$ の像を $\cW$ とすると
+\begin{equation}\label{qp:eq:det}
+        \deg\det\bigl(\cW(1)\bigr)\le e+p-3 .
+\end{equation}
+次数は射影空間の直線上で測る。
+\end{theorem}
+
+証明には二つの Koszul 複体を用いる。
+斉次式の Koszul 複体の内部次数には、
+外積に使う各生成元の次数も加える。
+
+\begin{lemma}\label{qp:lem:top}
+$\cL$ を台 $Y$ 上の階数 $m$ のベクトル束とし、
+固定した空間 $Q$ から $\Sym^2\cL$ への写像が各点で基点のない
+二次式の系を与えるとする。この系に関する $\Sym\cL$ 上の
+Koszul ホモロジーを $\cH_i$ とすると
+\[
+       (\cH_i)_j=0\quad(j>m+2i),\qquad
+       \bigwedge^{m+i} Q\otimes(\det\cL)^\vee
+                          \ \twoheadrightarrow\ (\cH_i)_{m+2i}.
+\]
+\end{lemma}
+\begin{proof}
+$m=0$ は直接従う。$m\ge1$ では
+$\pi:\PP(\cL^\vee)\to Y$ 上で二次式の Koszul 複体を
+$\OO(j)$ で捩る。射影束上に共通零点がないので複体は完全である。
+第 $-a$ 項は $\bigwedge^a Q\otimes\OO(j-2a)$ である。
+$m\ge2$ のとき、各項の高次順像を先に取るスペクトル系列は、
+次数 $0$ と $m-1$ の二行だけを持つ。
+零行の第 $-i$ 列の第二頁は $(\cH_i)_j$ であり、
+これを消せるのは第 $m$ 頁の第 $-i-m$ 列から来る写像だけである。
+その出発点の第一頁の項は
+\[
+       \bigwedge^{i+m}Q\otimes R^{m-1}\pi_*\OO(j-2i-2m).
+\]
+$j>m+2i$ なら零であり、$j=m+2i$ なら
+$\bigwedge^{i+m}Q\otimes(\det\cL)^\vee$ である。
+等号のとき右隣の同じ行の項は零であり、出発点の第 $m$ 頁は
+表示した束の商となる。これで両方が従う。
+
+$m=1$ では射影束は $Y$ そのものであり、
+整数 $b$ に対し $\OO(b)=\cL^{\otimes b}$ となる。
+$j\ge1+2i$ で第 $-i$ 項とその右は多項式の複体と一致する。
+左隣も $j>1+2i$ なら一致し、
+$j=1+2i$ なら左から $\bigwedge^{i+1}Q\otimes\cL^\vee$ が来る。
+従ってこの場合も従う。
+\end{proof}
+
+\begin{proof}[定理\ref{qp:thm:evaluation}の証明]
+$H=n-e$、$b=p-1=\dim X$ とする。$X$ 上の複体
+\begin{equation}\label{qp:eq:koszul}
+      \cC^{-i}=\bigwedge^i K\otimes A_{H-i}\otimes\OO_X(1-i)
+                                  \qquad(i\ge0)
+\end{equation}
+を考える。微分は一次関係を
+$K\otimes\OO_X(-1)\to V\otimes\OO_X$ により評価し、
+$A$ で掛ける Koszul 微分である。負の次数の $A$ は零とする。
+
+\textbf{大域切断からの非消滅。}\enspace
+各項のコホモロジーを先に取ると、
+全次数零の超コホモロジーは
+\[
+ \mathbb H^0(X,\cC^\bullet)=
+   \operatorname{coker}\bigl(K\otimes A_{H-1}\longrightarrow
+                                       U\otimes A_H\bigr)
+\]
+である。実際、射影空間の直線束の中間コホモロジーはなく、
+上の行から全次数零へ入る可能性のある
+$H^{p-1}(X,\OO_X(1-p))$ も零である。
+零行のほかに全次数零の項はない。
+この余核から $A_n$ への乗法は全射である。
+$K$ の定義で乗法は余核上に降り、完全対と $U\ne0$ により非零だからである。
+
+\medskip
+\textbf{各点での消滅。}\enspace
+$[\lambda]$ でのファイバーで、$K$ から $W_\lambda$ への全射を分裂させる。
+すると \eqref{qp:eq:koszul} の第 $-i$ 項におけるホモロジーは、
+$0\le a\le i$ に対する
+\[
+              H_a(W_\lambda;A)_{H-i+a}
+\]
+と評価の核の $(i-a)$ 次外積とのテンソル積を足したものである。
+ここで $H_a(W_\lambda;A)$ は一次式の Koszul ホモロジーである。
+$S$ 上で $W_\lambda$ と $Q$ の Koszul 複体を両順序で計算すれば
+\[
+       H_a(W_\lambda;A)=H_a(Q;\Sym(V/W_\lambda))
+\]
+である。どちらも先に取る列は正則列である。
+補題\ref{qp:lem:top}から、非零になるには
+\[
+               H-i+a\le n-\rho_\lambda+2a,
+        \qquad\text{従って}\qquad
+               \rho_\lambda\le e+i+a\le e+2i
+\]
+が必要である。
+仮定から、$i<b$ なら全て消える。
+$i=b$ でも $\rho_\lambda>e+2b$ なら全て消え、
+等号なら $a=b$ だけが残り得る。
+
+従って $i<b$ でコホモロジー層 $\cH^{-i}(\cC^\bullet)$ は零である。
+これは有限階数の局所自由層の複体を右端から順に局所的に分裂させればよい。
+同様に $\cH^{-b}(\cC^\bullet)$ は $\rho_\lambda=e+2b$ の閉集合に台を持つ。
+今度は複体のコホモロジー層を先に取ると、
+$\mathbb H^0$ に寄与できるのは $H^b(X,\cH^{-b}(\cC^\bullet))$ だけである。
+この群が非零であるには台の次元が $b$ 必要である。
+従って全ての点で $\rho_\lambda=e+2b$ となる。
+
+\medskip
+\textbf{行列式の次数。}\enspace
+いま $\cW$ は部分束であり、
+$\cL=(V\otimes\OO_X)/\cW$ は階数 $m=n-e-2b$ のベクトル束である。
+評価の像への写像は
+\[
+       \cH^{-b}(\cC^\bullet)
+             \ \simeq\ H_b(Q;\Sym\cL)_{m+2b}\otimes\OO_X(1)
+\]
+を誘導する。実際、局所的に評価を分裂させると、核の正の外積が付く項は
+先ほどの不等式と補題\ref{qp:lem:top}で消える。
+残る項は $\cW$ と $Q$ の二つの Koszul 複体で上の通り同一視できる。
+補題\ref{qp:lem:top}により、この層は
+$(\det\cL)^\vee\otimes\OO_X(1)$ の有限直和の商である。
+従ってこの直線束の $H^b$ は非零でなければならない。
+$d=\deg\det(\cW(1))$ とすると、その直線束の次数は
+$1+d-(e+2b)$ である。
+これが $-b-1$ 以下であるから $d\le e+b-2=e+p-3$ を得る。
+\end{proof}

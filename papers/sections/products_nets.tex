@@ -1,0 +1,106 @@
+% !TEX root = ../quadratic-products.tex
+\section{三本の場合}\label{qp:sec:nets}
+
+\begin{lemma}\label{qp:lem:line}
+$p=3$ とし、$0\ne u\in U$ が全て $\Ann_1(u)=0$ を満たすとする。
+$\rho_\lambda$ が一定値 $\rho$ ならば
+\[
+                     \deg\det(\cW(1))\ge r(U)-\rho .
+\]
+\end{lemma}
+\begin{proof}
+$X$ 内の射影直線を一つ取り、対応する $\lambda$ の核全てに共通な
+$U$ の直線を $D$ とする。評価の完全列をこの射影直線に制限する。
+\[
+   0\longrightarrow \cK\longrightarrow K\otimes\OO_{\PP^1}
+               \longrightarrow \cW(1)|_{\PP^1}\longrightarrow0 .
+\]
+$[\lambda]$ で $\cK$ のファイバーは
+$K\cap(\ker\lambda\otimes V)$ である。
+これを $(\ker\lambda/D)\otimes V$ に射影しても単射である。
+核があれば $D$ の非零元に一次零化元が生じるからである。
+$\ker\lambda/D$ は $U/D$ の中の普遍直線を与えるので
+$\cK\hookrightarrow\OO_{\PP^1}(-1)\otimes V$ が得られる。
+最上外積を取れば $\deg\det\cK\le-(r(U)-\rho)$ であり、結論を得る。
+\end{proof}
+
+次に、ある二本の一次関係が多い場合を扱う。
+ここで三本目に関する一次関係を二本の小行列式と組み合わせる。
+
+\begin{lemma}\label{qp:lem:four}
+$e=2,\ p=3$ とし、$0\ne u\in U$ が全て $\Ann_1(u)=0$ を満たすとする。
+$U$ の中に $r(P)=4$ となる二次元部分空間 $P$ があれば
+$r(U)\le8$ である。
+\end{lemma}
+\begin{proof}
+$r(U)\ge9$ と仮定する。$U=P\oplus k h$ とし、
+一次関係の $h$ の係数が張る空間を $W\subset V$ と置く。
+このとき $\dim W=r(U)-4\ge5$ である。
+補題\ref{qp:lem:scroll}を $P$ に適用し、小行列式のイデアルを $J$ とする。
+任意の小行列式 $q$ に対して $qP=0$ であり、$W h\subset VP$ より
+$W(qh)=0$ である。$qh$ は四次なので補題\ref{qp:lem:one}より $qh=0$ となる。
+従って $J$ は $U$ 全体を消す。
+
+補題\ref{qp:lem:scroll}の $R$ を取る。$H=n-2$ と置けば
+\[
+                 \dim R_H=3,\qquad \dim R_{H-1}=1+3(n-3).
+\]
+$U$ を $S_H$ 上の三次元の線型形式の空間と見ると、
+$J$ と $Q$ で消えるため $U=R_H^\vee$ となる。
+また乗法 $V\otimes R_{H-1}\to R_H$ は $R_{H-1}$ 側に核を持たない。
+従って双対の作用で $VU=R_{H-1}^{\vee}$ を得る。
+すると $r(U)=3n-(1+3(n-3))=8$ となり矛盾する。
+\end{proof}
+
+\begin{lemma}\label{qp:lem:surjective}
+任意の $p$ に対し、全ての $[\lambda]\in\PP(U^\vee)$ で
+$W_\lambda=V$ ならば $n-e\le p-1$ である。
+\end{lemma}
+\begin{proof}
+$K(U)$ の元を $p$ 行の列と見る。
+$[\lambda]\in\PP(U^\vee)$、$[z]\in\PP(V^\vee)$ の任意の組に対し、
+この両方で評価して零にならない列がある。
+従って $n+p-1$ 本の一般の列が全て零になる組はない。
+実際、組の空間の次元は $n+p-2$ で、各組は列ごとに一条件を課す。
+この $p$ 行 $n+p-1$ 列の行列の最大小行列式は高さ $n$ のイデアルを生成する。
+Eagon--Northcott 分解の最終項は $S(-(n+p-1))$ の直和なので、
+そのイデアルの商の頂次数は $p-1$ である。
+一方、各最大小行列式は $U$ を消すので、商の次数 $n-e$ は非零である。
+\end{proof}
+
+\begin{proof}[主定理\ref{qp:thm:bound}・\ref{qp:thm:eq}の三本の場合の証明]
+二本のときと同じく、系\ref{qp:cor:common}と補題\ref{qp:lem:contraction}により
+$\Ann_1(U)=0$、$e\ge2$ として $r(U)<3e+3$ を示せばよい。
+命題\ref{qp:prop:split}により、全ての $0\ne u\in U$ で
+$\Ann_1(u)=0$ としてよい。
+
+$r(U)\ge3e+3$ と仮定する。
+補題\ref{qp:lem:scroll}により全ての二次元部分空間 $P\subset U$ で
+$r(P)\le e+2$ である。$e=2$ なら補題\ref{qp:lem:four}により
+さらに $r(P)\le3$ である。従って全ての $\lambda\ne0$ で
+\[
+ \rho_\lambda=r(U)-r(\ker\lambda)\ge
+  \begin{cases}
+        6 & (e=2),\\
+        2e+1 & (e\ge3).
+  \end{cases}
+\]
+どちらも $e+4$ 以上なので、定理\ref{qp:thm:evaluation}より
+$\rho_\lambda=e+4$ は一定であり、$\deg\det(\cW(1))\le e$ となる。
+一方、補題\ref{qp:lem:line}から
+\[
+               \deg\det(\cW(1))\ge (3e+3)-(e+4)=2e-1>e .
+\]
+これで矛盾を得た。
+\end{proof}
+
+\begin{remark}\label{qp:rmk:six}
+$n\le6$ だけを目的とすると、定理\ref{qp:thm:evaluation}と
+補題\ref{qp:lem:line}を使わずに済む。
+実際、同じ証明中で $e\ge3$ なら $\rho_\lambda\ge7>n$、
+$e=2$ なら $\rho_\lambda\ge6$ となる。
+後者で可能なのは $n=6$ で至るところ全射の場合だけだが、
+$n-e=4>2$ なので補題\ref{qp:lem:surjective}に反する。
+共通の一次零化空間を除く操作では変数数が減るから、
+この議論は二本の証明と第\ref{qp:sec:nets}節の二つの小行列式の議論で完結する。
+\end{remark}

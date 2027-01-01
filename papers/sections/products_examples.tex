@@ -1,0 +1,133 @@
+% !TEX root = ../quadratic-products.tex
+\section{六本までの二次式の正則列}\label{qp:sec:six}
+
+\begin{maintheorem}\label{qp:thm:six}
+$S$ の斉次イデアル $I$ が長さ $l\le6$ の二次式の正則列を含むとする。
+このとき $x_1^2,\ldots,x_l^2$ を含み $I$ と同じ Hilbert 関数を持つ
+単項式イデアルがある。
+\end{maintheorem}
+
+まず $n=l$ で証明する。特に $n=6$ で課す関係は二次式以外にもあってよい。
+$n=5$ での \cite[Theorem~4.14]{QCDS} と同様に、
+一次式の積が二次関係に現れるときは変数を減らす。
+本数が足りず積の存在を保証できない場合に三本の評価を使う。
+注意\ref{qp:rmk:six}により主定理\ref{qp:thm:six}だけには
+第\ref{qp:sec:evaluation}節の射影空間上の議論は必要ない。
+六変数で一本の式を加える場合の先行結果は \cite[Theorem~4.3]{QAb} にある。
+
+\begin{lemma}\label{qp:lem:four-extra}
+$n=6,7$ で $e=2,\ p=4$ ならば $\dim VU\ge4n-14$ である。
+\end{lemma}
+\begin{proof}
+$r(U)\le14$ を示せばよい。
+共通の一次零化元があれば系\ref{qp:cor:common}による。
+ある一次式が $U$ の真の非零部分空間を核に持てば、
+補題\ref{qp:lem:split}に本数三以下の結果を用いればよい。
+従って全ての $0\ne u\in U$ が $\Ann_1(u)=0$ を満たす場合が残る。
+このとき三次元部分空間 $P\subset U$ に主定理\ref{qp:thm:eq}の
+等号は成り立たないので $r(P)\le8$ である。
+$r(U)\ge15$ とすると、全ての $[\lambda]\in\PP(U^\vee)$ で
+$\rho_\lambda\ge15-8=7$ となる。$n=6$ では不可能である。
+$n=7$ なら全ての評価が全射だが、$n-e=5>3$ だから
+補題\ref{qp:lem:surjective}に反する。
+\end{proof}
+
+$t\ge0$ に対し $t=\binom a2+c$、$0\le c<a$ と一意に書き、
+\[
+                       M(t)=\binom a3+\binom c2
+\]
+と置く。これは $t$ 辺の単純グラフの三角形数の最大値である
+（Kruskal--Katona の定理、\cite[\S5]{QCDS}）。
+$a$ 頂点の完全グラフと、それらのうち $c$ 頂点に隣接するもう一頂点で実現される。
+
+\begin{lemma}\label{qp:lem:graph}
+$1\le b\le t$ ならば
+\[
+             M(t-b)+\min\left\{\binom b2,t-b\right\}\le M(t).
+\]
+\end{lemma}
+\begin{proof}
+$t-b$ 辺で最大値を与える上記のグラフに、頂点を一つ加え $b$ 辺を付ける。
+$t-b\ge\binom b2$ なら完全グラフの $b$ 頂点に付ける。
+そうでなければ辺を持つ頂点が高々 $b$ 個なので、その全てに付ける。
+足りない分は孤立点を用意してそこに付ける。
+増える三角形数がちょうど左辺の第二項である。
+\end{proof}
+
+\begin{proposition}\label{qp:prop:twelve}
+$R$ は任意の変数数の二次完全交叉の斉次商とし、$t=\dim R_2$ とする。
+変数数が六以下、または $t\le12$ ならば
+\begin{equation}\label{qp:eq:triangle}
+                           \dim R_3\le M(t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+体は代数閉としてよい。$t=0$ なら明らかである。
+$R_1$ のうち $R_1$ 全体を消す元を全て零としても二次以上は変わらない。
+こうして $m=\dim R_1$ と置き直して $m$ に関する帰納法を用いる。
+$R$ は $m$ 変数の二次完全交叉の商である。
+$0\ne x\in R_1$ について $b=\dim xR_1$ が最小となるものを選ぶ。
+$1\le b\le m$ である。
+
+\textbf{一次式の積が消える場合。}\enspace
+$b<m$ なら $0\ne y\in R_1$ で $xy=0$ となるものがある。
+$R_2$ で $x$ を掛けて消える空間は $yR_1$ を含むので、
+$\dim x R_2\le t-b$ である。
+他方、$R/(0:_R x)$ の一次の次元は $b$ だから
+$\dim xR_2\le\binom b2$ でもある。
+$R/(x)$ の二次の次元は $t-b$ なので、帰納法と補題\ref{qp:lem:graph}より
+\[
+        \dim R_3
+           =\dim (R/(x))_3+\dim xR_2
+           \le M(t-b)+\min\left\{\binom b2,t-b\right\}\le M(t)
+\]
+となる。
+
+\medskip
+\textbf{一次式の積が消えない場合。}\enspace
+$b=m$ なら、積の写像
+$\PP(R_1)\times\PP(R_1)\to\PP(R_2)$ は至るところで定義され、
+超平面束の引戻しは豊富な $\OO(1,1)$ である。
+従って有限写像で $t\ge2m-1$ である。
+$t\le12$ なら $m\le6$ が従うので、どちらの仮定のもとでも $m\le6$ となる。
+$t\le\binom m2$ と合わせれば $m=5,6$ のみである。
+$m$ 変数の二次完全交叉から $R$ へ移るときに
+二次で加える元の個数を $p=\binom m2-t$ とすれば、
+$m=5$ で $0\le p\le1$、$m=6$ で $0\le p\le4$ となる。
+$p=0$ は完全交叉による上界、$p=1$ は補題\ref{qp:lem:one}、
+$p=2,3$ は主定理\ref{qp:thm:bound}、$p=4$ は補題\ref{qp:lem:four-extra}より
+\[
+                   \dim R_3\le\binom m3-p(m-2)+\binom p2=M(t)
+\]
+である。三次以上の追加関係はこの上界に影響しない。
+\end{proof}
+
+\begin{proof}[主定理\ref{qp:thm:six}の証明]
+まず $n=l\le6$ とし、$I$ の完全交叉 $A$ での像を $D$ とする。
+各次数 $j$ で $h_j=\dim(A/D)_j$ 個の $j$ 元集合を
+$\{1,\ldots,n\}$ の部分集合から余辞書式順序の最初から取る。
+すなわち対称差の最大元を持つ方を後に置く。
+得た集合族の和が部分集合を取る操作で閉じていることを示せば、
+選ばれた集合に対応する平方因子のない単項式だけを残して結論を得る。
+
+$j$ 元集合の層と $j+1$ 元集合の層の間で閉じていることを
+次数 $j$ の条件と呼ぶ。次数零は明らかで、次数一は $h_2\le\binom{h_1}2$
+により、次数二は命題\ref{qp:prop:twelve}により従う。
+実際、二元集合の最初の $t$ 個に全ての辺が含まれる三元集合は
+最初の $M(t)$ 個に一致する。
+
+残る条件には $D'=(0:_A D)$ を使う。
+完全対より $\dim(A/D')_i=\binom ni-h_{n-i}$ である。
+実際、$D_{n-i}$ を頂次数で消す元は、
+さらに全ての低い次数の $D$ を消すことも完全対から従う。
+補集合を取れば余辞書式順序は逆になるので、
+$D$ に対する次数 $j$ の条件は $D'$ に対する次数 $n-j-1$ の条件に等しい。
+$n\le6$ では $0\le j<n$ に対し $j,n-j-1$ の一方が二以下である。
+これで全ての条件が従う。
+
+$n>l$ の場合は Caviglia--Maclagan の還元
+（\cite[Proposition~3.1]{QCDS}）を繰り返す。
+代数閉包上では正則列で割った環に関して正則な一次式を選べる。
+その一次式で割った後の全てのイデアルについて成り立てば、割る前にも成り立つ。
+この帰納法の最後に得る単項式イデアルは任意の体上で同じ Hilbert 関数を持つ。
+\end{proof}

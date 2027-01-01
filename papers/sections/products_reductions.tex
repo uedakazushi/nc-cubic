@@ -1,0 +1,137 @@
+% !TEX root = ../quadratic-products.tex
+\section{一次関係と消去}\label{qp:sec:reduce}
+
+以下では体を代数閉としてよい。各次数の次元と線型写像の階数は
+体の拡大で変わらない。
+$U\subset A_e$、$\dim U=p$ に対して
+\[
+ K(U)=\ker(V\otimes U\longrightarrow A_{e+1}),\qquad
+ r(U)=\dim K(U),\qquad F(e,p)=ep+\binom p2
+\]
+と書く。式\eqref{qp:eq:bound}は $r(U)\le F(e,p)$ と同値である。
+正則列の Koszul 分解とその自己双対性から、
+$A$ は頂次数 $n$ の Artin Gorenstein 環であり、
+積 $A_j\otimes A_{n-j}\to A_n\simeq k$ は完全対である。
+
+\begin{lemma}\label{qp:lem:one}
+$0\ne g\in A_e$、$0\le e\le n$ なら $\dim\Ann_1(g)\le e$ である。
+$1\le e\le n$、$\dim U=p\ge2$ なら $\dim\Ann_1(U)\le e-1$ である。
+\end{lemma}
+\begin{proof}
+任意の $D\subset V$ について $A/(D)$ は $n-\dim D$ 変数の
+二次完全交叉の商である。$Q$ の制限には射影的な基点がなく、
+次元を順に一ずつ下げる元を選べば正則列になるからである。
+従って
+\[
+ \dim(0:_A D)_e=\dim(A/(D))_{n-e}
+                    \le\binom{n-\dim D}{n-e}.
+\]
+左辺が一以上または二以上の条件を読めばよい。
+\end{proof}
+
+\begin{lemma}\label{qp:lem:contraction}
+$D\subset\Ann_1(U)$、$l=\dim D$ とし、$A/(D)$ の上の表示を与える
+$n-l$ 変数の二次完全交叉を $B$ とする。完全対により
+\[
+               U\subset(A/(D))_{n-e}^{\vee}
+                         \subset B_{n-e}^\vee\simeq B_{e-l}
+\]
+と同一視する。このとき $K(U)$ は
+$V\otimes U\to (V/D)\otimes U$ による $B$ での一次関係の逆像である。
+特に $\dim VU$ は変わらず、$r(U)$ は $lp$ だけ下がる。
+共通の一次零化空間は $\Ann_1(U)/D$ に移る。
+\end{lemma}
+\begin{proof}
+一次式を掛ける写像は、双対では次数 $n-e-1$ から $n-e$ への
+乗法を前に合成する写像である。
+$A\to A/(D)\leftarrow B$ の各商写像について合成を比較すれば従う。
+\end{proof}
+
+\begin{lemma}\label{qp:lem:linear}
+$P\subset B_1$ を $m$ 変数の二次完全交叉 $B$ の一次式の $p$ 次元部分空間とする。
+このとき
+\[
+                   \dim B_1P\ \ge\ p(m-1)-\binom p2 .
+\]
+等号は $B/(P)$ が二次完全交叉であることと同値である。
+等号のとき、$P$ 上の線型写像 $c:P\to B_1$ で
+\[
+     \sum_i v_i u_i=0\ \Longrightarrow\ \sum_i v_i c(u_i)=0
+             \qquad(v_i\in B_1,\ u_i\in P)
+\]
+を満たすものは包含の定数倍に限る。
+\end{lemma}
+\begin{proof}
+$\dim(B/(P))_2\le\binom{m-p}2$ と $\dim B_2=\binom m2$ より従う。
+上界に達するには $P$ で割った後の二次関係が
+$m-p$ 本の正則列で尽くされることが必要十分である。
+
+等号を仮定する。$P$ の基底を $u_1,\ldots,u_p$ とし、
+$B$ の関係式で $P$ で割った後の正則列を与える $m-p$ 本を先に取る。
+この $m-p$ 本だけで割った環を $C$ とする。
+$C$ 上で $u_i$ は正則列をなし、$B$ を与える残りの $p$ 本の二次式は
+$C$ で $\sum_i b_{ji}u_i$ と書ける。ここで $b_{ji}\in C_1$ である。
+$B$ 上で $u_i$ の関係を $C$ に持ち上げると、その和はこの $p$ 本の
+結合になる。従って行 $(b_{ji})_i$ の結合を引けば
+$C$ 上の Koszul 関係の結合となる。よって $B$ 上の全ての関係が
+一次関係で生成される。
+
+従って $c$ はイデアル $(P)$ から $B$ への次数零の $B$ 準同型を誘導する。
+その頂次数での作用を $\alpha$ 倍とする。
+$u\in P$ に任意の $v\in B_{m-1}$ を掛けて
+$v c(u)=\alpha vu$ を得るので、完全対より $c(u)=\alpha u$ である。
+\end{proof}
+
+\begin{corollary}\label{qp:cor:common}
+$p\ge2$ で $\dim\Ann_1(U)=e-1$ ならば式\eqref{qp:eq:bound}が成り立ち、
+等号は主定理\ref{qp:thm:eq}の \textup{(ii)} と同値である。
+またこの場合に等号なら、線型写像 $c:U\to A_e$ で
+$(1\otimes c)K(U)$ が乗法で消えるものは包含の定数倍に限る。
+$p=1$ でも $r(U)=e$ なら同じ一意性がある。
+\end{corollary}
+\begin{proof}
+$p\ge2$ では補題\ref{qp:lem:contraction}で
+$D=\Ann_1(U)$ とし、補題\ref{qp:lem:linear}を適用する。
+$c(U)$ も $D$ で消えるので、同じ $B_1$ に入って同じ一次関係を満たす。
+$p=1$ で等号なら補題\ref{qp:lem:one}の証明の上界が一である。
+\end{proof}
+
+\begin{lemma}\label{qp:lem:split}
+$0\ne q\in A_d$ に対し $W=\ker(q:U\to A_{e+d})$、
+$a=\dim W$ とする。$0<a<p$ のとき
+\[
+      r(U)\le r(W)+r(qU).
+\]
+右辺の二項がそれぞれ $F(e,a),F(e+d,p-a)$ 以下なら
+\begin{equation}\label{qp:eq:split}
+           r(U)\ \le\ F(e,p)-(a-d)(p-a).
+\end{equation}
+\end{lemma}
+\begin{proof}
+$1\otimes q$ により $K(U)$ は $K(qU)$ へ移り、核は $K(W)$ である。
+次元を取り、二つの上界を加えると後半も従う。
+\end{proof}
+
+\begin{proposition}\label{qp:prop:split}
+$p=2,3$ とする。$p=3$ では主定理\ref{qp:thm:bound}・\ref{qp:thm:eq}
+を二本について全ての次数で仮定する。
+$\Ann_1(U)=0$、$e\ge2$ とし、ある $0\ne g\in U$ で
+$\Ann_1(g)\ne0$ なら $r(U)<F(e,p)$ である。
+\end{proposition}
+\begin{proof}
+$0\ne x\in\Ann_1(g)$ について補題\ref{qp:lem:split}を $q=x$ に使う。
+本数一なら補題\ref{qp:lem:one}、二なら仮定を使える。
+従って $r(U)\le F(e,p)$ である。
+等号なら、どの $x$ についても $a=1$、$W=kg$ であり、
+$r(kg)=e$、$r(xU)=F(e+1,p-1)$、
+$(1\otimes x)K(U)=K(xU)$ が成立する。
+
+一つの $x$ を固定する。任意の $y\in\Ann_1(g)$ に対し
+$x u\mapsto y u$ は $xU$ 上で定まり、上の全射性から
+$xU$ の全ての一次関係を保つ。
+系\ref{qp:cor:common}よりこの写像は包含の定数倍である。
+ここで $p-1=2$ なら二本での等号の必要条件を用いた。
+従って $y$ から $x$ の定数倍を引けば $U$ を消し、
+$\Ann_1(U)=0$ より $y\in kx$ である。
+これは $\dim\Ann_1(g)=e\ge2$ に反する。
+\end{proof}

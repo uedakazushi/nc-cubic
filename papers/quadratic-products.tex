@@ -1,0 +1,134 @@
+% !TEX root = quadratic-products.tex
+\input{papers/common/preamble.tex}
+\SetPaper{products}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cW}{\mathcal W}
+\title{二次完全交叉での斉次式の積と\\六本までの Eisenbud--Green--Harris 予想}
+\author{}
+\date{2026年12月31日・研究稿 v183}
+\hypersetup{pdftitle={二次完全交叉での斉次式の積と六本までの Eisenbud--Green--Harris 予想}}
+\begin{document}
+\maketitle
+\begin{abstract}
+$n$ 変数の二次式 $n$ 本による Artin 完全交叉で、
+独立な同次数 $e$ の元 $p$ 本と一次式との積が張る次元を調べる。
+$p=2,3$ ならば下界は $p(n-e)-\binom p2$ である。
+等号は共通の一次零化空間と、それで割った後の一次式の系によって記述できる。
+特に $e=p=2$ では Chen の問への肯定的な答えを与える。
+一次で消える元を含まない二次元の系では一次関係の小行列式を用い、
+三次元の系では射影平面上で一次関係の評価の階数と行列式を用いる。
+これを用いて、長さ六以下の二次式の正則列を含む任意の斉次イデアルについて
+Eisenbud--Green--Harris 予想を示す。体の標数は任意である。
+\end{abstract}
+
+\section{一次式との積}
+
+$k$ を体、$V$ を $n$ 次元 $k$ ベクトル空間、$S=\Sym V$ とする。
+$Q\subset S_2$ は正則列となる二次式 $n$ 本の線型包とし、
+\[
+              A=S/(Q),\qquad A_1=V,\qquad \dim A_j=\binom nj
+\]
+と置く。$A$ を\emph{二次完全交叉}と呼ぶ。零変数では $A=k$ とする。
+$U\subset A_e$ と $V$ の積の線型包を $VU\subset A_{e+1}$ と書く。
+
+\begin{maintheorem}\label{qp:thm:bound}
+$1\le e<n$、$p=\dim U\in\{2,3\}$ とする。このとき
+\begin{equation}\label{qp:eq:bound}
+                         \dim VU\ \ge\ p(n-e)-\binom p2 .
+\end{equation}
+$p\le n-e+1$ でこの値は最良である。
+\end{maintheorem}
+
+実際、例として $Q$ を変数の平方の空間とし、
+$x_1\cdots x_{e-1}$ に $x_e,\ldots,x_{e+p-1}$ をそれぞれ掛けるとよい。
+一つずつの積は $n-e$ 次元、二つの積の交わりは一次元であり、
+三つに共通する単項式はない。
+$p>n-e+1$ は $p=3,\ e=n-1$ の場合だけで、右辺は零、左辺は一である。
+
+等号を述べるため、$L=\Ann_1(U)=\{x\in V:xU=0\}$ と置く。
+$A$ の頂次数の完全対により
+\[
+                  U\ \subset\ (A/(L))_{n-e}^{\vee}
+\]
+と見る。ここで頂次数を $k$ と同一視した。
+$\dim L=e-1$ なら $A/(L)$ は $n-e+1$ 変数の二次完全交叉 $B$ の商である。
+実際、体を代数閉包に拡げれば $Q$ の像から正則列を選べる。
+このとき $B$ の完全対により
+\begin{equation}\label{qp:eq:reduce}
+          U\ \subset\ (A/(L))_{n-e}^{\vee}
+                  \ \subset\ B_{n-e}^{\vee}\simeq B_1
+\end{equation}
+となる。$B_1$ での像を $P$ とする。
+
+\begin{maintheorem}\label{qp:thm:eq}
+主定理\ref{qp:thm:bound}の仮定のもとで、
+式\eqref{qp:eq:bound}の等号は次の二条件の同時成立と同値である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\dim L=e-1$。
+\item 代数閉包上で上のように選んだ $B$ に対し、
+$B/(P)$ が $n-e+1-p$ 変数の二次完全交叉となる。
+\end{enumerate}
+\textup{(ii)} は一つの選択でよく、そのとき全ての選択で成立する。
+\end{maintheorem}
+
+\subsection{Chen の問と Eisenbud--Green--Harris 予想}
+
+二次式の正則列 $f_1,\ldots,f_n$ に $p$ 本の二次式を加え、
+その $n+p$ 本が独立であるとする。生成するイデアル $I$ について
+\begin{equation}\label{qp:eq:chen}
+ \dim I_3\ \ge\
+ \begin{cases}
+        n^2+2n-5 & (p=2),\\
+        n^2+3n-9 & (p=3)
+ \end{cases}
+\end{equation}
+を得る。正則列だけのイデアルの三次は $n^2$ 次元であり、
+残りは主定理\ref{qp:thm:bound}で $e=2$ としたものである。
+$p=2$ の問は Chen \cite{QChen}
+（問3.6。問題文と番号は \cite[Problem~1.1]{QAb} による）による。
+G\"unt\"urk\"un--Hochster \cite[Theorem~3.17]{QGH} に
+$n\ge5$ で同じ不等式が述べられている。
+その証明のうち独立な二次式 $g,h$ がともに一次の零化元を持たない場合には
+\cite[Proposition~3.12]{QGH} が使われている。
+この命題には Abedelfatah \cite[\S3]{QAb} による反例がある。
+同論文の定理4.2は $n=6$ の場合を扱う。
+$n=5$ の場合には Caviglia--De Stefani--Sbarra
+\cite[Theorem~4.14]{QCDS} の証明もある。
+本稿では、張る空間全体で一次の零化元がない場合をそのまま扱う。
+
+一般に Eisenbud--Green--Harris 予想は、
+指定した次数の正則列を含む斉次イデアルの Hilbert 関数を、
+対応する変数の冪を含む単項式イデアルで実現できるとする
+（\cite{QCDS} 参照）。
+全ての次数が二の場合、次数 $e$ で正則列のイデアルに独立な元を $p$ 本加え、
+次数 $e+1$ でどれだけ増えるかを問うのがこの予想の一つの段階である。
+$p\le n-e+1$ のとき、辞書式順序で最初の $p$ 個の平方因子のない
+単項式に対する値が式\eqref{qp:eq:bound}の右辺である。
+一つ加える場合は Francisco の結果
+\cite[Corollary~5.2]{QFra}（\cite[Theorem~4.7]{QCDS}）に含まれる。
+ここで扱うのは隣り合った二次数での評価と等号である。
+これに対し第\ref{qp:sec:six}節では、二次式の正則列の長さが六以下ならば、
+任意の斉次イデアルについて全ての次数を同時に扱えることを示す。
+
+\subsection{証明の構成}
+
+一次関係の空間の次元に上界を与える。
+一つの一次式で一部が消えるときは、本数の少ない二つの問題に帰着する。
+この分解で等号が成り立つためには、同じ一次関係を持つ表示の一意性が必要になる。
+二本の証明は第\ref{qp:sec:pencils}節で完結する。
+三本では、一次関係を三行の行列と見て一つの行方向で評価する。
+どの方向でも階数が大きいときは第\ref{qp:sec:evaluation}節の
+Koszul 複体を使う。境界の階数では像のベクトル束の行列式の次数も使う。
+残る二次式三本の一つの場合を、二行の行列の極大な場合で扱う。
+
+\input{papers/sections/products_reductions.tex}
+\input{papers/sections/products_pencils.tex}
+\input{papers/sections/products_evaluation.tex}
+\input{papers/sections/products_nets.tex}
+\input{papers/sections/products_examples.tex}
+\input{papers/common/products-references.tex}
+\end{document}

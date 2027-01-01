@@ -1,0 +1,86 @@
+% !TEX root = ../quadratic-products.tex
+\section{二本と小行列式}\label{qp:sec:pencils}
+
+\begin{lemma}\label{qp:lem:scroll}
+$U=\langle g,h\rangle\subset A_e$ は二次元で、
+全ての $0\ne u\in U$ が $\Ann_1(u)=0$ を満たすとする。
+このとき
+\[
+                             r(U)\le e+2 .
+\]
+さらに $r(U)=e+2$ のとき、$K(U)$ の基底を列とする二行の行列の
+二次小行列式のイデアルを $J\subset S$ と置くと、
+$Q$ の中の $n-e-1$ 本の二次式を選んで
+\[
+        R=S/(J,q_1,\ldots,q_{n-e-1})
+\]
+を次の性質を持つようにできる。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Hilbert 級数は $(1+(e+1)t)(1+t)^{n-e-1}$ である。
+\item 正次数の元全てで消える部分は $R_{n-e}$ に等しい。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$r=r(U)$ とし、$r\ge2$ としてよい。$K(U)$ の基底を
+\[
+            a_i g+b_i h=0\qquad(1\le i\le r)
+\]
+と書く。どの $(s:t)\in\PP^1$ についても
+$s a_i+t b_i$ は $r$ 本の独立な一次式である。
+実際、従属関係があると対応する列の結合が
+一つの一次式と $U$ の元の単純テンソルになり、仮定に反する。
+特に $r\le n$ である。
+
+行列の階数が一以下になる $\Spec S$ の点を、
+その行を消す $(s:t)$ とともに考えると、
+各 $(s:t)$ の上では $n-r$ 次元の線型空間になる。
+従って二次小行列式 $a_i b_j-a_j b_i$ のイデアル $J$ は
+高さ $r-1$ 以上を持つ。
+Eagon--Northcott の定理 \cite{QEN} により、
+これは期待される高さ $r-1$ で、$S/J$ は Cohen--Macaulay である。
+最小自由分解の第 $i$ 項は
+\[
+                    S(-i-1)^{\,i\binom r{i+1}}
+                        \qquad(1\le i\le r-1)
+\]
+となる。従ってその Hilbert 級数は
+\[
+ \frac{1+\sum_{i=1}^{r-1}(-1)^i i\binom r{i+1}t^{i+1}}{(1-t)^n}
+                  =\frac{1+(r-1)t}{(1-t)^{n-r+1}}
+\]
+である。
+
+$Q$ は基点を持たないので $S/J$ 上で正則列となる $n-r+1$ 本を選べる。
+これで割った $R$ の Hilbert 級数は
+$(1+(r-1)t)(1+t)^{n-r+1}$ となる。
+また最小自由分解は上の分解と選んだ二次式の Koszul 複体のテンソル積である。
+その最終項は $S(-r-2(n-r+1))^{r-1}$ であるから
+$\Tor^S_n(R,k)$ は一つの次数に集中する。
+$V$ の Koszul 複体でこれを計算すれば、
+$R$ で $V$ によって消える部分は頂次数 $n-r+2$ に限ると分かる。
+
+各小行列式は $A$ で $g,h$ をともに消す。
+従って $U\subset A_{n-e}^{\vee}$ は $R_{n-e}$ 上の線型形式を与え、
+$\dim R_{n-e}\ge2$ である。
+ゆえに $n-e\le n-r+2$、すなわち $r\le e+2$ である。
+等号のときに $R$ が所要の性質を持つことも示された。
+\end{proof}
+
+\begin{proof}[主定理\ref{qp:thm:bound}・\ref{qp:thm:eq}の二本の場合の証明]
+$L=\Ann_1(U)$ とする。$\dim L\le e-1$ であり、
+等号の場合は系\ref{qp:cor:common}による。
+$\dim L<e-1$ なら、補題\ref{qp:lem:contraction}で $L$ を除いて
+$e\ge2$、$\Ann_1(U)=0$ としてよい。
+求めるのは $r(U)<2e+1$ である。
+一次で消える非零元が $U$ にあれば命題\ref{qp:prop:split}を使う。
+なければ補題\ref{qp:lem:scroll}により $r(U)\le e+2<2e+1$ となる。
+\end{proof}
+
+\begin{remark}\label{qp:rmk:two}
+特に二本の二次式では、共通の一次零化元がなければ
+$\dim VU\ge 2n-4$ である。
+二本のそれぞれに対し乗法の像が $n$ 次元のとき、
+それらの像が一致するとは限らない。
+補題\ref{qp:lem:scroll}では、この二つの像の交わりの次元そのものを
+二行の行列の列数として使った。
+\end{remark}
