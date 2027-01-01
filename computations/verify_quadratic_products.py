@@ -88,6 +88,7 @@ def subsets(n, e):
     return tuple(i for i in range(1 << n) if i.bit_count() == e)
 
 
+@cache
 def triangle(t):
     a = 1
     while comb(a+1, 2) <= t:
@@ -126,6 +127,53 @@ def shadows():
     print("families through n=6:", count, "graph inequality: 1..1000")
 
 
+def graphs():
+    # All labelled graphs with seven vertices. A triangle is counted
+    # exactly when the edge with the least index is removed.
+    edges = subsets(7, 2)
+    masks = [sum(1 << j for j, e in enumerate(edges) if e & u == e)
+             for u in subsets(7, 3)]
+    compete = [[t ^ (1 << i) for t in masks if (t & -t) == 1 << i]
+               for i in range(len(edges))]
+    ntri = bytearray(1 << len(edges))
+    best = [0]*(len(edges)+1)
+    for g in range(1, len(ntri)):
+        e = g & -g
+        ntri[g] = ntri[g ^ e]+sum((g & t) == t for t in compete[e.bit_length()-1])
+        k = g.bit_count()
+        best[k] = max(best[k], ntri[g])
+    assert best == [triangle(t) for t in range(len(best))]
+    print("all seven-vertex graphs:", len(ntri), "triangle maxima:", best)
+
+    # Check the coordinate-subspace hypotheses for graphs on six
+    # vertices in the first 15 bits, including all induced subgraphs.
+    cuts = [(sum(1 << j for j, e in enumerate(edges) if e & u == e),
+             u.bit_count()) for u in range(1 << 6)]
+    for c in (0, 1):
+        good = [g for g in range(1 << 15) if g.bit_count() <= 6+c
+                and all((g & mask).bit_count() <= d+c for mask, d in cuts)]
+        maximum = max(ntri[g] for g in good)
+        assert maximum == 2
+        print("sparse graphs on six vertices, c, count, max:", c, len(good), maximum)
+
+
+def numerical_bounds():
+    for e in range(2, 101):
+        for nu in (0, 1):
+            rho = e+6-nu
+            high = rho-5 if nu == 0 else rho-3
+            low = 4*e+7-rho-(3 if e == 2 else e+2)
+            assert low > high
+    candidates = [(s, b) for s in (6, 7) for b in range(2, s)
+                  if 4 <= triangle(s-b)+min(comb(b, 2), s-b)]
+    assert candidates == [(6, 3), (7, 3), (7, 4)]
+    for t, c in [(13, 2), (14, 3)]:
+        rows = triangle(t)+1
+        limit = rows-c-1
+        assert (rows-limit)*(t-limit) <= 6
+    print("four generators, degrees 2..100, and small sections:", candidates)
+
+
 def triangular(n, squares, rng, exhaustive=False):
     # The relations are x_i^2 = a sum of squarefree products in earlier variables.
     sq = [[subsets(i, 2)[j] for j in bits(c)] for i, c in enumerate(squares)]
@@ -152,8 +200,10 @@ def triangular(n, squares, rng, exhaustive=False):
             return tuple(xor_sum(times(i, basis[j]) for j in bits(u))
                          for i in range(n))
 
-        for p in (2, 3, 4):
-            if p > d or (p == 4 and (e != 2 or n not in (6, 7))):
+        for p in range(2, 8):
+            if exhaustive and p >= 4:
+                continue
+            if p > d or (p >= 5 and (n > 7 or p > n-e+1)):
                 continue
             bound = p*(n-e)-comb(p, 2)
             if exhaustive:
@@ -243,10 +293,12 @@ def scroll():
 if __name__ == "__main__":
     rng = Random(183)
     shadows()
+    graphs()
+    numerical_bounds()
     trials = [triangular(4, (0, 0, a, b), rng, True)
               for a in range(2) for b in range(8)]
     print("all 16 four-variable triangular systems, spaces, equalities:", tuple(map(sum, zip(*trials))))
     samples = [triangular(n, [rng.randrange(1 << comb(i, 2)) for i in range(n)], rng)
-               for n in (5, 6, 7) for _ in range(12)]
+               for n in range(5, 10) for _ in range(12)]
     print("sampled spaces, equalities:", tuple(map(sum, zip(*samples))))
     scroll()

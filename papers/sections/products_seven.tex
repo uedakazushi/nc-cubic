@@ -1,0 +1,91 @@
+% !TEX root = ../quadratic-products.tex
+\section{七変数の二次から三次への評価}\label{qp:sec:seven}
+
+\begin{lemma}\label{qp:lem:fivesix}
+$n\le7$、$5\le p\le n-e+1$ のときにも
+$\dim VU\ge p(n-e)-\binom p2$ である。
+\end{lemma}
+\begin{proof}
+$e=1$ は補題\ref{qp:lem:linear}である。$e\ge2$ とし、
+$p$、次に $e$ に関する帰納法を用いる。
+共通の一次零化元があれば補題\ref{qp:lem:contraction}により、
+一部を消す一次式があれば補題\ref{qp:lem:split}により従う。
+後者では $p-a\le n-(e+1)+1$ である。
+本数四以下では主定理\ref{qp:thm:bound}・\ref{qp:thm:four}と
+補題\ref{qp:lem:one}を使う。
+
+$r(U)\ge F(e,p)+1$ と仮定すれば、
+どの行方向についても、超平面に帰納法を使って
+$\rho_\lambda\ge F(e,p)+1-F(e,p-1)=e+p$ である。
+$n\le7$ より $n=e+p=7$ で至るところ全射の場合しかない。
+しかし $n-e=p$ なので補題\ref{qp:lem:surjective}に反する。
+\end{proof}
+
+\begin{maintheorem}\label{qp:thm:seven}
+$R$ は $n$ 変数の二次完全交叉の斉次商、$t=\dim R_2$ とする。
+$n\le7$ または $t\le14$ ならば、
+$t=\binom a2+c$、$0\le c<a$ と書いて
+\[
+                       \dim R_3\le M(t)=\binom a3+\binom c2
+\]
+である。
+\end{maintheorem}
+\begin{proof}
+命題\ref{qp:prop:twelve}と同じく、一次式全てで消える一次式を除き、
+一次の次元 $m$ に関する帰納法を用いる。
+非零な一次式の積で零となるものがあれば同じ証明でよい。
+従って任意の二つの非零一次式の積が非零と仮定する。
+$t\ge2m-1$ より $m\le7$ なので $m=7$ のみを扱えばよい。
+以下では $V=R_1$ と書く。
+
+$t\ge15$ なら $p=21-t\le6$ である。
+七変数の二次完全交叉に $p$ 本の二次式を加えるときの積の下界を、
+$p\le4$ なら本稿の四本までの結果、$p=5,6$ なら
+補題\ref{qp:lem:fivesix}により適用すれば
+$\dim R_3\le35-5p+\binom p2=M(t)$ となる。
+
+残る $t=13,14$ に対し $c=t-13$ と置き直す。
+$T=R_2^\vee\subset\Gamma_2(V^\vee)$ とする。
+$D\subset V^\vee$ が真の部分空間ならば
+\begin{equation}\label{qp:eq:proper}
+                            \dim T[D]\le\dim D+c .
+\end{equation}
+実際、$D^\perp$ の非零元と $V$ の非零元との積は必ず非零なので、
+$\PP(D^\perp)\times\PP(V)\to\PP((D^\perp)V)$ は
+超平面束の引戻しが豊富であり有限である。従って
+$\dim (D^\perp)V\ge(7-\dim D)+7-1$ であり、
+$T[D]$ はこの積の直交空間である。
+
+$0\ne x\in V$ により割った後の二次の双対は $T[x^\perp]$ である。
+式\eqref{qp:eq:proper}により $x^\perp$ の全ての部分空間で
+定理\ref{qp:thm:small}の仮定が成立する。従って
+\begin{equation}\label{qp:eq:codim}
+                   \dim(R/(x))_3\le
+                    \begin{cases}
+                        2 & (t=13),\\
+                        3 & (t=14).
+                    \end{cases}
+\end{equation}
+
+もし $t=13$ で $\dim R_3\ge14$ なら、
+$R_3$ から十四次元の空間に全射を取る。
+$x:R_2\to R_3$ とこれとの合成は、どの $0\ne x$ についても
+\eqref{qp:eq:codim}により階数十二以上である。
+従って十四行十三列の行列の射影空間に、
+階数十一以下の行列の閉集合と交わらない射影六次元空間ができる。
+しかしこの閉集合は余次元 $(14-11)(13-11)=6$ であり矛盾する。
+同様に $t=14$ で $\dim R_3\ge17$ なら十七次元に射影する。
+階数十三以下の行列の閉集合の余次元は $(17-13)(14-13)=4$ であり、
+また矛盾する。
+$M(13)=13$、$M(14)=16$ なので証明が終わる。
+\end{proof}
+
+\begin{corollary}\label{qp:cor:middle}
+七変数の二次完全交叉の斉次商の Hilbert 関数について、
+主定理\ref{qp:thm:six}の証明の部分集合の条件は
+次数三を除く全ての次数で成り立つ。
+\end{corollary}
+\begin{proof}
+次数二は主定理\ref{qp:thm:seven}による。次数零と一も成り立つので、
+補集合と零化イデアルを使えば次数四、五、六でも従う。
+\end{proof}

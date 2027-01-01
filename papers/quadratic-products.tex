@@ -6,10 +6,11 @@
 \newcommand{\Tor}{\operatorname{Tor}}
 \newcommand{\cH}{\mathcal H}
 \newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
 \newcommand{\cW}{\mathcal W}
 \title{二次完全交叉での斉次式の積と\\六本までの Eisenbud--Green--Harris 予想}
 \author{}
-\date{2026年12月31日・研究稿 v183}
+\date{2027年1月1日・研究稿 v184}
 \hypersetup{pdftitle={二次完全交叉での斉次式の積と六本までの Eisenbud--Green--Harris 予想}}
 \begin{document}
 \maketitle
@@ -17,12 +18,14 @@
 $n$ 変数の二次式 $n$ 本による Artin 完全交叉で、
 独立な同次数 $e$ の元 $p$ 本と一次式との積が張る次元を調べる。
 $p=2,3$ ならば下界は $p(n-e)-\binom p2$ である。
-等号は共通の一次零化空間と、それで割った後の一次式の系によって記述できる。
+同じ下界を $p=4$ でも得る。
+$p=2,3$ の等号は共通の一次零化空間と、それで割った後の一次式の系によって記述できる。
 特に $e=p=2$ では Chen の問への肯定的な答えを与える。
 一次で消える元を含まない二次元の系では一次関係の小行列式を用い、
 三次元の系では射影平面上で一次関係の評価の階数と行列式を用いる。
 これを用いて、長さ六以下の二次式の正則列を含む任意の斉次イデアルについて
-Eisenbud--Green--Harris 予想を示す。体の標数は任意である。
+Eisenbud--Green--Harris 予想を示す。
+七変数では二次から三次への評価を得る。体の標数は任意である。
 \end{abstract}
 
 \section{一次式との積}
@@ -124,11 +127,22 @@ $p\le n-e+1$ のとき、辞書式順序で最初の $p$ 個の平方因子の�
 どの方向でも階数が大きいときは第\ref{qp:sec:evaluation}節の
 Koszul 複体を使う。境界の階数では像のベクトル束の行列式の次数も使う。
 残る二次式三本の一つの場合を、二行の行列の極大な場合で扱う。
+第\ref{qp:sec:six}節で六本の正則列に対する主定理\ref{qp:thm:six}を証明する。
+さらに第\ref{qp:sec:drop}節で評価の階数が一点以上で下がる場合も扱い、
+任意の変数数で四本の積の評価を得る（主定理\ref{qp:thm:four}）。
+第\ref{qp:sec:small}・\ref{qp:sec:seven}節では七変数の商の二次から
+三次への増大を抑える（主定理\ref{qp:thm:seven}）。
+ここでは二次の次元が十三と十四の二つの場合に、一次式で割った後の
+三次の双対をどの一次式でも使える形で評価する。
 
 \input{papers/sections/products_reductions.tex}
 \input{papers/sections/products_pencils.tex}
 \input{papers/sections/products_evaluation.tex}
 \input{papers/sections/products_nets.tex}
 \input{papers/sections/products_examples.tex}
+\input{papers/sections/products_drop.tex}
+\input{papers/sections/products_four.tex}
+\input{papers/sections/products_small_sections.tex}
+\input{papers/sections/products_seven.tex}
 \input{papers/common/products-references.tex}
 \end{document}

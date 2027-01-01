@@ -1,0 +1,62 @@
+% !TEX root = ../quadratic-products.tex
+\section{四本の斉次式}\label{qp:sec:four}
+
+\begin{lemma}\label{qp:lem:net-strong}
+$p=3$、$e\ge2$ とする。$U$ の全ての非零元が一次零化元を持たなければ
+\[
+                 r(U)\le\min\{3e+2,\,2e+5\}.
+\]
+\end{lemma}
+\begin{proof}
+第一の上界は主定理\ref{qp:thm:bound}・\ref{qp:thm:eq}による。
+$r(U)\ge2e+6$ とすると、補題\ref{qp:lem:scroll}から
+全ての行方向で $\rho_\lambda\ge e+4$ となる。
+定理\ref{qp:thm:evaluation}より至るところ $\rho_\lambda=e+4$、
+$\deg\det(\cW(1))\le e$ である。
+一方、補題\ref{qp:lem:line}では次数が $e+2$ 以上となり矛盾する。
+\end{proof}
+
+\begin{maintheorem}\label{qp:thm:four}
+$1\le e<n$、$\dim U=4$ のとき、任意の変数数で
+\[
+                             \dim VU\ge 4(n-e)-6 .
+\]
+$n-e\ge3$ ならこの値は最良である。
+\end{maintheorem}
+\begin{proof}
+共通の一次零化空間を補題\ref{qp:lem:contraction}で除く。
+次数が一になれば補題\ref{qp:lem:linear}でよく、
+ある一次式が $U$ の真の非零部分空間を核に持つ場合には
+補題\ref{qp:lem:split}で三本以下の評価を使えばよい。
+従って $e\ge2$ として、$U$ の全ての非零元が一次零化元を持たない場合に
+$r=r(U)\ge4e+7$ と仮定し、矛盾を導く。
+
+補題\ref{qp:lem:net-strong}の第一の上界から
+$\rho_\lambda\ge(4e+7)-(3e+2)=e+5$ である。
+定理\ref{qp:thm:drop}を $p=4$ に適用できる。
+その記号で $a\le e+2$ は補題\ref{qp:lem:scroll}から従う。
+実際には $e=2$ なら $a\le3$ であることを先に示す。
+
+もし $e=2$ で $r(P)=4$ となる二次元部分空間 $P\subset U$ があれば、
+補題\ref{qp:lem:scroll}で得る小行列式 $f$ はどれも $P$ を消す。
+$fU\ne0$ なら $\dim\ker(f|_U)=2,3$ のいずれかである。
+前者では核が $P$ なので $r(U)\le4+F(4,2)=13$、
+後者では $r(U)\le F(2,3)+F(4,1)=13$ を
+補題\ref{qp:lem:split}の第一の不等式から得る。
+従って全ての小行列式が $U$ を消す。
+ところが補題\ref{qp:lem:scroll}の $R_{n-2}$ は三次元であるから、
+$U\subset R_{n-2}^\vee$ は不可能である。
+
+ここで $q-a=r-\rho-a$ に戻る。
+$e\ge3$ では $q-a\ge3e+5-\rho$、$e=2$ ではさらに一大きい。
+一方、定理\ref{qp:thm:drop}による上界は次の表の通りである。
+\[
+ \begin{array}{c|c|c|c}
+       \rho & \text{上界}& \text{$e\ge3$ の下界}& \text{$e=2$ の下界}\\ \hline
+       e+6 & e+1 & 2e-1 & 4\\
+       e+5 & e+2 & 2e & 5
+ \end{array}
+\]
+どちらの行でも下界の方が大きいので矛盾する。
+最良であることは第1節の平方の例で四本を取れば分かる。
+\end{proof}

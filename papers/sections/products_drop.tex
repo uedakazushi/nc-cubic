@@ -1,0 +1,137 @@
+% !TEX root = ../quadratic-products.tex
+\section{評価の階数が下がる場合}\label{qp:sec:drop}
+
+評価の階数が定数でない場合にも、一般の直線上で像の行列式を使う。
+$\rho$ を $\rho_\lambda$ の一般値、$r=r(U)$、$b=p-1$ とし、
+$D\subset U$ を一般の余次元二の部分空間とする。
+\[
+                             q=r-\rho,\qquad a=r(D)
+\]
+と置く。$D=0$ のときは $a=0$ とする。
+
+\begin{theorem}\label{qp:thm:drop}
+全ての $[\lambda]\in\PP(U^\vee)$ に対して
+$\rho_\lambda\ge e+2p-3$ とする。
+このとき $\rho$ は次の表のいずれかの条件を満たす。
+\[
+ \begin{array}{c|c}
+ \rho & \text{必要条件}\\ \hline
+ e+2p-2 & q-a\le \rho-p-1\\
+ e+2p-3 & q-a\le
+       \max\{\rho-p+1,\ \rho-\lceil(p+1)/2\rceil\}
+ \end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{双対写像を直線に制限する。}\enspace
+定理\ref{qp:thm:evaluation}の証明の複体\eqref{qp:eq:koszul}を使う。
+$i<b$ なら $e+2i<e+2p-3$ なので、同じ議論により
+$\cH^{-i}(\cC^\bullet)=0$ である。
+$H^b(X,\cH^{-b}(\cC^\bullet))\ne0$ を得るから $\rho\le e+2b$ であり、
+Serre 双対により
+\[
+                   \cH^{-b}(\cC^\bullet)\longrightarrow\OO_X(-p)
+\]
+という非零写像がある。行き先が直線束なので一般点でも非零である。
+$D$ に対応する一般の直線 $T=\PP((U/D)^\vee)$ に制限する。
+第 $-b$ 項より右は局所的に分裂して完全なので、制限と第 $-b$ 項での
+コホモロジーは交換する。従って
+$\cH^{-b}(\cC^\bullet|_T)\to\OO_T(-p)$ は非零である。
+
+\medskip
+\textbf{直線上の像とその飽和。}\enspace
+$T$ 上での評価を
+\[
+ 0\longrightarrow\cN\longrightarrow K\otimes\OO_T(-1)
+         \longrightarrow\cW\longrightarrow0,\qquad
+ \cW\subset\overline{\cW}\subset V\otimes\OO_T
+\]
+と書く。ここで $\cW$ は像そのもの、$\overline{\cW}$ は飽和、すなわち
+同じ一般ファイバーを持ち商が局所自由となる部分束とする。
+三つの層 $\cN,\cW,\overline{\cW}$ はいずれも局所自由である。
+$\cL=(V\otimes\OO_T)/\overline{\cW}$ の階数を $m=n-\rho$ と置く。
+\[
+                  d=\deg\det(\cW(1))=-\deg\det(\cN(1))
+\]
+とすると、$\cL$ は大域生成され、$\deg\det\cL\le\rho-d$ である。
+
+$\cN(1)$ は自明束の部分束であるから、直線上で
+$\bigoplus_{i=1}^q\OO_T(-c_i)$、$c_i\ge0$ と分かれる。
+大域切断は $K\cap(D\otimes V)$ に等しいため、
+$c_i$ のうち零は $a$ 個、全ての和は $d$ である。従って
+\begin{equation}\label{qp:eq:line-split}
+              d\ge q-a,\qquad c_i\le d-(q-a)+1 .
+\end{equation}
+
+\medskip
+\textbf{Koszul 複体の比較。}\enspace
+$H=n-e$ と置く。
+最初の完全列を局所的に分裂させると、
+$\cH^{-b}(\cC^\bullet|_T)$ には $\cN$ の外積の次数が $j$ 以上の項による
+減少濾過があり、随伴次数は
+\begin{equation}\label{qp:eq:drop-graded}
+        \bigwedge^j\cN\otimes H_{b-j}(\cW;A)_{H-j}\otimes\OO_T(1)
+                         \qquad(0\le j\le b)
+\end{equation}
+となる。実際、局所的な分裂を取り替える変換は
+$\cN$ の外積の次数を下げず、各次数には恒等的に作用する。
+ここで $\cW$ の Koszul 複体は $\cW\to V\otimes\OO_T$ を使う。
+先の非零写像は、ある $j$ について \eqref{qp:eq:drop-graded} から
+$\OO_T(-p)$ への一般点で非零な写像を誘導する。
+写像の制限が非零となる最後の濾過部分を取ればよい。
+
+飽和の際の次数を追う。$\Delta=\det\cW\otimes(\det\overline{\cW})^\vee$
+と書くと、複体の射
+\[
+       K_\bullet(\overline{\cW};A)\otimes\Delta
+                                  \longrightarrow K_\bullet(\cW;A)
+\]
+があり一般点で同型である。実際、外積次数 $i$ の写像は
+$\bigwedge^{\rho-i}\cW\to\bigwedge^{\rho-i}\overline{\cW}$ の
+双対に $\det\cW$ を掛けたものである。
+一般点で包摂の逆の外積に行列式を掛けた写像だから微分と可換であり、
+項は局所自由なので全体で可換である。
+従って \eqref{qp:eq:drop-graded} の中で
+$H_{b-j}(\cW;A)$ を
+\[
+             H_{b-j}(\overline{\cW};A)\otimes\Delta
+                =H_{b-j}(Q;\Sym\cL)\otimes\Delta
+\]
+に取り替えても、なお非零写像を得る。
+等号は飽和後の像が部分束であることによる。
+$\Delta$ を用いるので、飽和前後で次数が変わっても
+\[
+                (\det\cL)^\vee\otimes\Delta\simeq\det\cW
+\]
+である。ここでは $\det V\simeq k$ を選んだ。
+
+\medskip
+\textbf{可能な二次数。}\enspace
+$\nu=e+2b-\rho\in\{0,1\}$ と置けば
+$H-j=m+2(b-j)-(\nu-j)$ であり、補題\ref{qp:lem:top}より $j\le\nu$ である。
+同補題で上端の一つ下には
+\[
+   \bigwedge^{m+i} Q\otimes(\det\cL)^\vee\otimes\cL^\vee
+                          \twoheadrightarrow
+                            H_i(Q;\Sym\cL)_{m+2i-1}
+\]
+も成り立つ。$m\ge2$ では最高次順像に $\OO(-m-1)$ が現れ、
+右隣は $\OO(-m+1)$ なので同じ証明になる。
+$m=1$ のときは左隣が $\cL^{\otimes(-2)}$ を含む項となり、
+$m=0$ のときは両辺零である。
+従って次の表の第三列の束から $\OO_T(-p)$ への非零写像が必要である。
+第四列は各束を直線束に分けたときの次数の下界である。
+\[
+ \begin{array}{cc|c|c}
+ \nu&j&\text{束}&\text{次数の下界}\\ \hline
+ 0&0&\det\cW\otimes\OO_T(1)&1+d-\rho\\
+ 1&0&\det\cW\otimes\OO_T(1)\otimes\cL^\vee&1+2d-2\rho\\
+ 1&1&\det\cW\otimes\cN(1)&q-a-1-\rho
+ \end{array}
+\]
+第二行では $\cL$ の大域生成と次数の上界を、
+第三行では式\eqref{qp:eq:line-split}を使った。
+いずれかの下界が $-p$ 以下になる必要がある。
+$d\ge q-a$ を使えば主張を得る。
+\end{proof}

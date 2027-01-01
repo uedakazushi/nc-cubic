@@ -1,0 +1,157 @@
+% !TEX root = ../quadratic-products.tex
+\section{一次式で割った後の三次の双対}\label{qp:sec:small}
+
+七変数の二次から三次への評価に向けて、
+六変数以下で二次の次元が変数数に近い場合を調べる。
+任意標数で双対を取るため、次数 $i$ の形式は
+$\Gamma_i(E^\vee)=(\Sym^i E)^\vee$ の元とする。
+これは $E$ 上の対称な $i$ 重線型形式である。
+$x\in E$ による縮約を $xF$ と書く。
+$F$ の変数の空間とは $\{x:xF=0\}^\perp\subset E^\vee$ のことであり、
+その次元を $F$ の変数数とする。
+複数の形式の変数の空間は各々の変数の空間の和とする。
+
+$T\subset\Gamma_2(E^\vee)$ は非零な階数一の形式を含まないとする。
+これは $T^\perp\subset\Sym^2 E$ が基点を持たないことと同値である。
+$D\subset E^\vee$ に対し
+\[
+  T[D]=T\cap\Gamma_2(D),\qquad
+  L(T)=\{F\in\Gamma_3(E^\vee): xF\in T \ (x\in E)\}
+\]
+と置く。ここで $T[D]$ は $D$ だけで書ける形式の部分空間である。
+$L(T)$ は $T^\perp$ で割った環の三次の双対なので、
+命題\ref{qp:prop:twelve}の範囲では $\dim L(T)\le M(\dim T)$ である。
+また $0\ne F\in L(T)$ の変数数は三以上である。
+実際、変数の空間が $D$ なら $F$ は $L(T[D])$ に属し、
+$\dim D$ 変数の二次完全交叉の三次の双対に入るからである。
+
+\begin{theorem}\label{qp:thm:small}
+$\dim E\le6$ とする。全ての $D\subset E^\vee$ について
+$\dim T[D]\le\dim D+c$ が成り立つとする。
+\[
+         c=0\ \Longrightarrow\ \dim L(T)\le2,\qquad
+         c=1\ \Longrightarrow\ \dim L(T)\le3 .
+\]
+\end{theorem}
+
+\begin{proof}
+$L=L(T)\ne0$ とし、全ての $xF$、$x\in E$、$F\in L$ の張る空間まで
+$T$ を小さくしてよい。さらに $L$ の変数の空間に制限し、
+その次元を $m=\dim E\le6$ と書き直す。
+$0\ne x\in E$ なら $xL\ne0$ である。
+
+\medskip
+\textbf{$c=0$ での変数の空間。}\enspace
+変数数 $r$ が最大の $F\in L$ を取り、その変数の空間を $D$ とする。
+$P=E F$ は $r$ 次元であるから $T[D]=P$ である。
+$G\in L$ に対し $F+tG$ の縮約の階数が $r$ 以下であることから
+\[
+                         (D^\perp)G\subset P
+\]
+を得る。実際、$F$ の縮約の非零な $r$ 次小行列式を拡げた
+$r+1$ 次小行列式で $t$ の一次の係数を取ればよい。
+
+$u=\dim (D^\perp)G$ とし、$u>0$ と仮定する。
+$D^\perp$ から $u$ 個の元を取り、縮約で得た $P$ の独立な $u$ 個の二次形式を
+$q_1,\ldots,q_u$ とする。その変数の空間の和の次元を $s$ と置く。
+$EG$ の各元を、一方の引数だけを $D^\perp$ に制限した双線型形式に移すと、
+写像 $x\mapsto(xq_i)_i$ の階数 $s$ が得られる。$P$ はこの制限で消える。
+一方、$D$ と $G$ の変数の空間の和は $r+u$ 次元である。
+従って仮定から $r+s\le r+u$ となる。
+さらに $\dim EG\ge u+s$ である。
+$s$ 変数の二次式の双対で平方を含まない部分空間の次元は
+$\binom s2$ 以下なので $u\le\binom s2$ である。
+よって $s\ge3$、$u\ge s$ から $\dim EG\ge6$ となるが、
+$\dim EG\le r\le6-u$ であり矛盾する。
+従って全ての $G$ が $D$ で書け、$m=r$ となる。
+
+\medskip
+\textbf{$c=0$ での自己準同型。}\enspace
+$T=EF$ より、$G\in L$ ごとに
+$G(x,y,z)=F(Bx,y,z)$ となる $B\in\End(E)$ が一意に存在する。
+このような $B$ は $F$ の三つの引数の間で自由に移せる。
+これらは単位元を持つ可換代数をなす。
+実際、二つの作用素を別々の引数に移し、第三の引数を経由して
+順序を逆に戻せる。従って $F$ が全変数を使うことから二つは可換で、
+積も引数の間で移せる。$T=EF$ なので移せる作用素は全て $L$ の元を与える。
+この代数の非零元の階数は全て三以上である。
+対応する三次形式の変数数がその階数に等しいからである。
+
+この代数が被約なら代数閉体の有限直積であり、
+直交する原始冪等元の階数の和が六以下なので次元は二以下である。
+被約でなければ $N\ne0$、$N^2=0$ を満たす元がある。
+このとき $\rank N=3$、$m=6$、$\im N=\ker N$ である。
+任意の $B$ は $\im N$ を保つので、その上の固有値 $\lambda$ を一つ取ると
+$(B-\lambda)N$ は階数二以下であり、従って零となる。
+よって $B-\lambda$ は $E/\im N$ から $\im N$ への写像を与える。
+この二つの三次元空間の間で、非零元が全て同型である線型空間は
+行列式を考えれば一次元以下である。
+これとスカラーの分を加え $\dim L\le2$ を得る。
+
+\medskip
+\textbf{$c=1$ での最小階数。}\enspace
+$s=\dim T\le m+1\le7$ とする。
+$\dim L\ge4$ と仮定すると、命題\ref{qp:prop:twelve}より
+$s=6,7$、$\dim L=4$、$m\ge5$ である。
+$R=\Sym E/(T^\perp)$ とし、$0\ne x\in E$ で $b=\dim xE$ を最小にする。
+$xL\ne0$ より $b>0$ である。
+命題\ref{qp:prop:twelve}の証明と同様、$b=m$ なら $s\ge2m-1$ なので
+$b<m$ である。任意の $0\ne y\in E$ で
+\[
+       4-M(s-\dim yE)\ \le\ \dim yL\
+                        \le\ \binom{\dim yE}2 .
+\]
+左辺は $R/(y)$、右辺は $R/(0:_R y)$ から得る。
+$K=\{y:xy=0\}$、$W=\ker(x:R_2\to R_3)$ とすると
+$0\ne y\in K$ について $yE\subset W$ より
+\[
+                b\le\dim yE\le s-\dim xL .
+\]
+従って $4\le M(s-b)+\min\{\binom b2,s-b\}$ である。
+$b=1$ は $xL\ne0$ に反する。残る値は
+\[
+               (s,b)=(6,3),\quad (7,3),\quad (7,4)
+\]
+だけである。いずれも $3\le\dim xL$、$\dim W\le4$ なので、
+$0\ne y\in K$ なら $3\le\dim yE\le4$、$\dim yL\ge3$ となる。
+
+\medskip
+\textbf{$s-b=3$ の場合。}\enspace
+$0\ne y\in K$ について $\dim yE=b$、$yE=W$ である。
+また $yL$ は $(xE)^\perp\subset T$ に含まれるので、
+$yL=(xE)^\perp$ であり、これは $y$ によらない。
+この空間の全ての二次形式を縮約して零にする $E$ の部分空間を $Z$ と置く。
+$Z\ne E$ である。$y$ を掛けて消える $E$ の元は全て $Z$ に入る。
+従って $yE=W$ の全射はさらに $W\to E/Z$ への全射を定めるが、
+$y$ を動かすと捩りが生じる。
+実際、$\dim K=m-b\ge2$ より $\PP(K)$ 内の直線上で
+$E\otimes\OO(-1)\twoheadrightarrow W\otimes\OO$ がある。
+その核は $Z\otimes\OO(-1)$ に含まれるので、
+$W\otimes\OO$ から $(E/Z)\otimes\OO(-1)$ への全射を得る。
+このような非零写像は存在しない。
+
+\medskip
+\textbf{$(s,b)=(7,3)$ の場合。}\enspace
+$m=6$ で $\dim K=3$ である。
+$0\ne y\in K$ に対し $yL\subset(xE)^\perp$ の次元は三以上である。
+もし $yL$ が四次元なら、$\dim yE=4$ となり、
+$W_y=\ker(y:R_2\to R_3)$ の次元は三である。
+このとき $K_y=\{z:yz=0\}$ は二次元で、その任意の非零元 $z$ に対して
+$zE=W_y$、$zL=(yE)^\perp$ となる。実際、前者は最小階数が三であること、
+後者は $\dim zL\ge3$ と $\dim(yE)^\perp=3$ による。
+よって直前の直線上の議論がそのまま使えて矛盾する。
+従ってどの $0\ne y\in K$ についても $\dim yL=3$ である。
+$L\to(xE)^\perp$、$G\mapsto yG$ の行列は四行四列である。
+従って $\PP(K)=\PP^2$ 上で
+\[
+        L\otimes\OO(-1)\longrightarrow (xE)^\perp\otimes\OO
+\]
+は階数が至るところ三で、核・余核は直線束となる。
+これらを $\OO(-u)$、$\OO(v)$ と書き、超平面類を $h$ とすれば
+\[
+                        (1-h)^4(1+vh)=1-uh
+                     \quad\text{in }\ZZ[h]/(h^3).
+\]
+二次の係数から $6-4v=0$ となり整数 $v$ は存在しない。
+以上で証明が終わる。
+\end{proof}
