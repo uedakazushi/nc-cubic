@@ -1,0 +1,135 @@
+% !TEX root = ../quadratic-products.tex
+\section{階数が下がる因子の中の直線}\label{qp:sec:special-lines}
+
+第\ref{qp:sec:quad-eq}節の等号の反例を引き続き仮定する。
+$p=4,5$ とし、$J\subset I$ を基点のない $n+p$ 次元空間とする。
+$J=I$ の場合も許す。
+$X=\PP(J^\vee)$ の中で $\ker\lambda\subset J$ が基点を持たない点を考える。
+この条件を満たさない点の集合は、$J$ による $\PP(V^\vee)$ の像であり、
+余次元は $p$ 以上である。
+$X$ での評価の階数を $\rho_\lambda=\dim\lambda(K(J))$、
+その一般値を $\rho$ とし、
+一般の二方向の共通核の次元を $a$ とする。
+
+\begin{lemma}\label{qp:lem:normal-eval}
+$Y\subset X$ を余次元二以下の既約閉集合とし、
+$[\lambda]$ をその一般の点とする。
+$D=\ker(\lambda:K(J)\to V)$、$B=\lambda(K(J))$ と置くと、
+$\ker\lambda$ に含まれる正則列の線型包 $Q$ を、
+$D$ の $V\otimes(\ker\lambda/Q)$ への像が
+$B\otimes(\ker\lambda/Q)$ に入るように選べる。
+\end{lemma}
+\begin{proof}
+$J^\vee$ の中で $Y$ の錐の $\lambda$ での接空間を $T$ とする。
+$Y$ の滑らかな開集合で核の次元が一定となるところを使って、
+補題\ref{qp:lem:vary}と同じく全ての $\nu\in T$ で $\nu(D)\subset B$ である。
+従って $D\subset B\otimes\ker\lambda+V\otimes T^\perp$ である。
+$T^\perp\subset\ker\lambda$ の次元は二以下である。
+補題\ref{qp:lem:lift-factor}より $I$ の二次式は非零なら既約であり、
+二本独立なら正則列になる。従って $T^\perp$ の基底を
+基点のない $\ker\lambda$ の中で長さ $n$ の正則列に延長できる。
+\end{proof}
+
+\begin{proposition}\label{qp:prop:special-lines}
+次の表のどちらの行の条件も成り立たない。
+\[
+ \begin{array}{c|c|c|c}
+ p&r=\dim K(J)&\text{全ての基点のない $\ker\lambda$ での条件}
+                      &\text{一般の二方向での条件}\\ \hline
+ 4&13&\rho_\lambda\ge5&a\le1\\
+ 5&20&\rho_\lambda\ge8&a\le4
+ \end{array}
+\]
+\end{proposition}
+\begin{proof}
+いずれか一行を仮定する。$m=2p-2$ とする。
+$p=4$ で $\rho_\lambda=5$ となる点は因子を埋めない。
+もしそのような因子があれば、補題\ref{qp:lem:normal-eval}の
+$D$ は八次元であり、$Q$ による剰余で五次元の $B$ に係数を持つ。
+この三本の系でさらに一方向で評価すれば、
+残る二本の関係数は三以下だから像は全ての方向で $B$ になる。
+これは補題\ref{qp:lem:constant}の \textup{(i)} の $5\le2+3-1$ に反する。
+ここでは一般階数自体が五でも同じ議論である。
+従って両方の場合に $\rho_\lambda<m$ の部分の余次元は二以上である。
+
+一般の正則列の線型包 $Q\subset J$ を使い、
+$T=\PP((J/Q)^\vee)$ に制限して定理\ref{qp:thm:divisor}の証明を行う。
+一つの数値に注意しておく。
+$r\ge 2m+a$ だから、$s=\rho-m$ とすれば
+式\eqref{qp:eq:line-cost}が使え、
+一般の直線上での像の行列式の次数は $-2s$ 以上となる。
+$s=0$ ならば一般の直線上で像が一定の $m$ 次元空間 $B$ になる。
+従って一般の $[\lambda]\in X$ で $B$ が一定である。
+$p=5$ ならば $T$ 上の全点で定階数なので
+補題\ref{qp:lem:constant}の \textup{(i)} に反する。
+$p=4$ なら $K(J)\subset B\otimes J$ となり、
+補題\ref{qp:lem:matrix}により $13\le(6-4)(6+4-4)=12$ となる。
+従って $s\ge1$ である。
+
+$b=p-1$ と置くと、$\rho_\lambda\ge m-1$ から
+定理\ref{qp:thm:divisor}の証明の $\cH^{-i}=0$ は $i<b-1$ で成立する。
+$\cF=\cH^{1-b}$ の底変更も成立する。
+$\rho_\lambda\le m$ となる因子の一般点での階数は $m$ なので
+同じ局所環での計算が使える。
+従って $\cF$ を余次元一で消す因子 $\Xi$ は次数二以下である。
+また $X$ 上でも階数 $\rho$ の小行列式の共通因子を一般の直線に制限すれば、
+階数 $m$ 以下となる既約因子は全て次数二以下である。
+$T$ 上に現れる因子はこれらの切断である。
+実際、余次元二以上の部分は一般の切断の後も余次元二以上であり、
+既約二次超曲面の一般の射影三次元以上の切断は既約である。
+
+$\Xi$ の各既約成分 $Z$ を覆う直線を使う。
+そのような直線の一般のものに対し、二方向での共通核の次元を $a_Z$ とすれば
+\begin{equation}\label{qp:eq:lines-in-divisor}
+              a_Z\le3\quad(p=4),\qquad a_Z\le7\quad(p=5)
+\end{equation}
+となることを後で示す。
+このとき一般の直線上で、階数 $m$ の像の層 $\cW$ の行列式の次数は
+$r-2m-a_Z\ge2-p$ である。
+直線上の一部で階数が $m$ より低くてもよい。
+実際、式\eqref{qp:eq:line-split}は像の層についての評価である。
+また $\det\cW\otimes\OO(1)$ の有限直和から
+$\cF$ の直線への制限へ一般点で全射となる写像がある。
+これは定理\ref{qp:thm:drop}の証明で $b$ の代わりに $b-1$ を用い、
+$\cW$ の飽和から元の像へ行列式を掛けて戻す比較を使えばよい。
+上端の次数なので一般点では評価の核の外積次数が零の項だけが残る。
+
+従って $\cF|_Z(-j)$ から双対化層への非零写像があれば、
+一般の直線上で $\det\cW\otimes\OO(1-j)$ から
+$\OO(\deg Z-p)$ への非零写像を得る。
+$j\le2-\deg Z$ なので定理\ref{qp:thm:divisor}の証明と同じく不可能である。
+これで $H^{b-1}(T,\cF)=0$ となり、
+同定理の証明の最後の一般の直線上の矛盾がそのまま得られる。
+
+\medskip
+\textbf{因子の中の二方向。}\enspace
+式\eqref{qp:eq:lines-in-divisor}の $p=4$ は二本の上界による。
+$p=5$ とする。$X$ で $Z$ を切り出す既約因子を $Z'$ とし、
+一般の $[\lambda]\in Z'$ を取る。
+$[\lambda]$ と結ぶ直線が $Z'$ に入る点 $[\mu]$ の集合は、
+$Z'$ が超平面なら $Z'$ 全体であり、
+二次超曲面なら $Z'$ と接超平面の交わりの台である。
+各既約成分は $[\lambda]$ を頂点に持つ錐であり、$X$ で余次元二以下である。
+そのどの成分でも一般の $[\mu]$ について
+$\ker\lambda\cap\ker\mu$ は基点を持たない。
+実際、$\ker\lambda$ での評価による $\PP(V^\vee)$ の像は
+$\PP((\ker\lambda)^\vee)$ で余次元四以上だからである。
+
+$K(J)$ の $\lambda$ での核は十二次元である。
+この核を $\mu$ でさらに評価して得る像の次元が四以下なら、
+補題\ref{qp:lem:normal-eval}を $J$ の代わりに $\ker\lambda$、
+$Y$ の代わりに上の錐の $[\lambda]$ からの射影を用いて適用する。
+すると、二方向の共通核の次元は八以上であり、
+正則列の選択により残る三本で四次元以下の係数の空間に入る。
+これは式\eqref{qp:eq:segredim}の上界 $3\cdot2=6$ に反する。
+よって共通核の次元は七以下である。
+
+この評価は一般の $T$ の中でも $Z$ を覆う直線上で使える。
+実際、$Z'$ 上の点、その点を通り $Z'$ に入る直線、
+その直線を含む射影四次元空間の旗を考える。
+点と直線を固定した上では Grassmann 多様体の束である。
+点と射影四次元空間の一般の組の上に直線は存在する。
+従ってこの組を支配する旗の成分の一般点は、
+$Z'$ の一般の点とそれを通る直線の族のある成分の一般点に移る。
+この成分を取れば式\eqref{qp:eq:lines-in-divisor}が成立する。
+\end{proof}

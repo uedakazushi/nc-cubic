@@ -420,6 +420,53 @@ def five_generator_checks():
             assert len(products) == 5*(n-e)-10
 
 
+def quadratic_equality():
+    # L=<x0,...,xp>. The extra d products use only variables outside L.
+    # For each polynomial system change the regular sequence by replacing
+    # x0^2 by x0*(x0+y), for every y in <x1,...,xp>.
+    tested = tight = 0
+    rows = []
+    for n in range(4, 12):
+        deg3 = list(combinations_with_replacement(range(n), 3))
+        pos = {m: j for j, m in enumerate(deg3)}
+
+        def prod_row(i, form):
+            return xor_sum(1 << pos[tuple(sorted((i,)+q))] for q in form)
+
+        def mult(form):
+            return [prod_row(i, form) for i in range(n)]
+
+        for p in range(3, min(n, 6)):
+            outside = list(combinations(range(p+1, n), 2))
+            us = [mult([(0, j)]) for j in range(1, p+1)]
+            for d in range(min(p, len(outside))+1):
+                common = [mult([(i, i)]+outside[i-1:i]*int(i <= d)) for i in range(1, n)]
+                ci = echelon(v for vs in common for v in vs)
+                assert len(ci) == n*(n-1)
+                base = mult([(0, 0)])
+                complete = echelon([*ci.values(), *base, *(v for vs in us for v in vs)])
+                r = n*(n+p)-len(complete)
+                assert r == 2*p+comb(p, 2)-d
+                if (n, p) == (8, 5):
+                    rows.append((d, r, n*p-r))
+                for mask in range(1 << p):
+                    y = 1+(mask << 1)
+                    q = dict(ci)
+                    for i, v in enumerate(base):
+                        v ^= xor_sum(us[j][i] for j in bits(mask))
+                        v = reduce_row(v, q)
+                        assert v
+                        q[v.bit_length()-1] = v
+                    # Compute the common annihilator, including all directions
+                    # outside L. Each block is one of the p products.
+                    images = [sum(reduce_row(vs[i], q) << (j*len(deg3))
+                                  for j, vs in enumerate(us)) for i in range(n)]
+                    assert kernel(images) == [y]
+                    tested += 1
+                    tight += int(d == 0)
+    print("common factor, regular sequences, tight:", tested, tight, "eight variables:", rows)
+
+
 def dense_seven():
     # Full Macaulay matrices, without assuming a squarefree basis.
     rng = Random(185)
@@ -540,6 +587,7 @@ def scroll():
 
 
 if __name__ == "__main__":
+    quadratic_equality()
     five_generator_checks()
     max_pencil()
     cubic_systems()

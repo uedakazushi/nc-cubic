@@ -1,0 +1,131 @@
+% !TEX root = ../quadratic-products.tex
+\section{二十次元の関係の空間}\label{qp:sec:twenty}
+
+引き続き五本での等号の反例を仮定する。
+まず余次元一または二の部分空間に制限したときの評価をまとめる。
+
+\begin{lemma}\label{qp:lem:six-gap}
+$J$ は前節の通りとする。
+一般の $p-3$ 方向での $K(J)$ の共通核の次元が $d\ge6$ とする。
+$p=4$ で $\dim K(J)=13$ または $p=5$ で $\dim K(J)=20$ ならば、
+最後の一方向での次元の減少は七以上である。
+\end{lemma}
+\begin{proof}
+一般の $p-3$ 方向での共通核を $D$ とする。
+補題\ref{qp:lem:matrix}から $h=\dim C(D)$ は $d\le(h-4)(h-1)$ を満たし、
+従って六以上である。
+補題\ref{qp:lem:vary}より、最後の一方向での減少は $h$ 以上である。
+減少が六なら $h=6$ であり、命題\ref{qp:prop:pair-ker}の証明と同様に
+補題\ref{qp:lem:alternation}により一般の $\nu$ で $\nu(D)=C(D)$ である。
+従って一般の最後の方向を $\nu$ に取り替えても $C(D)$ は不変である。
+実際、取り替えた後の係数の空間は最後の評価の像であり、
+$\nu(D)$ を含むからである。
+
+$p=5$ なら対称性により $C(D)$ は固定され、
+命題\ref{qp:prop:pair-ker}の証明の $18>14$ の矛盾を得る。
+$p=4$ なら $C(D)$ は最初から一般の評価の像であり、
+$K(J)$ は六次元の係数だけを持つことになる。
+補題\ref{qp:lem:matrix}の上界は $2\cdot6=12$ でありこれも矛盾する。
+\end{proof}
+
+\begin{lemma}\label{qp:lem:exclude-thirteen}
+基点のない任意の $n+4$ 次元空間 $J\subset I$ で
+$\dim K(J)\le12$ である。
+\end{lemma}
+\begin{proof}
+定理\ref{qp:thm:four-sharp}より十三以下である。
+十三と仮定すれば三本の上界八から最小階数は基点のない方向で五以上である。
+また一般の一方向での核の次元 $d$ は補題\ref{qp:lem:six-gap}より六以下である。
+その核をさらに一般の一方向で評価してなお核が残るなら、
+補題\ref{qp:lem:vary}と補題\ref{qp:lem:rank-five}より
+この評価の階数は五以上である。従って一般の二方向の核の次元は一以下になる。
+これは命題\ref{qp:prop:special-lines}の第一行に反する。
+\end{proof}
+
+\begin{proof}[主定理\ref{qp:thm:quad-eq}の証明]
+$K=K(I)$ で、一般の一方向と二方向の核の次元をそれぞれ $q,a$ と置く。
+補題\ref{qp:lem:exclude-thirteen}から $q\le12$、
+補題\ref{qp:lem:six-gap}から $a\le5$ である。
+命題\ref{qp:prop:special-lines}の第二行より $a=5$ でなければならない。
+一般の二方向 $\lambda,\mu$ での共通核 $D$ に補題\ref{qp:lem:matrix}を使えば
+$5\le(h-4)(h-1)$ より $h=\dim C(D)\ge6$ である。
+従って $q-a\ge6$、すなわち $q=11,12$ の一方である。
+
+$q=12$ なら評価の一般階数は八である。
+基点のない方向では全て八以上なので、一般の正則列の線型包の
+零化空間で定階数八である。
+行列式の次数は $20-16-5=-1$ 以上となる。
+主定理\ref{qp:thm:five}の証明の最後を使えば、
+七次元空間を含む場合は同じく不可能である。
+九次元空間に入る場合でも、交代テンソルによる上界は十五以下だから、
+二十次元の $K$ に対しても矛盾する。
+
+$q=11$ とする。一般の $\lambda$ を固定し $K_\lambda$ を
+$\mu\in I^\vee$ で評価する。
+今度は一般の二方向で
+\[
+                    C(K_{\lambda,\mu})
+                      =\mu(K_\lambda)=\lambda(K_\mu)
+\]
+が六次元となる。これは $6\le h\le q-a=6$ による。
+さらに一般の三方向の共通核は零である。
+さもなければ $D$ の評価の階数が四以下になり、
+補題\ref{qp:lem:vary}と補題\ref{qp:lem:rank-five}に反する。
+
+従って $K_\lambda$ を $\PP((\ker\lambda)^\vee)$ で評価した像の
+行列式の次数は、一般の直線上で $11-12-0=-1$ 以上である。
+実際、式\eqref{qp:eq:line-split}の証明は線型写像の空間にそのまま使える。
+像を飽和させて得る六次元空間の Pl\"ucker 座標は、
+一般の直線で次数一以下である。
+従って一般の $\mu$ での像が固定されるか、固定された五次元空間を含むか、
+固定された七次元空間に入る。
+固定される場合、上の等式と対称性により $C(K_{\lambda,\mu})$ は
+二方向によらない。すると補題\ref{qp:lem:vary}により
+固定された六次元空間に係数を持つ関係が $5+12=17$ 個以上となり、
+補題\ref{qp:lem:matrix}の上界十四に反する。
+
+固定された五次元空間を含み像が変化する場合、
+補題\ref{qp:lem:constant}と同じ階数一の議論から、
+$K_\lambda$ の十次元部分空間の係数がその五次元空間に入る。
+しかし補題\ref{qp:lem:matrix}で $J=\ker\lambda$ とすれば
+上界は $(5-4)(5+4-4)=5$ である。
+
+残る七次元空間 $C$ に入る場合には、
+主定理\ref{qp:thm:five}の証明と同様に
+線型写像 $f:C\to\ker\lambda$ があり、
+$K_\lambda\subset C\otimes\ker\lambda$ の $f\otimes1$ による像が
+$\bigwedge^2 f(C)$ に入る。
+$s=\dim f(C)$ は二以上である。
+$s=2$ なら少なくとも十次元の核が五次元の係数だけを持ち、
+今と同じ矛盾を得る。
+$s\ge3$ では $\dim\ker f\le4$ から $f\otimes1$ は $K_\lambda$ 上単射である。
+従って $\binom s2\ge11$ より $s=6,7$ である。
+像の非零元の階数は $5-(7-s)=s-2$ 以上だから、
+$s=6$ なら階数二以下を、$s=7$ なら階数四以下を避ける。
+これより $\dim K_\lambda$ の上界はそれぞれ六と三となり、十一に足りない。
+全ての場合に矛盾が得られた。
+\end{proof}
+
+
+\begin{example}\label{qp:ex:quad-eq}
+八変数 $x_0,\ldots,x_7$ で $x_i^2$ 全てと $x_0x_i$（$1\le i\le5$）を取れば
+$L=\langle x_0,\ldots,x_5\rangle$ により主定理\ref{qp:thm:quad-eq}の等号である。
+ここで $x_1^2$ だけを $x_1^2+x_6x_7$ に替えても
+$x_0L$ の六本と基点のない性質は保たれる。
+しかし $L$ で割ると $x_6^2,x_7^2$ に加えて $x_6x_7$ が残る。
+従って系\ref{qp:cor:common}と補題\ref{qp:lem:linear}の次元計算により
+積の次元は二十から二十一へ、関係数は二十から十九へ変わる。
+\end{example}
+
+\begin{corollary}\label{qp:cor:residual-cubic}
+任意の次数 $e$ で五本の主定理\ref{qp:thm:five}の下界に等号が成り立てば、
+主定理\ref{qp:thm:eq}の二条件が成り立つか、
+共通の一次零化空間を除いた後の次数は三である。
+後者では消去後の系のどの非零元にも一次零化元がない。
+\end{corollary}
+\begin{proof}
+補題\ref{qp:lem:contraction}で消去する。
+残る次数が一なら系\ref{qp:cor:common}、二なら
+主定理\ref{qp:thm:quad-eq}を使う。
+三以上では系\ref{qp:cor:five}の証明により主張を得る。
+\end{proof}

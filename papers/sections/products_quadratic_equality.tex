@@ -1,0 +1,127 @@
+% !TEX root = ../quadratic-products.tex
+\section{二次式五本の等号と共通因子}\label{qp:sec:quad-eq}
+
+二次式では等号を多項式環の中で記述できる。
+以下、$I\subset S_2$ は基点のない $n+p$ 次元空間とする。
+$K(I)=\ker(V\otimes I\to S_3)$ と書く。
+これは $I$ の正則列の線型包 $Q$ によって $K(I/Q)$ と同一視できる。
+$A$ の部分空間の関係と区別するときは、引数に $I$ または $I/Q$ を明記する。
+
+\begin{maintheorem}\label{qp:thm:quad-eq}
+$3\le p\le5$ とする。次は同値である。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\dim K(I)=2p+\binom p2$。
+\item $0\ne x\in V$ と $p+1$ 次元の $L\subset V$ があり、
+$xL\subset I$ で、$S/(I,L)$ が $n-p-1$ 変数の二次完全交叉である。
+\item $I$ 内の任意の正則列の線型包 $Q$ に対し、
+$I/Q\subset A_2$ は主定理\ref{qp:thm:eq}の二条件を満たす。
+\end{enumerate}
+因子と零化元は代数閉包上で取る。
+\end{maintheorem}
+
+\begin{lemma}\label{qp:lem:common-factor}
+主定理\ref{qp:thm:quad-eq}の \textup{(ii)} または \textup{(iii)} から
+他の二条件が従う。
+また、\textup{(i)} が成立し、ある $Q$ で $I/Q$ の非零元の一つが
+一次零化元を持てば \textup{(ii)} が成立する。
+\end{lemma}
+\begin{proof}
+まず $0\ne x\in V$ と $p+1$ 次元の $L\subset V$ について $xL\subset I$ とする。
+任意の $Q$ について $Q\cap xL$ は一次元である。
+実際、次元から一次元以上で、正則列なので一次元以下である。
+$xy$ をその生成元とすると、$I/Q$ は $xL$ の像であり $y$ がこれを消す。
+$B=A/(y)$ は $n-1$ 変数の二次完全交叉である。
+$x$ の乗法は $B$ を $(0:_A y)$ に次数を一つ上げて同型に移す。
+実際、$xy$ と組にした残り $n-1$ 本の正則列だけで割れば $x,y$ はともに
+非零因子であり、$yu\in(xy)$ は $u\in(x)$ と同値である。
+この同型は、$B$ の頂次数での同一視を選べば式\eqref{qp:eq:reduce}の
+完全対からの同型に一致する。従って同式の $P$ は $L/ky$ であり
+$B/(P)=S/(I,L)$ となる。
+よって $xL\subset I$ のもとでは三条件は系\ref{qp:cor:common}により同値である。
+
+逆に、ある $Q$ について $0\ne y\in V$ が $I/Q$ を消すとする。
+$Q$ の $y$ による剰余の次元が $n$ なら、
+$A/(y)$ は $n-1$ 変数の二次完全交叉 $B$ を
+さらに非零な二次式 $g$ で割ったものである。
+補題\ref{qp:lem:one}より
+\[
+       p\le\dim(A/(y))_{n-2}=\dim\Ann_1^B(g)\le2
+\]
+となるので不可能である。従って $Q$ は $xy$ を含む。
+先ほどの同型より $I/Q$ は $xV$ の像に入り、$xy$ と合わせて $xL$ を得る。
+これで \textup{(iii)} の場合を示した。
+\textup{(i)} のもとで、ある $Q$ で非零な組合せが一次零化元を持つ場合、
+$p=3,4$ では既に証明した等号条件、$p=5$ では系\ref{qp:cor:five}により
+$I/Q$ 全体に共通の一次零化元がある。
+\end{proof}
+
+
+三本と四本はこれで証明された。
+五本で \textup{(i)} から \textup{(ii)} が従わない反例があるとし、
+変数数最小のものを取る。
+補題\ref{qp:lem:no-products}の冒頭の計算から $n\ge6$ である。
+補題\ref{qp:lem:common-factor}より、
+どの $Q$ に対しても $I/Q$ の非零元は一次零化元を持たない。
+従って $I$ が非零な積 $xy$ を含むとき、$I\cap xV=kxy$ である。
+実際、$xy$ から正則列を延長すれば、もう一本の $xz$ の像は非零で
+$y$ によって消える。
+
+\begin{lemma}\label{qp:lem:lift-factor}
+この反例では $I$ は非零な一次式の積を含まない。
+\end{lemma}
+\begin{proof}
+$xy\in I$ を非零とし、$R=S/(I)$、$t=\binom n2-5$ と置く。
+$\dim xR_1=\dim yR_1=n-1$ である。
+$R/(x)$ の二次の次元は $t'=\binom{n-1}2-5$ だから、
+主定理\ref{qp:thm:five}と主定理\ref{qp:thm:seven}から
+$\dim(R/(x))_3\le M(t')$ である。
+すると
+\[
+       M(t)=\dim R_3=\dim(R/(x))_3+\dim xR_2\le M(t')+t'
+\]
+となる。最後は $yR_1\subset(0:_R x)_2$ による。
+$n=6$ では $10>2+5$ なので不可能である。
+$n\ge7$ では $M(t)=M(t')+t'$ であり、全て等号となる。
+特に
+\[
+             (0:_R x)_2=yR_1,\qquad \dim(R/(x))_3=M(t') .
+\]
+第二式は $y$ に対しても成立する。
+
+よって $n$ の最小性から、$x$ で割った系には共通の因子を持つ六本がある。
+すなわち、$v\notin kx$、$x$ を法として独立な $l_1,\ldots,l_6$ と
+一次式 $z_i$ を取って
+\[
+                            vl_i+xz_i\in I
+\]
+と書ける。同様に、$y$ で割った系には共通の因子 $w$ を持つ六本がある。
+$R/(y,w)$ は $n-2$ 変数の二次完全交叉である。
+実際、$n-1+5$ 本のうち六本が $w$ で零になり、残りは基点を持たない。
+
+上の式を二つ使えば $x(l_i z_j-l_j z_i)=0$ が $R$ で成立する。
+従って $l_i z_j-l_j z_i=0$ が $R/(y,w)$ で成立する。
+さらにこれは多項式環 $S/(y,w)$ で成立する。
+実際、$d_{ij}=l_i z_j-l_j z_i$ をこの多項式環での像とすると、
+各 $d_{ij}$ は正則列である二次式の線型結合であり、
+$l_i d_{jk}-l_j d_{ik}+l_k d_{ij}=0$ は一次関係である。
+正則列に一次関係はないので、$l_i,l_j,l_k$ が独立なとき
+$d_{ij}=d_{ik}=d_{jk}=0$ となる。
+ここで六本の $l_i$ の像の階数は四以上である。
+独立な像を先に並べ、基底変換で残りの像を零にすれば、
+残りの $z_j$ の像も上の関係から零になる。
+よってある定数 $\alpha$ で $z_i-\alpha l_i\in ky+kw$ である。
+
+$xy\in I$ だから、$xz_i$ のうちの $xw$ の係数を消すように
+六本を結合すれば、$v+\alpha x$ を因子に持つ独立な二次式が
+少なくとも五本 $I$ に入る。これは反例の性質に反する。
+\end{proof}
+
+以下では $K=K(I)$ と書く。
+補題\ref{qp:lem:rank-five}の証明がそのまま使え、
+$K$ の非零元は全て階数五以上である。
+従って第\ref{qp:sec:coeff-spaces}節の三つの補題も使える。
+また、どの $Q$ を取っても $I/Q$ の中の二本の関係数は三以下である。
+実際、四なら補題\ref{qp:lem:scroll}の小行列式を用いて
+定理\ref{qp:thm:five-sharp}の証明の最初の三つの上界はそれぞれ
+$19,17,17$ である。全ての小行列式が五本を消すときも
+補題\ref{qp:lem:max-pencil}で十六以下となり矛盾する。
