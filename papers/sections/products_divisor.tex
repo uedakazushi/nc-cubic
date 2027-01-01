@@ -1,0 +1,124 @@
+% !TEX root = ../quadratic-products.tex
+\section{評価の階数が下がる因子の重複度}\label{qp:sec:divisor}
+
+第\ref{qp:sec:drop}節では最低階数が $e+2p-3$ 以上の場合を扱った。
+ここではさらに一つ下に達する場合を扱う。
+再び $X=\PP(U^\vee)$、$b=p-1$ とし、
+\[
+ m=e+2p-4,\qquad
+ k_0=\min_{\dim U/P=2}r(P),\qquad k_1=\max_{\dim U/P=2}r(P)
+\]
+と置く。$k_0$ は一般の余次元二の部分空間での値である。
+ここで $m$ は第\ref{qp:sec:drop}節での余階数とは異なる。
+
+\begin{theorem}\label{qp:thm:divisor}
+$p\ge4$ とし、全ての $[\lambda]\in X$ で $\rho_\lambda\ge m$ とする。
+このとき
+\[
+              r(U)< 2m+\max\{k_0,\ k_1-p+2\}.
+\]
+\end{theorem}
+\begin{proof}
+$r=r(U)$ が右辺以上とする。一般の階数を $\rho=m+s$ と書く。
+式\eqref{qp:eq:line-split}より、一般の直線 $T$ 上での像 $\cW$ は
+\begin{equation}\label{qp:eq:line-cost}
+      \deg\det\cW\ \ge\ r-2\rho-k_0\ \ge\ -2s
+\end{equation}
+を満たす。$s=0$ ならば全体で定階数であり、
+像が自明束の部分束で行列式の次数が零なので $W_\lambda$ は一定となる。
+補題\ref{qp:lem:constant}の \textup{(i)} の証明により
+$m\le e+p-1$ となるが $p\ge4$ なので矛盾する。従って $s\ge1$ である。
+
+\medskip
+\textbf{階数 $m$ で残る層。}\enspace
+式\eqref{qp:eq:koszul}の複体 $\cC^\bullet$ において、$i<b-1$ なら
+$e+2i<m$ なので $\cH^{-i}=0$ である。次の層
+\[
+                           \cF=\cH^{1-b}(\cC^\bullet)
+\]
+は $\rho_\lambda=m$ の閉集合に台を持つ。
+より右の部分は局所的に分裂して完全であるから、
+任意の底変更の後での同じ次数のコホモロジーは $\cF$ の引戻しである。
+
+この閉集合の既約な余次元一の成分 $Z$ ごとに、
+その一般点の離散付値環で評価の行列を対角化する。
+$m$ 個の単元の後に、局所方程式 $z$ の
+$s$ 個の正の冪 $z^{a_1},\ldots,z^{a_s}$ が現れる。
+$u_Z=\min a_j$ と置く。このとき
+\begin{equation}\label{qp:eq:kill}
+                         z^{u_Z}\cF=0
+\end{equation}
+がこの局所環上で成り立つ。
+
+実際、単元の列に対応する $m$ 個の独立な一次式の束を $B$ とし、
+次の列を $z^{u_Z}x$ とする。$B$ と $x$ は合わせて部分束を張る。
+$i=b-1$、$H=n-e$ と置く。
+$H=m'+2i$、$m'=n-m$ なので、補題\ref{qp:lem:top}より
+$H_i(B+kx;A)_H=0$ である。ここで $B+kx$ は局所環上で
+$x$ を一列加えた束を表す。Koszul 複体に $x$ を加える完全列から
+\[
+         x:H_i(B;A)_{H-1}\longrightarrow H_i(B;A)_H
+\]
+は全射となる。また $H_{i-1}(B;A)_{H-1}=0$ である。
+従って $z^{u_Z}x$ を加えたときの次数 $H$ の第 $i$ ホモロジーは
+$z^{u_Z}$ で消える。これ以降、任意の列を加えても同じ次数のホモロジーは
+その商である。実際、$j\ge1$ なら
+$H_{i-j}(B;A)_{H-j}=0$ だから、列を加える完全列で右隣の消滅は保たれる。
+これで式\eqref{qp:eq:kill}を得る。
+
+\medskip
+\textbf{因子の次数。}\enspace
+$\Xi=\sum_Z u_Z Z$ と置く。一般の直線での $\cW$ と飽和の差の長さは
+少なくとも $s\deg\Xi$ である。
+実際、階数 $\rho$ の小行列式の共通因子における $Z$ の重複度は
+$\sum_j a_j\ge s u_Z$ であり、直線上の小行列式の共通零点の長さが
+ちょうどこの飽和の差の長さである。
+飽和後の行列式の次数は零以下なので、式\eqref{qp:eq:line-cost}より
+\[
+                           s\deg\Xi\le2s,\qquad \deg\Xi\le2 .
+\]
+
+\medskip
+\textbf{因子上での最高次コホモロジー。}\enspace
+式\eqref{qp:eq:kill}より $\cF$ から $\cF|_\Xi$ への全射の核の台は
+次元 $b-2$ 以下なので、$H^{b-1}$ は変わらない。
+$\Xi$ の既約成分を重複を許して並べると、
+$\cF|_\Xi$ には、各 $Z$ について
+$\cF|_Z(-j)$ の商を随伴次数とする濾過がある。
+ここで $j$ は先行する成分の次数の和で、$j\le2-\deg Z$ である。
+実際、先行する成分の方程式の積による像で順に濾過すればよい。
+
+$Z$ 上で評価は定階数 $m$ であり、その像を $\cW_Z$ とする。
+底変更と定理\ref{qp:thm:evaluation}の最高次での計算より、
+$\cF|_Z$ は $\det\cW_Z\otimes\OO_Z(1)$ の有限直和の商である。
+$Z$ は超平面または二次超曲面であり、次元が二以上なので直線で覆われる。
+実際、二次超曲面の滑らかな点では接超平面内でその点を通る直線の方向に
+二次式を一つ課すだけである。
+そのような直線上で式\eqref{qp:eq:line-split}より
+\[
+             \deg\det\cW_Z\ge r-2m-k_1\ge2-p .
+\]
+従って $\det\cW_Z\otimes\OO_Z(1-j)$ の直線上の次数は
+$3-p-j\ge 1-p+\deg Z$ であり、
+双対化層 $\OO_Z(\deg Z-p)$ の次数より大きい。
+よって双対化層への非零写像はなく、Serre 双対で
+$H^{b-1}(Z,\cF|_Z(-j))=0$ を得る。以上から
+$H^{b-1}(X,\cF)=0$ となる。
+
+\medskip
+\textbf{一般の直線への制限。}\enspace
+全次数零の超コホモロジーは非零なので、
+$H^b(X,\cH^{-b}(\cC^\bullet))\ne0$ が必要である。
+従って $\rho\le e+2b=m+2$ であり、一般の直線 $T$ 上で
+$\cH^{-b}(\cC^\bullet|_T)\to\OO_T(-p)$ という非零写像を得る。
+ここで $\cF$ が残っていても、一般の超平面を順に切れば
+制限とコホモロジーが交換する。各段階で有限個のコホモロジー層の
+随伴点を避ける一次式を選び、その乗法の完全列を使えばよい。
+
+こうして定理\ref{qp:thm:drop}の証明の直線上の議論を適用できる。
+同定理の $q-a$ は少なくとも $2m-\rho$ である。
+しかし $\rho=m+2$ なら上界は $m+1-p<m-2$、
+$\rho=m+1$ なら上界は
+$m+1-\min\{p-1,\lceil(p+1)/2\rceil\}<m-1$ である。
+いずれも矛盾する。
+\end{proof}

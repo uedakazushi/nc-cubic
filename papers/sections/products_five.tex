@@ -1,0 +1,136 @@
+% !TEX root = ../quadratic-products.tex
+\section{五本と一次零化空間の消去後の次数}\label{qp:sec:five}
+
+五本の場合には、一次関係の評価の像を調べる過程で
+五変数の三次式の系が現れる。
+
+\begin{lemma}\label{qp:lem:base-cubics}
+$\dim E=5$、$C\subset\Sym^3 E$ とし、
+$C$ の三次式に射影的な基点がないとする。このとき
+\[
+                              \dim EC\ge\dim C+19 .
+\]
+\end{lemma}
+\begin{proof}
+まず $m=4,5$ 変数で、基点のない系から $m$ 本の三次式の正則列を選ぶ。
+一次式との積は Koszul 関係の次数から $m^2$ 次元を張る。
+正則列の線型包の外にさらに一本あれば、少なくとも $m-1$ 次元増える。
+実際、三次完全交叉で非零な三次の元の一次零化空間の次元を $a$ とすると、
+補題\ref{qp:lem:one}と同じく頂次数で比較して
+$2m-3\le2(m-a)$、すなわち $a\le1$ である。
+
+$c=\dim C$ と置く。$c=5$ なら $25$、$6\le c\le10$ なら $29$ 以上となる。
+$c\ge11$ のときは、基底 $x_1,\ldots,x_5$ を一つ選んで
+\[
+                 \sum_{i=1}^5\dim(C\cap x_i\Sym^2 E)\le3c
+\]
+を使う。実際、各交わりの先頭単項式は $C$ の先頭単項式のうち
+$x_i$ が割り切るものに含まれ、各単項式は高々三回数えられる。
+従ってある $x_i$ で割ったときの $C$ の像は次元が $2c/5$ 以上、従って五以上である。
+この像も基点がないから、四変数の評価によって積の次元は十九以上となる。
+割る前はこれに $x_i C$ の $c$ 次元を加えられる。
+\end{proof}
+
+\begin{theorem}\label{qp:thm:five-sharp}
+$e\ge2$、$p=5$ で、$U$ のどの非零元も一次零化元を持たないなら
+\[
+                               r(U)\le4e+13 .
+\]
+\end{theorem}
+\begin{proof}
+$r=r(U)\ge4e+14$ とする。
+
+\textbf{一般の三本の関係数。}\enspace
+まずどの二本の関係数も $e+1$ 以下である。
+もし $e+2$ の場合があれば、補題\ref{qp:lem:scroll}の小行列式 $f$ を取る。
+$fU\ne0$ なら、補題\ref{qp:lem:split}で核の次元が二、三、四の場合に
+それぞれ
+\[
+   r\le(e+2)+F(e+2,3),\qquad
+   r\le(2e+4)+F(e+2,2),\qquad
+   r\le(3e+7)+(e+2)
+\]
+となる。核には補題\ref{qp:lem:net-sharp}と定理\ref{qp:thm:four-sharp}を使った。
+いずれも仮定に反するので全ての小行列式が $U$ を消すが、
+この場合も補題\ref{qp:lem:max-pencil}に反する。
+
+一般の三本の関係数 $a$ は $2e+3$ 以下であることを示す。
+もしそうでなければ、補題\ref{qp:lem:net-sharp}より全ての三本で
+$2e+4$ である。四次元部分空間 $P$ を一つ取り、
+$P$ 内の相異なる二つの三次元部分空間の関係の空間を加えれば
+\[
+                        r(P)\ge2(2e+4)-(e+1)=3e+7
+\]
+となる。従って定理\ref{qp:thm:four-sharp}から等号であり、
+$P$ の任意の二本の関係数は $e+1$ である。
+$P$ の一次関係の評価は定階数 $e+3$ で、
+式\eqref{qp:eq:line-split}より像の行列式の次数は
+$(3e+7)-2(e+3)-(e+1)=0$ 以上である。
+従って全ての係数は同じ $e+3$ 次元空間に入るが、
+式\eqref{qp:eq:segredim}より $r(P)\le3(e+2)$ であり矛盾する。
+
+\medskip
+\textbf{行列式の次数が三になる場合。}\enspace
+定理\ref{qp:thm:four-sharp}より $\rho_\lambda\ge e+7$ である。
+定理\ref{qp:thm:drop}において、もし $\rho=e+8$ なら
+$e+3\le r-\rho-a\le e+2$ なので矛盾する。
+従って $\rho_\lambda=e+7=h$ は一定で、
+\[
+                       e+4\le q-a=r-h-a\le e+4
+\]
+である。特に $r=4e+14$、$a=2e+3$ である。
+ここで定理\ref{qp:thm:drop}の証明の最後の表では、
+$\nu=1$、$j=1$ なら $q-a\le h-p+1=e+3$ のはずなので、
+$\nu=1$、$j=0$ だけが可能である。
+一般の直線上で $d=\deg\det(\cW(1))$ とすれば、
+$1+2d-2h\le-5$、$d\ge e+4$ より $d=e+4$ である。
+よって $\deg\det\cW=-3$ であり、
+$\cL=(V\otimes\OO)/\cW$ の直線上での分解には次数三の項が現れる。
+実際、$\det\cW\otimes\OO(1)\otimes\cL^\vee$ から $\OO(-5)$ への
+非零写像があるからである。他の直和因子は全て自明である。
+
+従って一般の直線に対応する全ての $W_\lambda$ は、ある $h+1$ 次元空間内に入る。
+$\cL$ の自明な因子への商は $V$ からの固定された商だからである。
+従って任意の二点での $W_\lambda$ の和の次元は $h+1$ 以下である。
+実際、この条件は閉で一般の二点で成立する。
+補題\ref{qp:lem:constant}の証明と同じく、
+固定した $h-1$ 次元空間を含むか、固定した $h+1$ 次元空間に入る。
+前者では、共通部分で割った後の直線が $\lambda$ に線型に依存するので、
+行列式の次数は $-1$ となり矛盾する。
+
+\medskip
+\textbf{五変数の三次式による矛盾。}\enspace
+後者で $W_\lambda$ を全て含む $h+1$ 次元空間を $V_0$ とすると、
+$V_0\otimes\OO$ の $\cW$ による商は $\OO(3)$ である。
+これが定める $V_0\to\Sym^3 U$ の像 $C$ は基点を持たない。
+$K\subset V_0\otimes U$ の全ての元は、
+その定義から $V_0\otimes U\to\Sym^4 U$ で消える。
+$c=\dim C$ とし、$C\otimes U$ 上の乗法の核と
+$V_0\to C$ の核の寄与を分ける。
+式\eqref{qp:eq:segredim}と補題\ref{qp:lem:base-cubics}より
+\[
+ \begin{aligned}
+ r&\le4(h+1-c)+5c-\dim UC\\
+  &\le4(h+1)-19=4e+13 .
+ \end{aligned}
+\]
+これは仮定に反する。
+\end{proof}
+
+\begin{corollary}\label{qp:cor:five}
+$p=5$、$1\le e<n$ とする。
+$e'=e-\dim\Ann_1(U)$ と置く。$e'\ne2$ ならば
+\[
+                         \dim VU\ge5(n-e)-10
+\]
+である。$e'\ge4$ なら厳密な不等号が成り立つ。
+$e'=2$ でも、共通の一次零化空間をさらに真に含む一次零化空間を持つ
+非零元が $U$ にあるときは厳密な不等号が成り立つ。
+\end{corollary}
+\begin{proof}
+補題\ref{qp:lem:contraction}で共通の一次零化空間を除く。
+$e'=1$ は補題\ref{qp:lem:linear}による。
+$e'\ge2$ で一部だけを消す一次式があれば、四本の等号までを使い、
+主定理\ref{qp:thm:four-eq}と同じ議論により厳密な不等号が従う。
+そのような一次式がなければ定理\ref{qp:thm:five-sharp}を使えばよい。
+\end{proof}

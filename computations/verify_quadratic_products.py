@@ -253,7 +253,7 @@ def triangular(n, squares, rng, exhaustive=False):
     def times(i, a):
         return mon(tuple(sorted((i,)+tuple(bits(a)))))
 
-    total = tight = 0
+    total = tight = four = four_tight = five = high_degree = 0
     for e in range(1, n):
         basis = subsets(n, e)
         d = len(basis)
@@ -264,9 +264,9 @@ def triangular(n, squares, rng, exhaustive=False):
                          for i in range(n))
 
         for p in range(2, 8):
-            if exhaustive and p >= 4:
+            if exhaustive and p >= 5:
                 continue
-            if p > d or (p >= 5 and (n > 7 or p > n-e+1)):
+            if p > d or (p >= 5 and p > n-e+1) or (p > 5 and n > 7):
                 continue
             bound = p*(n-e)-comb(p, 2)
             if exhaustive:
@@ -286,17 +286,74 @@ def triangular(n, squares, rng, exhaustive=False):
                 ann = n-len(echelon(sum(row[i] << (j*(1 << n))
                                         for j, row in enumerate(values)) for i in range(n)))
                 assert ann <= e-1
-                if p <= 3 and rank == bound:
-                    tight += 1
+                if p == 4:
+                    four += 1
+                if p == 5:
+                    five += 1
+                    if e-ann >= 4:
+                        high_degree += 1
+                        assert rank > bound
+                if p <= 4 and rank == bound:
+                    tight += int(p <= 3)
+                    four_tight += int(p == 4)
                     assert ann == e-1
                 # In characteristic two the pure-square ideal is invariant
                 # under change of coordinates. For it the quotient in B is automatic.
-                if p <= 3 and not any(squares):
+                if p <= 4 and not any(squares):
                     assert (rank == bound) == (ann == e-1)
             if exhaustive:
                 assert cnt == binary_binomial(d, p)
             total += cnt
-    return total, tight
+    return total, tight, four, four_tight, five, high_degree
+
+
+def max_pencil():
+    # A0(v_i)=x_i and A1(v_i)=x_{i+1}. In each block the output
+    # is a binary form in s,t, in order of increasing exponent of t.
+    counts = []
+    for e in range(3, 7):
+        width = e+1
+
+        def equations(image):
+            for i in range(e+2):
+                for j in range(e):
+                    yield (image[j] << (i*width)) ^ (image[j+1] << ((i+1)*width))
+
+        full = list(equations([1 << j for j in range(width)]))
+        assert len(echelon(full)) == e*(e+2)
+        for p in range(4, min(e+1, 5)+1):
+            count = high = 0
+            for u in all_subspaces(width, p):
+                count += 1
+                pivots = echelon(u)
+                image = [reduce_row(1 << j, pivots) for j in range(width)]
+                rk = len(echelon(equations(image)))
+                assert rk >= (e+2)*(width-p)
+                high = max(high, len(full)-rk)
+            assert count == binary_binomial(width, p)
+            counts.append((e, p, count, high))
+    print("maximal pencils (e, p, count, max relations):", counts)
+
+
+def cubic_systems():
+    # Exact minima for all sizes of basepoint-free monomial cubic
+    # systems in five variables are unnecessary. Test lex, colex
+    # and random chains of superspaces of the five cubes.
+    rng = Random(186)
+    mixed = [a for a in combinations_with_replacement(range(5), 3) if a[0] != a[2]]
+    low = [100]*(len(mixed)+1)
+    for trial in range(202):
+        if trial == 1:
+            mixed.sort(key=lambda a: a[::-1])
+        if trial >= 2:
+            rng.shuffle(mixed)
+        products = set()
+        for j, m in enumerate([(i,)*3 for i in range(5)]+mixed, 1):
+            products.update(tuple(sorted(m+(i,))) for i in range(5))
+            if j >= 5:
+                low[j-5] = min(low[j-5], len(products)-j)
+    assert min(low) >= 19
+    print("cubic systems:", 202*len(low), "least increase:", min(low))
 
 
 def dense_seven():
@@ -419,6 +476,8 @@ def scroll():
 
 
 if __name__ == "__main__":
+    max_pencil()
+    cubic_systems()
     rng = Random(183)
     shadows()
     graphs()
@@ -426,9 +485,9 @@ if __name__ == "__main__":
     central()
     trials = [triangular(4, (0, 0, a, b), rng, True)
               for a in range(2) for b in range(8)]
-    print("all 16 four-variable triangular systems, spaces, equalities:", tuple(map(sum, zip(*trials))))
+    print("all 16 four-variable systems, total, p<=3 tight, p=4 total and tight, p=5 total and high degree:", tuple(map(sum, zip(*trials))))
     samples = [triangular(n, [rng.randrange(1 << comb(i, 2)) for i in range(n)], rng)
                for n in range(5, 10) for _ in range(12)]
-    print("sampled spaces, equalities:", tuple(map(sum, zip(*samples))))
+    print("samples, total, p<=3 tight, p=4 total and tight, p=5 total and high degree:", tuple(map(sum, zip(*samples))))
     scroll()
     dense_seven()

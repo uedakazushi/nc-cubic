@@ -1,0 +1,41 @@
+% !TEX root = ../quadratic-products.tex
+\section{四本での等号}\label{qp:sec:strict-four}
+
+\begin{theorem}\label{qp:thm:four-sharp}
+$e\ge2$、$p=4$ とする。$U$ のどの非零元も一次零化元を持たなければ
+\[
+                              r(U)\le3e+7 .
+\]
+\end{theorem}
+\begin{proof}
+$r=r(U)\ge3e+8$ とする。補題\ref{qp:lem:net-sharp}より
+全ての行方向で $\rho_\lambda\ge e+4=m$ である。
+補題\ref{qp:lem:scroll}・\ref{qp:lem:max-pencil}より、
+どの二本についても関係数は $e+1$ 以下である。
+定理\ref{qp:thm:divisor}の記号で $k_1\le e+1$ となる。
+従って同定理により $r=3e+8$、$k_0=k_1=e+1$ でなければならない。
+
+任意の三次元部分空間の関係数は、今度は補題\ref{qp:lem:net-sharp}の
+両方の評価により $2e+4$ に等しい。従って $\rho_\lambda=m$ は一定で、
+直線上で式\eqref{qp:eq:line-split}から $\deg\det\cW\ge-1$ である。
+補題\ref{qp:lem:constant}の \textup{(i)} は $m=e+4$ に反し、
+\textup{(ii)}、\textup{(iii)} はそれぞれ $r\le3e+7$、$r\le3e+6$ となる。
+\end{proof}
+
+\begin{maintheorem}\label{qp:thm:four-eq}
+主定理\ref{qp:thm:four}の四本の下界における等号は、
+主定理\ref{qp:thm:eq}の二条件と同値である。
+\end{maintheorem}
+\begin{proof}
+共通の一次零化空間の次元が $e-1$ なら系\ref{qp:cor:common}による。
+それより小さければ、補題\ref{qp:lem:contraction}でその空間を除いて
+$e\ge2$、$\Ann_1(U)=0$ としてよい。
+このとき $r(U)<4e+6$ を示す。非零な元が一つも一次零化元を持たないなら
+定理\ref{qp:thm:four-sharp}で $3e+7<4e+6$ である。
+ある非零元が一次零化元を持つなら、命題\ref{qp:prop:split}の証明が
+三本までの等号を使ってそのまま成り立つ。
+実際、等号なら $x$ が消すのは直線 $kg$ で
+$\dim\Ann_1(g)=e$ となり、$xU$ の三本も等号を満たす。
+$y\in\Ann_1(g)$ による $xu\mapsto yu$ が全ての一次関係を保つから、
+三本の等号と系\ref{qp:cor:common}で $y\in kx$ となり矛盾する。
+\end{proof}

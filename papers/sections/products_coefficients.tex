@@ -1,0 +1,144 @@
+% !TEX root = ../quadratic-products.tex
+\section{係数の空間と二本からの制約}\label{qp:sec:coefficients}
+
+任意の変数数の問題に戻り、四本での等号を調べる。
+この節から第\ref{qp:sec:strict-four}節の最初の定理までは、
+$e\ge2$ とし、$U$ のどの非零元も一次零化元を持たないとする。
+これは $K=K(U)$ が非零な単純テンソルを含まないことと同値である。
+従って $c$ 次元の $C\subset V$ について、$c\ge1$ ならば
+\begin{equation}\label{qp:eq:segredim}
+                  \dim(K\cap(C\otimes U))\le(c-1)(p-1)
+\end{equation}
+である。実際、射影化すると $\PP(C)\times\PP(U)$ と交わらない。
+
+\begin{lemma}\label{qp:lem:constant}
+$\rho_\lambda=h$ が一定であるとする。
+$K\otimes\OO(-1)\to V\otimes\OO$ の像 $\cW$ について
+$\deg\det\cW\ge-1$、$h\ge p\ge3$ なら、次のいずれかが成り立つ。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $W_\lambda$ は固定された部分空間で、$h\le e+p-1$、
+$r(U)\le(h-1)(p-1)$ である。
+\item $r(U)\le (h-2)(p-1)+1$。
+\item $r(U)\le (h-p)(p-1)+\binom p2$。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$W_\lambda=C$ が固定されていれば、$K\subset C\otimes U$ であり
+式\eqref{qp:eq:segredim}が使える。
+補題\ref{qp:lem:surjective}の証明を $C$ で行い、$h+p-1$ 列を選ぶ。
+最大小行列式による $\Sym C$ の商の頂次数は $p-1$ である。
+$\Sym V$ に拡げて $Q$ からさらに $n-h$ 本の正則列を取れば、
+商の頂次数は $p-1+n-h$ である。次数 $n-e$ で
+$U$ の元が商の双対に入るので \textup{(i)} となる。
+
+$W_\lambda$ が変化するなら Pl\"ucker 埋込みのもとで
+$\PP(U^\vee)\to\Gr(h,V)$ は一次式で与えられる。
+実際、超平面束の引戻しは $(\det\cW)^\vee$ で次数は一以下である。
+従って異なるどの二つの $W_\lambda$ も $h-1$ 次元で交わる。
+これは、二点を結ぶ直線の全ての外積が分解可能なら
+二つの空間の共通部分の余次元は一であることによる。
+この事実は、共通部分で割ってから、互いに交わらない二空間の
+最高外積の和を考えれば分かる。次数が二以上なら、その縮約で得る
+ベクトルが二空間の和を張り分解可能ではない。
+
+二つの $W_\lambda$ を固定し、その交わりを $B$、和を $C$ とする。
+残りの空間は $B$ を含むか $C$ に入る。
+実際、$B$ を含まなければ固定した二空間との交わりは異なる超平面なので、
+それらの和が全体を張る。二条件は閉であり、底は既約だから一方が全てで成立する。
+
+全てが $B$ を含むなら $K$ を $(V/B)\otimes U$ に射影する。
+各行方向での評価の像が一次元であるから、
+$K\to V/B$ の行方向を動かして得る写像は、全て階数一である。
+二つの階数一の写像の和も階数一以下なら、像が同じか核が同じである。
+今は像が変化するので核が共通である。
+よって $K$ の余次元一の空間が $B\otimes U$ に入り、
+式\eqref{qp:eq:segredim}から \textup{(ii)} となる。
+
+全てが $C$ に入るなら、$C\otimes\OO$ の $\cW$ による商は $\OO(1)$ である。
+従って全射 $C\to U$ があり、$K\subset C\otimes U$ は
+$C\otimes U\to U\otimes U\to\Sym^2 U$ で零に移る。
+実際、この合成の値は全ての $[\lambda]$ で消える二次式である。
+$C\to U$ の核は $h+1-p$ 次元だから、
+式\eqref{qp:eq:segredim}と $\dim\bigwedge^2 U=\binom p2$ より
+\textup{(iii)} を得る。
+\end{proof}
+
+\begin{lemma}\label{qp:lem:net-sharp}
+$p=3$ ならば $r(U)\le2e+4$ である。
+さらに、全ての二次元部分空間 $P\subset U$ で $r(P)=k$ が一定で
+$k\ge2$ ならば $r(U)\ge2k+2$ である。
+\end{lemma}
+\begin{proof}
+$r(U)\ge2e+5$ とすると、補題\ref{qp:lem:scroll}から
+$\rho_\lambda\ge e+3$ である。定理\ref{qp:thm:drop}では $a=0$ であり、
+$\rho=e+4$ なら $q\le e$、$\rho=e+3$ なら $q\le e+1$ なので矛盾する。
+
+後半の仮定では二つの異なる $P$ の関係の空間は零でしか交わらないので
+$r(U)\ge2k$ である。等号なら $\rho_\lambda=k$ は一定である。
+一般に、階数が一定のとき射影直線上で
+$\deg\det\cW\ge r(U)-2\rho_\lambda$ である。
+実際、補題\ref{qp:lem:line}で $\deg\det(\cW(1))\ge r(U)-\rho_\lambda$ とした。
+従って等号では $\cW$ は固定された $k$ 次元の空間であり、
+式\eqref{qp:eq:segredim}に反する。
+$r(U)=2k+1$ なら $h=k+1$、$\deg\det\cW\ge-1$ となり、
+補題\ref{qp:lem:constant}の三つの上界はいずれも $2k$ 以下である。
+\end{proof}
+
+\begin{lemma}\label{qp:lem:max-pencil}
+$p=4,5$ とする。二次元部分空間 $P\subset U$ で $r(P)=e+2$ となるものが
+あり、小行列式が $U$ 全体を消すならば $r(U)\le(p-1)(e+2)$ である。
+$p=4$ では小行列式の仮定を外しても $r(U)\le3e+7$ である。
+\end{lemma}
+\begin{proof}
+まず $p=4$、$r(U)\ge3e+8$ と仮定する。補題\ref{qp:lem:scroll}で $P$ から得られる
+二次小行列式 $f$ のうち、$U$ 全体を消さないものがあれば
+$\ker(f|_U)$ の次元は二または三である。
+補題\ref{qp:lem:split}、補題\ref{qp:lem:net-sharp}と二本までの結果から
+\[
+              r(U)\le\max\{(e+2)+2(e+2)+1,\ (2e+4)+(e+2)\}=3e+7
+\]
+となる。ここで $fU\ne0$ なら $e+2\le n$ であり、二本残るなら $e+2<n$ である。
+従って全ての小行列式が $U$ 全体を消す。
+ここからは $p=4,5$ の両方について小行列式が全て $U$ を消すとする。
+補題\ref{qp:lem:scroll}の $R$ を用い、$H=n-e$ とすれば
+$U\subset R_H^\vee$ である。
+
+$R_H^\vee$ にある $p$ 次元部分空間の一次関係を数える。
+小行列式を与える行列の二行を、$e+2$ 次元空間 $M$ から $V$ への
+写像 $A_0,A_1$ と書く。いずれの非零な行方向でも単射であった。
+$B=k s+k t$ として、Eagon--Northcott 分解の末端を双対にすると、
+$R_H^\vee$ は $\Sym^e B$ と同一視され、その一次関係は写像
+\begin{equation}\label{qp:eq:en-last}
+     M\otimes\Sym^{e-1}B\longrightarrow V\otimes\Sym^e B,\qquad
+     v\otimes f\longmapsto A_0(v)\otimes s f+A_1(v)\otimes t f
+\end{equation}
+の像になる。ここでは $M$ の最高外積などの一次元の因子を自明化した。
+実際、二行 $e+2$ 列の分解の最後の二項の係数は
+$\bigwedge^{e+2} M\otimes(\Sym^e B)^\vee$ と
+$\bigwedge^{e+1} M\otimes(\Sym^{e-1} B)^\vee$ であり、
+最後の微分は列を一つずつ抜き、その二成分で縮約する。
+二次式による切断の Koszul 分解からはこの微分の一次の部分は増えない。
+分解の双対が次数の移動を除いて $R^\vee$ の表示を与えることは、
+有限長加群の局所双対性による。従って任意標数で
+式\eqref{qp:eq:en-last}をそのまま使える。
+$U$ の一次関係はこの像と $V\otimes U$ との交わりである。
+実際、$R_H^\vee$ と $A_H^\vee$ からの縮約はどちらも
+$S_{H-1}^\vee$ で比較できる。
+
+$C=\Sym^e B/U$ と置く。式\eqref{qp:eq:en-last}を $V\otimes C$ に射影すると
+階数は少なくとも $(e+2)\dim C$ であることを示す。
+$\Sym^{e-1}B\to C$、$f\mapsto (s+\alpha t)f$ が
+全射にならない $\alpha\in k$ は有限個である。
+実際、これは $U$ の全ての元が $s+\alpha t$ で割り切れる場合だけである。
+一般の写像 $L:V\to M$ を選べば、$L A_0$ と
+上の各例外値 $\alpha$ に対する $L(A_1-\alpha A_0)$ はいずれも可逆である。
+$V$ の因子に $(L A_0)^{-1}L$ を施し、
+$(L A_0)^{-1}L A_1$ を三角化する。対角の各写像は
+例外値でない固有値 $\alpha$ に対する $s+\alpha t$ の乗法である。
+従って合成は $M\otimes C$ への全射である。
+これから
+\[
+        r(U)\le (e+2)\bigl(e-\dim C\bigr)=(p-1)(e+2)
+\]
+となる。これで $p=4$ の場合の矛盾も得られた。
+\end{proof}

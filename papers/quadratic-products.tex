@@ -10,16 +10,15 @@
 \newcommand{\cW}{\mathcal W}
 \title{二次完全交叉での斉次式の積と\\六本までの Eisenbud--Green--Harris 予想}
 \author{}
-\date{2027年1月1日・研究稿 v185}
+\date{2027年1月1日・研究稿 v186}
 \hypersetup{pdftitle={二次完全交叉での斉次式の積と六本までの Eisenbud--Green--Harris 予想}}
 \begin{document}
 \maketitle
 \begin{abstract}
 $n$ 変数の二次式 $n$ 本による Artin 完全交叉で、
 独立な同次数 $e$ の元 $p$ 本と一次式との積が張る次元を調べる。
-$p=2,3$ ならば下界は $p(n-e)-\binom p2$ である。
-同じ下界を $p=4$ でも得る。
-$p=2,3$ の等号は共通の一次零化空間と、それで割った後の一次式の系によって記述できる。
+$p=2,3,4$ ならば下界は $p(n-e)-\binom p2$ である。
+等号は共通の一次零化空間と、それで割った後の一次式の系によって記述できる。
 特に $e=p=2$ では Chen の問への肯定的な答えを与える。
 一次で消える元を含まない二次元の系では一次関係の小行列式を用い、
 三次元の系では射影平面上で一次関係の評価の階数と行列式を用いる。
@@ -139,6 +138,11 @@ Koszul 複体を使う。境界の階数では像のベクトル束の行列式�
 低階数の双線型形式の族を使う。第\ref{qp:sec:variables}節で
 三次形式の系の変数数を調べ、第\ref{qp:sec:middle}節で
 主定理\ref{qp:thm:central-six}と残る五つの場合への還元を与える。
+第\ref{qp:sec:coefficients}--\ref{qp:sec:strict-four}節では
+四本での等号を決定する（主定理\ref{qp:thm:four-eq}）。
+このために評価の階数が下がる因子の重複度を局所環で評価する。
+第\ref{qp:sec:five}節では五本の下界を、共通の一次零化空間を除いた後の
+次数が二の場合に帰着する。
 
 \input{papers/sections/products_reductions.tex}
 \input{papers/sections/products_pencils.tex}
@@ -152,5 +156,9 @@ Koszul 複体を使う。境界の階数では像のベクトル束の行列式�
 \input{papers/sections/products_incidence.tex}
 \input{papers/sections/products_variables.tex}
 \input{papers/sections/products_middle.tex}
+\input{papers/sections/products_coefficients.tex}
+\input{papers/sections/products_divisor.tex}
+\input{papers/sections/products_four_equality.tex}
+\input{papers/sections/products_five.tex}
 \input{papers/common/products-references.tex}
 \end{document}
