@@ -293,13 +293,13 @@ def triangular(n, squares, rng, exhaustive=False):
                     if e-ann >= 4:
                         high_degree += 1
                         assert rank > bound
-                if p <= 4 and rank == bound:
+                if p <= 5 and rank == bound:
                     tight += int(p <= 3)
                     four_tight += int(p == 4)
                     assert ann == e-1
                 # In characteristic two the pure-square ideal is invariant
                 # under change of coordinates. For it the quotient in B is automatic.
-                if p <= 4 and not any(squares):
+                if p <= 5 and not any(squares):
                     assert (rank == bound) == (ann == e-1)
             if exhaustive:
                 assert cnt == binary_binomial(d, p)
@@ -467,6 +467,62 @@ def quadratic_equality():
     print("common factor, regular sequences, tight:", tested, tight, "eight variables:", rows)
 
 
+def cubic_equality():
+    # Use the original exterior degree u in the high row over P(L^*).
+    # Its cohomological degree before base cohomology is m-u-j.
+    outcomes = set()
+    for n in range(10, 61):
+        for rho in (9, 10):
+            m = n-rho
+            if not m:
+                continue
+            for j in range(min(n-3, 25-rho)+1):
+                for u in range(n+1):
+                    power = n-3-j-2*u
+                    if power > -m:
+                        continue
+                    i = u+j-m
+                    if 0 <= i <= 4:
+                        outcomes.add((rho, i, j, -power-m))
+    assert outcomes == {(9, 3, 0, 0), (9, 4, 0, 2), (9, 4, 1, 1),
+                        (9, 4, 2, 0), (10, 4, 0, 1), (10, 4, 1, 0)}
+    print("cubic case, high-row indices:", sorted(outcomes))
+    for delta, a in ((1, 8), (1, 9), (2, 9)):
+        count = 16-a
+        cs = [1]*count+[0]*a
+        cs[0] += 9-delta-count
+        assert cs[-1]+cs[0] < 4-delta
+        assert cs[0]+cs[1] < 4-delta or 2*a-3 >= 15
+        for t in range(delta+1):
+            left = min(-2*t, -1-cs[0]-t)
+            if left <= delta-6:
+                assert delta == t == 2
+    for c in range(5, 12):
+        bound = 25 if c == 5 else 29 if c == 6 else 32
+        assert bound >= c+20
+    # A local nonreduced complete intersection (x^a,y^b).
+    # Assign weights a,b to the two blowup variables. Compare the
+    # kernel after substituting x^a, y^b with multiples of one relation.
+    tests = 0
+    for a in range(1, 5):
+        for b in range(1, 5):
+            for degree in range(1, 7):
+                for w in range(25):
+                    def terms(k, weight):
+                        for i in range(k+1):
+                            z = weight-a*i-b*(k-i)
+                            for l in range(z+1):
+                                yield (i, l, z-l)
+                    source = {mon: i for i, mon in enumerate(terms(degree, w))}
+                    images = [1 << (i*a+l) for i, l, h in source]
+                    relations = [(1 << source[i+1, l, h+b]) ^ (1 << source[i, l+a, h])
+                                 for i, l, h in terms(degree-1, w-a-b)]
+                    assert all(not xor_sum(images[j] for j in bits(v)) for v in relations)
+                    assert len(echelon(relations)) == len(kernel(images))
+                    tests += 1
+    print("local Rees presentation, homogeneous pieces:", tests)
+
+
 def dense_seven():
     # Full Macaulay matrices, without assuming a squarefree basis.
     rng = Random(185)
@@ -587,6 +643,7 @@ def scroll():
 
 
 if __name__ == "__main__":
+    cubic_equality()
     quadratic_equality()
     five_generator_checks()
     max_pencil()

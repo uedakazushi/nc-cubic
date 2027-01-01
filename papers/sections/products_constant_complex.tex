@@ -1,0 +1,61 @@
+% !TEX root = ../quadratic-products.tex
+\section{定階数の場合の複体の計算}\label{qp:sec:constant-complex}
+
+系\ref{qp:cor:residual-cubic}で残った三次式五本の等号を考える。
+このため、評価の階数が一定ならば、Koszul ホモロジーの
+上端から二つ以上離れた次数も扱える形にする。
+次の命題では本数 $p$ と次数 $e$ は一般とする。
+
+\begin{proposition}\label{qp:prop:constant-complex}
+$X=\PP(U^\vee)$ 上で
+\[
+  0\longrightarrow\cN\longrightarrow K(U)\otimes\OO_X(-1)
+      \longrightarrow V\otimes\OO_X\longrightarrow\cL\longrightarrow0
+\]
+の評価が定階数 $\rho<n$ であるとする。
+$\cW$ は評価の像とし、$m=n-\rho$ とする。
+このとき、ある $0\le i\le p-1$、$0\le j\le\min\{n-e,\dim K(U)-\rho\}$ について
+$d=e+2i-\rho-j\ge0$ であり、
+\begin{equation}\label{qp:eq:constant-test}
+ H^i\left(X,\ \bigwedge^j\cN\otimes\det\cW
+           \otimes(\Sym^d\cL)^\vee\otimes\OO_X(1)\right)\ne0
+\end{equation}
+となる。
+\end{proposition}
+\begin{proof}
+$H=n-e$ と置く。
+定理\ref{qp:thm:evaluation}の複体\eqref{qp:eq:koszul}は
+全次数零の超コホモロジーが非零である。
+これを $\cN$ の外積の次数で濾過すれば、ある $j$ について随伴次数にも
+全次数零で非零の超コホモロジーがある。
+$j>H$ では対応する随伴次数の全項が零であるから $j\le H$ である。
+その随伴次数は $\bigwedge^j\cN\otimes\OO_X(1)$ を共通因子として、
+$\cW$ に関する次数 $H-j$ の Koszul 複体を、もとの次数零が $-j$ に来るように
+移動したものである。
+この Koszul 複体を $Q$ に関する $\Sym\cL$ 上の同じ内部次数の複体に
+置き換えられる。実際、$\Sym V$ の自明束上で $Q$ と $\cW$ の
+Koszul 複体をテンソルした二重複体を、両方の向きで分解として使えばよい。
+
+$\pi:\PP(\cL^\vee)\to X$ 上で $Q$ の Koszul 複体を
+$\OO(H-j)$ で捩った完全複体を考える。
+その第 $-u$ 項から $\pi_*$ の行に来るのは、非負の冪だけを取った
+$\bigwedge^u Q\otimes\Sym^{H-j-2u}\cL$ である。
+従って上の複体の移動前の部分を得る。
+他に残るのは $H-j-2u\le-m$ の項の第 $m-1$ 順像
+\[
+       \bigwedge^u Q\otimes(\det\cL)^\vee
+                  \otimes(\Sym^{2u-H+j-m}\cL)^\vee
+\]
+だけである。
+両者を比較するには、もとの完全複体で $H-j-2u\ge0$ の項を取る
+部分複体とその商を使う。完全性から、部分複体の導来順像は
+商の導来順像の各次数を一つ上げたものと同型である。
+商の側では示した一行しか残らないので、
+第 $-u$ 項の寄与は $m-u$ 次に置かれる。
+この議論は $m=1$ でも、非負の冪と負の冪を分けているのでそのまま使える。
+
+従って共通因子を戻したとき、全次数零に寄与するためには
+$i=u+j-m$ 次のコホモロジーが非零でなければならない。
+このとき $2u-H+j-m=e+2i-\rho-j$ である。
+$(\det\cL)^\vee\simeq\det\cW$ を使えば式\eqref{qp:eq:constant-test}となる。
+\end{proof}

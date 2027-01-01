@@ -1,0 +1,157 @@
+% !TEX root = ../quadratic-products.tex
+\section{基点のブローアップと五本の等号}\label{qp:sec:blowup}
+
+\begin{maintheorem}\label{qp:thm:five-eq}
+主定理\ref{qp:thm:five}の五本の下界の等号も、
+主定理\ref{qp:thm:eq}の二条件と同値である。
+\end{maintheorem}
+
+系\ref{qp:cor:residual-cubic}により、式\eqref{qp:eq:cubic-hyp}を除けばよい。
+そこで定理\ref{qp:thm:cubic-map}の結論を仮定する。
+$X=\PP(U^\vee)$ 上で、評価の像の代わりに有理写像の法線が消える部分を使う。
+$Z$ を $f(C)$ の基点スキームとし、
+\begin{equation}\label{qp:eq:normal-kernel}
+   0\longrightarrow\mathcal B\longrightarrow C\otimes\OO_X
+                       \xrightarrow{f}\mathcal I_Z(3)\longrightarrow0
+\end{equation}
+と書く。$Z$ は空でなく、共通因子がないので余次元二以上である。
+$\mathcal B$ は $V\otimes\OO_X$ の部分層であり、評価の像を含む。
+
+\begin{lemma}\label{qp:lem:normal-kernel}
+$Z$ は余次元二の局所完全交叉であり、$\mathcal B$ は階数十の局所自由層である。
+$\mathcal B\to V\otimes\OO_X$ で定まる $\Sym V$ 上の Koszul 複体は
+$\Sym((V/C)\otimes\OO_X\oplus\mathcal I_Z(3))$ の局所自由分解である。
+ここで $V\to V/C$ の分裂を選んだ。
+\end{lemma}
+\begin{proof}
+各点の近傍で評価の列のうち九列が部分束 $\mathcal B_0$ の基底を与える。
+これは $\rho_\lambda\ge9$ による。
+$f$ は $\mathcal B_0$ で零となるから、$C$ の自明束の残りの二成分で
+二つの局所関数 $g_1,g_2$ として書ける。
+$Z$ 上ではこれらは正則列であり、$Z$ の外では一つは単元である。
+従って $\mathcal B$ は $\mathcal B_0$ と一列 $(-g_2,g_1)$ で自由に生成される。
+この最後の列は $Z$ ではファイバーで零になるが、
+$\Sym V$ 上で最初の九つの一次式で割った多項式環では
+非零因子である。従って十列の Koszul 複体は分解になり、商は
+式\eqref{qp:eq:normal-kernel}から求める対称代数である。
+\end{proof}
+
+$H=n-3$ とし、$V\otimes\OO_X$ に写る局所自由層 $\mathcal D$ について
+$\cC(\mathcal D)$ を $A$ 上の内部次数 $H$ の Koszul 複体に
+$\OO_X(1)$ を掛けたものとする。
+$\mathcal E=K\otimes\OO_X(-1)$ とすれば、$\cC(\mathcal E)$ は
+式\eqref{qp:eq:koszul}の複体である。
+
+\begin{lemma}\label{qp:lem:normal-transfer}
+$\cC(\mathcal E)\to\cC(\mathcal B)$ は全次数零の超コホモロジーに単射を誘導する。
+\end{lemma}
+\begin{proof}
+この複体の射の核を $\mathcal D^\bullet$、
+像を $\mathcal P^\bullet$、余核を $\mathcal T^\bullet$ とする。
+まず
+\begin{equation}\label{qp:eq:complex-errors}
+       \cH^{-i}(\mathcal D^\bullet)=\cH^{-i}(\mathcal T^\bullet)=0
+                                     \qquad (i\le3)
+\end{equation}
+である。
+
+実際、局所的に前の補題の九列を $\mathcal E$ と $\mathcal B$ の両方で分離すれば、
+$\mathcal E\to\mathcal B$ はその九列の恒等写像と、残る十六列から一列への写像とに分かれる。
+残りの列の外積次数 $j$ によって濾過する。
+核と余核では $j\ge1$ の項だけがあり、随伴次数は
+$\mathcal B_0$ の Koszul 複体に、残る列の外積の写像の核または余核を掛けたものである。
+このとき $i\le3$ で調べるのは内部次数 $H-j$ の第 $i-j$ ホモロジーであり、
+\[
+                H-j=n-3-j>n-9+2(i-j)
+\]
+だから補題\ref{qp:lem:top}により消える。
+この範囲では右から局所的に分裂して完全なので、
+外積の写像の核や余核が局所自由でなくても消滅が保たれる。
+これで式\eqref{qp:eq:complex-errors}を得る。
+
+一般の直線では評価は定階数十であり、$\mathcal E\to\mathcal B$ は全射である。
+従って $\mathcal T^\bullet$ の各項の台は次元二以下である。
+式\eqref{qp:eq:complex-errors}により
+$\mathbb H^{-1}(X,\mathcal T^\bullet)=0$ となり、
+$\mathcal P^\bullet\to\cC(\mathcal B)$ が全次数零で単射となる。
+
+残る $\mathcal D^\bullet$ では
+$H^4(X,\cH^{-4}(\mathcal D^\bullet))=0$ を示せば十分である。
+そうでなければ Serre 双対により、このコホモロジー層から
+$\OO_X(-5)$ への非零写像があり、一般の直線上でも非零となる。
+一般の直線上では $\cN=\ker(\mathcal E\to\mathcal B)$ は部分束であり、
+$\mathcal D^\bullet$ は $\cN$ の外積次数が一以上の部分である。
+ここで制限と第 $-4$ コホモロジーの交換は、
+右隣までの分裂完全性または一般の超平面による逐次切断で従う。
+式\eqref{qp:eq:drop-graded}の $j\ge1$ のうち $j=1$ だけが残る。
+従ってこの層は
+$\cN\otimes\det\mathcal B\otimes\OO(1)$ の有限直和の商である。
+一般の直線で $\det\mathcal B=\OO(-3)$ であり、
+$\cN(1)$ は階数十五、次数 $-7$、大域切断の次元は八である。
+よって $\cN$ の直和因子は $\OO(-1)$ と $\OO(-2)$ のみであり、
+上の束の直和因子は全て次数 $-4$ 以上である。
+これは非零写像に反する。
+以上から $\mathbb H^0(X,\mathcal D^\bullet)=0$ となり、主張を得る。
+\end{proof}
+
+\begin{proof}[主定理\ref{qp:thm:five-eq}の証明]
+補題\ref{qp:lem:normal-transfer}の行き先が零であることを示す。
+$\pi:Y\to X$ を $Z$ に沿うブローアップ、$D$ をその例外因子とし、
+$\OO_Y(1)=\pi^*\OO_X(1)$ と書く。
+ここで $Z$ に既約性も被約性も仮定しない。
+
+\medskip
+\textbf{ブローアップ上の計算。}\enspace
+補題\ref{qp:lem:normal-kernel}の $g_1,g_2$ を使う近傍で、
+$Y$ は射影直線との積における方程式 $g_1 t_2-g_2 t_1=0$ で与えられる。
+実際、$g_1,g_2$ は正則列または単位イデアルの生成系なので、
+Rees 代数は二つの生成元のこの一次関係によって表示される。
+これは正則列のとき斉次関係の $t_1$ の最高冪の係数を $g_2$ を法として調べ、
+順次上の関係を引けば分かる。単元があれば直接従う。従って $\Sym^j\mathcal I_Z=\mathcal I_Z^j$ である。
+また、$Y$ は整な局所完全交叉であり、
+$\OO_Y(-D)$ はこの表示での相対超平面束である。
+上の方程式の完全列と射影直線のコホモロジーにより
+\[
+    \pi_*\OO_Y(-jD)=\mathcal I_Z^j,\qquad
+    R^i\pi_*\OO_Y(-jD)=0 \qquad (j\ge0,\ i>0)
+\]
+である。双対化層は $\omega_Y=\OO_Y(-5)(D)$ となる。
+実際、$t_1\ne0$ のチャートでは方程式 $g_1 t-g_2=0$ への随伴により、
+$X$ の局所最高次形式の引戻しは双対化層の局所生成元の $g_1$ 倍である。
+他方のチャートでは同じく $g_2$ 倍となる。
+
+\medskip
+\textbf{最後の最高次コホモロジー。}\enspace
+$m=n-10\ge1$ とし、
+\[
+       \cL=(V/C)\otimes\OO_Y\oplus\OO_Y(3)(-D)
+\]
+と置く。これは $V$ の自明束の階数 $m$ の商である。
+補題\ref{qp:lem:normal-kernel}と $Q$ の二つの Koszul 分解によって、
+$\cC(\mathcal B)$ を $Q$ に関する
+$\Sym((V/C)\otimes\OO_X\oplus\mathcal I_Z(3))$ 上の
+同次数の複体に置き換えられる。捩り $\OO_X(1)$ は保つ。
+上の順像の計算から、この複体は $Y$ 上の
+$\Sym\cL$ での対応する複体の導来順像である。
+
+ここで命題\ref{qp:prop:constant-complex}の証明の後半を
+$Y$ 上で使う。$Q$ は $\cL$ の全てのファイバーで基点を持たない。
+全次数零への寄与には、ある $i\le4$ で $d=2i-7\ge0$ が必要であり、
+$i=4$、$d=1$ に限る。従って残るのは
+\[
+                  H^4(Y,(\det\cL)^\vee\otimes\cL^\vee
+                                         \otimes\OO_Y(1))
+\]
+だけである。この束の直和因子は $\OO_Y(-2)(D)$ と $\OO_Y(-5)(2D)$ である。
+どちらも $\omega_Y$ への非零写像を持たない。
+実際、$H^0(Y,\OO_Y(-3))=0$ であり、$Z\ne\varnothing$ によって
+\[
+                        H^0(Y,\OO_Y(-D))=H^0(X,\mathcal I_Z)=0
+\]
+でもある。よって Serre 双対でこの第四コホモロジーは零である。
+
+こうして $\mathbb H^0(X,\cC(\mathcal B))=0$ を得たが、
+補題\ref{qp:lem:normal-transfer}と定理\ref{qp:thm:evaluation}の証明の
+全次数零の非消滅に反する。従って式\eqref{qp:eq:cubic-hyp}は不可能である。
+系\ref{qp:cor:residual-cubic}と系\ref{qp:cor:common}で結論を得る。
+\end{proof}

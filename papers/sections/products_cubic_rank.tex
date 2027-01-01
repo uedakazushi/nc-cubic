@@ -1,0 +1,107 @@
+% !TEX root = ../quadratic-products.tex
+\section{三次式五本の等号と定階数の場合}\label{qp:sec:cubic-rank}
+
+ここから $e=3$、$p=5$ で
+\begin{equation}\label{qp:eq:cubic-hyp}
+     \dim K(U)=25,\qquad \Ann_1(u)=0\quad(0\ne u\in U)
+\end{equation}
+と仮定する。$X=\PP(U^\vee)$、$K=K(U)$ とし、$\rho$ を評価の一般階数、
+$q,a,l$ をそれぞれ一般の四本、三本、二本の関係数とする。
+
+\begin{lemma}\label{qp:lem:cubic-list}
+全ての行方向で $\rho_\lambda\ge9$ であり、$8\le a\le9$、$l\le3$ である。
+$\rho\ge10$ なら $a=8$ である。
+\end{lemma}
+\begin{proof}
+定理\ref{qp:thm:four-sharp}から $q\le16$ であり、
+特殊な四本も同じ上界を持つ。よって $\rho_\lambda\ge9$ である。
+補題\ref{qp:lem:net-sharp}から三本は常に十以下である。
+従って定理\ref{qp:thm:divisor}を用いて
+$25<18+\max\{a,7\}$ となり $a\ge8$ である。
+
+一方、二本の関係数は四以下である。
+五に達すれば定理\ref{qp:thm:five-sharp}の証明と同じく、
+小行列式が一部だけを消すときの三つの上界は $23,21,21$、
+全てを消すときは二十であり不可能である。
+従って同定理の一般の三本に関する議論を適用できて $a\le9$ である。
+$l=4$ なら二本で常に四になり、補題\ref{qp:lem:net-sharp}より
+三本で常に十となるから $l\le3$ である。
+
+$\rho\ge10$、$a=9$ と仮定する。
+一般の四本の中で一般の三本の系を二つ取れば
+$15\ge q\ge2a-l\ge15$ である。
+よって $q=15$、$l=3$ である。
+$\lambda,\mu,\nu$ を $U^\vee$ の一般の三方向とし、
+$K_{\lambda,\mu}$ などを第\ref{qp:sec:coeff-spaces}節と同様に書く。
+補題\ref{qp:lem:vary}の議論は任意のテンソルの空間に使えるので、
+\[
+            \nu(K_{\lambda,\mu})\subset C(K_{\lambda,\mu})
+                                 \subset\mu(K_\lambda)
+\]
+である。両端の次元が $a-l=q-a=6$ なので全て等号である。
+$\nu(K_{\lambda,\mu})\subset\nu(K_\lambda)=C(K_{\lambda,\nu})$ も等号であり、
+$C(K_{\lambda,\mu})$ は一般の二方向によらない。
+この六次元空間を $B$ とすれば、補題\ref{qp:lem:vary}の後半より
+$\dim(K\cap(B\otimes U))\ge9+12=21$ だが、
+式\eqref{qp:eq:segredim}による上界は二十である。
+\end{proof}
+
+\begin{proposition}\label{qp:prop:cubic-constant}
+式\eqref{qp:eq:cubic-hyp}のもとで $\rho\ge10$ である。
+\end{proposition}
+\begin{proof}
+$\rho=9$ と仮定する。評価は定階数である。
+補題\ref{qp:lem:surjective}より $n>9$ である。
+$\cW,\cL,\cN$ は命題\ref{qp:prop:constant-complex}の記号とし、
+$\delta=-\deg\det\cW$ と置く。
+一般の直線上で $\cN(1)=\bigoplus_{i=1}^{16}\OO(-c_i)$ とすれば、
+正の $c_i$ は $16-a$ 個あり、全ての和は $9-\delta$ である。
+従って $\delta\le a-7\le2$ である。
+$\delta=0$ なら像が一定で補題\ref{qp:lem:constant}に反する。
+よって $\delta=1,2$ のいずれかである。
+$\delta=1$ では $c_i\le2$ で二は高々一つ、
+$\delta=2$ では全て $c_i\le1$ である。
+
+式\eqref{qp:eq:constant-test}では $d=2i-6-j$ だから、
+$i=3$ なら $j=d=0$ である。このときは直線束の中間コホモロジーなので零である。
+$i=4$ で $0\le j\le2$ だけが残り、Serre 双対で
+\begin{equation}\label{qp:eq:cubic-map}
+  \bigwedge^j\cN\otimes(\Sym^{2-j}\cL)^\vee
+                      \longrightarrow\OO_X(\delta-6)
+\end{equation}
+という非零写像を得る。
+
+\medskip
+\textbf{核の二次外積。}\enspace
+$j=2$ なら $\bigwedge^2(\cN(1))\to\OO_X(\delta-4)$ が非零である。
+一般の直線に制限し、$\cN(1)$ の自明な直和因子と任意の直和因子を
+一つずつ取ると、この写像は零である。
+実際、$-c_i>\delta-4$ が全ての $i$ で成立する。
+従って一般の $[\lambda]$ で $K_\lambda$ 上のこの交代形式は、
+一般の $[\mu]$ について $K_{\lambda,\mu}$ を根基に含む。
+これは直線に沿う $\cN(1)$ の大域切断が $K_{\lambda,\mu}$ だからである。
+このような二つの空間の和の次元は $2a-l$ 以上である。
+$\delta=2$ なら $a=9$ なので、次元は十五以上であり、
+十六次元の $K_\lambda$ 上の交代形式は零となる。
+$\delta=1$、$a=9$ でも同じである。
+$\delta=1$、$a=8$ なら全て $c_i\le1$ なので、
+最初から直線上で二次外積のどの直和因子も $\OO(-3)$ へは写らない。
+
+\medskip
+\textbf{商の次数二の因子。}\enspace
+$j=0,1$ なら、一般の直線上で $\cL$ の最大の直和因子の次数を $t$ とすると
+式\eqref{qp:eq:cubic-map}の左辺の直和因子の次数は
+それぞれ $-2t$、$-1-\max c_i-t$ 以上である。
+$0\le t\le\delta$ だから $\delta=t=2$ だけが可能である。
+従って $\cL$ は一般の直線上で自明な因子とただ一つの $\OO(2)$ に分かれる。
+定理\ref{qp:thm:five-sharp}の証明と同様に、
+全ての $W_\lambda$ は固定した十次元空間に入る。
+共通の八次元空間を含んで変化すれば行列式の次数が $-1$ となるからである。
+
+この十次元空間から得られる二次式の像を $G\subset\Sym^2 U$ とし、
+$c=\dim G$ と置く。$G$ は基点を持たず $5\le c\le10$ である。
+従って $\dim UG\ge25$ であり、$c\ge6$ なら
+補題\ref{qp:lem:one}により $\dim UG\ge28$ である。
+$K$ を $G\otimes U$ に射影すれば
+$r(U)\le4(10-c)+5c-\dim UG<25$ となり矛盾する。
+\end{proof}
