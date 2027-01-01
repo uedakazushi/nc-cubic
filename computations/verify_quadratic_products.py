@@ -174,6 +174,69 @@ def numerical_bounds():
     print("four generators, degrees 2..100, and small sections:", candidates)
 
 
+def central():
+    # Direct colex segments, using containment, with no binomial recursion.
+    shadows = {}
+    for h in (3, 4):
+        large = subsets(7, h)
+        small = subsets(7, h-1)
+        sizes = []
+        for p in range(len(large)+1):
+            covered = [a for a in small if any(a & b == a for b in large[:p])]
+            k = len(covered)
+            assert covered == list(small[:k])
+            sizes.append(k)
+            if h == 4:
+                last = subsets(7, 3)[35-p:]
+                assert k == sum(any(a & b == a for a in last) for b in large)
+        shadows[h] = sizes
+    k3, k4 = shadows[3], shadows[4]
+    assert all(k3[p] == min(t for t in range(22) if triangle(t) >= p)
+               for p in range(36))
+    assert all((k4[p] <= 35-q) == (k4[q] <= 35-p)
+               for p in range(36) for q in range(36))
+    assert [p for p in range(6, 16) if k4[p-1] < k4[p]] == [6, 7, 8, 10, 11, 13]
+    assert max(36-k4[p] for p in range(16, 36)) == 13
+    assert max(36-k4[p] for p in range(23, 36)) == 6
+    print("four-to-three colex shadow:", k4)
+
+    support = {1: 3, 2: 4}
+    rows = []
+    for lo, hi, t, limit in [(3, 4, 6, 4), (5, 5, 8, 5), (6, 7, 9, 5),
+                            (8, 10, 10, 5), (11, 11, 12, 6)]:
+        assert all(k3[i] == t for i in range(lo, hi+1))
+        assert t < 2*(limit+1)-1
+        for b in range(2, t):
+            for s in range(1, min(lo, comb(b, 2), t-b)+1):
+                if b+2 <= limit+1 and s == t-b:
+                    continue
+                if lo-s > triangle(t-b):
+                    continue
+                assert k3[lo-s] == t-b
+                assert support[lo-s] < limit
+                rows.append((lo, b, s))
+        support.update({i: limit for i in range(lo, hi+1)})
+    assert len(rows) == 10
+    print("cubic support (l, b, s):", rows)
+    expected = {6: [(0, 10, 2)], 7: [(0, 10, 4), (1, 10, 4)],
+                8: [(0, 11, 4), (1, 10, 5)], 10: [(0, 11, 6), (1, 11, 6)],
+                11: [(0, 13, 5), (1, 11, 7), (2, 11, 7)],
+                13: [(0, 13, 6), (1, 13, 6)]}
+    for p, target in expected.items():
+        d = k4[p]-1
+        candidates = [a for a in range(p+1) if k4[a]+k3[p-a] <= d]
+        b = p-max(candidates)
+        assert d < b+k3[b]
+        got = []
+        for a in candidates:
+            s = k3[p-a]+int(p-a in support and support[p-a] < 7)
+            if k4[a]+s <= d:
+                got.append((a, s, d-s))
+        assert got == target
+        print("p =", p, "initial kernels:", candidates, "then (a, s, d-s) bounds:", got)
+    assert 12-1-((7-3)+(6-3)-1) < (4-1)*(3-1)
+
+
 def triangular(n, squares, rng, exhaustive=False):
     # The relations are x_i^2 = a sum of squarefree products in earlier variables.
     sq = [[subsets(i, 2)[j] for j in bits(c)] for i, c in enumerate(squares)]
@@ -236,6 +299,71 @@ def triangular(n, squares, rng, exhaustive=False):
     return total, tight
 
 
+def dense_seven():
+    # Full Macaulay matrices, without assuming a squarefree basis.
+    rng = Random(185)
+    n = 7
+
+    @cache
+    def terms(d):
+        return tuple(combinations_with_replacement(range(n), d))
+
+    @cache
+    def pos(d):
+        return {a: i for i, a in enumerate(terms(d))}
+
+    @cache
+    def products(d):
+        return [tuple(1 << pos(d)[tuple(sorted(a+b))] for b in terms(2))
+                for a in terms(d-2)]
+
+    def rows(q, d):
+        for f in q:
+            js = list(bits(f))
+            for row in products(d):
+                yield xor_sum(row[j] for j in js)
+
+    count = tried = 0
+    while count < 3:
+        tried += 1
+        q = [rng.getrandbits(len(terms(2))) for _ in range(n)]
+        # A common rational zero rules out a regular sequence.
+        if any(all((f & mask).bit_count() % 2 == 0 for f in q)
+               for mask in rational_evaluations()):
+            continue
+        if len(echelon(rows(q, 8))) != len(terms(8)):
+            continue
+        count += 1
+        relations = [echelon(rows(q, d)) for d in (2, 3, 4)]
+        bases = [[a for j, a in enumerate(terms(d)) if j not in relations[d-2]]
+                 for d in (2, 3, 4)]
+        assert list(map(len, bases)) == [21, 35, 35]
+
+        def reduce(m):
+            return reduce_row(1 << pos(len(m))[tuple(sorted(m))], relations[len(m)-2])
+
+        times = [[reduce((i,)+m) for m in bases[1]] for i in range(n)]
+        small = [[reduce((i, j)) for j in range(n)] for i in range(n)]
+        least = min(len(echelon(xor_sum(small[i][j] for i in bits(x))
+                                for j in range(n))) for x in range(1, 128))
+        ranks = []
+        for _ in range(128):
+            u = [rng.getrandbits(35) for _ in range(6)]
+            assert len(echelon(u)) == 6
+            values = [[xor_sum(row[j] for j in bits(f)) for row in times] for f in u]
+            ranks.append(len(echelon(v for row in values for v in row)))
+            assert ranks[-1] >= 13
+        print("dense seven:", tried, "min linear rank:", least,
+              "range of six-generator ranks:", min(ranks), max(ranks))
+
+
+@cache
+def rational_evaluations():
+    return [sum(1 << j for j, (a, b) in enumerate(combinations_with_replacement(range(7), 2))
+                if (point >> a) & (point >> b) & 1)
+            for point in range(1, 128)]
+
+
 def scroll():
     # A two-by-four matrix with independent rows of variables a_1,...,b_4.
     # Q contains (a_1)^2, (a_{i+1}-b_i)^2 and (b_4)^2, then three minors.
@@ -295,6 +423,7 @@ if __name__ == "__main__":
     shadows()
     graphs()
     numerical_bounds()
+    central()
     trials = [triangular(4, (0, 0, a, b), rng, True)
               for a in range(2) for b in range(8)]
     print("all 16 four-variable triangular systems, spaces, equalities:", tuple(map(sum, zip(*trials))))
@@ -302,3 +431,4 @@ if __name__ == "__main__":
                for n in range(5, 10) for _ in range(12)]
     print("sampled spaces, equalities:", tuple(map(sum, zip(*samples))))
     scroll()
+    dense_seven()

@@ -1,0 +1,82 @@
+% !TEX root = ../quadratic-products.tex
+\section{積を双線型形式と見たときの低階数の部分}\label{qp:sec:incidence}
+
+$H=n-e$、$D=VU$、$d=\dim D$ と置き、
+全射 $V\otimes U\to D$ を双対にして
+$D^\vee\subset V^\vee\otimes U^\vee$ と見る。
+$\ell\in D^\vee$ を双線型形式とし、その左右の核をそれぞれ
+$X_\ell\subset V$、$W_\ell\subset U$ とする。階数がちょうど $i$ の
+$[\ell]\in\PP(D^\vee)$ のなす局所閉集合を $Y_i$ と書く。
+
+\begin{theorem}\label{qp:thm:incidence}
+$1\le H\le p$ とする。ある $1\le i\le\min\{n,p-H+1\}$ と
+$[\ell]\in Y_i$ について
+\begin{equation}\label{qp:eq:incidence}
+       (H-1)(i-1)\le\dim Y_i\le d-1-\dim X_\ell W_\ell
+\end{equation}
+が成り立つ。さらに、どの非零な $u\in U$ も一次零化元を持たず、
+$i<n$、$i<p$ ならば、この $i$ について
+\begin{equation}\label{qp:eq:hopf}
+                 d\ge n+p+(H-3)i-H+1
+\end{equation}
+となる。
+\end{theorem}
+
+\begin{proof}
+$H$ 次元の任意の $P\subset U$ に対して、
+$(VP)^\vee\subset V^\vee\otimes P^\vee$ は階数一の元を含む。
+実際、補題\ref{qp:lem:surjective}より、
+ある $0\ne\lambda\in P^\vee$ で $K(P)$ の評価の像が $V$ より小さい。
+この像を消す $0\ne z\in V^\vee$ について
+$z\otimes\lambda$ は $K(P)$ を消すのでよい。
+
+これを $D^\vee$ に延長する。階数 $i$ の一つの $[\ell]$ を固定すると、
+$V\times P$ への制限の階数が一になる $P\in\Gr(H,U)$ は
+$\dim(P\cap W_\ell)=H-1$ を満たすもの全体である。
+これが存在するには $i\le p-H+1$ が必要である。
+まず $W_\ell$ の中に $H-1$ 次元の部分空間を選び、
+次にそれによる $U$ の商の中で直線を選ぶと、
+\[
+      (H-1)(p-i-H+1)+(p-H)=H(p-H)-(H-1)(i-1)
+\]
+次元の選択がある。全ての $P$ を覆うので、どれかの $i$ について
+左側の不等式が従う。
+
+この $Y_i$ の最大次元の成分上で $[\ell]$ を取る。
+階数 $i$ 以下の行列の空間のこの点での接空間の条件は、
+変位の双線型形式が $X_\ell\times W_\ell$ 上で零になることである。
+これは階数 $i$ の部分を単位行列として、$i+1$ 次小行列式を微分すれば分かる。
+従って $\PP(D^\vee)$ の中の接空間の次元は高々
+$d-1-\dim X_\ell W_\ell$ であり、右側の不等式を得る。
+最後の仮定のもとでは
+$\PP(X_\ell)\times\PP(W_\ell)\to\PP(X_\ell W_\ell)$ が有限なので、
+$\dim X_\ell W_\ell\ge(n-i)+(p-i)-1$ を代入すればよい。
+\end{proof}
+
+\begin{proposition}\label{qp:prop:first-six}
+$n=7$、$e=3$ とし、$U$ のどの非零元も一次零化元を持たないとする。
+このとき
+\[
+ \begin{array}{c|ccc}
+           p & 3&4&6\\ \hline
+        \dim VU\ \text{の下界}&11&12&13
+ \end{array}
+\]
+である。
+\end{proposition}
+\begin{proof}
+$p=3$ で $d\le10$ とすると $r(U)\ge11$、
+任意の二本で関係は補題\ref{qp:lem:scroll}より五つ以下なので
+$\rho_\lambda\ge6$ である。
+定理\ref{qp:thm:drop}では $a=0$ であり、一般の階数が七なら $q\le3$、
+六なら $q\le4$ となる。どちらも $r(U)\le10$ となり矛盾する。
+
+$p=4$ で $d\le11$ とすると、任意の三次元部分空間 $P$ で
+$VP=D$ である。従って $D^\vee$ に階数一の形式がない。
+これは定理\ref{qp:thm:incidence}で $H=p=4$ とした場合に反する。
+
+$p=6$ で $d\le12$ とすると、同定理で $i\le3$ である。
+$i\le2$ なら $\dim W_\ell\ge4$ なので $\dim VW_\ell\ge12$ となるが、
+$VW_\ell$ は $D$ の真の部分空間である。
+$i=3$ なら式\eqref{qp:eq:hopf}で $d\ge13$ となる。
+\end{proof}

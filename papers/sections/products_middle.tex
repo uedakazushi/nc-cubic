@@ -1,0 +1,121 @@
+% !TEX root = ../quadratic-products.tex
+\section{七変数の中央の二次数}\label{qp:sec:middle}
+
+この節では $n=7$、$e=3$ とし、$p=\dim U$、$D=VU$、$d=\dim D$ と置く。
+$U\subset A_3$ を完全対によって四次の形式の空間と見ると、
+$D$ はその一次の縮約の空間である。
+$i$ 元集合 $p$ 個の余辞書式順序での初切片に含まれる集合の
+$i-1$ 元部分集合の総数を、重複を除いて $K_i(p)$ と書く。
+$K_i(0)=0$ とする。$p=\binom ai+c$、$0\le c<\binom a{i-1}$ なら
+\[
+                         K_i(p)=\binom a{i-1}+K_{i-1}(c)
+\]
+である。実際、最初の $a$ 個の文字でできる集合の次に、
+$a+1$ を含む集合が $c$ 個続く。$K_1(p)=1$（$p>0$）である。
+
+\begin{lemma}\label{qp:lem:central}
+七変数の商で第\ref{qp:sec:six}節の次数三の条件を示すには、
+\begin{equation}\label{qp:eq:central}
+                        d\ge K_4(p)
+\end{equation}
+を $p=6,7,8,10,11,13$ について示せば十分である。
+また、$U'=(0:_A U)_3$ とすれば $\dim U'=35-d$、
+$\dim VU'\le35-p$ となる。
+\end{lemma}
+\begin{proof}
+三次で $p$ 個の単項式を余辞書式順序の最後から除くとき、
+四次で除くべきものを補集合に移すと、その個数は $K_4(p)$ である。
+三次で除く空間の積が四次で除く空間に含まれるため、
+式\eqref{qp:eq:central}があればよい。
+また $u'\in A_3$ が $D$ と直交することと $u'U=0$ は
+$V\otimes A_6\to A_7$ の完全対より同値であり、後半の二式が従う。
+
+$K_4$ は単調非減少で、値は
+\[
+ \begin{array}{c|rrrrrrrrrrr}
+     p&1&2&3&4,5&6&7&8,9&10&11,12&13\text{--}15&16\\ \hline
+     K_4(p)&4&7&9&10&13&15&16&18&19&20&23
+ \end{array}
+\]
+である。$p\le5$ は補題\ref{qp:lem:fivesix}までで済む。
+同じ値が続くときは最初の本数だけでよい。
+$p\ge16$ で違反があれば $\dim U'\ge q=36-K_4(p)$、$q\le13$ である。
+補集合は順序を逆にするから
+$K_4(q)>35-p$ である。実際、三元集合の最後の $p$ 個を除くとき
+最初の $q$ 個の四元集合を残せないことの言い換えである。
+従って $U'$ の任意の $q$ 次元部分空間でも違反となる。
+\end{proof}
+
+\begin{proposition}\label{qp:prop:central-list}
+補題\ref{qp:lem:central}の六つの $p$ の一つで $d<K_4(p)$ と仮定する。
+このとき、任意の $0\ne x\in V$ に対して
+三次形式の空間 $xU$ は七変数を全て使う。
+$a_x=\dim\ker(x|_U)$、$s_x=\dim xD$ とすると次の表の行が必要である。
+最後の二列は $s_x$ の下界と $d-s_x$ の上界である。
+\[
+ \begin{array}{c|c|c|c}
+   p&a_x&s_x\ \text{の下界}&d-s_x\ \text{の上界}\\ \hline
+   6&0&10&2\\
+   7&0,1&10&4\\
+   8&0&11&4\\
+   8&1&10&5\\
+   10&0,1&11&6\\
+   11&0&13&5\\
+   11&1,2&11&7\\
+   13&0,1&13&6
+ \end{array}
+\]
+\end{proposition}
+\begin{proof}
+$P=\ker(x|_U)$ は六変数の二次完全交叉の四次の双対に入る。
+補題\ref{qp:lem:contraction}と主定理\ref{qp:thm:six}より
+$\dim VP\ge K_4(a_x)$ である。実際、$P$ の移った空間は六変数の
+次数二の空間であり、除く単項式を補集合に移している。
+他方、$xU$ は三次の形式の空間で、
+$V(xU)=xD$ は階数一を含まない。主定理\ref{qp:thm:seven}から
+$p-a_x\le M(s_x)$、すなわち $s_x\ge K_3(p-a_x)$ となる。
+$VP\subset\ker(x|_D)$ なので
+\begin{equation}\label{qp:eq:cross}
+       K_4(a_x)+K_3(p-a_x)\le d\le K_4(p)-1 .
+\end{equation}
+これにより次の候補を得る。
+$b$ は全ての $x\ne0$ についての $\dim xU$ の下界である。
+\[
+ \begin{array}{c|r|c|r|r}
+       p& K_4(p)-1&a_x& b & K_3(b)+b\\ \hline
+       6&12&0,1&5&13\\
+       7&14&0,1&6&15\\
+       8&15&0,1&7&16\\
+      10&17&0,1,2&8&18\\
+      11&18&0,1,2&9&19\\
+      13&19&0,1,2,3&10&20
+ \end{array}
+\]
+もし $x,y\ne0$ で $xyU=0$ なら $yU\subset\ker(x|_D)$ より
+$d\ge K_3(b)+b$ となるので矛盾する。従って $xU$ の変数数は七である。
+ここで定理\ref{qp:thm:variables}より
+$5\le p-a_x\le11$ のときは $s_x\ge K_3(p-a_x)+1$ となる。
+この改善を式\eqref{qp:eq:cross}の左辺に入れて主張の表を得る。
+\end{proof}
+
+\begin{maintheorem}\label{qp:thm:central-six}
+七変数の二次完全交叉で $U\subset A_3$ が六次元ならば
+\[
+                             \dim VU\ge13
+\]
+である。この下界は最良である。
+\end{maintheorem}
+\begin{proof}
+反例では命題\ref{qp:prop:central-list}の一行目から全ての $a_x$ が零になる。
+すると命題\ref{qp:prop:first-six}が使えて矛盾する。
+変数の平方で割った環で、三元集合の最後の六つに対応する単項式を選べば
+$K_4(6)=13$ となる。
+\end{proof}
+
+\begin{corollary}\label{qp:cor:ends}
+七変数では $p\le6$ または $p\ge23$ で式\eqref{qp:eq:central}が成り立つ。
+\end{corollary}
+\begin{proof}
+$K_4(23)=30$ より $p\ge23$ なら補題\ref{qp:lem:central}の証明で
+六本までに双対化できる。
+\end{proof}

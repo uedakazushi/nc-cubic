@@ -1,0 +1,101 @@
+% !TEX root = ../quadratic-products.tex
+\section{三次形式が使う変数の数}\label{qp:sec:variables}
+
+第\ref{qp:sec:small}節と同じく縮約で記す。
+$0\ne L\subset\Gamma_3(E^\vee)$ を取り、$T=EL$ が階数一の形式を
+含まないと仮定する。$m$ を $L$ の変数数、$l=\dim L$、$t=\dim T$ と置く。
+始めから $E$ を $L$ を消す部分空間で割り、$\dim E=m$ としてよい。
+\[
+               b=\min_{0\ne x\in E}\dim xT
+\]
+と置き、最小値を取る $x$ を固定する。$yT\subset E^\vee$ は
+二次形式の空間 $yL$ の変数の空間である。
+特に $y\ne0$ なら $yL\ne0$ だから $b\ge2$ である。
+
+\begin{lemma}\label{qp:lem:fixed}
+$J\subset T$ が余次元 $b$ の部分空間ならば、
+$J$ を消す $y\in E$ の空間の次元は一以下である。
+\end{lemma}
+\begin{proof}
+二次元以上と仮定し、その射影空間内の直線上で考える。
+\[
+                   (T/J)\otimes\OO(-1)\longrightarrow E^\vee\otimes\OO
+\]
+は $[y]$ で $y$ による縮約を与える。最小階数の定義より
+これは部分束の埋込みであり、像 $\mathcal B$ は $\OO(-1)^b$ に同型である。
+一方、$yL$ の変数は $yT$ に入るから、束の写像
+\[
+                L\otimes\OO(-1)\longrightarrow\Gamma_2(E^\vee)\otimes\OO
+\]
+は $\Gamma_2(\mathcal B)$ を経由する。
+実際、この部分束による商への写像は各点で零である。
+ところが $\Gamma_2(\mathcal B)$ は $\OO(-2)$ の直和なので、このような写像は零になる。
+これは $yL\ne0$ に反する。
+\end{proof}
+
+\begin{lemma}\label{qp:lem:strict}
+$b<m$ とし、$s=\dim xL$、$L_0=\ker(x|_L)$ とする。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $s\le\min\{\binom b2,t-b\}$ であり、$m\ge b+2$ なら $s<t-b$。
+\item $\dim EL_0\le t-b$ であり、等号なら $L_0$ の変数数は $m-1$。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$xL$ は階数一の形式を含まない $b$ 変数の二次形式の空間なので、
+次元は $\binom b2$ 以下である。$xT$ を消す $y\in E$ の空間は
+$m-b$ 次元であり、全て $xL$ を消す。非零な $y$ について
+$\dim yT\ge b$ なので $s\le t-b$、
+$m-b\ge2$ なら補題\ref{qp:lem:fixed}より等号はない。
+また $EL_0\subset\ker(x|_T)$ だから \textup{(ii)} の不等式が成り立つ。
+等号なら補題\ref{qp:lem:fixed}より $EL_0$ を消すのは $kx$ に限る。
+これは $L_0$ を消す空間でもある。
+\end{proof}
+
+\begin{theorem}\label{qp:thm:variables}
+次の表の各行の最初の二条件から、第三列の変数数の上界が従う。
+\[
+  \begin{array}{c|c|c}
+       l & t & m\\ \hline
+       2 & 5 & \le4\\
+       3,4 & 6 & \le4\\
+       5 & 8 & \le5\\
+       6,7 & 9 & \le5\\
+       8,9,10 & 10 & \le5\\
+       11 & 12 & \le6
+  \end{array}
+\]
+\end{theorem}
+\begin{proof}
+$t\le12$ なので命題\ref{qp:prop:twelve}より $l\le M(t)$ である。
+各行で $t$ は $M(t)\ge l$ となる最小の整数である。
+従って、各行の $l$ の最小値に対応する部分空間での証明で十分である。
+その部分空間だけで既に全ての $T$ が得られ、変数の空間も変わらないからである。
+$l=2$ の行は $m$ 変数の二次完全交叉の三次の双対に移し、
+主定理\ref{qp:thm:eq}を $e=m-3$ に適用すればよい。
+実際、$l\ge2$ より $m\ge4$ であり、共通の一次零化空間の次元が
+$m-4$ かつ零になる。
+
+残る行で上界に反すると仮定する。$b=m$ なら、$T^\perp$ に非零な一次式の積はなく、
+命題\ref{qp:prop:twelve}の証明より $t\ge2m-1$ なのでどの行でも矛盾する。
+$b<m$ として補題\ref{qp:lem:strict}を使う。
+$s\ge l-M(t-b)$ も併せると候補は次の表だけである。
+\[
+  \begin{array}{cc|c|c|cc}
+   l&t& b & s & l-s & t-b\\ \hline
+    3&6&3&2&1&3\\
+    5&8&2&1&4&6\\
+    5&8&3&3&2&5\\
+    6&9&3&2,3&4,3&6\\
+    6&9&4&4&2&5\\
+    8&10&4&4,5&4,3&6\\
+    11&12&2&1&10&10\\
+    11&12&4&6&5&8
+  \end{array}
+\]
+ここで $b$ の上限は $t-1$ まで取ってよい。
+全ての候補で $M(t-b-1)<l-s$ であるから
+$\dim EL_0=t-b$ が必要である。従って $L_0$ の変数数は $m-1$ となる。
+しかし第一行の $L_0$ は三変数の一つの三次形式で、
+以後の各行についても既に示した変数数の上界を $L_0$ に適用できる。
+どの場合にも $m-1$ は大きすぎる。これで表の順に証明された。
+\end{proof}

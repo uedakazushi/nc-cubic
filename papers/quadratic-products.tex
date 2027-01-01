@@ -10,7 +10,7 @@
 \newcommand{\cW}{\mathcal W}
 \title{二次完全交叉での斉次式の積と\\六本までの Eisenbud--Green--Harris 予想}
 \author{}
-\date{2027年1月1日・研究稿 v184}
+\date{2027年1月1日・研究稿 v185}
 \hypersetup{pdftitle={二次完全交叉での斉次式の積と六本までの Eisenbud--Green--Harris 予想}}
 \begin{document}
 \maketitle
@@ -25,7 +25,8 @@ $p=2,3$ の等号は共通の一次零化空間と、それで割った後の一
 三次元の系では射影平面上で一次関係の評価の階数と行列式を用いる。
 これを用いて、長さ六以下の二次式の正則列を含む任意の斉次イデアルについて
 Eisenbud--Green--Harris 予想を示す。
-七変数では二次から三次への評価を得る。体の標数は任意である。
+七変数では二次から三次への評価を得る。中央の三次から四次へも、
+六本まで加える場合に最良の下界を得る。体の標数は任意である。
 \end{abstract}
 
 \section{一次式との積}
@@ -134,6 +135,10 @@ Koszul 複体を使う。境界の階数では像のベクトル束の行列式�
 三次への増大を抑える（主定理\ref{qp:thm:seven}）。
 ここでは二次の次元が十三と十四の二つの場合に、一次式で割った後の
 三次の双対をどの一次式でも使える形で評価する。
+七変数の中央の問題には、第\ref{qp:sec:incidence}節で積の双対における
+低階数の双線型形式の族を使う。第\ref{qp:sec:variables}節で
+三次形式の系の変数数を調べ、第\ref{qp:sec:middle}節で
+主定理\ref{qp:thm:central-six}と残る五つの場合への還元を与える。
 
 \input{papers/sections/products_reductions.tex}
 \input{papers/sections/products_pencils.tex}
@@ -144,5 +149,8 @@ Koszul 複体を使う。境界の階数では像のベクトル束の行列式�
 \input{papers/sections/products_four.tex}
 \input{papers/sections/products_small_sections.tex}
 \input{papers/sections/products_seven.tex}
+\input{papers/sections/products_incidence.tex}
+\input{papers/sections/products_variables.tex}
+\input{papers/sections/products_middle.tex}
 \input{papers/common/products-references.tex}
 \end{document}
