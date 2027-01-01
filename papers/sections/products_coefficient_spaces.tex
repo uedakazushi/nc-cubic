@@ -1,0 +1,106 @@
+% !TEX root = ../quadratic-products.tex
+\section{評価の核に使われる一次式の空間}\label{qp:sec:coeff-spaces}
+
+前節の $I$ と $K$ を引き続き使う。$D\subset K$ に対し
+\[
+   C(D)=\sum_{\lambda\in I^\vee}\lambda(D)\subset V
+\]
+と置く。これは $D\subset C(D)\otimes I$ となる最小の空間である。
+$K_{\lambda_1,\ldots,\lambda_j}$ は $K$ のうち
+$\lambda_1,\ldots,\lambda_j\in I^\vee$ で消える関係の空間を表す。
+一般の $\lambda_1,\ldots,\lambda_j$ では
+$I_j=\bigcap\ker\lambda_i\subset I$ は $0\le j\le5$ で基点を持たない。
+実際、$I$ の中から正則列の線型包を含む空間を選べばよく、
+基点を持たない条件は開である。
+従って $K_{\lambda_1,\ldots,\lambda_j}$ の次元は
+$Q\subset I_j$ を正則列の線型包として選んだときの $r(I_j/Q)$ である。
+
+\begin{lemma}\label{qp:lem:matrix}
+$J\subset S_2$ は基点を持たず、$\dim J=n+b$ とする。
+$D\subset K\cap(V\otimes J)$ が非零で、$h=\dim C(D)$ ならば
+\[
+                  h\ge5,\qquad
+                  \dim D\le (h-4)(h+b-4) .
+\]
+\end{lemma}
+\begin{proof}
+$C=C(D)$ と置く。$C$ の基底によって $u\in D$ を書いたとき、
+各係数の二次式は $C$ のイデアルに入る。これは独立な一次式の関係が
+Koszul 関係で生成されることによる。
+従って $D\subset C\otimes J'$、$J'=J\cap CV$ である。
+$C$ で割った後に $J$ の像は $n-h$ 変数で基点を持たないので、
+$s=\dim J'\le h+b$ である。
+補題\ref{qp:lem:rank-five}より $D$ の非零元の階数は五以上である。
+よって $h,s\ge5$ であり、射影空間で階数四以下の行列の閉集合を避けるから
+$\dim D\le(h-4)(s-4)$ である。
+\end{proof}
+
+\begin{lemma}\label{qp:lem:vary}
+$D\subset K$ を固定し、一般の $\lambda\in I^\vee$ に対して
+$D_\lambda=\ker(\lambda:D\to V)$ とすると
+\[
+                            C(D_\lambda)\subset\lambda(D).
+\]
+また、一般の $(\lambda,\mu)$ について $C(K_{\lambda,\mu})$ が
+固定した空間 $B$ に等しければ、$D'=K\cap(B\otimes I)$ について
+\[
+                  \dim D'\ge\dim K_{\lambda,\mu}+2\dim B .
+\]
+\end{lemma}
+\begin{proof}
+最大階数の開集合上で核は部分束をなす。
+従って $u\in D_\lambda$ に対して $\lambda$ を
+$\lambda+\epsilon\nu$ に動かすと、$\epsilon^2=0$ として
+$u+\epsilon v$ を核に取れる。すると $\nu(u)=-\lambda(v)$ である。
+$\nu$ を任意に取って前半が従う。
+
+後半の仮定では一般の二方向での $D'$ の共通核は $K_{\lambda,\mu}$ である。
+$D'$ の中で同じ議論を行い、一方の方向だけを動かすと
+$(\lambda,\mu):D'\to B\oplus B$ の像は $B\oplus0$ と $0\oplus B$ を含む。
+よって結論を得る。
+\end{proof}
+
+次の補題は、二方向の核の係数が六次元に収まるときに使う。
+座標を選ばず、最後に交代行列の階数を使う。
+
+\begin{lemma}\label{qp:lem:alternation}
+$D\subset K$、$h=\dim C(D)=6$、$\dim D\ge6$ とし、
+$D\subset V\otimes J$ で $J\subset I$ が基点を持たない $n+3$ 次元空間であるとする。
+一般の $\nu\in I^\vee$ で $\dim\nu(D)=5$ となることはない。
+\end{lemma}
+\begin{proof}
+$C=C(D)$、$J'=J\cap CV$、$s=\dim J'$ とすると
+$D\subset C\otimes J'$、$s\le9$ である。
+一般の $\nu$ で階数五と仮定する。
+補題\ref{qp:lem:vary}と補題\ref{qp:lem:rank-five}から
+$D_\nu$ の非零元は全て階数五である。
+このような元は $\PP(D)$ で稠密である。
+実際、$d=\dim D$ とすると、一般の $\nu$ と
+$[u]\in\PP(D_\nu)$ の対の空間は $\dim I+d-6$ 次元である。
+一つの $[u]$ に対して $\nu$ の空間は余次元五だから、
+$[u]$ の像の次元は $d-1$ となる。
+階数五以下の条件は閉なので、$D$ の全ての非零元が階数五となる。
+
+$\PP(D)$ 上に従って完全列
+\[
+  0\longrightarrow \OO(-a-1)
+    \longrightarrow C^\vee\otimes\OO(-1)
+    \longrightarrow J'\otimes\OO
+    \longrightarrow E\longrightarrow0
+\]
+がある。中央の写像は $u:C^\vee\to J'$、核は直線束であり、
+$E$ は階数 $s-5\le4$ の束である。
+超平面類を $z$ とすれば
+\[
+        c(E)=\frac{1-(a+1)z}{(1-z)^6},
+       \qquad 0=c_5(E)=(252-126(a+1))z^5 .
+\]
+$d\ge6$ なので整数係数の Chow 環で $a=1$ を得る。
+よって一次式で与えられる核は単射 $v:D\to C^\vee$ を定め、
+$d=6$ で $v$ は同型である。
+
+全ての $u\in D$ で $u(v(u))=0$ だから、
+$(u,w)\mapsto \nu(u(v(w)))$ は交代双線型形式である。
+その階数は $u\mapsto\nu(u)$ の階数であり、五であるはずがない。
+ここでは標数二でも交代形式の階数が偶数であることを使った。
+\end{proof}

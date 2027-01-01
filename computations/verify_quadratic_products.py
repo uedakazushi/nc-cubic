@@ -356,6 +356,70 @@ def cubic_systems():
     print("cubic systems:", 202*len(low), "least increase:", min(low))
 
 
+def five_generator_checks():
+    # Projecting a putative counterexample to one and two directions.
+    possible = []
+    for q in range(14):
+        for a in range(9):
+            if 21 >= 16+max(a, 8-3):
+                continue
+            for h in range(5, q-a+1):
+                if a > (h-4)*(h-1):
+                    continue
+                # If the two-direction coefficient space has dimension
+                # six and q-a = 6, its fixed-space bound is violated.
+                if h == 6 and q-a == 6:
+                    assert (h-4)*(h+5-4) < a+2*h
+                    continue
+                possible.append((q, a, h))
+    assert possible == [(13, 6, 6), (13, 6, 7)]
+    # Expand the inverse Chern polynomial directly to degree five.
+    inv = [1, 0, 0, 0, 0, 0]
+    for _ in range(6):
+        inv = [sum(inv[:j+1]) for j in range(6)]
+    assert inv[5] == 2*inv[4] == 252
+    print("five generators (q, a, h):", possible, "inverse Chern polynomial:", inv)
+
+    # Enumerate *all* alternating matrices through size six over F_2.
+    # Count by choice of kernel and number of nondegenerate forms.
+    for n in range(2, 7):
+        pairs = list(combinations(range(n), 2))
+        counts = [0]*(n+1)
+        for mask in range(1 << len(pairs)):
+            rows = [0]*n
+            for b in bits(mask):
+                i, j = pairs[b]
+                rows[i] |= 1 << j
+                rows[j] |= 1 << i
+            counts[len(echelon(rows))] += 1
+        for r, num in enumerate(counts):
+            if r % 2:
+                assert not num
+            else:
+                assert num == binary_binomial(n, r)*prod(
+                    (1 << (i-2))*((1 << (i-1))-1) for i in range(2, r+1, 2))
+    print("alternating six by six, rank distribution:", counts)
+    # Dimension by kernel and quotient, before taking projective spaces.
+    upper = []
+    for s in range(5, 10):
+        r = 2*((s-5)//2)
+        dimension = (s-r)*r+comb(r, 2)
+        upper.append(comb(s, 2)-dimension)
+    assert upper == [10, 15, 10, 15, 10]
+    print("alternating matrices, dimension bounds:", upper)
+    for n in range(4, 16):
+        d = comb(n, 3)-triangle(comb(n, 2)-5)
+        assert d >= 5*(n-2)-10
+        if n >= 6:
+            assert d == 5*(n-2)-10
+    for n in range(5, 12):
+        for e in range(1, n-3):
+            fixed = (1 << (e-1))-1
+            u = [fixed | (1 << j) for j in range(e-1, e+4)]
+            products = {m | (1 << j) for m in u for j in range(n) if not m & (1 << j)}
+            assert len(products) == 5*(n-e)-10
+
+
 def dense_seven():
     # Full Macaulay matrices, without assuming a squarefree basis.
     rng = Random(185)
@@ -476,6 +540,7 @@ def scroll():
 
 
 if __name__ == "__main__":
+    five_generator_checks()
     max_pencil()
     cubic_systems()
     rng = Random(183)

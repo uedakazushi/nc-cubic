@@ -1,0 +1,124 @@
+% !TEX root = ../quadratic-products.tex
+\section{二次式五本の場合の結論}\label{qp:sec:five-end}
+
+一般の $\lambda,\mu\in I^\vee$ で
+\[
+                   q=\dim K_\lambda,\qquad a=\dim K_{\lambda,\mu}
+\]
+と書く。
+
+\begin{proposition}\label{qp:prop:pair-ker}
+反例の仮定のもとで $q=13$、$a=6$ である。
+\end{proposition}
+\begin{proof}
+一般の正則列の線型包 $Q\subset I$ に対する
+$U=I/Q$ で考えてよい。実際、一般の $Q$ とその零化空間の一般の二方向を
+選べば、$I^\vee$ の一般の二方向となる。
+定理\ref{qp:thm:four-sharp}から任意の四本の関係数は十三以下である。
+従って $q\le13$ であり、任意の行方向で $\rho_\lambda\ge8$ である。
+三本の関係数は補題\ref{qp:lem:net-sharp}から八以下なので、
+定理\ref{qp:thm:divisor}で $m=8$、$k_0=a$、$k_1\le8$ として
+\[
+                       21<16+\max\{a,5\}
+\]
+を得る。よって $a\ge6$ である。
+
+次に $D=K_{\lambda,\mu}$、$h=\dim C(D)$ と置く。
+補題\ref{qp:lem:matrix}で $J=\ker\lambda\cap\ker\mu$、
+$b=3$ として $a\le(h-4)(h-1)$ より $h\ge6$ である。
+一方、補題\ref{qp:lem:vary}を $K_\lambda$ に適用すれば
+\begin{equation}\label{qp:eq:inside}
+       C(D)\subset \mu(K_\lambda),\qquad h\le q-a
+\end{equation}
+となる。
+
+$q-a=6$ を除く。この場合 $h=6$ で
+式\eqref{qp:eq:inside}の包摂は等号である。
+一般の $\nu\in I^\vee$ で $\dim\nu(D)\le6$ である。
+これが六未満なら $a\ge6$ なので $D_\nu\ne0$ である。
+補題\ref{qp:lem:vary}によって $C(D_\nu)\subset\nu(D)$、
+補題\ref{qp:lem:rank-five}によって $\dim C(D_\nu)\ge5$ である。
+しかし $\dim\nu(D)=5$ は補題\ref{qp:lem:alternation}に反する。
+よって $\dim\nu(D)=6$ である。
+
+今度は一般の三方向について
+\[
+  C(K_{\lambda,\mu})=\nu(K_{\lambda,\mu})
+       \subset \nu(K_\lambda)=C(K_{\lambda,\nu})
+\]
+より両端は等しい。$\lambda,\mu$ について対称なので
+$C(K_{\lambda,\mu})$ は一般の二方向によらない。
+実際、一般の四方向で一方向ずつ取り替えればよい。
+この固定した六次元空間を $B$ とすると
+補題\ref{qp:lem:vary}から
+$\dim(K\cap(B\otimes I))\ge a+12\ge18$ であるが、
+補題\ref{qp:lem:matrix}で $J=I$ とすると上界は $2\cdot7=14$ である。
+矛盾より $q-a\ge7$ であり、$q\le13$、$a\ge6$ と合わせて結論を得る。
+\end{proof}
+
+\begin{proof}[主定理\ref{qp:thm:five}の証明]
+$X=\PP(I^\vee)$ とし、$W_\lambda=\lambda(K)$ と書く。
+一般の $[\lambda]$ で $\dim W_\lambda=21-13=8$ である。
+一般の正則列の線型包 $Q\subset I$ に対し、
+$X$ の中の射影四次元空間 $T=\PP((I/Q)^\vee)$ 上で
+$\dim W_\lambda\ge8$ なので、$T$ 上では定階数八である。
+命題\ref{qp:prop:pair-ker}と式\eqref{qp:eq:line-split}より
+$T$ 上での像の行列式の次数は
+\[
+                              21-16-6=-1
+\]
+以上である。$T$ 上で $W_\lambda$ が一定となることは
+補題\ref{qp:lem:constant}の \textup{(i)} の $8\le 2+5-1$ から不可能である。
+従って $T$ 上の Pl\"ucker 座標は一次式である。
+
+$X$ の一般の二点での $W_\lambda$ も七次元で交わる。
+一般の $T$ 上の一般の二点を取ればよいからである。
+従って補題\ref{qp:lem:constant}の証明により、一般の $[\lambda]\in X$ で
+$W_\lambda$ は固定された七次元空間を含むか、
+固定された九次元空間に入る。いずれの場合も一般の $T$ の全点で
+同じ包摂が成り立つ。
+
+\medskip
+\textbf{七次元空間 $B$ を含む場合。}\enspace
+一般の $T$ に制限する。
+$K\to V/B$ の評価は全て階数一であり、像は変化する。
+補題\ref{qp:lem:constant}の証明より評価の核は固定される。
+この核 $K'$ は $K(I/Q)$ の中で $B\otimes(I/Q)$ に入り、
+全ての $[\lambda]\in T$ で $\lambda(K')=B$ である。
+従って同補題の \textup{(i)} の証明を $K'$ の列だけに用いて
+$7\le2+5-1$ となり、矛盾する。
+実際、全射性を持つ部分空間があれば、その中の一般の $7+5-1$ 列で
+最大小行列式の高さを七にでき、それらは全て $I/Q$ を消す。
+
+\medskip
+\textbf{九次元空間 $C$ に入る場合。}\enspace
+$K\subset C\otimes I$ である。
+$[\lambda]\mapsto W_\lambda$ は $X$ から $\PP(C^\vee)$ への有理写像となる。
+共通因子のない同次数の斉次式によって表し、一般の直線に制限すると、
+共通零点はない。一般の直線は一般の $T$ の中で取れ、
+制限した写像の次数は一だから、斉次式は一次式である。
+よって線型写像 $f:C\to I$ があり、
+一般の $[\lambda]$ で $W_\lambda=\ker(\lambda f)$ である。
+$\dim f(C)=s$ とすれば、$T$ 上での写像は線型埋込みなので $5\le s\le9$ である。
+
+全ての $u\in K$ で $(\lambda f)(\lambda(u))=0$ が恒等的に成立するから
+\[
+                (f\otimes1)K\subset\bigwedge^2 f(C)
+                                      \subset I\otimes I .
+\]
+ここで外積を交代テンソルとして埋め込んだ。
+実際、$f(C)\otimes I$ に属する交代テンソルは両因子とも $f(C)$ に入る。
+補題\ref{qp:lem:rank-five}より、$\dim\ker f=9-s\le4$ なので
+$K$ 上でこの写像は単射である。その非零な像の階数は
+$5-(9-s)=s-4$ 以上である。
+$s\le6$ では $\binom s2<21$ で既に不可能である。
+$s=7,8$ では階数二以下を、$s=9$ では階数四以下を避ける。
+$s$ 行の交代行列で階数が $2j$ 以下となる閉集合の余次元は
+$\binom{s-2j}2$ である。実際、$s-2j$ 次元の核と商での非退化交代形式を選べば
+階数 $2j$ の部分の次元が分かる。
+従って射影空間での次元比較から
+$\dim K$ は順に $10,15,10$ 以下でなければならず、
+式\eqref{qp:eq:twentyone}に反する。
+
+これで反例は全て除かれた。最良性は第1節の平方の例による。
+\end{proof}
